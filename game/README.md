@@ -1,0 +1,182 @@
+# Nyvik – et samfunn blir til
+
+A 3D browser game for Samfunnsfag, 8th grade (LK20). The pupil follows the village of Nyvik by the
+fjord through the ages, from a camp of hunter-gatherers to a modern town. It covers blocks 1–7 of `../Parts`:
+
+| Act | Era | Theme |
+|---|---|---|
+| **I Flokken** | The camp by the fjord | Identity (personal and social), the building blocks of identity, humans as herd animals, why we live in societies. |
+| **II Bygda** | The village | Roles, norms, gender roles, group pressure, role conflict, socialisation, values. Ends with Høstfesten (revision). |
+| **III Tinget** | The village → today | Dictatorship/democracy, monarchy/republic, separation of powers, the Storting, the government, the courts. |
+| **IV Nettet** | Nyvik today | Source criticism, facts/opinions, freedom of expression, digital traces, privacy and consent. |
+
+## Running it
+
+From the repository root:
+
+```
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open <http://127.0.0.1:8000/game/>. The start screen shows one card per act, with its status
+(not started / in progress / finished). Each act has its own save in the browser (localStorage), so
+acts can be played in any order. When an act is finished, the summary has a «Videre til neste akt» button.
+It needs internet access the first time, because Three.js is loaded from unpkg.
+
+- `?akt=akt1&autostart=ny` (or `fortsett`) starts an act directly.
+- `?sjekk=1` runs the language check for **all** acts and writes any problems to the console.
+- Graphics level: Auto / Lav / Middels / Høy on the start screen.
+
+Controls:
+- WASD/arrow keys to walk, Shift to run, click the view to look around.
+- **E** to talk/use, **1–4** to switch role, **B** for Begrepsboka.
+- **M** for the phone (Act IV).
+
+## Act I – Flokken (max 2–3 questions per interaction)
+
+The pupil is a teenager from today who wakes up in a camp by the fjord, long before Nyvik was a village,
+with no memory. The people in the camp are the ancestors of the families in the later acts.
+
+| # | Quest | Theme |
+|---|---|---|
+| 1 | Hvem er jeg? | Aslak sends you to Gyda by the shore. **Identity** (*idem*), then sort Embla's traits into **personal and social identity**. |
+| 2 | Minnebitene | Nine glowing memory shards around the camp. Each one shows a picture from *your own* life today (family, friends, language, culture, interests, beliefs, home, experiences, online communities): the **building blocks of identity**. Then pick your three most important ones. |
+| 3 | Stormen | A storm is coming. The log for the shelter is too heavy for one person: recruit Mira (**division of labour**), Amir (**herd animals**) and Siri (**exclusion**), lift it together and watch the shelter go up as the storm hits. |
+| 4 | Flokken | The storm night: why do people live in **societies**? Write a reflection. Next morning the flock carves its first **rules** into the big stone (you choose three). This is the law stone of every later act, and Act II shows your rules at the top of it. Touching it takes you to Act II. |
+
+Deep dives: the first people in Norway (the ice age and the Alta rock carvings), and Maslow's hierarchy of needs.
+
+## Act II – Bygda (max 2–3 questions per interaction)
+
+| # | Quest | Theme |
+|---|---|---|
+| 1 | Mange roller | Role, expectation: some tasks only work in the right role. |
+| 2 | Uskrevne regler | Norms: find four unwritten rules by following *or breaking* them; the reactions are recorded as sanctions. |
+| 3 | Tuva vil bli smed | Gender roles: forging minigame, cooking, and convincing Ivar with arguments. |
+| 4 | Eplene til Edvard | Group pressure and sanctions. |
+| 5 | Tre steder på én gang | Role conflict, with a 60-second timer. |
+| 6 | Den nye gutten | Socialisation: teach the newcomer the norms you learned. |
+| 7 | Kornet | Values: village meeting, value sorting and a vote. |
+| 8 | Høstfesten | **Revision.** Four stations in any order: Normtyven (who breaks a norm?), Rollestafetten, Sanksjonsbua and Identitetsveggen. Then you write Krøniken using at least three concepts. Brand appears at the end – the cliffhanger to Act III. |
+
+Deep dives: how norms change (1950 vs today), and women's rights (1882–1993).
+
+## Act III – Tinget
+
+| # | Quest | Theme |
+|---|---|---|
+| 1 | Hvis Brand bestemte | **Dictatorship** as a «what if»: Brand makes the laws, rules and judges. You see censorship, punishment without trial and unfair sharing. If you stole the apple in Act II, Brand punishes you too, without a trial. Then sorting: dictatorship vs democracy. |
+| 2 | Tinget | **Democracy**: you are the returning officer. You carry the ballot box, keep the vote secret (Brand wants to watch) and count the ballots by hand. Majority and minority. |
+| 3 | Arv eller valg? | **Monarchy/republic/constitutional monarchy**: three proposals for who leads after Sigrid, each with a glimpse of Nyvik 100 years later. Sort real countries into four groups. |
+| 4 | De tre nøklene | **Separation of powers**: carry the law, governing and judging keys to the Tinghus, the Høvdinghall and the Domhus. |
+| 5 | Tidshoppet | Through the law stone to **the Storting** today: two representatives, a vote on «mobilfri skole» (98–71), then on to **the government** (the prime minister and the minister of education). Parliamentarism. |
+| 6 | Rettssaken | **The courts**: you are a lay judge (meddommer) in the district court. You weigh the evidence (rumours are not evidence), give the verdict on reasonable doubt, then follow the appeal to the court of appeal and Høyesterett. Then home to Nyvik, and a cliffhanger to Act IV. |
+
+Deep dives:
+- **Eidsvoll 1814**, and the right to vote in 1898 and 1913.
+- **Montesquieu**.
+- **Sametinget**.
+- **Statsbudsjettet**: an interactive game where you share out 100 kroner, then compare with real figures (rounded).
+
+The last two are stones inside the Storting chamber.
+
+## Act IV – Nettet
+
+The player is on work experience at the local paper Nyvik Tidende, with their big sister Guro.
+The phone (key **M**) has a feed, messages, a map with the location log, and privacy settings.
+
+| # | Quest | Theme |
+|---|---|---|
+| 1 | Ryktet | **Source criticism**: a rumour about poison in the fountain. Check five sources in **Kildelupen**: click the clues (who / when / where from / why), then rate the source (not / partly / credible). Then decide what the paper should print. |
+| 2 | Kommentarfeltet | **Facts vs opinions** and **freedom of expression**: sort comments, and handle a threatening comment. |
+| 3 | Sporene dine | **Digital traces**: the anonymous profile posts where *you* have been today, using the phone's real location log from your own play. Turn off the settings in the phone, then find out who is behind the profile. It is Sander, from Act III's court case. |
+| 4 | Bildet | **Privacy/consent**: a funny photo of Petter, who says no. Then Even, who is 12, wants to lie about his age on social media (the age-13 consent limit). |
+| 5 | Forsida | Write the front-page comment using the week's concepts. A last walk past the law stone ties the four acts together. |
+
+Deep dives:
+- **Algoritmen**: an interactive feed that learns what you like, making a filter bubble.
+- **Retten til å bli glemt**: Datatilsynet and Slettmeg.no.
+- **Faktasjekk**: Faktisk.no, Vær varsom-plakaten and PFU.
+
+## Pictures and animations
+
+All illustrations are hand-written SVG files in `img/` (about 30, 3–8 KB each), with small looping CSS
+animations that switch off when the system asks for reduced motion. They are loaded only when shown.
+
+- **Time glimpses (the blue stones):** a time-portal effect showing the year and place, then a picture
+  above the narration that can change from slide to slide (`year`, `place` and `pics` in `aktN/tidsglimt.js`).
+  In the world the stones float, glow and send up a pillar of light that is visible from far away and fades when you come close.
+- **Act I:** the memory shards show dreamy «memory» pictures.
+- **Act IV:** the phone feed shows photos, profile pictures and a map of your own location log.
+  The comment you write becomes a Nyvik Tidende front page. The source checker shows the photos being checked,
+  and Kaja's photo of Petter is shown blurred, because he has not agreed to it being shared.
+
+## Bokmål and nynorsk
+
+The written standard is set per **family** in `content/familier.js`, which all acts share.
+A family's descendants hundreds of years later write the same way, so no person ever switches,
+and siblings always match. The player belongs to the host family (bokmål).
+
+- **Nynorsk:**
+  - smed (Tor – Ivar, Tuva, Jon – Tiril, Eirik)
+  - sigrid (Siri – Sigrid, Solrun – Signe Lie, Solveig Lie)
+  - vakt (Aslak – Halvor – Hallgeir)
+  - fiskar (Mira – Maja – Mari)
+  - nabo_kari (Kari – Kaja)
+  - plus Marit Hovde and Judge Aslaug Rød
+- **Bokmål:** everyone else, including the narrator, the host family (Gyda, Embla – Gunhild, Ylva – Guro) and the newcomers (Amir – Arvid, Eilif – Even).
+
+`js/core/lang.js` checks every line against marker words for the other standard (`?sjekk=1`).
+Content keyed by a speaker id (e.g. `tiril: {...}`) is checked *as that speaker*. Narrator text about a person
+should therefore go in arrays with `id:` fields (see `content/akt4/q1_ryktet.js`).
+
+## For teachers: changing the text
+
+All text lives in `content/`, one folder per act and one file per quest, separate from the code:
+
+- `familier.js`: families and their written standard (shared by all acts).
+- `aktN/folk.js`: people, roles, idle lines, looks and start positions.
+- `aktN/q*.js`: dialogue, questions (`options`, `correct`, `explain`), sorting tasks, objective text.
+- `aktN/tidsglimt.js`: deep dives. `aktN/begreper.js`: definitions and learning goals (shown in the summary).
+
+Lines look like `['ivar', 'Eg …']`: who is speaking, then the text.
+
+## Technical details (built for modest laptops)
+
+- **Loaded on demand:**
+  - The menu (`main.js`) is tiny.
+  - `game.js` loads only the chosen act: its people, codex, world addon and one quest module at a time (the next one is prefetched when idle).
+  - Interiors (`world/interiors.js`), the town (`world/town.js`) and the phone load only for the acts that use them.
+  - The mini-games load the first time they are used: sorter, forge, tally (vote count), budget, kildelupen, feedbubble, summary.
+- **Interiors:**
+  - Built far away (z = −400), on a floor platform.
+  - Entering one hides the outdoor world and turns off the sun, the sky light and the fog. The room has its own lights.
+- **Draw calls:**
+  - Static buildings are merged per material, so a whole village or town costs 20–30 draw calls.
+  - Most of the rest comes from the characters, which have about 20 body parts each. The count therefore depends on how many people are in view: 95–200 on Lav. Lav has no shadows and no grass.
+  - Merging each character into one skinned mesh would be the next step if this is too heavy on school laptops.
+- All 3D textures are generated in code. The only image files are the SVG illustrations, loaded on demand.
+- Act I builds its own world (`world/camp.js`): lavvos, a turf hut, the fire, the shelter that is built piece by piece, rain lines around the player during the storm.
+
+```
+index.html             HUD/dialogue/menu + all CSS
+js/acts.js             the act registry: quests, deep dives, start position, era, next act
+js/main.js             start menu with act cards
+js/game.js             boots one act: world, cast, interiors, phone, main loop
+js/core/               quality, save (one save per act), input, player, language check
+js/ui/                 ui.js (dialogue, pictures, portal, pick) + lazy: sorter, forge, tally, budget, kildelupen, phone, feedbubble, summary
+js/world/              terrain (leir/bygd/by), kit (batching), camp, village, town, tinget (Act III houses), interiors, glimpses, nature, sky, grass
+js/chars/              rig.js (procedural characters), cast.js (NPC controller)
+js/quests/             manager.js, tidsglimt.js, akt1/ … akt4/ (one module per quest)
+content/               familier.js + akt1/ … akt4/ (all text)
+img/                   SVG illustrations (g_* glimpses, m_* memories, p_* photos)
+```
+
+Test hooks:
+- `window.__G` is the whole game. Use `__G.interactWith(id)` to interact and `__G.phone` for the phone.
+- `window.__ui` shows what is on screen.
+- `__sorter`, `__forge`, `__tally`, `__budget`, `__lupe`, `__bubble` and `__phone` each have a `solve()` (or similar).
+
+## Next steps (not started)
+
+- A backend for class play and the teacher view: collecting summaries, results and free-text answers per pupil.

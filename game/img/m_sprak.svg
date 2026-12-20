@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d6a8"/><stop offset="1" stop-color="#e2b884"/></linearGradient>
+<radialGradient id="v" r=".72"><stop offset=".55" stop-color="#fff1d6" stop-opacity="0"/><stop offset="1" stop-color="#fff1d6" stop-opacity=".8"/></radialGradient>
+</defs>
+<style>
+.b{animation:say 10s ease-in-out infinite both}
+.b2{animation-delay:2s}.b3{animation-delay:4s}.b4{animation-delay:6s}.b5{animation-delay:8s}
+@keyframes say{0%{opacity:0}5%{opacity:1}30%{opacity:1}36%,100%{opacity:0}}
+.b rect,.b path{fill:#fffaf0;stroke:#c8a070;stroke-width:2}
+.b text{font:600 18px system-ui,sans-serif;fill:#1d2433;text-anchor:middle}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="640" height="360" fill="url(#w)"/>
+<rect x="26" y="150" width="100" height="120" fill="#cfe3ea" stroke="#f7f1e3" stroke-width="7"/>
+<path d="M76 150v120M26 210h100" stroke="#f7f1e3" stroke-width="5"/>
+<path d="M30 226q30-30 60-10q20-14 32 0v40H30z" fill="#7a9a6a" opacity=".6"/>
+<rect x="540" y="150" width="70" height="140" fill="#8a6248"/>
+<g fill="#c8553d"><rect x="548" y="160" width="10" height="34"/><rect x="574" y="164" width="8" height="30" fill="#4a7fb5"/><rect x="590" y="158" width="12" height="36" fill="#3d8b5a"/><rect x="548" y="208" width="12" height="34" fill="#ffd23f"/><rect x="564" y="212" width="10" height="30"/><rect x="580" y="206" width="14" height="36" fill="#4a7fb5"/></g>
+<path d="M544 196h62M544 244h62" stroke="#6e5034" stroke-width="4"/>
+<rect y="290" width="640" height="70" fill="#a9785a"/>
+<ellipse cx="330" cy="320" rx="230" ry="24" fill="#c8553d" opacity=".5"/>
+<path d="M150 300v-90q0-30 30-30h80q30 0 30 30v90z" fill="#3d8b5a"/>
+<rect x="140" y="236" width="30" height="66" rx="12" fill="#2f6e48"/><rect x="270" y="236" width="30" height="66" rx="12" fill="#2f6e48"/>
+<path d="M188 256q-2-50 32-56q34 6 32 56z" fill="#a0526d"/>
+<rect x="196" y="250" width="56" height="16" rx="8" fill="#5a4a5a"/>
+<path d="M246 262v32" stroke="#5a4a5a" stroke-width="14" stroke-linecap="round"/>
+<path d="M246 226q24 8 40 20" stroke="#a0526d" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="289" cy="248" r="6" fill="#c08a64"/>
+<circle cx="222" cy="178" r="20" fill="#c08a64"/>
+<path d="M202 180q-6-28 20-28q24 0 22 24q-10-12-24-12q-10 2-18 16z" fill="#d8d4cc"/>
+<circle cx="212" cy="152" r="10" fill="#d8d4cc"/>
+<g fill="none" stroke="#5a4a5a" stroke-width="1.8"><circle cx="226" cy="178" r="5"/><circle cx="238" cy="178" r="5"/></g>
+<path d="M232 188q4 3 8 0" stroke="#7a3a32" stroke-width="2" fill="none"/>
+<rect x="310" y="252" width="56" height="8" rx="3" fill="#6e5034"/><path d="M318 260v34M358 260v34" stroke="#6e5034" stroke-width="5"/>
+<path d="M322 252q0-18 14-18q14 0 14 18z" fill="#4a7fb5"/><path d="M350 240q8 0 8 6" stroke="#4a7fb5" stroke-width="3" fill="none"/>
+<rect x="354" y="244" width="9" height="8" rx="2" fill="#f7f1e3"/>
+<ellipse cx="456" cy="292" rx="44" ry="12" fill="#d9a040"/><rect x="412" y="268" width="88" height="24" fill="#e6b44c"/><ellipse cx="456" cy="268" rx="44" ry="12" fill="#f0c860"/>
+<path d="M424 268q-4-60 32-66q36 6 32 66z" fill="#4a7fb5"/>
+<path d="M430 228q-22 12-34 22" stroke="#4a7fb5" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="393" cy="252" r="6" fill="#d9a476"/>
+<circle cx="456" cy="186" r="21" fill="#d9a476"/>
+<path d="M436 188q-4-30 22-30q22 2 20 30q-2 14-10 16h-24q-8-4-8-16z" fill="#3a2418"/>
+<ellipse cx="436" cy="190" rx="3" ry="5" fill="#d9a476"/>
+<g class="b"><path d="M196 76l14 20 6-20z"/><rect x="160" y="40" width="80" height="38" rx="14"/><text x="200" y="66">Hei!</text></g>
+<g class="b b2"><path d="M420 66l14 34 8-34z"/><rect x="360" y="30" width="124" height="38" rx="14"/><text x="422" y="56">Hallaisen</text></g>
+<g class="b b3"><path d="M120 126l50 26-24-26z"/><rect x="56" y="92" width="92" height="38" rx="14"/><text x="102" y="118">مرحبا</text></g>
+<g class="b b4"><path d="M520 128l-30 36 8-36z"/><rect x="496" y="92" width="96" height="38" rx="14"/><text x="544" y="118">Bures!</text></g>
+<g class="b b5"><path d="M300 132l-34 26 46-26z"/><rect x="246" y="96" width="140" height="38" rx="14"/><text x="316" y="122">Dzień dobry</text></g>
+<rect width="640" height="360" fill="#ffd23f" opacity=".06"/>
+<rect width="640" height="360" fill="url(#v)"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a33"/><stop offset=".7" stop-color="#2a3a66"/><stop offset="1" stop-color="#4a5a86"/></linearGradient>
+<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a5ad0" stop-opacity="0"/><stop offset=".4" stop-color="#9a5ad0" stop-opacity=".45"/><stop offset=".75" stop-color="#3ddc8c" stop-opacity=".65"/><stop offset="1" stop-color="#3ddc8c" stop-opacity="0"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8f4"/><stop offset="1" stop-color="#aebdd6"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9c7148"/><stop offset=".6" stop-color="#b88a5a"/><stop offset="1" stop-color="#6e5034"/></linearGradient>
+</defs>
+<style>
+.au{transform-box:fill-box;transform-origin:center;animation:au 9s ease-in-out infinite alternate}
+.au2{animation-duration:12s;animation-delay:-4s}
+@keyframes au{0%{transform:translateX(0) skewX(0) scaleY(1);opacity:.75}50%{transform:translateX(18px) skewX(-8deg) scaleY(1.1);opacity:1}100%{transform:translateX(-14px) skewX(6deg) scaleY(.92);opacity:.6}}
+.fg{transform-box:fill-box;transform-origin:left center;animation:wv 2.4s ease-in-out infinite alternate}
+@keyframes wv{0%{transform:skewY(-3deg) scaleX(1)}100%{transform:skewY(4deg) scaleX(.94)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="640" height="360" fill="url(#sky)"/>
+<g fill="#f7f1e3"><circle cx="60" cy="30" r="1.5"/><circle cx="150" cy="60" r="1.2"/><circle cx="260" cy="22" r="1.4"/><circle cx="390" cy="40" r="1.2"/><circle cx="500" cy="18" r="1.6"/><circle cx="600" cy="55" r="1.2"/><circle cx="330" cy="80" r="1"/></g>
+<path class="au" d="M-20 120C80 40 160 150 260 70S440 30 520 90S640 60 680 80L680 150C600 120 540 160 440 120S280 170 180 130S40 170 -20 160Z" fill="url(#ag)"/>
+<path class="au au2" d="M60 60C160 10 240 90 340 40S520 20 620 50L620 100C520 80 440 120 340 90S160 120 60 110Z" fill="url(#ag)" opacity=".7"/>
+<!-- far hills -->
+<path d="M0 240Q120 200 240 230T480 220T640 230V360H0Z" fill="#7d8fb5"/>
+<path d="M0 270Q160 250 320 262T640 258V360H0Z" fill="url(#snow)"/>
+<!-- building -->
+<g>
+<rect x="150" y="220" width="320" height="56" fill="#8a6644"/>
+<g fill="#ffd78a"><rect x="168" y="236" width="26" height="22"/><rect x="206" y="236" width="26" height="22"/><rect x="390" y="236" width="26" height="22"/><rect x="428" y="236" width="26" height="22"/></g>
+<rect x="146" y="214" width="328" height="8" fill="#5a3f27"/>
+<path d="M310 70L250 276H370Z" fill="url(#wood)"/>
+<g stroke="#5a3f27" stroke-opacity=".5" stroke-width="2"><path d="M310 72L264 276M310 72L280 276M310 72L296 276M310 72L310 276M310 72L324 276M310 72L340 276M310 72L356 276"/></g>
+<path d="M300 72L310 52L320 72" stroke="#5a3f27" stroke-width="4" fill="none"/>
+<path d="M296 276V248q14-12 28 0V276z" fill="#ffd78a"/>
+<path d="M150 214L250 200V214zM470 214L370 200V214z" fill="#e7eef8"/>
+</g>
+<!-- flag -->
+<rect x="514" y="130" width="4" height="146" fill="#c9cfd9"/>
+<g class="fg">
+<rect x="518" y="134" width="24" height="56" fill="#d52b1e"/>
+<rect x="542" y="134" width="6" height="56" fill="#007a3d"/>
+<rect x="548" y="134" width="6" height="56" fill="#ffce00"/>
+<rect x="554" y="134" width="32" height="56" fill="#0039a6"/>
+<path d="M548 148a14 14 0 0 0 0 28" fill="none" stroke="#0039a6" stroke-width="5"/>
+<path d="M548 148a14 14 0 0 1 0 28" fill="none" stroke="#d52b1e" stroke-width="5"/>
+</g>
+<!-- birches -->
+<g>
+<rect x="60" y="170" width="7" height="110" fill="#eef0f2"/><g fill="#1d2433" opacity=".6"><rect x="60" y="190" width="4" height="2"/><rect x="63" y="220" width="4" height="2"/><rect x="60" y="250" width="5" height="2"/></g>
+<path d="M63 200L40 175M64 230L88 205" stroke="#eef0f2" stroke-width="2"/>
+<rect x="100" y="195" width="6" height="88" fill="#eef0f2"/><g fill="#1d2433" opacity=".6"><rect x="100" y="215" width="4" height="2"/><rect x="102" y="245" width="4" height="2"/></g>
+<path d="M103 220L120 198" stroke="#eef0f2" stroke-width="2"/>
+<rect x="590" y="180" width="7" height="105" fill="#eef0f2"/><g fill="#1d2433" opacity=".6"><rect x="590" y="205" width="4" height="2"/><rect x="593" y="240" width="4" height="2"/></g>
+<path d="M593 215L615 192M594 240L572 222" stroke="#eef0f2" stroke-width="2"/>
+</g>
+<path d="M0 300Q200 282 400 296T640 290V360H0Z" fill="#eef3fa"/>
+<ellipse cx="310" cy="296" rx="110" ry="8" fill="#ffd78a" opacity=".25"/>
+</svg>

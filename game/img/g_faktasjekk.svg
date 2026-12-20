@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcc0"/><stop offset="1" stop-color="#d7c49e"/></linearGradient>
+<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6644"/><stop offset="1" stop-color="#6e5034"/></linearGradient>
+<radialGradient id="lens" cx=".4" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#cfe6f5" stop-opacity=".2"/><stop offset="1" stop-color="#9ec3dc" stop-opacity=".35"/></radialGradient>
+</defs>
+<style>
+.mg{animation:glide 9s ease-in-out infinite}
+@keyframes glide{0%,100%{transform:translate(0,0)}30%,38%{transform:translate(150px,6px)}63%,71%{transform:translate(300px,-4px)}}
+.st{transform-box:fill-box;transform-origin:center bottom;animation:steam 3s ease-out infinite}
+.s2{animation-delay:-1s}.s3{animation-delay:-2s}
+@keyframes steam{0%{transform:translateY(8px) scaleY(.6);opacity:0}30%{opacity:.7}100%{transform:translateY(-14px) scaleY(1.1);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="640" height="360" fill="url(#wall)"/>
+<!-- pinboard -->
+<rect x="400" y="20" width="200" height="90" rx="6" fill="#c9a77a"/>
+<g><rect x="414" y="32" width="50" height="40" fill="#f7f1e3" transform="rotate(-4 439 52)"/><rect x="476" y="30" width="56" height="34" fill="#cfe3ea"/><rect x="544" y="36" width="44" height="52" fill="#fff3c4" transform="rotate(5 566 62)"/></g>
+<g fill="#c8553d"><circle cx="439" cy="36" r="3"/><circle cx="504" cy="33" r="3"/><circle cx="566" cy="40" r="3"/></g>
+<path d="M439 36L504 33L566 40" stroke="#c8553d" stroke-width="1.2" fill="none"/>
+<rect x="0" y="180" width="640" height="180" fill="url(#desk)"/>
+<rect x="0" y="176" width="640" height="8" fill="#5a3f27"/>
+<!-- laptop -->
+<path d="M30 100h180v86H30z" fill="#3a4258"/><rect x="38" y="108" width="164" height="70" rx="3" fill="#cfe3ea"/>
+<g fill="#4a7fb5"><rect x="46" y="116" width="90" height="7" rx="3"/></g><g fill="#9aa5b5"><rect x="46" y="130" width="140" height="5" rx="2"/><rect x="46" y="140" width="120" height="5" rx="2"/><rect x="46" y="150" width="134" height="5" rx="2"/><rect x="46" y="160" width="80" height="5" rx="2"/></g>
+<path d="M16 186h208l-12 14H28z" fill="#5a6278"/>
+<!-- papers -->
+<rect x="20" y="230" width="130" height="100" fill="#f7f1e3" transform="rotate(-8 85 280)"/>
+<rect x="30" y="236" width="120" height="96" fill="#fff" transform="rotate(4 90 284)"/>
+<g fill="#cfd5de" transform="rotate(4 90 284)"><rect x="42" y="250" width="90" height="5"/><rect x="42" y="262" width="80" height="5"/><rect x="42" y="274" width="92" height="5"/><rect x="42" y="286" width="60" height="5"/></g>
+<!-- claim cards -->
+<g font-family="system-ui, sans-serif" font-weight="800" font-size="17" text-anchor="middle">
+<g transform="rotate(-3 230 260)">
+<rect x="172" y="214" width="116" height="92" rx="6" fill="#fffaf0"/>
+<g fill="#cfd5de"><rect x="184" y="226" width="80" height="6" rx="3"/><rect x="184" y="238" width="92" height="6" rx="3"/><rect x="184" y="250" width="70" height="6" rx="3"/></g>
+<g transform="rotate(-10 230 282)"><rect x="186" y="266" width="88" height="28" rx="4" fill="none" stroke="#3d8b5a" stroke-width="3"/><text x="230" y="287" fill="#3d8b5a">STEMMER</text></g>
+</g>
+<g transform="rotate(2 380 260)">
+<rect x="322" y="214" width="116" height="92" rx="6" fill="#fffaf0"/>
+<g fill="#cfd5de"><rect x="334" y="226" width="86" height="6" rx="3"/><rect x="334" y="238" width="70" height="6" rx="3"/><rect x="334" y="250" width="92" height="6" rx="3"/></g>
+<g transform="rotate(-8 380 282)"><rect x="342" y="266" width="76" height="28" rx="4" fill="none" stroke="#d4a017" stroke-width="3"/><text x="380" y="287" fill="#d4a017">DELVIS</text></g>
+</g>
+<g transform="rotate(-2 530 260)">
+<rect x="472" y="214" width="116" height="92" rx="6" fill="#fffaf0"/>
+<g fill="#cfd5de"><rect x="484" y="226" width="76" height="6" rx="3"/><rect x="484" y="238" width="92" height="6" rx="3"/><rect x="484" y="250" width="64" height="6" rx="3"/></g>
+<g transform="rotate(-12 530 282)"><rect x="500" y="266" width="60" height="28" rx="4" fill="none" stroke="#c8553d" stroke-width="3"/><text x="530" y="287" fill="#c8553d">FEIL</text></g>
+</g>
+</g>
+<!-- coffee -->
+<g>
+<path class="st" d="M268 150q-8-10 0-20q8-10 0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<path class="st s2" d="M282 152q-8-10 0-20q8-10 0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<path class="st s3" d="M296 150q-8-10 0-20q8-10 0-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M258 158h50l-6 48h-38z" fill="#c8553d"/><path d="M306 168q18 0 14 16q-3 10-16 10" stroke="#c8553d" stroke-width="6" fill="none"/>
+<ellipse cx="283" cy="158" rx="25" ry="5" fill="#5a3f27"/>
+<ellipse cx="283" cy="207" rx="30" ry="5" fill="#1d2433" opacity=".2"/>
+</g>
+<!-- magnifier -->
+<g class="mg">
+<path d="M262 278l46 46" stroke="#6e5034" stroke-width="14" stroke-linecap="round"/>
+<circle cx="230" cy="246" r="44" fill="url(#lens)" stroke="#3a4258" stroke-width="9"/>
+<path d="M204 226a32 32 0 0 1 22-14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+</g>
+</svg>

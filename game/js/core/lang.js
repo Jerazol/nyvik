@@ -1,0 +1,48 @@
+// Written-standard checker (bokmål / nynorsk).
+// Each character's language comes from their family (see chars/cast.js), so
+// one character never switches, and siblings always write the same way.
+// lint() catches lines that accidentally use the other standard.
+
+// \b does not understand æ/ø/å, so use Unicode letter lookarounds instead.
+// (a word glued to a dot on its left, like «Faktisk.no», is a web address, not a word)
+const words = list => new RegExp(`(?<![\\p{L}.])(${list.source})(?!\\p{L})`, 'iu');
+const NB_ONLY = words(/jeg|ikke|hva|hvordan|hvem|hvorfor|hvilke|hvilken|hvor|bare|noe|noen|mye|hun|være|kommer|hjem|hjemme|selv|vet|sier|deres|nå|sånn|meg selv|gutter|syns|synes/);
+const NN_ONLY = words(/eg|ikkje|kva|korleis|kven|kvifor|kvar|berre|noko|nokon|mykje|ho|dei|deira|vere|vera|kjem|sjå|heile|eit|ein|meir|dykk|då|òg|saman|veit|seier|sjølv|heim|heime|gutar|no/);
+
+export function lintLine(lang, text) {
+  if (typeof text !== 'string') return null;
+  const m = (lang === 'nn' ? NB_ONLY : NN_ONLY).exec(text);
+  return m ? m[0] : null;
+}
+
+// Walks a content object and checks every line against its speaker's language.
+// Lines are [speakerId, text] pairs; questions/sorts are objects with `by`.
+export function lintContent(content, langOf, where = '') {
+  const problems = [];
+  const check = (speaker, text, path) => {
+    const lang = langOf(speaker);
+    if (!lang) return;
+    const hit = lintLine(lang, text);
+    if (hit) problems.push(`${path}: «${speaker}» (${lang}) bruker «${hit}»: ${text.slice(0, 70)}…`);
+  };
+  const walk = (node, path, speaker) => {
+    if (Array.isArray(node)) {
+      if (node.length === 2 && typeof node[0] === 'string' && typeof node[1] === 'string' && langOf(node[0])) {
+        check(node[0], node[1], path); return;
+      }
+      node.forEach((n, i) => walk(n, `${path}[${i}]`, speaker));
+    } else if (node && typeof node === 'object') {
+      const sp = node.by ?? speaker;
+      for (const [k, v] of Object.entries(node)) {
+        if (k === 'by' || k === 'id') continue;
+        const who = langOf(k) ? k : sp;          // { du: '…', ivar: '…' } → the key is the speaker
+        if (typeof v === 'string' && who) check(who, v, `${path}.${k}`);
+        else walk(v, `${path}.${k}`, who);
+      }
+    } else if (typeof node === 'string' && speaker) {
+      check(speaker, node, path);
+    }
+  };
+  walk(content, where, null);
+  return problems;
+}

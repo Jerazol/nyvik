@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3a66"/><stop offset="1" stop-color="#1d2433"/></linearGradient>
+<radialGradient id="bub" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#bfe6ff" stop-opacity=".06"/><stop offset=".93" stop-color="#c9b6ff" stop-opacity=".28"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/></radialGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="card"><rect width="54" height="38" rx="7"/><rect x="7" y="7" width="14" height="14" rx="3" fill="#fff" opacity=".7"/><rect x="25" y="9" width="22" height="4" rx="2" fill="#fff" opacity=".7"/><rect x="25" y="17" width="16" height="4" rx="2" fill="#fff" opacity=".5"/><rect x="7" y="27" width="40" height="4" rx="2" fill="#fff" opacity=".5"/></g>
+</defs>
+<style>
+.bb{transform-box:fill-box;transform-origin:center;animation:wob 5s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:scale(1,1)}25%{transform:scale(1.025,.975)}50%{transform:scale(.985,1.02)}75%{transform:scale(1.01,.99)}}
+.sh{transform-box:view-box;transform-origin:320px 185px;animation:rot 6s ease-in-out infinite alternate}
+@keyframes rot{0%{transform:rotate(-15deg)}100%{transform:rotate(35deg)}}
+.o{transform-box:fill-box;transform-origin:center;animation:bo 4s ease-in-out infinite}
+@keyframes bo{0%,100%{transform:translate(0,0) rotate(0)}45%{transform:translate(var(--x),var(--y)) rotate(4deg)}55%{transform:translate(var(--x),var(--y)) rotate(-6deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="640" height="360" fill="url(#bg)"/>
+<g fill="#f7f1e3" opacity=".35"><circle cx="40" cy="40" r="2"/><circle cx="600" cy="300" r="2"/><circle cx="560" cy="40" r="1.5"/><circle cx="90" cy="320" r="1.5"/></g>
+<!-- outside cards -->
+<use href="#card" class="o" style="--x:26px;--y:14px" x="40" y="70" fill="#4a7fb5"/>
+<use href="#card" class="o" style="--x:28px;--y:-8px;animation-delay:-1s" x="30" y="200" fill="#3d8b5a"/>
+<use href="#card" class="o" style="--x:16px;--y:-22px;animation-delay:-2.2s" x="110" y="290" fill="#8a7fa8"/>
+<use href="#card" class="o" style="--x:-26px;--y:16px;animation-delay:-.5s" x="545" y="60" fill="#c8553d"/>
+<use href="#card" class="o" style="--x:-28px;--y:-6px;animation-delay:-1.6s" x="560" y="185" fill="#4a7fb5"/>
+<use href="#card" class="o" style="--x:-18px;--y:-20px;animation-delay:-3s" x="480" y="292" fill="#3d8b5a"/>
+<use href="#card" class="o" style="--x:0px;--y:20px;animation-delay:-2.6s" x="160" y="10" fill="#4fb5a8"/>
+<!-- teen -->
+<path d="M228 318q0-80 46-80t46 80z" fill="#3d8b5a"/>
+<circle cx="274" cy="208" r="28" fill="#a8774f"/>
+<path d="M246 206q0-34 28-34t28 30q-16-14-40-8q-8 4-16 12z" fill="#1d2433"/>
+<circle cx="284" cy="212" r="2.5" fill="#1d2433"/>
+<path d="M300 280q30-6 40-26" stroke="#3d8b5a" stroke-width="16" stroke-linecap="round" fill="none"/>
+<!-- phone -->
+<g transform="rotate(6 380 200)">
+<rect x="330" y="110" width="100" height="186" rx="16" fill="#1d2433"/>
+<rect x="338" y="124" width="84" height="160" rx="8" fill="#fff3e3"/>
+<rect x="366" y="115" width="28" height="4" rx="2" fill="#3a4258"/>
+<g fill="#e09a3a">
+<rect x="344" y="132" width="72" height="44" rx="6"/><rect x="344" y="182" width="72" height="44" rx="6"/><rect x="344" y="232" width="72" height="44" rx="6"/>
+</g>
+<g fill="#fff" opacity=".85">
+<path d="M362 144l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M362 194l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M362 244l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
+<rect x="382" y="146" width="28" height="5" rx="2"/><rect x="382" y="156" width="20" height="5" rx="2"/><rect x="382" y="196" width="28" height="5" rx="2"/><rect x="382" y="206" width="20" height="5" rx="2"/><rect x="382" y="246" width="28" height="5" rx="2"/><rect x="382" y="256" width="20" height="5" rx="2"/>
+</g>
+</g>
+<circle cx="338" cy="256" r="10" fill="#a8774f"/>
+<!-- bubble -->
+<g class="bb">
+<ellipse cx="320" cy="185" rx="190" ry="160" fill="url(#bub)" stroke="#e6f4ff" stroke-opacity=".5" stroke-width="2"/>
+<g class="sh"><path d="M190 120a150 128 0 0 1 90 -82" stroke="url(#sh)" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="178" cy="150" r="6" fill="#fff" opacity=".5"/></g>
+</g>
+</svg>

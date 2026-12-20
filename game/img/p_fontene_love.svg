@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbcd6"/><stop offset="1" stop-color="#d8e4dc"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc56a"/><stop offset="1" stop-color="#3f9a4c"/></linearGradient>
+<radialGradient id="fade" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#e8d9b0" stop-opacity="0"/><stop offset="1" stop-color="#8a6f3e" stop-opacity=".45"/></radialGradient>
+<g id="lion">
+<rect x="-17" y="-18" width="34" height="36" rx="6" fill="#c7a46a"/>
+<circle cx="0" cy="0" r="18" fill="#b98f55"/>
+<circle cx="0" cy="2" r="11" fill="#d9b87e"/>
+<circle cx="-4" cy="-1" r="1.8" fill="#4a3a26"/><circle cx="4" cy="-1" r="1.8" fill="#4a3a26"/>
+<ellipse cx="0" cy="8" rx="4" ry="3" fill="#4a3a26"/>
+</g>
+</defs>
+<style>
+.sp{animation:sp 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center top}
+.sp2{animation-delay:-.6s}
+@keyframes sp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}
+.fish{animation:bob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-2px) rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="640" height="360" fill="url(#sky)"/>
+<!-- stone arcade buildings -->
+<rect x="-10" y="60" width="300" height="180" fill="#d8bf92"/>
+<rect x="290" y="40" width="200" height="200" fill="#c9a979"/>
+<rect x="490" y="75" width="160" height="165" fill="#dcc79d"/>
+<path d="M-10 60 H290 V70 H-10Z M290 40 H490 V52 H290Z M490 75 H650 V86 H490Z" fill="#b08f5f"/>
+<g fill="#7d6444">
+<path d="M10 240 V185 A22 22 0 0 1 54 185 V240Z"/><path d="M74 240 V185 A22 22 0 0 1 118 185 V240Z"/><path d="M138 240 V185 A22 22 0 0 1 182 185 V240Z"/><path d="M202 240 V185 A22 22 0 0 1 246 185 V240Z"/>
+<path d="M310 240 V175 A28 28 0 0 1 366 175 V240Z"/><path d="M414 240 V175 A28 28 0 0 1 470 175 V240Z"/>
+<path d="M510 240 V190 A20 20 0 0 1 550 190 V240Z"/><path d="M572 240 V190 A20 20 0 0 1 612 190 V240Z"/>
+</g>
+<g fill="#5e6f7a">
+<path d="M20 120 V100 A12 12 0 0 1 44 100 V120Z"/><path d="M84 120 V100 A12 12 0 0 1 108 100 V120Z"/><path d="M148 120 V100 A12 12 0 0 1 172 100 V120Z"/><path d="M212 120 V100 A12 12 0 0 1 236 100 V120Z"/>
+<path d="M322 110 V85 A14 14 0 0 1 350 85 V110Z"/><path d="M376 110 V85 A14 14 0 0 1 404 85 V110Z"/><path d="M430 110 V85 A14 14 0 0 1 458 85 V110Z"/>
+<path d="M520 135 V115 A10 10 0 0 1 540 115 V135Z"/><path d="M582 135 V115 A10 10 0 0 1 602 115 V135Z"/>
+</g>
+<path d="M-10 140 H290 M290 135 H490 M490 155 H650" stroke="#b08f5f" stroke-width="5"/>
+<!-- flower boxes, sun -->
+<rect x="18" y="120" width="28" height="5" fill="#c8553d"/><rect x="146" y="120" width="28" height="5" fill="#c8553d"/>
+<rect x="-10" y="240" width="660" height="130" fill="#cdb48a"/>
+<path d="M-10 255 H650 M-10 285 H650 M-10 325 H650" stroke="#bda274" stroke-width="2"/>
+<!-- rectangular fountain -->
+<path d="M120 270 L520 270 L560 300 L80 300Z" fill="#6aaf62"/>
+<path d="M80 300 H560 V340 H80Z" fill="#bfa77c"/>
+<path d="M80 300 H560 V308 H80Z" fill="#d6c299"/>
+<path d="M120 262 H520 V272 H120Z" fill="#d6c299"/>
+<path d="M120 262 L80 300 L80 308 L120 272Z M520 262 L560 300 L560 308 L520 272Z" fill="#b39a6d"/>
+<path d="M134 276 L506 276 L540 298 L100 298Z" fill="url(#wat)"/>
+<g stroke="#a88d60" stroke-width="2"><path d="M180 300 V340 M280 300 V340 M380 300 V340 M480 300 V340"/></g>
+<!-- central block with four lions -->
+<rect x="210" y="170" width="220" height="105" fill="#c7ad80"/>
+<rect x="200" y="160" width="240" height="16" fill="#d6c299"/>
+<path d="M290 160 L320 122 L350 160Z" fill="#b39a6d"/>
+<rect x="314" y="104" width="12" height="20" fill="#b39a6d"/><circle cx="320" cy="100" r="9" fill="#c7ad80"/>
+<use href="#lion" x="245" y="212"/><use href="#lion" x="295" y="212"/><use href="#lion" x="345" y="212"/><use href="#lion" x="395" y="212"/>
+<!-- green spouts -->
+<g fill="#5fbf5a" opacity=".92">
+<path class="sp" d="M241 220 Q226 226 222 286 L230 286 Q232 234 249 224Z"/>
+<path class="sp sp2" d="M291 220 Q280 230 280 288 L288 288 Q290 236 299 224Z"/>
+<path class="sp" d="M341 220 Q352 230 352 288 L360 288 Q358 236 349 224Z" style="animation-delay:-.3s"/>
+<path class="sp sp2" d="M391 220 Q406 226 410 286 L418 286 Q414 234 399 224Z" style="animation-delay:-.9s"/>
+</g>
+<g fill="#e6f5df" opacity=".85"><ellipse cx="226" cy="287" rx="12" ry="3"/><ellipse cx="284" cy="289" rx="12" ry="3"/><ellipse cx="356" cy="289" rx="12" ry="3"/><ellipse cx="414" cy="287" rx="12" ry="3"/></g>
+<!-- dead fish belly-up -->
+<g class="fish"><g transform="translate(-60 -110) scale(1.4)">
+<ellipse cx="160" cy="288" rx="22" ry="8" fill="#f2e6c8"/>
+<path d="M180 288 L196 280 L194 296Z" fill="#e3a55a"/>
+<path d="M150 282 L158 278 L164 282Z" fill="#e3a55a"/>
+<path d="M144 284 l5 5 m0 -5 l-5 5" stroke="#4a3a26" stroke-width="1.6"/>
+</g></g>
+<!-- old photo fade -->
+<rect width="640" height="360" fill="#e8d9b0" opacity=".22"/>
+<rect width="640" height="360" fill="url(#fade)"/>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf6e4"/><stop offset="1" stop-color="#efe2c2"/></linearGradient>
+<radialGradient id="cn" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#d9a420"/></radialGradient>
+</defs>
+<style>
+.sl{transform-box:view-box;transform-origin:320px 196px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{transform:scale(0) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.lbl{animation:fi .5s ease-out both}
+@keyframes fi{0%{opacity:0}100%{opacity:1}}
+.ctr{transform-box:fill-box;transform-origin:center;animation:pop .6s 2.4s ease-out both}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 3s 3s linear infinite}
+@keyframes spin{0%{transform:scaleX(1)}25%{transform:scaleX(.08)}50%{transform:scaleX(-1)}75%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect width="640" height="360" fill="url(#bg)"/>
+<g fill="#e3d3ad" opacity=".8">
+<path d="M150 360V170h340v190z"/>
+<path d="M240 170a80 60 0 0 1 160 0z"/>
+<path d="M130 170h380l-20-18H150z"/>
+<g fill="#d6c299"><rect x="170" y="190" width="22" height="170"/><rect x="216" y="190" width="22" height="170"/><rect x="402" y="190" width="22" height="170"/><rect x="448" y="190" width="22" height="170"/></g>
+<path d="M60 360V250h90v110zM490 360V250h90v110z"/>
+</g>
+<ellipse cx="320" cy="318" rx="112" ry="10" fill="#1d2433" opacity=".12"/>
+<circle cx="320" cy="196" r="118" fill="#d9a420"/>
+<path class="sl" style="animation-delay:0.20s" d="M320 196L320.0 84.0A112 112 0 0 1 410.6 261.8Z" fill="#4a7fb5"/>
+<path class="sl" style="animation-delay:0.55s" d="M320 196L410.6 261.8A112 112 0 0 1 306.0 307.1Z" fill="#c8553d"/>
+<path class="sl" style="animation-delay:0.90s" d="M320 196L306.0 307.1A112 112 0 0 1 233.7 267.4Z" fill="#3d8b5a"/>
+<path class="sl" style="animation-delay:1.25s" d="M320 196L233.7 267.4A112 112 0 0 1 213.5 230.6Z" fill="#6e5034"/>
+<path class="sl" style="animation-delay:1.60s" d="M320 196L213.5 230.6A112 112 0 0 1 208.9 182.0Z" fill="#e09a3a"/>
+<path class="sl" style="animation-delay:1.95s" d="M320 196L208.9 182.0A112 112 0 0 1 320.0 84.0Z" fill="#8a7fa8"/>
+<g class="ctr"><circle cx="320" cy="196" r="40" fill="url(#cn)" stroke="#b98a1a" stroke-width="3"/>
+<text x="320" y="198" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#6e5034">100</text>
+<text x="320" y="215" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#6e5034">kroner</text></g>
+<g font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#1d2433">
+<g class="lbl" style="animation-delay:0.35s"><path d="M425 142L447 135" stroke="#4a7fb5" stroke-width="2.5"/><rect x="447" y="122" width="159" height="26" rx="13" fill="#f7f1e3" stroke="#4a7fb5" stroke-width="2.5"/><text x="526" y="140" text-anchor="middle">Trygd og pensjon</text></g>
+<g class="lbl" style="animation-delay:0.70s"><path d="M367 304L376 319" stroke="#c8553d" stroke-width="2.5"/><rect x="376" y="306" width="65" height="26" rx="13" fill="#f7f1e3" stroke="#c8553d" stroke-width="2.5"/><text x="408" y="324" text-anchor="middle">Helse</text></g>
+<g class="lbl" style="animation-delay:1.05s"><path d="M263 299L252 313" stroke="#3d8b5a" stroke-width="2.5"/><rect x="75" y="300" width="176" height="26" rx="13" fill="#f7f1e3" stroke="#3d8b5a" stroke-width="2.5"/><text x="163" y="318" text-anchor="middle">Skole og forskning</text></g>
+<g class="lbl" style="animation-delay:1.40s"><path d="M217 253L196 261" stroke="#6e5034" stroke-width="2.5"/><rect x="114" y="248" width="82" height="26" rx="13" fill="#f7f1e3" stroke="#6e5034" stroke-width="2.5"/><text x="155" y="266" text-anchor="middle">Forsvar</text></g>
+<g class="lbl" style="animation-delay:1.75s"><path d="M203 207L179 209" stroke="#e09a3a" stroke-width="2.5"/><rect x="71" y="196" width="108" height="26" rx="13" fill="#f7f1e3" stroke="#e09a3a" stroke-width="2.5"/><text x="125" y="214" text-anchor="middle">Samferdsel</text></g>
+<g class="lbl" style="animation-delay:2.10s"><path d="M242 107L226 95" stroke="#8a7fa8" stroke-width="2.5"/><rect x="161" y="82" width="65" height="26" rx="13" fill="#f7f1e3" stroke="#8a7fa8" stroke-width="2.5"/><text x="193" y="100" text-anchor="middle">Annet</text></g>
+</g>
+<g class="spin"><circle cx="585" cy="50" r="26" fill="url(#cn)" stroke="#b98a1a" stroke-width="3"/><circle cx="585" cy="50" r="18" fill="none" stroke="#b98a1a" stroke-width="1.5"/><text x="585" y="56" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="16" fill="#6e5034">kr</text></g>
+</svg>

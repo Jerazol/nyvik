@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hvem er jeg? – Samfunnsfag POC 2</title>
+  <style>
+    :root {
+      --ink: #1d2433; --paper: #fbf7ef; --accent: #e8a33d; --good: #2f9e5b; --bad: #c8443a;
+      --glass: rgba(15, 20, 32, .62);
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    canvas { display: block; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    [hidden] { display: none !important; }
+
+    /* ---- HUD ---------------------------------------------------------- */
+    .panel { position: fixed; color: #fff; background: var(--glass); border-radius: 10px;
+             padding: 10px 14px; backdrop-filter: blur(4px); pointer-events: none; }
+    #objective { top: 14px; left: 14px; max-width: 360px; font-size: 15px; }
+    #objective small { display: block; opacity: .7; text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+    #objective b { font-size: 17px; }
+    #score { top: 14px; right: 14px; font-size: 15px; }
+    #idcard { top: 64px; right: 14px; width: 210px; font-size: 14px; }
+    #idcard h3 { margin: 0 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+    #idcard ul { list-style: none; margin: 0; padding: 0; }
+    #idcard li { padding: 2px 0; opacity: .45; }
+    #idcard li.found { opacity: 1; color: #9fe3ff; }
+    #idcard li.top { color: var(--accent); font-weight: 600; }
+    #compass { top: 14px; left: 50%; transform: translateX(-50%); text-align: center; padding: 6px 14px; }
+    #arrow { font-size: 26px; line-height: 1; color: var(--accent); transition: transform .08s linear; display: inline-block; }
+    #dist { font-size: 12px; opacity: .8; }
+    #safety { bottom: 64px; left: 14px; width: 240px; font-size: 13px; }
+    #safety .bar { margin-top: 6px; height: 10px; background: rgba(255,255,255,.15); border-radius: 5px; overflow: hidden; }
+    #safetyfill { height: 100%; width: 25%; background: linear-gradient(90deg, #e8603d, #e8c23d); transition: width .6s; }
+    #prompt { bottom: 140px; left: 50%; transform: translateX(-50%); font-size: 17px; }
+    #prompt kbd, #help kbd { background: var(--paper); color: var(--ink); border-radius: 4px; padding: 1px 7px; font-weight: 700; }
+    #help { bottom: 14px; left: 14px; font-size: 13px; opacity: .85; }
+    #toast { top: 90px; left: 50%; transform: translateX(-50%); font-size: 17px; font-weight: 600;
+             opacity: 0; transition: opacity .3s; background: rgba(232,163,61,.92); color: var(--ink); }
+    #toast.show { opacity: 1; }
+
+    /* ---- Dialog -------------------------------------------------------- */
+    #dialog { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+              width: min(780px, calc(100vw - 32px)); background: var(--paper); color: var(--ink);
+              border-radius: 14px; box-shadow: 0 10px 40px rgba(0,0,0,.45); padding: 18px 22px 16px;
+              font-size: 18px; line-height: 1.45; max-height: 70vh; overflow-y: auto; }
+    #speaker { display: inline-block; background: var(--ink); color: #fff; border-radius: 6px;
+               padding: 2px 10px; font-size: 14px; font-weight: 700; margin-bottom: 8px; letter-spacing: .03em; }
+    #text { white-space: pre-wrap; }
+    #options { display: grid; gap: 8px; margin-top: 14px; }
+    #options button.opt { text-align: left; font: inherit; font-size: 16px; padding: 10px 14px; border-radius: 9px;
+               border: 2px solid #d9d1c0; background: #fff; color: var(--ink); cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+    #options button.opt:hover:not(:disabled) { border-color: var(--accent); }
+    #options button.opt .key { flex: none; font-weight: 700; font-size: 13px; background: #eee6d6; border-radius: 4px; padding: 0 6px; }
+    #options button.opt.selected { border-color: var(--ink); background: #f1ead9; }
+    #options button.opt.correct { border-color: var(--good); background: #e2f5e9; }
+    #options button.opt.wrong { border-color: var(--bad); background: #fbe5e3; opacity: .75; }
+    #options button.opt:disabled { cursor: default; }
+    #options textarea { font: inherit; font-size: 16px; min-height: 110px; padding: 10px; border-radius: 9px; border: 2px solid #d9d1c0; resize: vertical; }
+    #options .count { font-size: 13px; opacity: .7; }
+    #feedback { margin-top: 12px; font-size: 16px; }
+    #feedback.good { color: var(--good); }
+    #feedback.bad { color: var(--bad); }
+    #actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+    #actions button, .screen button { font: inherit; font-size: 16px; font-weight: 600; padding: 9px 18px; border-radius: 9px;
+               border: none; background: var(--ink); color: #fff; cursor: pointer; }
+    #actions button:disabled { opacity: .35; cursor: default; }
+    #actions button .hint { opacity: .6; font-weight: 400; font-size: 13px; margin-left: 6px; }
+
+    /* ---- Fullscreen screens -------------------------------------------- */
+    .screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+              background: radial-gradient(ellipse at center, rgba(20,30,50,.55), rgba(5,8,15,.9)); color: #fff; overflow-y: auto; }
+    .screen .card { width: min(720px, calc(100vw - 40px)); background: var(--paper); color: var(--ink);
+              border-radius: 16px; padding: 28px 32px; box-shadow: 0 20px 60px rgba(0,0,0,.5); margin: 24px 0; }
+    .screen h1 { margin: 0; font-size: 40px; }
+    .screen h2 { margin: 18px 0 6px; font-size: 18px; }
+    .screen .sub { margin: 4px 0 16px; font-size: 18px; opacity: .75; }
+    .screen ul { margin: 6px 0; padding-left: 22px; line-height: 1.6; }
+    .screen .controls { font-size: 14px; opacity: .8; margin: 16px 0; }
+    .screen .btns { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .screen .btns button.secondary { background: #e4dccb; color: var(--ink); }
+    .screen blockquote { margin: 6px 0; padding: 10px 14px; background: #f0e9da; border-left: 4px solid var(--accent); border-radius: 6px; white-space: pre-wrap; }
+    .screen .bigscore { font-size: 22px; font-weight: 700; }
+    .screen li.done::marker { content: "✔  "; color: var(--good); }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="objective" class="panel"><small>Oppdrag</small><b id="objtext">…</b></div>
+  <div id="score" class="panel">⭐ <span id="scoreval">0</span> poeng</div>
+  <div id="idcard" class="panel"><h3>Hvem er jeg?</h3><ul id="idlist"></ul></div>
+  <div id="compass" class="panel"><div id="arrow">▲</div><div id="dist"></div></div>
+  <div id="safety" class="panel" hidden>Trygghet i flokken<div class="bar"><div id="safetyfill"></div></div></div>
+  <div id="prompt" class="panel" hidden></div>
+  <div id="help" class="panel"><kbd>W A S D</kbd> / piltaster: gå · dra med musa: se rundt · <kbd>Shift</kbd>: løp · <kbd>E</kbd>: snakk / bruk</div>
+  <div id="toast" class="panel"></div>
+
+  <div id="dialog" hidden>
+    <div id="speaker"></div>
+    <div id="text"></div>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <div id="actions"></div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="card">
+      <h1 id="t-title"></h1>
+      <p class="sub" id="t-sub"></p>
+      <h2>I dette spillet skal du lære å</h2>
+      <ul id="t-goals"></ul>
+      <p class="controls">
+        Gå med <b>W A S D</b> eller piltastene, hold <b>Shift</b> for å løpe, og dra med musa for å se rundt.
+        Trykk <b>E</b> for å snakke med folk. I samtaler kan du bruke <b>1–4</b> og <b>Enter</b>.
+      </p>
+      <div class="btns"><button id="startbtn">Start spillet ▸</button></div>
+    </div>
+  </div>
+
+  <div id="end" class="screen" hidden>
+    <div class="card">
+      <h1>Velkommen til flokken!</h1>
+      <p class="sub">Du fant ut hvem du er – og hvor du hører til.</p>
+      <p class="bigscore" id="e-score"></p>
+      <h2>Mål for perioden</h2>
+      <ul id="e-goals"></ul>
+      <h2>Dine viktigste byggesteiner</h2>
+      <ul id="e-top"></ul>
+      <h2>Din refleksjon</h2>
+      <blockquote id="e-reflection"></blockquote>
+      <div class="btns">
+        <button id="copybtn">Kopier oppsummering</button>
+        <button id="printbtn" class="secondary">Skriv ut</button>
+        <button id="againbtn" class="secondary">Spill igjen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script type="module">
+    import * as THREE from 'three';
+    const C = window.GAME_CONTENT;
+    const $ = id => document.getElementById(id);
+
+    // =======================================================================
+    // Renderer, scene, camera
+    // =======================================================================
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.shadowMap.enabled = true;
+    document.body.prepend(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const DAY_SKY = new THREE.Color(0xa8c8e8), NIGHT_SKY = new THREE.Color(0x232a4a);
+    scene.background = DAY_SKY.clone();
+    scene.fog = new THREE.Fog(DAY_SKY.clone(), 15, 95);
+
+    const EYE = 1.7;
+    const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.1, 220);
+    camera.rotation.order = 'YXZ';
+    camera.position.set(0, EYE, 30);
+
+    const hemi = new THREE.HemisphereLight(0xddeeff, 0x335522, 0.85);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff2d0, 1.3);
+    sun.position.set(30, 50, 20);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, far: 150 });
+    scene.add(sun);
+
+    // Simple circle colliders: {x, z, r}
+    const colliders = [];
+    const addCollider = (x, z, r) => { const c = { x, z, r }; colliders.push(c); return c; };
+    const lambert = color => new THREE.MeshLambertMaterial({ color });
+    const shadowed = mesh => { mesh.castShadow = true; mesh.receiveShadow = true; return mesh; };
+
+    // =======================================================================
+    // World: ground, forest, lake, village
+    // =======================================================================
+    const WORLD = 200, CLEARING = 34;
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD), lambert(0x4a7a3a));
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    const meadow = new THREE.Mesh(new THREE.CircleGeometry(CLEARING, 64), lambert(0x5e8f45));
+    meadow.rotation.x = -Math.PI / 2; meadow.position.y = 0.01; meadow.receiveShadow = true;
+    scene.add(meadow);
+    const square = new THREE.Mesh(new THREE.CircleGeometry(6, 40), lambert(0x8a7354));
+    square.rotation.x = -Math.PI / 2; square.position.y = 0.02; square.receiveShadow = true;
+    scene.add(square);
+
+    // Forest (instanced), outside the clearing
+    {
+      const COUNT = 650;
+      const trunkGeo = new THREE.CylinderGeometry(0.2, 0.3, 2, 6); trunkGeo.translate(0, 1, 0);
+      const leavesGeo = new THREE.ConeGeometry(1.5, 4, 7); leavesGeo.translate(0, 3.8, 0);
+      const trunks = new THREE.InstancedMesh(trunkGeo, lambert(0x6b4a2b), COUNT);
+      const leaves = new THREE.InstancedMesh(leavesGeo, lambert(0x2f6b2f), COUNT);
+      trunks.castShadow = leaves.castShadow = true;
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), tint = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);
+      for (let i = 0; i < COUNT; i++) {
+        let x, z;
+        do {
+          x = (Math.random() - 0.5) * (WORLD - 10);
+          z = (Math.random() - 0.5) * (WORLD - 10);
+        } while (Math.hypot(x, z) < CLEARING + 1);
+        const s = 0.7 + Math.random() * 0.9;
+        q.setFromAxisAngle(up, Math.random() * Math.PI * 2);
+        m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s, s));
+        trunks.setMatrixAt(i, m); leaves.setMatrixAt(i, m);
+        leaves.setColorAt(i, tint.setHSL(0.3 + Math.random() * 0.06, 0.45, 0.22 + Math.random() * 0.1));
+        addCollider(x, z, 0.3 * s + 0.3);
+      }
+      scene.add(trunks, leaves);
+    }
+
+    // Lake ("Speilvannet")
+    const LAKE = { x: -20, z: -12, r: 8 };
+    {
+      const sand = new THREE.Mesh(new THREE.CircleGeometry(LAKE.r + 1.4, 48), lambert(0xcdb98a));
+      sand.rotation.x = -Math.PI / 2; sand.position.set(LAKE.x, 0.025, LAKE.z);
+      const water = new THREE.Mesh(new THREE.CircleGeometry(LAKE.r, 48),
+        new THREE.MeshPhongMaterial({ color: 0x3a78b0, shininess: 120, specular: 0xffffff }));
+      water.rotation.x = -Math.PI / 2; water.position.set(LAKE.x, 0.04, LAKE.z);
+      scene.add(sand, water);
+      addCollider(LAKE.x, LAKE.z, LAKE.r - 0.3);
+    }
+
+    // Houses
+    function makeHouse(x, z, rot, wall, roof) {
+      const g = new THREE.Group();
+      const body = shadowed(new THREE.Mesh(new THREE.BoxGeometry(4, 2.6, 4), lambert(wall)));
+      body.position.y = 1.3;
+      const top = shadowed(new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.8, 4), lambert(roof)));
+      top.position.y = 3.5; top.rotation.y = Math.PI / 4;
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.6, 0.08), lambert(0x4a3020));
+      door.position.set(0, 0.8, 2.02);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.7, 0.08), lambert(0xffe9a8));
+      win.position.set(1.2, 1.6, 2.02);
+      g.add(body, top, door, win);
+      g.position.set(x, 0, z); g.rotation.y = rot;
+      scene.add(g);
+      addCollider(x, z, 2.9);
+      return win;
+    }
+    const facing = (x, z) => Math.atan2(-x, -z); // rotate so +z side (door) faces the village center
+    const houseWindows = [
+      makeHouse(14, -8, facing(14, -8), 0xb5523b, 0x3b3b3b),
+      makeHouse(15, 8, facing(15, 8), 0xe8dcc0, 0x7a2e22),
+      makeHouse(2, -18, facing(2, -18), 0x3f6e8c, 0x333333),
+      makeHouse(-14, 13, facing(-14, 13), 0xd9b44a, 0x553322),
+      makeHouse(-5, 16, facing(-5, 16), 0x9c3d3d, 0x2f2f2f),
+      makeHouse(25, -3, facing(25, -3), 0x6f8f5a, 0x3b2a20),
+    ];
+
+    // Props --------------------------------------------------------------
+    { // bench
+      const g = new THREE.Group();
+      const seat = shadowed(new THREE.Mesh(new THREE.BoxGeometry(2, 0.1, 0.5), lambert(0x8b5a2b))); seat.position.y = 0.5;
+      const back = shadowed(new THREE.Mesh(new THREE.BoxGeometry(2, 0.5, 0.08), lambert(0x8b5a2b))); back.position.set(0, 0.8, -0.22);
+      g.add(seat, back);
+      for (const lx of [-0.85, 0.85]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 0.45), lambert(0x5a3a1a)); leg.position.set(lx, 0.25, 0); g.add(leg);
+      }
+      g.position.set(6, 0, 8); g.rotation.y = Math.PI + facing(6, 8);
+      scene.add(g); addCollider(6, 8, 0.9);
+    }
+    { // signpost
+      const post = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2), lambert(0x6b4a2b))); post.position.set(3, 1.1, 22);
+      const b1 = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.3, 0.06), lambert(0xe8dcc0))); b1.position.set(3.4, 1.9, 22); b1.rotation.y = 0.3;
+      const b2 = shadowed(new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.3, 0.06), lambert(0xe8dcc0))); b2.position.set(2.6, 1.5, 22); b2.rotation.y = -0.4;
+      scene.add(post, b1, b2); addCollider(3, 22, 0.3);
+    }
+    { // festive pole with ribbons (culture & traditions)
+      const pole = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 5), lambert(0xf0ece0))); pole.position.set(-8, 2.5, 4);
+      scene.add(pole); addCollider(-8, 4, 0.3);
+      const colors = [0xd23c3c, 0x2f6fd2, 0xf2c230, 0x2fa05a, 0xffffff, 0x9b3cd2];
+      colors.forEach((c, i) => {
+        const a = i / colors.length * Math.PI * 2;
+        const r = new THREE.Mesh(new THREE.BoxGeometry(0.06, 3, 0.15), lambert(c));
+        r.position.set(-8 + Math.cos(a) * 0.6, 3.4, 4 + Math.sin(a) * 0.6);
+        r.rotation.set(Math.sin(a) * 0.35, 0, -Math.cos(a) * 0.35);
+        scene.add(r);
+      });
+    }
+    { // football goal (interests)
+      const white = lambert(0xffffff);
+      for (const dx of [-1.6, 1.6]) {
+        const p = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2), white)); p.position.set(22 + dx, 1, 17); scene.add(p);
+        addCollider(22 + dx, 17, 0.2);
+      }
+      const bar = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 3.3), white));
+      bar.rotation.z = Math.PI / 2; bar.position.set(22, 2, 17); scene.add(bar);
+      const ball = shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 1), white)); ball.position.set(21, 0.22, 13.5); scene.add(ball);
+    }
+    { // stone circle (religion and worldview)
+      for (let i = 0; i < 7; i++) {
+        const a = i / 7 * Math.PI * 2;
+        const h = 0.8 + Math.random() * 0.7;
+        const s = shadowed(new THREE.Mesh(new THREE.DodecahedronGeometry(0.5), lambert(0x8d8d88)));
+        s.scale.set(0.9, h * 1.6, 0.7);
+        s.position.set(20 + Math.cos(a) * 3.2, h * 0.6, -20 + Math.sin(a) * 3.2);
+        s.rotation.y = a;
+        scene.add(s); addCollider(s.position.x, s.position.z, 0.55);
+      }
+    }
+    { // stump with a glowing phone (digital communities)
+      const st = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 0.6, 10), lambert(0x6b4a2b))); st.position.set(-24, 0.3, 4);
+      const phone = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.38), new THREE.MeshBasicMaterial({ color: 0x9fd8ff }));
+      phone.position.set(-24, 0.62, 4); phone.rotation.y = 0.4;
+      scene.add(st, phone); addCollider(-24, 4, 0.7);
+    }
+
+    // Bonfire
+    const fire = new THREE.Group();
+    const flames = [];
+    {
+      for (let i = 0; i < 10; i++) {
+        const a = i / 10 * Math.PI * 2;
+        const s = shadowed(new THREE.Mesh(new THREE.DodecahedronGeometry(0.22), lambert(0x777777)));
+        s.position.set(Math.cos(a) * 0.9, 0.12, Math.sin(a) * 0.9); fire.add(s);
+      }
+      for (let i = 0; i < 4; i++) {
+        const l = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.4, 6), lambert(0x5a3a1a)));
+        l.rotation.set(Math.PI / 2 - 0.5, i * Math.PI / 2, 0); l.position.y = 0.35; fire.add(l);
+      }
+      const fm = [0xff6a00, 0xffa31a, 0xffd23f];
+      fm.forEach((c, i) => {
+        const f = new THREE.Mesh(new THREE.ConeGeometry(0.45 - i * 0.12, 1.1 - i * 0.2, 7),
+          new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.9 }));
+        f.position.y = 0.6; fire.add(f); flames.push(f);
+      });
+      scene.add(fire);
+      addCollider(0, 0, 1.3);
+    }
+    const fireLight = new THREE.PointLight(0xff9a3c, 2, 22, 1);
+    fireLight.position.set(0, 1.5, 0);
+    scene.add(fireLight);
+
+    // The heavy log
+    const LOG = { x: -20, z: 21 };
+    const log = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.55, 6, 12), lambert(0x6b4a2b)));
+    log.rotation.z = Math.PI / 2;
+    log.position.set(LOG.x, 0.5, LOG.z);
+    scene.add(log);
+    const logColliders = [-2.3, 0, 2.3].map(dx => addCollider(LOG.x + dx, LOG.z, 0.75));
+
+    // Shelter (hidden until the log is lifted)
+    const SHELTER = { x: -4.5, z: -3.5 };
+    const shelter = new THREE.Group();
+    {
+      const ridge = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 5, 10), lambert(0x6b4a2b)));
+      ridge.rotation.z = Math.PI / 2; ridge.position.y = 2.2; shelter.add(ridge);
+      for (const side of [-1, 1]) {
+        const panel = shadowed(new THREE.Mesh(new THREE.BoxGeometry(5, 0.12, 2.9), lambert(0x3d5a2a)));
+        panel.position.set(0, 1.1, side * 0.95); panel.rotation.x = side * 0.86; shelter.add(panel);
+        for (const dx of [-2.3, 2.3]) {
+          const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.6), lambert(0x5a3a1a));
+          stick.position.set(dx, 1.1, side * 0.6); stick.rotation.x = side * 0.5; shelter.add(stick);
+        }
+      }
+      shelter.position.set(SHELTER.x, 0, SHELTER.z);
+      shelter.rotation.y = facing(SHELTER.x, SHELTER.z) + Math.PI / 2;
+      shelter.visible = false;
+      scene.add(shelter);
+    }
+
+    // =======================================================================
+    // Sprites (name tags, quest markers, glow)
+    // =======================================================================
+    function canvasSprite(w, h, draw, scaleX, scaleY) {
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      draw(cv.getContext('2d'), w, h);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+      sp.scale.set(scaleX, scaleY, 1);
+      return sp;
+    }
+    const nameTag = text => canvasSprite(512, 128, (ctx, w, h) => {
+      ctx.font = 'bold 58px system-ui, sans-serif';
+      const tw = ctx.measureText(text).width + 50;
+      ctx.fillStyle = 'rgba(15,20,32,.6)';
+      ctx.beginPath(); ctx.roundRect((w - tw) / 2, 20, tw, 88, 30); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, w / 2, 66);
+    }, 1.6, 0.4);
+    const questMarker = () => canvasSprite(128, 128, (ctx) => {
+      ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(64, 64, 56, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = '#1d2433'; ctx.stroke();
+      ctx.fillStyle = '#1d2433'; ctx.font = 'bold 84px system-ui, sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 64, 70);
+    }, 0.55, 0.55);
+    const glowTexture = (() => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+      const ctx = cv.getContext('2d');
+      const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(170,230,255,1)'); g.addColorStop(0.3, 'rgba(90,180,255,.5)'); g.addColorStop(1, 'rgba(60,140,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(cv);
+    })();
+
+    // =======================================================================
+    // NPCs
+    // =======================================================================
+    const npcs = {};
+    function makeNPC(id, name, x, z, shirt, hair, skin = 0xe0b48f) {
+      const g = new THREE.Group();
+      const body = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 1.15, 10), lambert(shirt))); body.position.y = 0.6;
+      const head = shadowed(new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), lambert(skin))); head.position.y = 1.45;
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.265, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), lambert(hair)); cap.position.y = 1.47; cap.rotation.x = -0.25;
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+      for (const ex of [-0.08, 0.08]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), eyeMat); eye.position.set(ex, 1.47, 0.22); g.add(eye);
+      }
+      const tag = nameTag(name); tag.position.y = 2.05;
+      const marker = questMarker(); marker.position.y = 2.55; marker.visible = false;
+      g.add(body, head, cap, tag, marker);
+      g.position.set(x, 0, z);
+      scene.add(g);
+      npcs[id] = { id, name, group: g, marker, collider: addCollider(x, z, 0.5), following: false, walk: 0 };
+    }
+    makeNPC('ragnhild', 'Ragnhild', -12.5, -5.5, 0x7a4a8c, 0xdddddd, 0xe8c4a8);
+    makeNPC('aslak', 'Aslak', 2.6, 1.8, 0x2f5d8c, 0x5a3a1a);
+    makeNPC('mira', 'Mira', -25, -3, 0xc8443a, 0x2a1a10, 0xd9a07a);
+    makeNPC('amir', 'Amir', 11, 12.5, 0x2f8c5d, 0x111111, 0xb07a52);
+    makeNPC('siri', 'Siri', 16.5, -16, 0xe8a33d, 0xc89a50);
+    for (const n of Object.values(npcs)) n.group.rotation.y = facing(n.group.position.x, n.group.position.z);
+
+    // =======================================================================
+    // Memory shards
+    // =======================================================================
+    const shards = C.shards.map(s => {
+      const g = new THREE.Group();
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.3),
+        new THREE.MeshLambertMaterial({ color: 0xaee8ff, emissive: 0x3a9cff, emissiveIntensity: 0.9 }));
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      halo.scale.set(2.2, 2.2, 1);
+      g.add(gem, halo);
+      g.position.set(s.x, 1.2, s.z);
+      g.visible = false;
+      scene.add(g);
+      return { ...s, group: g, gem, found: false };
+    });
+
+    // =======================================================================
+    // Game state
+    // =======================================================================
+    const state = {
+      stage: 'title',
+      score: 0,
+      results: [],         // { act, q, firstTry }
+      top: [],             // the 3 building blocks the student chose
+      reflection: '',
+      followers: [],       // npc ids, in the order they joined
+      night: 0, nightOn: false,
+    };
+    let dialogOpen = false, busy = false, cutscene = false;
+
+    const RECRUIT_IDS = Object.keys(C.act3.recruits);
+    const shardsFound = () => shards.filter(s => s.found).length;
+
+    const OBJECTIVES = {
+      title: () => '',
+      intro: () => '…',
+      findRagnhild: () => 'Finn Ragnhild ved vannet',
+      collect: () => `Finn minnebitene dine (${shardsFound()}/${shards.length})`,
+      returnRagnhild: () => 'Gå tilbake til Ragnhild ved vannet',
+      meetAslak: () => 'Snakk med Aslak ved bålet',
+      tryLog: () => 'Prøv å løfte den store stokken ved skogkanten',
+      recruit: () => `Få med deg Mira, Amir og Siri (${state.followers.length}/${RECRUIT_IDS.length})`,
+      liftLog: () => 'Gå til stokken sammen med flokken din',
+      finalTalk: () => 'Snakk med Aslak ved bålet',
+      done: () => 'Du hører til her nå',
+    };
+
+    function objectiveTarget() {
+      const p = camera.position;
+      const nearest = list => list.reduce((best, o) => {
+        const d = Math.hypot(o.x - p.x, o.z - p.z);
+        return !best || d < best.d ? { ...o, d } : best;
+      }, null);
+      const npcPos = id => ({ x: npcs[id].group.position.x, z: npcs[id].group.position.z });
+      switch (state.stage) {
+        case 'findRagnhild': case 'returnRagnhild': return npcPos('ragnhild');
+        case 'collect': return nearest(shards.filter(s => !s.found).map(s => ({ x: s.x, z: s.z })));
+        case 'meetAslak': case 'finalTalk': return npcPos('aslak');
+        case 'tryLog': case 'liftLog': return LOG;
+        case 'recruit': return nearest(RECRUIT_IDS.filter(id => !npcs[id].following).map(npcPos));
+      }
+      return null;
+    }
+
+    function hasQuest(id) {
+      const s = state.stage;
+      if (id === 'ragnhild') return s === 'findRagnhild' || s === 'returnRagnhild';
+      if (id === 'aslak') return s === 'meetAslak' || s === 'finalTalk';
+      if (RECRUIT_IDS.includes(id)) return (s === 'tryLog' || s === 'recruit') && !npcs[id].following;
+      return false;
+    }
+
+    function setStage(s) {
+      state.stage = s;
+      updateHUD();
+    }
+
+    // =======================================================================
+    // HUD
+    // =======================================================================
+    const idItems = {};
+    for (const s of shards) {
+      const li = document.createElement('li'); li.textContent = '???';
+      $('idlist').appendChild(li); idItems[s.id] = li;
+    }
+    function updateHUD() {
+      $('objtext').textContent = OBJECTIVES[state.stage]();
+      $('scoreval').textContent = state.score;
+      for (const s of shards) {
+        const li = idItems[s.id];
+        li.textContent = s.found ? (state.top.includes(s.label) ? '★ ' : '✓ ') + s.label : '???';
+        li.className = (s.found ? 'found' : '') + (state.top.includes(s.label) ? ' top' : '');
+      }
+      const showSafety = ['tryLog', 'recruit', 'liftLog'].includes(state.stage);
+      $('safety').hidden = !showSafety;
+      $('safetyfill').style.width = (20 + 80 * state.followers.length / RECRUIT_IDS.length) + '%';
+      for (const n of Object.values(npcs)) n.marker.visible = hasQuest(n.id);
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const t = $('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // =======================================================================
+    // Dialog system (promise-based so the story reads like a script)
+    // =======================================================================
+    let primaryAction = null, optionKeys = [];
+    function openDialog(speaker) {
+      dialogOpen = true;
+      for (const k in keys) keys[k] = false;
+      $('dialog').hidden = false; $('prompt').hidden = true;
+      $('speaker').textContent = speaker || '';
+      $('speaker').hidden = !speaker;
+      $('options').replaceChildren(); $('actions').replaceChildren();
+      $('feedback').textContent = ''; $('feedback').className = '';
+      primaryAction = null; optionKeys = [];
+    }
+    function closeDialog() { dialogOpen = false; $('dialog').hidden = true; }
+
+    function setAction(label, fn, { disabled = false } = {}) {
+      const b = document.createElement('button');
+      b.append(label);
+      const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = 'Enter'; b.append(hint);
+      b.disabled = disabled;
+      b.onclick = () => { if (!b.disabled) fn(); };
+      $('actions').replaceChildren(b);
+      primaryAction = () => b.click();
+      return b;
+    }
+
+    function optionButton(i, text, keyLabel) {
+      const b = document.createElement('button'); b.className = 'opt';
+      const k = document.createElement('span'); k.className = 'key'; k.textContent = keyLabel ?? (i + 1);
+      const t = document.createElement('span'); t.textContent = text;
+      b.append(k, t);
+      $('options').appendChild(b);
+      optionKeys[i] = () => b.click();
+      return b;
+    }
+
+    function say(speaker, text, label = 'Fortsett ▸') {
+      return new Promise(res => {
+        openDialog(speaker);
+        $('text').textContent = text;
+        setAction(label, res);
+      });
+    }
+    async function sayAll(speaker, lines) { for (const l of lines) await say(speaker, l); }
+
+    function ask(speaker, q, act) {
+      return new Promise(res => {
+        openDialog(speaker);
+        $('text').textContent = q.q;
+        const multi = Array.isArray(q.correct);
+        const correctSet = new Set(multi ? q.correct : [q.correct]);
+        const selected = new Set();
+        let firstTry = true;
+        const fb = $('feedback');
+
+        const finish = () => {
+          buttons.forEach((b, i) => { b.disabled = true; if (correctSet.has(i)) b.classList.add('correct'); });
+          const pts = firstTry ? 10 : 4;
+          state.score += pts; state.results.push({ act, q: q.q, firstTry });
+          updateHUD(); toast(`+${pts} poeng`);
+          fb.className = 'good';
+          fb.textContent = (firstTry ? 'Riktig! ' : 'Nå ble det riktig! ') + (q.explain || '');
+          optionKeys = [];
+          setAction('Fortsett ▸', () => res(firstTry));
+        };
+        const wrong = msg => {
+          firstTry = false;
+          fb.className = 'bad';
+          fb.textContent = msg;
+        };
+
+        const buttons = q.options.map((opt, i) => {
+          const b = optionButton(i, opt);
+          b.onclick = () => {
+            if (b.disabled) return;
+            if (multi) {
+              selected.has(i) ? selected.delete(i) : selected.add(i);
+              b.classList.toggle('selected', selected.has(i));
+              check.disabled = selected.size === 0;
+              return;
+            }
+            if (correctSet.has(i)) { b.classList.add('correct'); finish(); }
+            else { b.classList.add('wrong'); b.disabled = true; wrong('Ikke helt. ' + (q.hint || 'Prøv igjen!')); }
+          };
+          return b;
+        });
+
+        let check;
+        if (multi) {
+          check = setAction('Sjekk svar', () => {
+            const ok = selected.size === correctSet.size && [...selected].every(i => correctSet.has(i));
+            if (ok) finish();
+            else wrong('Ikke helt – du må velge alle som passer, og bare de. ' + (q.hint || ''));
+          }, { disabled: true });
+        }
+      });
+    }
+
+    function pickMany(speaker, prompt, options, n) {
+      return new Promise(res => {
+        openDialog(speaker);
+        $('text').textContent = prompt;
+        const selected = new Set();
+        let confirm;
+        options.forEach((opt, i) => {
+          const b = optionButton(i, opt, i < 9 ? i + 1 : '·');
+          b.onclick = () => {
+            if (selected.has(i)) selected.delete(i);
+            else if (selected.size < n) selected.add(i);
+            b.classList.toggle('selected', selected.has(i));
+            $('feedback').textContent = `Valgt ${selected.size} av ${n}`;
+            confirm.disabled = selected.size !== n;
+          };
+        });
+        $('feedback').textContent = `Valgt 0 av ${n}`;
+        confirm = setAction('Bekreft ▸', () => res([...selected].map(i => options[i])), { disabled: true });
+      });
+    }
+
+    function writeText(speaker, prompt, minLen) {
+      return new Promise(res => {
+        openDialog(speaker);
+        $('text').textContent = prompt;
+        const ta = document.createElement('textarea');
+        ta.placeholder = 'Skriv her …';
+        const count = document.createElement('div'); count.className = 'count';
+        $('options').append(ta, count);
+        let send;
+        const upd = () => {
+          const len = ta.value.trim().length;
+          count.textContent = len < minLen ? `Skriv minst ${minLen - len} tegn til` : 'Bra! Trykk «Send» når du er ferdig.';
+          send.disabled = len < minLen;
+        };
+        send = setAction('Send ▸', () => res(ta.value.trim()), { disabled: true });
+        primaryAction = null; // Enter should make new lines in the text box
+        ta.addEventListener('input', upd);
+        upd();
+        setTimeout(() => ta.focus(), 50);
+      });
+    }
+
+    // Runs one story script at a time and closes the dialog afterwards.
+    async function run(script) {
+      if (busy) return;
+      busy = true;
+      try { await script(); }
+      finally { closeDialog(); busy = false; updateHUD(); }
+    }
+
+    // =======================================================================
+    // Story
+    // =======================================================================
+    function talkTo(id) {
+      const npc = npcs[id], n = npc.name;
+      run(async () => {
+        const s = state.stage;
+        if (id === 'ragnhild') {
+          if (s === 'findRagnhild') {
+            await sayAll(n, C.act1.talk);
+            for (const q of C.act1.questions) await ask(n, q, 1);
+            await sayAll(n, C.act1.outro);
+            shards.forEach(sh => sh.group.visible = true);
+            setStage('collect');
+            toast('Minnebitene lyser opp rundt i landsbyen!');
+          } else if (s === 'collect') {
+            await say(n, C.act2.notDone);
+          } else if (s === 'returnRagnhild') {
+            await sayAll(n, C.act2.talk);
+            for (const q of C.act2.questions) await ask(n, q, 2);
+            state.top = await pickMany(n, C.act2.reflectPrompt, shards.map(sh => sh.label), C.act2.reflectCount);
+            await sayAll(n, C.act2.outro);
+            setStage('meetAslak');
+          } else {
+            await say(n, C.npcIdle.ragnhild);
+          }
+        } else if (id === 'aslak') {
+          if (s === 'findRagnhild') await say(n, C.npcIdle.aslakEarly);
+          else if (s === 'collect' || s === 'returnRagnhild') await say(n, C.npcIdle.aslakWait);
+          else if (s === 'meetAslak') {
+            await sayAll(n, C.act3.talk);
+            setStage('tryLog');
+            state.nightOn = true;
+          } else if (s === 'tryLog' || s === 'recruit' || s === 'liftLog') await say(n, C.npcIdle.aslakRecruit);
+          else if (s === 'finalTalk') {
+            await sayAll(n, C.act3.finalTalk);
+            for (const q of C.act3.questions) await ask(n, q, 3);
+            state.reflection = await writeText(n, C.act3.writePrompt, C.act3.writeMinLength);
+            await sayAll(n, C.act3.outro);
+            setStage('done');
+            setTimeout(showEnd, 600);
+          } else await say(n, C.npcIdle.aslakDone);
+        } else {
+          const r = C.act3.recruits[id];
+          if (npc.following) await say(n, 'Jeg er rett bak deg!');
+          else if (s === 'tryLog' || s === 'recruit') {
+            await sayAll(n, r.talk);
+            await ask(n, r.question, 3);
+            await say(n, r.join);
+            npc.following = true;
+            npc.collider.r = 0;
+            state.followers.push(id);
+            toast(`${n} ble med i flokken din!`);
+            if (state.followers.length === RECRUIT_IDS.length) setStage('liftLog');
+            else updateHUD();
+          } else {
+            await say(n, r.idle);
+          }
+        }
+      });
+    }
+
+    function useLog() {
+      run(async () => {
+        const s = state.stage;
+        if (s === 'tryLog') {
+          await say('', C.act3.logAlone);
+          await say('', C.act3.logAloneObjective);
+          setStage(state.followers.length === RECRUIT_IDS.length ? 'liftLog' : 'recruit');
+        } else if (s === 'recruit') {
+          await say('', C.act3.logNotAll);
+        } else if (s === 'liftLog') {
+          const near = state.followers.every(id => {
+            const p = npcs[id].group.position; return Math.hypot(p.x - LOG.x, p.z - LOG.z) < 9;
+          });
+          if (!near) { await say('', 'Vent litt – flokken din har ikke kommet fram ennå.'); return; }
+          await sayAll('', C.act3.logLift);
+          closeDialog();
+          await liftLogCutscene();
+          setStage('finalTalk');
+          toast('Lyet er bygget!');
+        }
+      });
+    }
+
+    function liftLogCutscene() {
+      cutscene = true;
+      logColliders.forEach(c => c.r = 0);
+      const from = log.position.clone(), to = new THREE.Vector3(SHELTER.x, 2.2, SHELTER.z);
+      const fromRot = log.rotation.y, toRot = shelter.rotation.y;
+      const dur = 3.2;
+      let t = 0;
+      return new Promise(res => {
+        cutsceneTick = dt => {
+          t = Math.min(1, t + dt / dur);
+          const e = t * t * (3 - 2 * t);
+          log.position.lerpVectors(from, to, e);
+          log.position.y += Math.sin(e * Math.PI) * 2.5;
+          log.rotation.y = fromRot + (toRot - fromRot) * e;
+          // the flock carries it: followers walk beneath it
+          state.followers.forEach((id, i) => {
+            const g = npcs[id].group;
+            const off = (i - 1) * 1.6;
+            g.position.x += ((log.position.x + off) - g.position.x) * Math.min(1, dt * 4);
+            g.position.z += ((log.position.z + (i % 2 ? 1 : -1)) - g.position.z) * Math.min(1, dt * 4);
+          });
+          if (t >= 1) {
+            log.visible = false; shelter.visible = true;
+            addCollider(SHELTER.x, SHELTER.z, 2.0);
+            settleFlock();
+            cutsceneTick = null; cutscene = false;
+            res();
+          }
+        };
+      });
+    }
+    let cutsceneTick = null;
+
+    // After the shelter is built the flock gathers around the fire.
+    function settleFlock() {
+      state.followers.forEach((id, i) => {
+        const npc = npcs[id];
+        npc.following = false;
+        const a = [1.7, 2.6, -0.6][i % 3];
+        const x = Math.cos(a) * 3.2, z = Math.sin(a) * 3.2;
+        npc.group.position.set(x, 0, z);
+        npc.group.rotation.y = facing(x, z);
+        Object.assign(npc.collider, { x, z, r: 0.5 });
+      });
+      fireBoost = 1;
+    }
+    let fireBoost = 0;
+
+    // =======================================================================
+    // Input
+    // =======================================================================
+    const keys = {};
+    addEventListener('keydown', e => {
+      if (e.target.tagName === 'TEXTAREA') return;
+      if (e.code.startsWith('Arrow') || e.code === 'Space' || (dialogOpen && e.code.endsWith('Enter'))) e.preventDefault();
+      if (dialogOpen) {
+        if (e.repeat) return;
+        if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') && primaryAction) primaryAction();
+        const m = e.code.match(/^(?:Digit|Numpad)(\d)$/);
+        if (m && optionKeys[+m[1] - 1]) optionKeys[+m[1] - 1]();
+        return;
+      }
+      keys[e.code] = true;
+      if ((e.code === 'KeyE' || e.code === 'Enter') && !e.repeat) interact();
+    });
+    addEventListener('keyup', e => { keys[e.code] = false; });
+    addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+    let dragging = false, yaw = 0, pitch = 0;
+    renderer.domElement.addEventListener('mousedown', () => { dragging = true; });
+    addEventListener('mouseup', () => { dragging = false; });
+    addEventListener('mousemove', e => {
+      if (!dragging || dialogOpen) return;
+      yaw -= e.movementX * 0.0045;
+      pitch = Math.max(-0.7, Math.min(0.5, pitch - e.movementY * 0.003));
+    });
+
+    // =======================================================================
+    // Interaction detection
+    // =======================================================================
+    function currentInteractable() {
+      if (state.stage === 'title' || dialogOpen || busy || cutscene) return null;
+      const p = camera.position;
+      let best = null;
+      for (const n of Object.values(npcs)) {
+        if (n.following) continue;
+        const d = Math.hypot(n.group.position.x - p.x, n.group.position.z - p.z);
+        if (d < 3 && (!best || d < best.d)) best = { d, label: `Snakk med ${n.name}`, action: () => talkTo(n.id) };
+      }
+      if (log.visible && ['tryLog', 'recruit', 'liftLog'].includes(state.stage)) {
+        const d = Math.min(...logColliders.map(c => Math.hypot(c.x - p.x, c.z - p.z)));
+        if (d < 2.8 && (!best || d < best.d)) best = { d, label: 'Løft stokken', action: useLog };
+      }
+      return best;
+    }
+    function interact() { const it = currentInteractable(); if (it) it.action(); }
+
+    function collectShards() {
+      if (state.stage !== 'collect' || busy) return;
+      const p = camera.position;
+      for (const s of shards) {
+        if (s.found || Math.hypot(s.x - p.x, s.z - p.z) > 1.5) continue;
+        s.found = true; s.group.visible = false;
+        state.score += 5;
+        run(async () => {
+          await say(`Minne: ${s.label}`, s.text);
+          if (shardsFound() === shards.length) {
+            setStage('returnRagnhild');
+            await say('', 'Du har funnet alle minnebitene! Gå tilbake til Ragnhild ved vannet.');
+          }
+        });
+        toast(`Minnebit funnet: ${s.label} (+5)`);
+        updateHUD();
+        return;
+      }
+    }
+
+    // =======================================================================
+    // Movement
+    // =======================================================================
+    const WALK = 4.2, RUN = 8, TURN = 2.2, PR = 0.35, LIMIT = WORLD / 2 - 2;
+    const blocked = (x, z) => {
+      if (Math.abs(x) > LIMIT || Math.abs(z) > LIMIT) return true;
+      for (const c of colliders) if (c.r > 0 && Math.hypot(x - c.x, z - c.z) < c.r + PR) return true;
+      return false;
+    };
+    let bob = 0;
+    function updatePlayer(dt) {
+      const p = camera.position;
+      let move = 0;
+      if (!dialogOpen && !cutscene && state.stage !== 'title') {
+        const turn = (keys.ArrowLeft || keys.KeyA ? 1 : 0) - (keys.ArrowRight || keys.KeyD ? 1 : 0);
+        move = (keys.ArrowUp || keys.KeyW ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
+        yaw += turn * TURN * dt;
+        const speed = (keys.ShiftLeft || keys.ShiftRight) ? RUN : WALK;
+        const dx = -Math.sin(yaw) * move * speed * dt, dz = -Math.cos(yaw) * move * speed * dt;
+        if (!blocked(p.x + dx, p.z)) p.x += dx;
+        if (!blocked(p.x, p.z + dz)) p.z += dz;
+        bob = move ? bob + dt * speed * 2 : 0;
+      }
+      p.y = EYE + Math.sin(bob) * 0.05;
+      camera.rotation.set(pitch, yaw, 0);
+    }
+
+    function updateNPCs(dt, time) {
+      const p = camera.position;
+      const fwdX = -Math.sin(yaw), fwdZ = -Math.cos(yaw);
+      state.followers.forEach((id, i) => {
+        const npc = npcs[id];
+        if (!npc.following || cutscene) return;
+        const g = npc.group;
+        const back = 1.8 + i * 1.3, side = (i % 2 ? 1 : -1) * 0.7;
+        const tx = p.x - fwdX * back - fwdZ * side, tz = p.z - fwdZ * back + fwdX * side;
+        const dx = tx - g.position.x, dz = tz - g.position.z, d = Math.hypot(dx, dz);
+        if (d > 0.25) {
+          const sp = Math.min(d * 2.5, 9) * dt;
+          g.position.x += dx / d * sp; g.position.z += dz / d * sp;
+          g.rotation.y = Math.atan2(dx, dz);
+          npc.walk += sp * 6;
+          g.position.y = Math.abs(Math.sin(npc.walk)) * 0.08;
+        } else g.position.y = 0;
+      });
+      for (const n of Object.values(npcs)) {
+        if (n.marker.visible) n.marker.position.y = 2.55 + Math.sin(time * 3) * 0.08;
+        if (n.following) continue;
+        const dx = p.x - n.group.position.x, dz = p.z - n.group.position.z;
+        if (Math.hypot(dx, dz) < 7) { // turn towards the player
+          const target = Math.atan2(dx, dz);
+          let diff = target - n.group.rotation.y;
+          diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+          n.group.rotation.y += diff * Math.min(1, dt * 4);
+        }
+      }
+    }
+
+    // =======================================================================
+    // Night, fire, compass
+    // =======================================================================
+    const tmpColor = new THREE.Color();
+    function updateWorld(dt, time) {
+      if (state.nightOn && state.night < 1) state.night = Math.min(1, state.night + dt / 25);
+      const n = state.night;
+      tmpColor.copy(DAY_SKY).lerp(NIGHT_SKY, n);
+      scene.background.copy(tmpColor); scene.fog.color.copy(tmpColor);
+      scene.fog.far = 95 - 40 * n;
+      hemi.intensity = 0.85 - 0.5 * n;
+      sun.intensity = 1.3 - 1.1 * n;
+      sun.color.setHSL(0.11, 0.8 - 0.3 * n, 0.85 - 0.3 * n);
+      for (const w of houseWindows) w.material.color.setHSL(0.13, 0.9, 0.75 + 0.15 * n);
+
+      fire.scale.setScalar(1 + 0.7 * fireBoost);
+      flames.forEach((f, i) => {
+        const s = 1 + Math.sin(time * (8 + i * 3) + i) * 0.12;
+        f.scale.set(s, 1 + Math.sin(time * (11 + i * 2)) * 0.18, s);
+      });
+      fireLight.intensity = (2 + 10 * n + 8 * fireBoost) * (0.9 + Math.sin(time * 13) * 0.08);
+      fireLight.distance = 22 + 10 * fireBoost;
+
+      for (const s of shards) {
+        if (!s.group.visible) continue;
+        s.gem.rotation.y += dt * 1.5;
+        s.group.position.y = 1.2 + Math.sin(time * 2 + s.x) * 0.15;
+      }
+
+      // Compass arrow toward the current objective
+      const target = objectiveTarget();
+      $('compass').hidden = !target || dialogOpen;
+      if (target) {
+        const p = camera.position;
+        const dx = target.x - p.x, dz = target.z - p.z;
+        const rel = Math.atan2(-dx, -dz) - yaw;
+        $('arrow').style.transform = `rotate(${-rel}rad)`;
+        $('dist').textContent = Math.round(Math.hypot(dx, dz)) + ' m';
+      }
+
+      // Interaction prompt
+      const it = currentInteractable();
+      const pr = $('prompt');
+      pr.hidden = !it;
+      if (it && pr.dataset.label !== it.label) {
+        pr.dataset.label = it.label;
+        pr.innerHTML = '';
+        const k = document.createElement('kbd'); k.textContent = 'E';
+        pr.append(k, ' ' + it.label);
+      }
+    }
+
+    // =======================================================================
+    // Title / end screens
+    // =======================================================================
+    $('t-title').textContent = C.title;
+    $('t-sub').textContent = C.subtitle;
+    for (const g of C.goals) { const li = document.createElement('li'); li.textContent = g; $('t-goals').appendChild(li); }
+    updateHUD();
+
+    $('startbtn').onclick = () => {
+      $('title').hidden = true;
+      setStage('intro');
+      run(async () => {
+        await sayAll('', C.intro);
+        setStage('findRagnhild');
+      });
+    };
+
+    function summaryText() {
+      const first = state.results.filter(r => r.firstTry).length;
+      return [
+        `${C.title} – oppsummering`,
+        `Poeng: ${state.score}`,
+        `Riktig på første forsøk: ${first} av ${state.results.length} spørsmål`,
+        '',
+        'Mål for perioden:',
+        ...C.goals.map(g => `  ✔ ${g}`),
+        '',
+        `Mine viktigste byggesteiner: ${state.top.join(', ')}`,
+        '',
+        'Min refleksjon:',
+        state.reflection,
+      ].join('\n');
+    }
+
+    function showEnd() {
+      const first = state.results.filter(r => r.firstTry).length;
+      $('e-score').textContent = `⭐ ${state.score} poeng · ${first} av ${state.results.length} spørsmål riktig på første forsøk`;
+      $('e-goals').replaceChildren(...C.goals.map(g => { const li = document.createElement('li'); li.className = 'done'; li.textContent = g; return li; }));
+      $('e-top').replaceChildren(...state.top.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+      $('e-reflection').textContent = state.reflection;
+      $('end').hidden = false;
+    }
+    $('copybtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(summaryText()); toast('Kopiert!'); }
+      catch { window.prompt('Kopier teksten under:', summaryText()); }
+    };
+    $('printbtn').onclick = () => print();
+    $('againbtn').onclick = () => location.reload();
+
+    // =======================================================================
+    // Main loop
+    // =======================================================================
+    const clock = new THREE.Clock();
+    function loop() {
+      const dt = Math.min(clock.getDelta(), 0.1), time = clock.elapsedTime;
+      if (cutsceneTick) cutsceneTick(dt);
+      updatePlayer(dt);
+      updateNPCs(dt, time);
+      collectShards();
+      updateWorld(dt, time);
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    // Debug helper for testing: window.__game
+    window.__game = { state, setStage, npcs, shards, camera };
+  </script>
+</body>
+</html>

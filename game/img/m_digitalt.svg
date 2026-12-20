@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d5c"/><stop offset="1" stop-color="#c98a5a"/></linearGradient>
+<linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b870"/><stop offset=".6" stop-color="#f6d8a0"/><stop offset=".61" stop-color="#4a7fb5"/><stop offset="1" stop-color="#24434c"/></linearGradient>
+<radialGradient id="sg"><stop offset="0" stop-color="#fff3d0" stop-opacity=".85"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient>
+<radialGradient id="v" r=".72"><stop offset=".55" stop-color="#fff1d6" stop-opacity="0"/><stop offset="1" stop-color="#fff1d6" stop-opacity=".8"/></radialGradient>
+<path id="h" d="M0-3C-2-8-10-8-10-2C-10 4 0 9 0 12C0 9 10 4 10-2C10-8 2-8 0-3Z"/>
+<path id="cm" d="M-12-9h24q4 0 4 4v10q0 4-4 4H-4l-8 7v-7h0q-4 0-4-4V-5q0-4 4-4z"/>
+</defs>
+<style>
+.sg{animation:gp 3s ease-in-out infinite}
+@keyframes gp{0%,100%{opacity:.6}50%{opacity:1}}
+.f{animation:fu 4s ease-out infinite both}
+.f2{animation-delay:1s}.f3{animation-delay:2s}.f4{animation-delay:3s}
+@keyframes fu{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) scale(1.1);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="640" height="360" fill="url(#w)"/>
+<g fill="#ffd23f" opacity=".25"><circle cx="80" cy="80" r="30"/><circle cx="160" cy="40" r="18"/><circle cx="540" cy="70" r="36"/><circle cx="590" cy="190" r="22"/><circle cx="60" cy="230" r="24"/></g>
+<ellipse class="sg" cx="325" cy="180" rx="170" ry="190" fill="url(#sg)"/>
+<rect x="250" y="34" width="150" height="296" rx="22" fill="#22283a"/>
+<rect x="258" y="48" width="134" height="268" rx="14" fill="#f7f1e3"/>
+<circle cx="274" cy="66" r="8" fill="#c8553d"/><rect x="288" y="60" width="50" height="5" rx="2.5" fill="#c8bca8"/><rect x="288" y="69" width="30" height="4" rx="2" fill="#ddd2bf"/>
+<rect x="264" y="82" width="122" height="122" fill="url(#ph)"/>
+<circle cx="325" cy="152" r="16" fill="#ffd23f"/>
+<path d="M264 158l28-30 20 18 20-26 26 22 28-14v36H264z" fill="#3a5a40"/>
+<rect x="264" y="157" width="122" height="4" fill="#ffd23f" opacity=".5"/>
+<use href="#h" transform="translate(276 218) scale(.8)" fill="#c8553d"/>
+<use href="#cm" transform="translate(304 218) scale(.6)" fill="none" stroke="#5a5a6a" stroke-width="3"/>
+<rect x="268" y="234" width="100" height="5" rx="2.5" fill="#c8bca8"/><rect x="268" y="244" width="70" height="5" rx="2.5" fill="#ddd2bf"/>
+<rect x="268" y="258" width="110" height="5" rx="2.5" fill="#ddd2bf"/>
+<path d="M180 360l20-90q14-30 60-24l-4 30q-10 20 4 40l-6 44z" fill="#4a7fb5"/>
+<path d="M236 252q12-12 28-4l20 40q2 14-14 16l-24-14q-14-10-10-38z" fill="#d9a476"/>
+<path d="M262 250l34 54" stroke="#d9a476" stroke-width="13" stroke-linecap="round"/>
+<path d="M470 360l-20-90q-14-30-60-24l4 30q10 20-4 40l6 44z" fill="#4a7fb5"/>
+<path d="M414 252q-12-12-28-4l-20 40q-2 14 14 16l24-14q14-10 10-38z" fill="#d9a476"/>
+<path d="M390 250l-40 48" stroke="#d9a476" stroke-width="13" stroke-linecap="round"/>
+<g transform="translate(436 200)"><use class="f" href="#h" fill="#e8605a"/></g>
+<g transform="translate(470 230)"><use class="f f2" href="#h" fill="#ff8a7a"/></g>
+<g transform="translate(200 210)"><use class="f f3" href="#h" fill="#e8605a"/></g>
+<g transform="translate(176 240)"><use class="f f4" href="#cm" fill="#f7f1e3"/></g>
+<g transform="translate(452 260)"><use class="f f3" href="#cm" fill="#f7f1e3"/></g>
+<g transform="translate(220 260)"><use class="f f2" href="#h" fill="#ff8a7a"/></g>
+<rect width="640" height="360" fill="#ffd23f" opacity=".06"/>
+<rect width="640" height="360" fill="url(#v)"/>
+</svg>

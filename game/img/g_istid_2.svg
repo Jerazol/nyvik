@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c98f"/><stop offset="1" stop-color="#f7f1e3"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c8a82"/><stop offset=".6" stop-color="#8a7570"/><stop offset="1" stop-color="#6f5b57"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.c{animation:gl 10s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.c1{animation-delay:0s}.c2{animation-delay:-8s}.c3{animation-delay:-6s}.c4{animation-delay:-4s}.c5{animation-delay:-2s}
+@keyframes gl{0%,100%{opacity:.85;filter:none}8%{opacity:1}12%{opacity:1}22%{opacity:.85}}
+.h{opacity:0;animation:hl 10s ease-in-out infinite}
+@keyframes hl{0%,100%{opacity:0}10%{opacity:1}22%{opacity:0}}
+.w{animation:wv 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wv{0%,100%{transform:translateX(0);opacity:.4}50%{transform:translateX(10px);opacity:.8}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}.h{opacity:0}}
+</style>
+<rect width="640" height="360" fill="url(#sky)"/>
+<!-- sea and far shore -->
+<path d="M0 110 L80 80 L160 100 L240 70 L330 96 L420 64 L520 92 L640 74 L640 130 L0 130Z" fill="#6f8a7a"/>
+<path d="M0 118 L120 100 L260 112 L400 96 L520 108 L640 100 L640 130 L0 130Z" fill="#4f6e5a"/>
+<rect y="128" width="640" height="80" fill="#4a7f95"/>
+<rect class="w" x="80" y="140" width="70" height="2" rx="1" fill="#e6f1f4"/>
+<rect class="w" x="400" y="150" width="90" height="2" rx="1" fill="#e6f1f4" style="animation-delay:-2s"/>
+<!-- sloping rock face -->
+<path d="M0 360 L0 175 C120 150 300 140 460 156 C560 166 610 180 640 196 L640 360Z" fill="url(#rock)"/>
+<path d="M30 200 C150 180 300 178 420 190 M60 300 C200 290 380 300 600 320 M480 170 C520 220 540 280 560 360" stroke="#5d4a46" stroke-width="2" fill="none" opacity=".35"/>
+<!-- grass tufts at edges -->
+<path d="M0 175 C20 165 40 168 60 170 L0 190Z M640 196 C610 184 590 186 580 190 L640 215Z" fill="#4f6e2c"/>
+<!-- glow halos (one at a time) -->
+<g fill="url(#glow)">
+<ellipse class="h" cx="130" cy="240" rx="80" ry="55"/>
+<ellipse class="h" cx="320" cy="225" rx="110" ry="50" style="animation-delay:-8s"/>
+<ellipse class="h" cx="490" cy="250" rx="60" ry="60" style="animation-delay:-6s"/>
+<ellipse class="h" cx="270" cy="310" rx="70" ry="45" style="animation-delay:-4s"/>
+<ellipse class="h" cx="470" cy="320" rx="70" ry="40" style="animation-delay:-2s"/>
+</g>
+<g fill="#b8442e" stroke="#b8442e" stroke-linecap="round" stroke-linejoin="round">
+<!-- elk -->
+<g class="c c1">
+<path d="M90 230 C100 220 150 218 165 228 L170 222 L182 224 L178 236 L168 238 C160 244 110 246 96 240Z"/>
+<path d="M100 240 L96 272 M112 242 L114 272 M150 242 L146 272 M162 240 L166 272" stroke-width="5" fill="none"/>
+<path d="M174 222 L168 204 M168 210 L160 204 M176 220 L186 204 M182 210 L190 206" stroke-width="3" fill="none"/>
+<path d="M92 232 L84 244" stroke-width="3"/>
+</g>
+<!-- boat with stick people -->
+<g class="c c2" fill="none" stroke-width="5">
+<path d="M230 230 C260 248 380 248 410 230"/>
+<path d="M230 230 L218 212 M410 230 L424 210 M424 210 C430 204 436 206 434 212"/>
+<g stroke-width="3">
+<path d="M262 240 L262 206 M282 241 L282 206 M302 242 L302 206 M322 242 L322 206 M342 241 L342 206 M362 240 L362 206"/>
+</g>
+<g fill="#b8442e" stroke="none">
+<circle cx="262" cy="200" r="5"/><circle cx="282" cy="200" r="5"/><circle cx="302" cy="200" r="5"/><circle cx="322" cy="200" r="5"/><circle cx="342" cy="200" r="5"/><circle cx="362" cy="200" r="5"/>
+</g>
+</g>
+<!-- reindeer -->
+<g class="c c3">
+<path d="M455 250 C465 242 505 242 515 250 L522 244 L530 248 L526 256 C516 262 470 264 458 258Z"/>
+<path d="M462 258 L458 286 M474 260 L476 286 M502 260 L500 286 M512 258 L516 286" stroke-width="4" fill="none"/>
+<path d="M524 244 C520 230 510 224 506 214 M522 236 L514 232 M526 244 C534 230 544 226 546 214 M536 232 L544 234" stroke-width="2.5" fill="none"/>
+</g>
+<!-- archer -->
+<g class="c c4" fill="none" stroke-width="4">
+<circle cx="250" cy="286" r="6" fill="#b8442e" stroke="none"/>
+<path d="M250 292 L250 322 M250 322 L240 344 M250 322 L262 344 M250 302 L276 298 M250 302 L268 308"/>
+<path d="M276 276 C292 290 292 312 276 324" stroke-width="3"/>
+<path d="M276 276 L276 324 M262 300 L300 300" stroke-width="2"/>
+</g>
+<!-- bear -->
+<g class="c c5">
+<path d="M410 320 C412 300 440 292 470 294 C496 296 516 304 524 318 L530 314 L538 320 L530 328 C520 334 430 336 414 332Z"/>
+<path d="M420 330 L418 350 M438 332 L440 350 M500 332 L498 350 M516 330 L520 350" stroke-width="7" fill="none"/>
+<circle cx="526" cy="308" r="4"/>
+</g>
+</g>
+<!-- small cup marks -->
+<g fill="#9c3a28"><circle cx="190" cy="300" r="4"/><circle cx="204" cy="292" r="3"/><circle cx="580" cy="260" r="4"/><circle cx="60" cy="320" r="3.5"/></g>
+</svg>

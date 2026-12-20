@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototype 3 – Wilds & Characters</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Georgia, "Times New Roman", serif; }
+    canvas { display: block; }
+    #vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(10,6,0,.38) 100%); }
+    [hidden] { display: none !important; }
+    .panel { position: fixed; color: #f1e9d8; background: rgba(18, 15, 12, .55); border: 1px solid rgba(210, 180, 120, .25);
+             border-radius: 6px; padding: 8px 12px; backdrop-filter: blur(3px); }
+    kbd { font-family: system-ui, sans-serif; font-size: 12px; background: #e9dfc8; color: #221a12; border-radius: 3px; padding: 1px 6px; font-weight: 700; }
+    #help { left: 12px; bottom: 12px; font-size: 14px; line-height: 1.6; pointer-events: none; }
+    #fps { right: 12px; bottom: 12px; font: 12px system-ui, sans-serif; opacity: .7; pointer-events: none; }
+    #gallery-btn { right: 12px; top: 12px; font: inherit; font-size: 15px; cursor: pointer; }
+    #gallery-btn:hover { background: rgba(60, 45, 30, .8); }
+    #prompt { left: 50%; bottom: 90px; transform: translateX(-50%); font-size: 17px; pointer-events: none; }
+    #crosshair { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%;
+                 background: rgba(255,255,255,.8); box-shadow: 0 0 2px #000; display: none; pointer-events: none; }
+    body.locked #crosshair { display: block; }
+    #clickhint { left: 50%; top: 14px; transform: translateX(-50%); font-size: 14px; pointer-events: none; }
+    body.locked #clickhint { display: none; }
+    .bubble { position: fixed; left: 0; top: 0; pointer-events: none; background: #f6efe0; color: #2a2016;
+              padding: 8px 14px; border-radius: 14px; font-size: 17px; white-space: nowrap; opacity: 0; transition: opacity .2s;
+              box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+    .bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px;
+                     border: 8px solid transparent; border-top-color: #f6efe0; border-bottom: 0; }
+    #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #e9dfc8;
+               background: #111; font-size: 22px; letter-spacing: .1em; }
+
+    /* Gallery overlay */
+    #gallery { position: fixed; inset: 0; pointer-events: none; color: #f1e9d8; }
+    #gallery .info { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); width: min(360px, 34vw); pointer-events: auto; }
+    #gallery .kicker { font: 12px system-ui, sans-serif; letter-spacing: .25em; text-transform: uppercase; color: #c9a23a; }
+    #gallery h1 { font-size: 44px; margin: 6px 0 2px; font-weight: normal; }
+    #g-title { font-style: italic; font-size: 20px; opacity: .8; }
+    #g-desc { font-size: 17px; line-height: 1.5; margin: 18px 0; opacity: .9; }
+    #g-says { font-size: 20px; min-height: 28px; color: #f3d98a; }
+    #gallery .nav { display: flex; gap: 8px; margin-top: 18px; align-items: center; }
+    #gallery button { font: inherit; font-size: 15px; background: rgba(40, 32, 24, .85); color: #f1e9d8; cursor: pointer;
+                      border: 1px solid rgba(210, 180, 120, .35); border-radius: 5px; padding: 7px 14px; }
+    #gallery button:hover { background: rgba(80, 60, 40, .9); }
+    #g-count { font: 13px system-ui, sans-serif; opacity: .6; margin-left: 6px; }
+    #g-chips { position: absolute; left: 0; right: 0; bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; pointer-events: auto; padding: 0 20px; }
+    #g-chips button { font-size: 13px; padding: 5px 10px; }
+    #g-chips button.active { background: #c9a23a; color: #1a140c; border-color: #c9a23a; }
+    #g-close { position: absolute; right: 16px; top: 14px; pointer-events: auto; }
+    #gallery .keys { font: 12px system-ui, sans-serif; opacity: .55; margin-top: 14px; }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="vignette"></div>
+  <div id="loading">Building the world…</div>
+  <div id="crosshair"></div>
+  <div id="clickhint" class="panel">Click to look around with the mouse · <kbd>Esc</kbd> to release</div>
+  <div id="help" class="panel">
+    <kbd>W A S D</kbd> move · <kbd>Shift</kbd> run · <kbd>Space</kbd> jump<br>
+    <kbd>E</kbd> say hi · <kbd>G</kbd> character gallery
+  </div>
+  <button id="gallery-btn" class="panel">⚔ Character gallery</button>
+  <div id="prompt" class="panel" hidden><kbd>E</kbd> <span id="prompt-text"></span></div>
+  <div id="fps" class="panel"></div>
+
+  <div id="gallery" hidden>
+    <div class="info">
+      <div class="kicker">Character gallery</div>
+      <h1 id="g-name"></h1>
+      <div id="g-title"></div>
+      <p id="g-desc"></p>
+      <div id="g-says"></div>
+      <div class="nav">
+        <button id="g-prev">◀</button>
+        <button id="g-hi">Say hi</button>
+        <button id="g-next">▶</button>
+        <span id="g-count"></span>
+      </div>
+      <div class="keys">← → browse · E say hi · drag to rotate · G / Esc back to the world</div>
+    </div>
+    <button id="g-close">✕ Back to the world</button>
+    <div id="g-chips"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

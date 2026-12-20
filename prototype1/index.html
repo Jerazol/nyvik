@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Forest POC</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    #hud {
+      position: fixed; top: 10px; left: 10px; color: #fff;
+      font: 14px/1.4 sans-serif; background: rgba(0,0,0,.4);
+      padding: 6px 10px; border-radius: 4px; pointer-events: none;
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="hud">↑/↓ (W/S): walk &nbsp; ←/→ (A/D): turn &nbsp; Shift: run</div>
+  <script type="module">
+    import * as THREE from 'three';
+
+    // --- Renderer, scene, camera -------------------------------------------
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    document.body.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const skyColor = 0xa8c8e8;
+    scene.background = new THREE.Color(skyColor);
+    scene.fog = new THREE.Fog(skyColor, 10, 90);
+
+    const EYE_HEIGHT = 1.7;
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(0, EYE_HEIGHT, 0);
+
+    // --- Lighting -----------------------------------------------------------
+    scene.add(new THREE.HemisphereLight(0xddeeff, 0x335522, 0.8));
+    const sun = new THREE.DirectionalLight(0xfff2d0, 1.2);
+    sun.position.set(30, 50, 20);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 150 });
+    scene.add(sun);
+
+    // --- Ground -------------------------------------------------------------
+    const WORLD_SIZE = 200;
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(WORLD_SIZE, WORLD_SIZE),
+      new THREE.MeshLambertMaterial({ color: 0x4a7a3a })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // --- Trees (instanced for performance) ----------------------------------
+    const TREE_COUNT = 600;
+    const trunkGeo = new THREE.CylinderGeometry(0.2, 0.3, 2, 6);
+    trunkGeo.translate(0, 1, 0);
+    const leavesGeo = new THREE.ConeGeometry(1.5, 4, 7);
+    leavesGeo.translate(0, 3.8, 0);
+
+    const trunks = new THREE.InstancedMesh(trunkGeo, new THREE.MeshLambertMaterial({ color: 0x6b4a2b }), TREE_COUNT);
+    const leaves = new THREE.InstancedMesh(leavesGeo, new THREE.MeshLambertMaterial({ color: 0x2f6b2f }), TREE_COUNT);
+    trunks.castShadow = leaves.castShadow = true;
+
+    const trees = []; // {x, z, r} for collision
+    const m = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const tint = new THREE.Color();
+    for (let i = 0; i < TREE_COUNT; i++) {
+      let x, z;
+      do { // keep a small clearing around the spawn point
+        x = (Math.random() - 0.5) * (WORLD_SIZE - 10);
+        z = (Math.random() - 0.5) * (WORLD_SIZE - 10);
+      } while (Math.hypot(x, z) < 5);
+      const s = 0.7 + Math.random() * 0.9;
+      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * Math.PI * 2);
+      m.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(s, s, s));
+      trunks.setMatrixAt(i, m);
+      leaves.setMatrixAt(i, m);
+      leaves.setColorAt(i, tint.setHSL(0.3 + Math.random() * 0.06, 0.45, 0.22 + Math.random() * 0.1));
+      trees.push({ x, z, r: 0.3 * s + 0.3 });
+    }
+    scene.add(trunks, leaves);
+
+    // --- Input --------------------------------------------------------------
+    const keys = {};
+    addEventListener('keydown', e => { keys[e.code] = true; if (e.code.startsWith('Arrow')) e.preventDefault(); });
+    addEventListener('keyup',   e => { keys[e.code] = false; });
+
+    // --- Movement + collision ----------------------------------------------
+    const WALK_SPEED = 4, RUN_SPEED = 8, TURN_SPEED = 2; // m/s, m/s, rad/s
+    const PLAYER_RADIUS = 0.3;
+    const LIMIT = WORLD_SIZE / 2 - 2;
+    let yaw = 0;
+
+    function blocked(x, z) {
+      if (Math.abs(x) > LIMIT || Math.abs(z) > LIMIT) return true;
+      for (const t of trees) {
+        if (Math.hypot(x - t.x, z - t.z) < t.r + PLAYER_RADIUS) return true;
+      }
+      return false;
+    }
+
+    const clock = new THREE.Clock();
+    let bobTime = 0;
+
+    function update(dt) {
+      const turn = (keys.ArrowLeft || keys.KeyA ? 1 : 0) - (keys.ArrowRight || keys.KeyD ? 1 : 0);
+      const move = (keys.ArrowUp || keys.KeyW ? 1 : 0) - (keys.ArrowDown || keys.KeyS ? 1 : 0);
+      yaw += turn * TURN_SPEED * dt;
+
+      const speed = (keys.ShiftLeft || keys.ShiftRight) ? RUN_SPEED : WALK_SPEED;
+      const dx = -Math.sin(yaw) * move * speed * dt;
+      const dz = -Math.cos(yaw) * move * speed * dt;
+      const p = camera.position;
+      // Move each axis separately so you slide along trees instead of sticking
+      if (!blocked(p.x + dx, p.z)) p.x += dx;
+      if (!blocked(p.x, p.z + dz)) p.z += dz;
+
+      // Subtle head bob while walking
+      if (move !== 0) bobTime += dt * speed * 2; else bobTime = 0;
+      p.y = EYE_HEIGHT + Math.sin(bobTime) * 0.05;
+
+      camera.rotation.set(0, yaw, 0);
+    }
+
+    function loop() {
+      update(Math.min(clock.getDelta(), 0.1));
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

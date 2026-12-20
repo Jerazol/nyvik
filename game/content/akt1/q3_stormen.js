@@ -1,0 +1,41 @@
+// Oppdrag 3: Stormen (flokkdyr, arbeidsdeling, utenforskap)
+export default {
+  title: 'Stormen',
+  aslak: [
+    ['aslak', 'Godt at du kom. Kjenner du vinden? Det kjem ein storm i natt.'],
+    ['aslak', 'Vi må byggje ein gapahuk ved bålet, og til det treng vi den store stokken i skogkanten.'],
+    ['aslak', 'Gå og sjå om du klarer å løfte han.'],
+  ],
+  logAlone: [['forteller', 'Du tar tak i stokken og drar alt du kan … men den rikker seg ikke en centimeter. Den er altfor tung for én person.']],
+  logNotAll: ['forteller', 'Dere er ikke mange nok ennå. Finn flere som kan hjelpe!'],
+  // De tre du må få med deg. Lista har id-felt, slik at språksjekken leser replikkene riktig.
+  recruits: [
+    { id: 'mira',
+      talk: [['mira', 'Storm, seier du? Eg kan skaffe mat, men eg kan ikkje byggje ein gapahuk.'], ['mira', 'Amir er flink til å byggje, og Siri kan lækje sår. Vi treng kvarandre.']],
+      q: { by: 'mira', q: 'Når folk fordeler oppgåvene slik at kvar gjer det dei er gode på, kva kallar vi det?',
+        options: ['Konkurranse', 'Arbeidsdeling', 'Einsemd', 'Val'], correct: 1,
+        explain: 'Arbeidsdeling er ein av dei viktigaste grunnane til at samfunn fungerer. Ingen treng å kunne alt sjølv.' },
+      join: ['mira', 'Eg blir med deg!'], term: 'arbeidsdeling' },
+    { id: 'amir',
+      talk: [['amir', 'Hei! Du trenger hjelp med stokken? Det er ikke rart – mennesker er ikke laget for å klare seg alene.'], ['amir', 'Vet du hvorfor vi kaller mennesker flokkdyr?']],
+      q: { by: 'amir', q: 'Hvorfor sier vi at mennesker er flokkdyr?',
+        options: ['Fordi vi liker å gå i flokk', 'Fordi mennesker gjennom historien har overlevd ved å leve og samarbeide i grupper', 'Fordi vi har lært det av ulvene', 'Fordi høvdingen bestemmer at vi må bo sammen'], correct: 1,
+        explain: 'De første menneskene var svake alene, men sterke sammen. I flokken kunne de jakte, dele mat, passe på barna og beskytte hverandre. Behovet for å høre til sitter fortsatt i oss.' },
+      join: ['amir', 'Kom igjen, vi løfter den sammen!'], term: 'flokkdyr' },
+    { id: 'siri',
+      talk: [['siri', 'Eg blir gjerne med. Veit du, det verste for eit menneske er ikkje kulde eller svolt.'], ['siri', 'Det verste er å bli halden utanfor.']],
+      q: { by: 'siri', q: 'Kva kan skje med menneske som blir haldne utanfor fellesskapet over lang tid?',
+        options: ['Ingenting – menneske klarer seg fint åleine', 'Dei blir automatisk sterkare og gladare', 'Mange blir einsame, og det kan gå ut over både den psykiske og den fysiske helsa'], correct: 2,
+        explain: 'Einsemd over lang tid kan vere like skadeleg for helsa som røyking. Å høyre til i eit fellesskap er eit grunnleggjande behov.' },
+      join: ['siri', 'Vi går saman. Ingen skal vere åleine i natt.'], term: 'utenforskap' },
+  ],
+  liftReady: ['forteller', 'Alle fire tar tak i stokken.'],
+  lift: [
+    ['forteller', '«Én, to, tre – LØFT!»'],
+    ['forteller', 'Sammen løfter dere stokken som om den var en kvist. Det dere ikke klarte alene, var lett sammen.'],
+  ],
+  carry: 'Dere bærer stokken til bålet. Vinden river i trærne.',
+  build: [['aslak', 'Fint! Stokken blir mønet. Mira og Amir set opp stolpar, Siri og eg legg på granbar. Vi har kvar vår oppgåve.']],
+  storm: [['forteller', 'Akkurat idet det siste granbaret er på plass, kommer stormen. Regnet pisker, men under gapahuken er det tørt og varmt.']],
+  obj: { aslak: 'Snakk med Aslak ved bålet', log: 'Prøv å løfte den store stokken', recruit: 'Få med deg Mira, Amir og Siri', lift: 'Gå til stokken med hjelperne dine' },
+};

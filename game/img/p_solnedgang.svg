@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4f8a"/><stop offset=".4" stop-color="#e07a8a"/><stop offset=".75" stop-color="#f6a44f"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9846a"/><stop offset=".35" stop-color="#7a5a78"/><stop offset="1" stop-color="#24434c"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.sh{animation:sh 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.s2{animation-delay:-.7s}.s3{animation-delay:-1.4s}
+@keyframes sh{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.7);opacity:.45}}
+.bt{animation:bt 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes bt{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="640" height="360" fill="url(#sky)"/>
+<path d="M60 60 Q140 52 210 62 M420 44 Q500 36 570 48" stroke="#f7b2a0" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+<circle cx="372" cy="182" r="80" fill="url(#glow)"/>
+<circle cx="372" cy="182" r="26" fill="#ffe9a0"/>
+<path d="M0 190 L50 120 L110 150 L170 80 L240 140 L290 120 L330 175 L0 200Z" fill="#4a3657"/>
+<path d="M410 178 L470 110 L520 135 L580 70 L640 110 V200 L400 200Z" fill="#4a3657"/>
+<path d="M0 200 L70 160 L150 185 L230 150 L320 196 H0Z M430 196 L500 155 L570 172 L640 150 V200Z" fill="#33263f"/>
+<rect x="0" y="196" width="640" height="164" fill="url(#sea)"/>
+<!-- sun reflection -->
+<g fill="#ffe6a0">
+<rect class="sh" x="350" y="202" width="44" height="3" rx="1.5"/>
+<rect class="sh s2" x="340" y="212" width="64" height="3" rx="1.5"/>
+<rect class="sh s3" x="354" y="224" width="38" height="3" rx="1.5"/>
+<rect class="sh" x="336" y="238" width="72" height="3" rx="1.5"/>
+<rect class="sh s2" x="356" y="254" width="34" height="3" rx="1.5"/>
+<rect class="sh s3" x="342" y="272" width="60" height="3" rx="1.5"/>
+<rect class="sh" x="360" y="292" width="28" height="3" rx="1.5"/>
+</g>
+<g stroke="#f2b089" stroke-width="2" opacity=".35"><path d="M60 230 H140 M480 222 H560 M200 262 H260 M520 280 H600"/></g>
+<!-- boat -->
+<g class="bt">
+<path d="M450 268 Q500 284 556 268 L548 284 Q500 294 458 284Z" fill="#2a2030"/>
+<rect x="478" y="256" width="24" height="13" fill="#2a2030"/>
+<rect x="489" y="226" width="2" height="32" fill="#2a2030"/>
+</g>
+<path d="M458 290 Q500 298 548 290" stroke="#2a2030" stroke-width="3" opacity=".35"/>
+<!-- pier in foreground -->
+<path d="M0 300 L240 270 L270 280 L60 360 H0Z" fill="#5a3f2a"/>
+<path d="M0 300 L240 270 L242 276 L0 310Z" fill="#7a5a3b"/>
+<g stroke="#3e2a1b" stroke-width="2" opacity=".7"><path d="M40 300 L80 352 M90 293 L130 340 M140 287 L180 326 M190 280 L222 312"/></g>
+<rect x="230" y="268" width="9" height="46" fill="#3e2a1b"/><rect x="150" y="279" width="10" height="56" fill="#3e2a1b"/>
+<rect x="60" y="292" width="12" height="68" fill="#3e2a1b"/>
+<circle cx="234" cy="268" r="5" fill="#3e2a1b"/>
+<path d="M234 270 Q340 300 478 266" stroke="#3e2a1b" stroke-width="1.5" fill="none" opacity=".7"/>
+</svg>
