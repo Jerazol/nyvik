@@ -1,0 +1,371 @@
+[
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:36",
+  "statement": "Ingen kan straffes uten etter lov, og lover kan ikke gis tilbakevirkende kraft (Grunnloven §§ 96 og 97).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: § 96 «Ingen kan dømmes uten etter lov» og § 97 «Ingen lov må gis tilbakevirkende kraft».",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:44",
+  "statement": "Alle skal regnes som uskyldige til skyld er bevist etter loven (Grunnloven § 96).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: § 96 «uskyldig inntil skyld er bevist etter loven».",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:52",
+  "statement": "En mistenkt har rett til forsvarer (straffeprosessloven kap. 9).",
+  "url": "https://snl.no/forsvarer",
+  "status": "kontrollert",
+  "note": "SNL forsvarer: «Straffeprosessloven … kapittel 9 gir regler om når siktede har rett til … forsvarer».",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:60",
+  "statement": "Rettssaker skal som hovedregel være offentlige (Grunnloven § 95).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: § 95 «Rettergangen skal være rettferdig og offentlig», med unntak for lukking.",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:68",
+  "statement": "Alle er like for loven (Grunnloven § 98).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: § 98 «Alle er like for loven».",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:84",
+  "statement": "En rettsstat er en stat der makta er bundet av lover som også de som styrer må følge.",
+  "url": "https://snl.no/rettsstat",
+  "status": "kontrollert",
+  "note": "SNL: «stat der utøvelsen av makt og myndighet … er regulert og begrenset av lover».",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/begreper.js:14",
+  "statement": "Rettssikkerhet: vern mot vilkårlig maktbruk og rettferdig, lik behandling.",
+  "url": "https://snl.no/rettssikkerhet",
+  "status": "kontrollert",
+  "note": "SNL: kjernen er krav til avgjørelser fra domstoler og forvaltning overfor den enkelte; nevner vilkårlig fengsling og likhet for loven.",
+  "fiction": false
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:17",
+  "statement": "En mistenkt har rett til å vite hva saken gjelder, rett til forsvarer og rett til ikke å forklare seg.",
+  "url": "https://lovdata.no/dokument/NL/lov/1981-05-22-25",
+  "status": "åpen",
+  "note": "Lovdata-siden viser bare innholdsfortegnelsen (kap. 9 Forsvareren). Retten til å tie og til å bli gjort kjent med mistanken (strpl §§ 90, 232) er ikke sjekket i paragraftekst.",
+  "fiction": false
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:15",
+  "statement": "Når noen under 18 år er mistenkt, skal foreldrene varsles.",
+  "url": "https://lovdata.no/dokument/NL/lov/1981-05-22-25",
+  "status": "åpen",
+  "note": "Ikke funnet i hentet tekst; sjekk strpl § 232 / påtaleinstruksen.",
+  "fiction": false
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:23",
+  "statement": "Ransaking krever skjellig grunn til mistanke og som hovedregel beslutning fra retten (strpl §§ 192 og 197).",
+  "url": "https://lovdata.no/dokument/NL/lov/1981-05-22-25",
+  "status": "åpen",
+  "note": "Lovdata viser kap. 15 Ransaking (§§ 192–202) i innholdsfortegnelsen, men ikke paragrafteksten.",
+  "fiction": false
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:26",
+  "statement": "Retten må avgjøre varetektsfengsling innen tre dager etter pågripelsen (strpl § 183).",
+  "url": "https://lovdata.no/dokument/NL/lov/1981-05-22-25",
+  "status": "åpen",
+  "note": "Paragraftekst ikke hentet; ordlyden «senest den tredje dagen» må kontrolleres.",
+  "fiction": false
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:48",
+  "statement": "Påtalemyndigheten – politijurister, statsadvokater og riksadvokaten – bestemmer om noen skal tiltales.",
+  "url": "https://snl.no/p%C3%A5talemyndighet",
+  "status": "kontrollert",
+  "note": "SNL: påtalemyndigheten ledes av Riksadvokaten, med statsadvokater og politijurister; «myndighet … til å bedrive straffeforfølgelse».",
+  "fiction": false
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:10",
+  "statement": "Den kriminelle lavalderen i Norge er 15 år.",
+  "url": "https://snl.no/kriminell_lavalder",
+  "status": "kontrollert",
+  "note": "SNL: «den kriminelle lavalderen i Norge 15 år» (siden 1987).",
+  "fiction": false
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:10",
+  "statement": "Påtalemyndigheten kan overføre en straffesak til konfliktrådet hvis begge parter samtykker.",
+  "url": "https://snl.no/konfliktr%C3%A5d",
+  "status": "kontrollert",
+  "note": "SNL: må overføres av påtalemyndigheten, og både fornærmede og siktede må samtykke (strpl § 71a).",
+  "fiction": false
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:16",
+  "statement": "Det er frivillig og gratis å møte i konfliktrådet, som er et statlig tilbud.",
+  "url": "https://www.konfliktraadet.no/",
+  "status": "kontrollert",
+  "note": "konfliktraadet.no: «gratis og frivillig å møte i konfliktrådet»; SNL: «statlig organ».",
+  "fiction": false
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:47",
+  "statement": "Ungdomsstraff er for unge mellom 15 og 18 år ved alvorlig eller gjentatt kriminalitet, med ungdomsstormøte og ungdomsplan.",
+  "url": "https://snl.no/ungdomsstraff",
+  "status": "kontrollert",
+  "note": "SNL ungdomsstraff: 15–18 år, alternativ til fengsel ved «alvorlig eller gjentatt kriminalitet», ungdomsstormøte og ungdomsplan.",
+  "fiction": false
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:48",
+  "statement": "Fengsel for unge under 18 år skal bare brukes når det er særlig påkrevd (straffeloven § 33).",
+  "url": "https://lovdata.no/dokument/NL/lov/2005-05-20-28",
+  "status": "åpen",
+  "note": "Lovdata-innholdsfortegnelsen viser § 33 «Begrenset bruk av fengselsstraff overfor unge lovbrytere»; ordlyden «særlig påkrevd» er ikke sett i paragraftekst.",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:14",
+  "statement": "Et stort vindkraftverk trenger konsesjon (tillatelse) fra staten; berørte skal høres før vedtak.",
+  "url": "https://snl.no/konsesjon",
+  "status": "kontrollert",
+  "note": "SNL konsesjon: «Konsesjoner til vindkraftverk i Norge»; SNL høring (https://snl.no/h%C3%B8ring): berørte kan uttale seg før vedtak. Kommunens rolle (plankrav fra 2023) er ikke sjekket.",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:27",
+  "statement": "Stortinget kan holde åpne kontrollhøringer med statsråder.",
+  "url": "https://snl.no/%C3%A5pen_h%C3%B8ring_-_Stortinget",
+  "status": "kontrollert",
+  "note": "SNL: kontrollhøringer i kontroll- og konstitusjonskomiteen.",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:27",
+  "statement": "Stortinget kan vedta mistillit, og da må regjeringen eller statsråden gå av (Grunnloven § 15).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: plikt til å levere avskjedssøknad etter at Stortinget har fattet beslutning om mistillit.",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:28",
+  "statement": "Domstolene kan la være å bruke en lov som strider mot Grunnloven (Grunnloven § 89).",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: § 89 domstolene har «rett og plikt til å prøve om det strider mot Grunnloven».",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:29",
+  "statement": "Sametinget skal konsulteres i saker som kan påvirke samiske interesser (sameloven kap. 4).",
+  "url": "https://lovdata.no/dokument/NL/lov/1987-06-12-56",
+  "status": "kontrollert",
+  "note": "Lovdata sameloven kap. 4 Konsultasjoner (§§ 4-1 – 4-10), «Rett til å bli konsultert».",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:30",
+  "statement": "I Fosen-saken (2021) fant Høyesterett at vindkrafttillatelsen var ugyldig fordi samenes rett til kulturutøvelse ikke var ivaretatt.",
+  "url": "https://snl.no/Fosen-saken",
+  "status": "kontrollert",
+  "note": "SNL: Høyesterett i storkammer 2021, vedtakene ugyldige, brudd på SP artikkel 27.",
+  "fiction": false
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:32",
+  "statement": "Pressen kalles ofte «den fjerde statsmakt» fordi den kontrollerer makthaverne.",
+  "url": "https://snl.no/fjerde_statsmakt",
+  "status": "kontrollert",
+  "note": "SNL: uoffisiell betegnelse; «vaktbikkje-rollen».",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_juli22",
+  "where": "content/saf10/rettsstat/tidsglimt.js:9",
+  "statement": "77 mennesker ble drept i terrorangrepene 22. juli 2011.",
+  "url": "https://snl.no/.temaside/terrorangrepene-22-juli-2011",
+  "status": "kontrollert",
+  "note": "SNL: «Til sammen 77 personer ble drept».",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_juli22",
+  "where": "content/saf10/rettsstat/tidsglimt.js:10",
+  "statement": "Rettssaken gikk i Oslo tingrett våren 2012.",
+  "url": "https://snl.no/.temaside/terrorangrepene-22-juli-2011",
+  "status": "åpen",
+  "note": "Temasiden nevner ikke tingretten eller 2012; finn egen kilde (f.eks. domstol.no).",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_juli22",
+  "where": "content/saf10/rettsstat/tidsglimt.js:12",
+  "statement": "Han ble dømt til forvaring i 21 år (august 2012).",
+  "url": "https://snl.no/.temaside/terrorangrepene-22-juli-2011",
+  "status": "åpen",
+  "note": "SNL bekrefter «21 års forvaring»; måneden (august 2012) er ikke sjekket.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_juli22",
+  "where": "content/saf10/rettsstat/tidsglimt.js:12",
+  "statement": "Forvaring kan forlenges så lenge den dømte regnes som farlig.",
+  "url": "https://snl.no/forvaring",
+  "status": "kontrollert",
+  "note": "SNL: tidsrammen kan forlenges med inntil fem år om gangen ved dom.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:25",
+  "statement": "FN vedtok Verdenserklæringen om menneskerettighetene i Paris 10. desember 1948.",
+  "url": "https://snl.no/Verdenserkl%C3%A6ringen_om_menneskerettigheter",
+  "status": "kontrollert",
+  "note": "SNL: vedtatt av FNs generalforsamling i Paris 10. desember 1948.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:26",
+  "statement": "Erklæringen slår fast at alle mennesker er født frie og like i verdighet og rettigheter.",
+  "url": "https://snl.no/Verdenserkl%C3%A6ringen_om_menneskerettigheter",
+  "status": "åpen",
+  "note": "Artikkel 1-ordlyden ikke funnet på siden; SNL nevner «like og uavhendelige rettigheter». Sjekk mot FN-sambandet.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:27",
+  "statement": "Den europeiske menneskerettskonvensjonen (EMK) ble vedtatt i 1950.",
+  "url": "https://snl.no/Den_europeiske_menneskerettskonvensjonen",
+  "status": "kontrollert",
+  "note": "SNL: vedtatt 4. november 1950.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:28",
+  "statement": "EMK ble en del av norsk lov i 1999 (menneskerettsloven).",
+  "url": "https://snl.no/Den_europeiske_menneskerettskonvensjonen",
+  "status": "kontrollert",
+  "note": "SNL: inkorporert i 1999 gjennom menneskerettsloven.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:28",
+  "statement": "Grunnloven fikk et eget kapittel om menneskerettigheter i 2014.",
+  "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
+  "status": "kontrollert",
+  "note": "Lovdata: kap. E Menneskerettigheter (§§ 92–113), endret ved grunnlovsvedtak mai 2014.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:27",
+  "statement": "Den europeiske menneskerettsdomstolen (EMD) ligger i Strasbourg.",
+  "url": "https://snl.no/Den_europeiske_menneskerettskonvensjonen",
+  "status": "åpen",
+  "note": "SNL nevner EMD, men «Strasbourg» står ikke i hentet tekst.",
+  "fiction": false
+ },
+ {
+  "quest": "glimt_emk",
+  "where": "content/saf10/rettsstat/tidsglimt.js:33",
+  "statement": "Norge har tapt flere saker i EMD, blant annet om barnevern.",
+  "url": "https://snl.no/Den_europeiske_menneskerettskonvensjonen",
+  "status": "åpen",
+  "note": "SNL nevner saker mot Norge på barnevernsfeltet, men sier ikke tydelig at Norge tapte; trenger egen kilde.",
+  "fiction": false
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:11",
+  "statement": "Nyvik, graffitien på kommunehuset og vindkraftsaken er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ },
+ {
+  "quest": "brand",
+  "where": "content/saf10/rettsstat/q1_brand.js:1",
+  "statement": "Synet der Brand er politi, er et tankeeksperiment.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ },
+ {
+  "quest": "arrest",
+  "where": "content/saf10/rettsstat/q2_arrestasjonen.js:54",
+  "statement": "Den mistenkte Ánde, forsvareren Nora Berg og videoen fra butikken er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:3",
+  "statement": "En elev som hjelper megleren, finnes ikke i virkelige meklinger – meglerne er voksne med opplæring.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ },
+ {
+  "quest": "konfliktrad",
+  "where": "content/saf10/rettsstat/q3_konfliktradet.js:9",
+  "statement": "Jonas, megleren Randi Aas og avtalen er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ },
+ {
+  "quest": "maktene",
+  "where": "content/saf10/rettsstat/q4_maktene.js:6",
+  "statement": "Vindkraftverket på Storfjellet og ordførerens ønske er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon – ingen kilde trengs.",
+  "fiction": true
+ }
+]

@@ -119,7 +119,31 @@ export const ACTS = {
     glimpses: {},
     start: { x: -6, z: 7, face: [0, 0] },
     contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945'],
+    next: 'saf10_rettsstat',
+  },
+  saf10_rettsstat: {
+    id: 'saf10_rettsstat', subject: 'saf', grade: 10, term: 'haust', weeks: [36, 39],
+    number: '2', title: 'Akt 2: Rettsstaten', kicker: '10. trinn · Rettssikkerhet og maktfordeling',
+    desc: 'Noen har sprayet «Nei til vindkraft» på kommunehuset, og alle «vet» hvem det var. Rettssikkerhet, politiet og påtalemyndigheten, konfliktrådet – og hvordan maktene passer på hverandre.',
+    era: 'by', year: 'I dag', place: 'Nyvik',
+    dir: 'saf10/rettsstat',
+    addon: () => import('./world/rettsstat.js'),
+    folk: () => import('../content/saf10/rettsstat/folk.js'),
+    codex: () => import('../content/saf10/rettsstat/begreper.js'),
+    glimpseText: () => import('../content/saf10/rettsstat/tidsglimt.js'),
+    quests: [
+      ['brand',       () => import('./quests/saf10/rettsstat/q1_brand.js')],
+      ['arrest',      () => import('./quests/saf10/rettsstat/q2_arrestasjonen.js')],
+      ['konfliktrad', () => import('./quests/saf10/rettsstat/q3_konfliktradet.js')],
+      ['maktene',     () => import('./quests/saf10/rettsstat/q4_maktene.js')],
+    ],
+    glimpses: {
+      glimt_juli22: { x: -26, z: 9, key: 'juli22', open: s => s.q.arrest?.step === 'done' },
+      glimt_emk:    { x: 28, z: 6,  key: 'menneskerettigheter', open: s => s.q.konfliktrad?.step === 'done' },
+    },
+    start: { x: -2.5, z: -6.5, face: [-10, -16] },
+    contentFiles: ['folk', 'q1_brand', 'q2_arrestasjonen', 'q3_konfliktradet', 'q4_maktene', 'tidsglimt'],
     next: null,
   },
 };
-export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd'];
+export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd', 'saf10_rettsstat'];
