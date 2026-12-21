@@ -216,14 +216,36 @@ export function createUI({ input, state, save }) {
     upd();
   });
 
-  // Short free-text answer.
-  ui.write = (speaker, prompt, minLen = 25, key) => new Promise(res => {
+  // Pick as many as you like (at least min) – no right or wrong. Returns the chosen indices.
+  ui.pickSome = (speaker, text, options, min = 1) => new Promise(res => {
+    openDialog(speaker === 'forteller' ? null : speaker);
+    $('text').textContent = text;
+    hook('pickSome', { speaker, text, options, min });
+    const picked = new Set();
+    const count = el('div', 'count');
+    let ok;
+    const upd = () => {
+      ok.disabled = picked.size < min;
+      count.textContent = picked.size < min ? `Velg minst ${min - picked.size} til` : `${picked.size} valgt. Velg flere om du vil, og trykk «Bekreft».`;
+    };
+    options.forEach((o, i) => {
+      const b = option(i, o); b.classList.add('multi');
+      b.onclick = () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.classList.toggle('selected', picked.has(i)); upd(); };
+    });
+    $('options').append(count);
+    ok = action('Bekreft ▸', () => res([...picked].sort((a, b) => a - b)), { disabled: true });
+    upd();
+  });
+
+  // Short free-text answer. With { optional: true } a «Hopp over» button resolves with ''.
+  ui.write = (speaker, prompt, minLen = 25, key, { optional = false } = {}) => new Promise(res => {
     openDialog(speaker);
     $('text').textContent = prompt;
     hook('write', { prompt, minLen });
     const ta = el('textarea'); ta.placeholder = 'Skriv her …';
     const count = el('div', 'count');
     $('options').append(ta, count);
+    if (optional) action('Hopp over', () => res(''), { secondary: true });
     const send = action('Send ▸', () => { if (key) { state.texts[key] = ta.value.trim(); save(); } res(ta.value.trim()); }, { disabled: true });
     primary = null;
     const upd = () => {
@@ -245,7 +267,12 @@ export function createUI({ input, state, save }) {
     return first;
   };
 
+  // The practice mode («Øv til prøven») counts answers itself and must not touch the act's score.
+  let recorder = null;
+  ui.setRecorder = fn => { recorder = fn; };
+
   function record(questId, q, first) {
+    if (recorder) return void recorder(questId, q, first);
     state.results.push({ quest: questId, q, firstTry: first });
     const pts = first ? 10 : 4;
     state.score += pts; ui.score(state.score); save();

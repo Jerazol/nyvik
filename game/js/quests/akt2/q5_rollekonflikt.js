@@ -61,7 +61,9 @@ export default {
       await ui.lines(C.gunhild);
       await ui.ask(C.q_konflikt, 'konflikt');
       ui.unlock('rollekonflikt');
-      await ui.write(C.write.by, C.write.prompt, C.write.min, C.write.key);
+      const own = G.state.ownRoles ?? [];
+      const list = own.map(r => r.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' og $1');
+      await ui.write(C.write.by, own.length >= 2 ? C.write.promptOwn.replace('{roller}', list) : C.write.prompt, C.write.min, C.write.key);
       await ui.lines(C.outro);
       await G.sky.setTime('dag', 4);
       G.state.day = 'dag';

@@ -10,9 +10,12 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const params = new URLSearchParams(location.search);
 if (params.get('touch') === '1' || matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 
+// ?ove=akt3 – «Øv til prøven»: the act's questions without the 3D world (js/practice.js)
+const practiceAct = ACTS[params.get('ove')] ? params.get('ove') : null;
+
 // Start downloading the engine in the background while the menu is open.
 const engine = () => import('./game.js');
-(window.requestIdleCallback ?? setTimeout)(() => engine().catch(() => {}));
+if (!practiceAct) (window.requestIdleCallback ?? setTimeout)(() => engine().catch(() => {}));
 
 function menu() {
   const auto = detectQuality();
@@ -39,6 +42,10 @@ function menu() {
     } else {
       const n = el('button', null, 'Start'); n.id = `new-${id}`; n.onclick = () => go(id, freshState(id)); btns.append(n);
     }
+    const ove = el('button', 'ovebtn', 'Øv til prøven'); ove.id = `ove-${id}`;
+    ove.title = 'Spørsmålene fra akten, uten å gå rundt i spillet';
+    ove.onclick = () => { location.href = `${location.pathname}?ove=${id}`; };
+    btns.append(ove);
     card.append(el('div', 'actnum', a.number), body, btns);
     list.append(card);
   }
@@ -64,10 +71,11 @@ async function go(actId, state) {
   }
 }
 
-menu();
+if (practiceAct) import('./practice.js').then(m => m.runPractice(practiceAct));
+else menu();
 // ?akt=akt3&autostart=ny|fortsett – used by «Videre til neste akt» and by the tests
 const auto = params.get('autostart'), actParam = ACTS[params.get('akt')] ? params.get('akt') : null;
-if (auto && actParam) {
+if (auto && actParam && !practiceAct) {
   if (auto === 'ny') clearSave(actParam);
   go(actParam, hasSave(actParam) ? loadState(actParam) : freshState(actParam));
 }

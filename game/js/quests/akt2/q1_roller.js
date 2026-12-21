@@ -17,7 +17,7 @@ export default {
   },
 
   async interact(G, id, s) {
-    const { ui } = G, role = G.role();
+    const { ui, state } = G, role = G.role();
     if (s.step === 'meet' && id === 'gunhild') {
       await ui.lines(C.gunhild1);
       G.addRole('storesosken', true);
@@ -89,6 +89,11 @@ export default {
       ui.unlock('rolle');
       await ui.sort(C.sort_forventning, 'roller');
       ui.unlock('forventning');
+      // the pupil's own roles – no right answer, remembered for the role conflict in quest 5
+      const E = C.egneRoller, mine = (await ui.pickSome(E.by, E.text, E.options)).map(i => E.options[i]);
+      state.ownRoles = mine;
+      state.choices.egneRoller = `${E.choiceText} ${mine.join(', ').toLowerCase()}.`;
+      await ui.say(E.by, mine.length === 1 ? E.replyOne : E.reply.replace('{n}', mine.length));
       await ui.say(C.outro);
       s.step = 'done';
       G.complete();

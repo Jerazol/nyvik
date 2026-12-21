@@ -105,6 +105,15 @@ Deep dives:
 - **Retten til å bli glemt**: Datatilsynet and Slettmeg.no.
 - **Faktasjekk**: Faktisk.no, Vær varsom-plakaten and PFU.
 
+## Øv til prøven (revision mode)
+
+Every act card on the start page (and the ☰ menu in the game) has **Øv til prøven**: the act's questions and
+sorting tasks in random order, without the 3D world (`index.html?ove=akt3`, `js/practice.js`). A wrong answer
+shows the matching concept from the Begrepsboka, and the end screen lists the concepts to repeat. The questions
+are collected from `content/aktN/q*.js` automatically; a task that only makes sense inside the story can opt
+out with `ove: false`. Practice never changes the act's score or save; the last and best result is kept in
+localStorage (`nyvik-ove`).
+
 ## Pictures and animations
 
 All illustrations are hand-written SVG files in `img/` (about 30, 3–8 KB each), with small looping CSS

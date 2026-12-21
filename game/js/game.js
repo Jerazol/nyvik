@@ -194,6 +194,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
       if (act.next) gm.append(btn(`Videre til ${ACTS[act.next].title} ▸`, () => G.gotoAct(act.next)));
       gm.append(btn('Vis oppsummeringen', () => G.showSummary(), 'secondary'));
     }
+    gm.append(btn('Øv til prøven', () => { if (!G.busy()) G.save(); location.href = `${location.pathname}?ove=${act.id}`; }, 'secondary'));
     gm.append(btn('Til startsiden', () => G.toStart(), 'secondary'), btn('Lukk', () => {}, 'secondary'));
     gm.hidden = false;
     if (!input.blocked) { menuBlocks = true; input.block(true); input.uiHandler = e => { if (e.code === 'Escape') closeMenu(); }; }

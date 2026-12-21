@@ -1,5 +1,6 @@
 // Q7 – Kornet. The harvest council: three proposals built on different values,
 // a vote – and no agreement. The dispute is left open until after Høstfesten.
+// Afterwards Sigrid talks about what a society is, and how Nyvik's has changed.
 import C from '../../../content/akt2/q7_verdier.js';
 
 const RING = ['edvard', 'halvor', 'gunhild', 'ylva', 'ivar', 'tuva', 'jon', 'sindre', 'maja', 'kari', 'per', 'arvid', 'eilif'];
@@ -25,25 +26,39 @@ export default {
 
   async interact(G, id, s) {
     const { ui, state, cast } = G;
-    if (s.step !== 'meeting' || id !== 'sigrid') return false;
+    if (id !== 'sigrid') return false;
+    if (s.step === 'sigrid') return this.sigrid(G, s);
+    if (s.step !== 'meeting') return false;
     await ui.say(C.meeting);
     for (const l of C.proposals) { cast.get(l[0]).mood = 'prat'; await ui.say(l); cast.get(l[0]).mood = null; }
     await ui.sort(C.sort_verdier, 'verdier');
     ui.unlock('verdier');
     const vote = await ui.choose('forteller', C.vote.text, C.vote.options);
     state.choices.korn = `${C.choiceText} ${C.vote.options[vote]}.`;
-    await ui.ask(C.q_samfunn, 'verdier');
-    ui.unlock('samfunn');
     cast.get('edvard').mood = cast.get('halvor').mood = 'sint';
     await ui.lines(C.argue);
     cast.get('edvard').mood = cast.get('halvor').mood = null;
     await ui.lines(C.postpone);
+    s.step = 'sigrid';
+    G.save();
+    return true;
+  },
+
+  // After the meeting: Sigrid on what a society is, and how Nyvik's society has changed
+  async sigrid(G, s) {
+    const { ui } = G;
+    await ui.lines(C.sigridAfter);
+    await ui.ask(C.q_samfunn, 'verdier');
+    ui.unlock('samfunn');
+    await ui.sort(C.sort_samfunn, 'verdier');
+    ui.unlock('samfunnstyper');
+    await ui.say(C.sigridEnd);
     s.step = 'done';
     G.complete();
     return true;
   },
 
-  objective: (G, s) => (s.step === 'meeting' ? C.obj.meeting : ''),
-  target: (G, s) => (s.step === 'meeting' ? 'sigrid' : null),
-  markers: (G, s) => (s.step === 'meeting' ? ['sigrid'] : []),
+  objective: (G, s) => C.obj[s.step] ?? '',
+  target: (G, s) => (['meeting', 'sigrid'].includes(s.step) ? 'sigrid' : null),
+  markers: (G, s) => (['meeting', 'sigrid'].includes(s.step) ? ['sigrid'] : []),
 };

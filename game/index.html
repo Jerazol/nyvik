@@ -304,6 +304,20 @@
     #pic { height: 38vh; }
     #compass { top: 60px; }
   }
+
+  /* «Øv til prøven» – no 3D world, the dialogue sits in the middle of the screen */
+  body.ove { background: radial-gradient(ellipse at top, #2a3646, #10151d 70%); }
+  body.ove #c, body.ove #hud > *:not(#toast) { display: none !important; }
+  body.ove #dialog { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+  body.ove #toast { display: none; }
+  #ovebar { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(760px, calc(100vw - 28px)); display: flex; align-items: center; gap: 6px; padding: 8px 10px 8px 16px; font-size: 14px; z-index: 5; }
+  #ovebar[hidden] { display: none; }
+  #ovebar span { flex: 1; } #ovebar i { font-style: normal; }
+  @media (max-width: 560px) { #ovebar i { display: none; } }
+  #ovebar button { border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 700; background: #e4dac2; color: var(--ink); }
+  .ovebtns { margin-top: 16px; }
+  .ove-score { font-size: 20px; font-weight: 800; }
+  .actbtns button.ovebtn { background: transparent; color: var(--accent); padding: 4px 8px; font-size: 13px; text-decoration: underline; }
 </style>
 </head>
 <body>

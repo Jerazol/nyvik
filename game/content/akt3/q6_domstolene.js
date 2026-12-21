@@ -17,7 +17,7 @@ export default {
     berg: [['berg', 'Bevis 4: Treneren har ført liste. Sander var på trening fra klokka fem til halv sju.'], ['sander', 'Og jeg er ikke den eneste i Nyvik med blå hettegenser!']],
   },
   sort_bevis: {
-    by: 'rod', prompt: 'Vurder bevisa. Kva seier dei om saka?',
+    by: 'rod', prompt: 'Vurder bevisa. Kva seier dei om saka?', ove: false,   // bare i saka mot Sander
     categories: ['Styrkjer at Sander er skuldig', 'Svekkjer at Sander er skuldig', 'Ikkje bevis i det heile'],
     items: [['Kameraet viser ein person i blå hettegenser', 0], ['Kaja såg Sander gå forbi butikken', 0], ['Treningslista viser at Sander var på trening', 1], ['Mange skriv på nettet at «alle veit at Sander stel»', 2]],
     explain: 'Rykte er ikkje bevis. Ein domstol må byggje på bevis som kan prøvast – ikkje på kva folk trur.',
