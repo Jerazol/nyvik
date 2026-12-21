@@ -28,6 +28,12 @@ export const FAMILIES = {
   ukjent:    { name: 'Ukjent profil', lang: 'nb' },
   // 10. trinn
   sara:      { name: 'Familien Sara, nordsamisk reindriftsfamilie (Ánde – og senere Elle og Biret). Samiske ord i kursiv, se docs/10trinn-samisk-faktasjekk.md', lang: 'nb' },
+  kraft:     { name: 'Kraftselskapet (prosjektleder Terje Holm)', lang: 'nb' },
+  natur:     { name: 'Naturvernerne (Vilde Myren)', lang: 'nn' },
+  // 10. trinn, akt 4 – Sápmi
+  sametinget: { name: 'Sametingsrepresentant Ristin', lang: 'nb' },
+  redaksjon: { name: 'Redaktør Bente Moen i Nyvik Tidende', lang: 'nb' },
+  internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
 };
 
 // Alltid med: fortelleren og spilleren.
