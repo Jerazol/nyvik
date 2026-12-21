@@ -8,7 +8,7 @@ export const PEOPLE = {
   ...BASE_PEOPLE,
   // i dag
   gudrun:   { name: 'Oldemor Gudrun', family: 'heim', title: 'født 1938' },
-  guro:     { name: 'Guro', family: 'heim', title: 'sykepleier på helsehuset – storesøstera di' },
+  guro:     { name: 'Guro', family: 'heim', title: 'sykepleierstudent i praksis på helsehuset – storesøstera di' },
   tiril:    { name: 'Tiril', family: 'smed', title: 'i klassen din' },
   sander:   { name: 'Sander', family: 'sindre', title: 'i klassen din' },
   kaja:     { name: 'Kaja', family: 'nabo_kari', title: 'i klassen din' },
@@ -26,7 +26,7 @@ export const PEOPLE = {
 
 export const IDLE = {
   gudrun:  ['Da jeg var sju, hadde vi rasjoneringskort. Nå har dere apper for alt.', 'Jeg har betalt skatt i over femti år. Og nå får jeg hjelp tilbake. Slik skal det være.'],
-  guro:    ['Vi er for få på jobb i dag igjen. Det blir flere eldre, og færre som kan jobbe.', 'Har du funnet noe til leksa?'],
+  guro:    ['Jeg har praksis på helsehuset i høst. Vi er for få på jobb i dag igjen. Det blir flere eldre, og færre som kan jobbe.', 'Har du funnet noe til leksa?'],
   tiril:   ['Eg skal bli elektrikar. Vidaregåande skule er gratis, det òg.', 'Bestefar seier at skulen var mykje strengare før.'],
   sander:  ['Jeg skriver ikke anonymt på nettet lenger. Nå skriver jeg i skoleavisa.', 'Leksa? Jeg fant bussen. Og skolen. Det teller vel?'],
   kaja:    ['Mamma fekk jobb igjen etter at ho var sjuk lenge. NAV hjelpte henne.', 'Har du høyrt om vindkraftverket på Storfjellet? Alle snakkar om det.'],

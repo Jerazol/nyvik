@@ -4,6 +4,7 @@
 const INTERACTIVE = {
   budsjett: () => import('../ui/budget.js'),
   algoritme: () => import('../ui/feedbubble.js'),
+  oljefond: () => import('../ui/oljefond.js'),
 };
 
 export async function runGlimpse(G, id, key) {

@@ -6,7 +6,7 @@ export { FAMILIES };
 
 export const PEOPLE = {
   ...BASE_PEOPLE,
-  guro:     { name: 'Guro', family: 'heim', title: 'journalist i Nyvik Tidende – storesøstera di' },
+  guro:     { name: 'Guro', family: 'heim', title: 'i praksis i Nyvik Tidende – storesøstera di' },
   viken:    { name: 'Anders Viken', family: 'viken', title: 'kontaktlærer' },
   tiril:    { name: 'Tiril', family: 'smed', title: 'i klassen din' },
   eirik:    { name: 'Eirik', family: 'smed', title: 'sykkelverkstedet' },

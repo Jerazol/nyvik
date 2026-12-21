@@ -151,13 +151,16 @@ export function buildTown(scene, world, preset) {
     spot('kafe', x, z + 1.2, 2.8, 'Kafeen');
   }
   // newspaper box outside Nyvik Tidende
+  // Street lights and parked cars go in their own group («modern»), so a scene set in the past
+  // (10th grade: Gudrun's 1945) can hide them. A few extra draw calls, nothing more.
+  const modernBatch = new Batcher(), mkit = new Kit(modernBatch);
   // --- streetlights along the roads ---
   const lamps = [];
   for (const [lx, lz] of [[3, -4], [-5, 3], [5, 6], [-4, -12], [9, 18], [8, -1], [-12, -1], [1, -24], [6, 30], [16, -6.5]]) {
     const y = ground(lx, lz);
-    kit.put(cyl(0.06, 0.08, 4, 6), M.metal, lx, y + 2, lz);
-    kit.put(box(0.6, 0.08, 0.2), M.metal, lx + 0.25, y + 4, lz);
-    kit.put(box(0.3, 0.06, 0.16), M.lamp, lx + 0.45, y + 3.94, lz);
+    mkit.put(cyl(0.06, 0.08, 4, 6), M.metal, lx, y + 2, lz);
+    mkit.put(box(0.6, 0.08, 0.2), M.metal, lx + 0.25, y + 4, lz);
+    mkit.put(box(0.3, 0.06, 0.16), M.lamp, lx + 0.45, y + 3.94, lz);
     addCollider(lx, lz, 0.25);
     lamps.push([lx + 0.45, y + 3.8, lz]);
   }
@@ -166,11 +169,11 @@ export function buildTown(scene, world, preset) {
     let i = 0;
     for (const [cx, cz, r] of [[-6.5, -5, 1.2], [10.5, -2.6, 0.15], [18, 17.5, 0.5], [-14, 0.5, 1.4], [3, -18, 0]]) {
       const y = ground(cx, cz), m = M.car[i++ % M.car.length];
-      kit.push(cx, y, cz, r);
-      kit.put(box(1.8, 0.65, 4.0), m, 0, 0.6, 0); kit.put(box(1.6, 0.55, 2.0), m, 0, 1.2, -0.2);
-      kit.put(box(1.62, 0.45, 1.9), M.glass, 0, 1.22, -0.2);
-      for (const [wx, wz] of [[-0.85, 1.3], [0.85, 1.3], [-0.85, -1.3], [0.85, -1.3]]) kit.put(cyl(0.33, 0.33, 0.25, 10), M.tyre, wx, 0.33, wz, 0, 0, Math.PI / 2);
-      kit.pop(); addBoxCollider(cx, cz, 2.0, 4.2, r);
+      mkit.push(cx, y, cz, r);
+      mkit.put(box(1.8, 0.65, 4.0), m, 0, 0.6, 0); mkit.put(box(1.6, 0.55, 2.0), m, 0, 1.2, -0.2);
+      mkit.put(box(1.62, 0.45, 1.9), M.glass, 0, 1.22, -0.2);
+      for (const [wx, wz] of [[-0.85, 1.3], [0.85, 1.3], [-0.85, -1.3], [0.85, -1.3]]) mkit.put(cyl(0.33, 0.33, 0.25, 10), M.tyre, wx, 0.33, wz, 0, 0, Math.PI / 2);
+      mkit.pop(); addBoxCollider(cx, cz, 2.0, 4.2, r);
     }
   }
   // --- marina: a longer jetty and two small boats ---
@@ -202,6 +205,8 @@ export function buildTown(scene, world, preset) {
   }
 
   batch.flush(scene, preset.shadows);
+  const modern = new THREE.Group(); scene.add(modern);
+  modernBatch.flush(modern, preset.shadows);
 
   // --- fountain spray (a few recycled sprites) ---
   const dropTex = canvasTex(32, (ctx, w) => { const g = ctx.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, 'rgba(220,240,255,.9)'); g.addColorStop(1, 'rgba(220,240,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, w); });
@@ -231,5 +236,5 @@ export function buildTown(scene, world, preset) {
     if (lampLight) lampLight.intensity = 18 * k;
   }
 
-  return { spots, update, setEvening, setFountain, materials: M, house, kit, batch, buildings: B };
+  return { spots, update, setEvening, setFountain, materials: M, house, kit, batch, buildings: B, modern };
 }

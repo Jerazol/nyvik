@@ -6,7 +6,7 @@ export default {
   intro: [
     ['forteller', 'Nyvik, en liten by ved fjorden. Folk har bodd her i over tusen år – fra en leir ved fjorden, via bygda, til byen du ser nå.'],
     ['forteller', 'Midt på torget står den gamle lovsteinen. Ingen vet helt hvorfor, men den lyser av og til – og den som rører ved den, kan se tilbake i tida.'],
-    ['forteller', 'Du går i 10. klasse. Storesøstera di, Guro, er sykepleier på helsehuset. Og oldemor Gudrun, som er 88 år, har nettopp flyttet inn hos dere.'],
+    ['forteller', 'Du går i 10. klasse. Storesøstera di, Guro, studerer til å bli sykepleier og har praksis på helsehuset. Og oldemor Gudrun, som er 88 år, har nettopp flyttet inn hos dere.'],
   ],
   gudrun1: [
     ['gudrun', 'Der er du! Guro sier at dere har fått lekse i samfunnsfag. Fortell!'],
@@ -28,7 +28,7 @@ export default {
     },
     helsehus: {
       label: 'Nyvik helsehus', title: 'Helsehus og sykehjem',
-      say: ['forteller', 'Nyvik helsehus: fastlegen, helsestasjonen og sykehjemmet i samme hus. Det er her Guro jobber.'],
+      say: ['forteller', 'Nyvik helsehus: fastlegen, helsestasjonen og sykehjemmet i samme hus. Det er her Guro har praksis.'],
       q: { by: 'forteller', q: 'Hvem har rett til hjelp fra hjemmesykepleien eller plass på sykehjemmet?',
         options: ['De som trenger det, uansett hvor mye penger de har', 'Bare de som har spart nok penger', 'Bare de som har jobbet i kommunen', 'Ingen – det må familien ordne selv'],
         correct: 0, explain: 'Hjelpen gis etter behov. Du betaler en egenandel etter inntekt, men resten betaler fellesskapet.' },

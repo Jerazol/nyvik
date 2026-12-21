@@ -103,9 +103,9 @@ export const ACTS = {
   // Every 10th-grade act stands alone: it needs no 8th-grade save (see docs/10trinn-plan.md).
   // Content lives in content/<dir>/ instead of content/<id>/.
   saf10_velferd: {
-    id: 'saf10_velferd', subject: 'saf', grade: 10, term: 'haust', weeks: [34, 41], draft: true,
+    id: 'saf10_velferd', subject: 'saf', grade: 10, term: 'haust', weeks: [34, 41],
     number: '1', title: 'Akt 1: Fellesskapet', kicker: '10. trinn · Velferdsstaten',
-    desc: 'Nyvik i dag – og i 1945. Lekse: finn velferdsstaten i hverdagen din. Bli med oldemor Gudrun tilbake til gjenreisingen, og se hvordan velferdsstaten ble bygd. (Under arbeid: oppdrag 1–2 av 5.)',
+    desc: 'Nyvik i dag – og i 1945. Finn velferdsstaten i hverdagen din, bli med oldemor Gudrun tilbake til gjenreisingen, styr kommunen for en dag, møt eldrebølgen – og øv til prøven.',
     era: 'by', year: 'I dag', place: 'Nyvik',
     dir: 'saf10/velferd',
     addon: () => import('./world/velferd.js'),
@@ -115,10 +115,17 @@ export const ACTS = {
     quests: [
       ['jakten', () => import('./quests/saf10/velferd/q1_hverdagsjakten.js')],
       ['1945',   () => import('./quests/saf10/velferd/q2_gudrun1945.js')],
+      ['spleis', () => import('./quests/saf10/velferd/q3_spleiselaget.js')],
+      ['eldre',  () => import('./quests/saf10/velferd/q4_eldrebolgen.js')],
+      ['proven', () => import('./quests/saf10/velferd/q5_proven.js')],
     ],
-    glimpses: {},
+    glimpses: {
+      glimt_gerhardsen: { x: -26, z: 9,   key: 'gerhardsen', open: s => s.q['1945']?.step === 'done' },
+      glimt_oljefondet: { x: 28, z: 6,    key: 'oljefondet', open: s => s.q.spleis?.step === 'done' },
+      glimt_verden:     { x: 20, z: -24,  key: 'verden',     open: s => s.q.eldre?.step === 'done' },
+    },
     start: { x: -6, z: 7, face: [0, 0] },
-    contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945'],
+    contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945', 'q3_spleiselaget', 'q4_eldrebolgen', 'q5_proven', 'tidsglimt'],
     next: null,
   },
 };

@@ -108,6 +108,22 @@ Deep dives:
 - **Retten til å bli glemt**: Datatilsynet and Slettmeg.no.
 - **Faktasjekk**: Faktisk.no, Vær varsom-plakaten and PFU.
 
+## 10. trinn, Akt 1 – Fellesskapet (the welfare state, weeks 34–41)
+
+Nyvik today, two years after Act IV. Standalone: no 8th-grade save is needed. Content in
+`content/saf10/velferd/`, quests in `js/quests/saf10/velferd/`, world additions in `js/world/velferd.js`.
+Facts and sources: `docs/fakta/saf10_velferd.json`.
+
+| # | Quest | What happens |
+|---|---|---|
+| 1 | Hverdagsjakten | The homework as a hunt: find 5 of 7 welfare services; «Hva om det ikke fantes?» turns the world grey. |
+| 2 | Gudruns 1945 | Through the law stone to 1945 (sepia, no cars or street lamps): deliver food, choose 3 of 6 reforms. |
+| 3 | Spleiselaget | The class is the municipal council: income vs costs, 2 of 4 needs, a property-tax vote; redistribution and progressive tax. |
+| 4 | Eldrebølgen | Nyvik's population 2025→2060 (`js/ui/pyramide.js`), Guro's prioritising dilemma, the challenges – and the wind farm as «the answer». |
+| 5 | Velferdsquizen | Revision for the week-41 test: four stations, then a text at the law stone. |
+
+Deep dives: Gjenreisingen (Gerhardsen), Oljefondet (spend 3 % or 10 %?, `js/ui/oljefond.js`), Velferd i verden.
+
 ## Øv til prøven (revision mode)
 
 Every act card on the start page (and the ☰ menu in the game) has **Øv til prøven**: the act's questions and

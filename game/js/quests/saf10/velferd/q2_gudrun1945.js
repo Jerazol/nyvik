@@ -11,6 +11,8 @@ function enterPast(G) {
   const V = G.velferd;
   document.body.classList.add('past1945');
   V.past.visible = true;
+  V.today.visible = false;                         // no bus stop, signs,
+  if (G.village.modern) G.village.modern.visible = false;   // cars or street lamps in 1945
   G._fog ??= G.scene.fog.density;
   G.scene.fog.density = Math.max(G._fog, 0.07);   // a misty memory: today's town fades away
   for (const id of PRESENT) G.cast.get(id)?.show(false);
@@ -22,6 +24,8 @@ function enterPast(G) {
 function leavePast(G) {
   document.body.classList.remove('past1945');
   G.velferd.past.visible = false;
+  G.velferd.today.visible = true;
+  if (G.village.modern) G.village.modern.visible = true;
   if (G._fog != null) G.scene.fog.density = G._fog;
   for (const id of PAST) G.cast.get(id).show(false);
   for (const id of PRESENT) G.cast.get(id)?.show(true);
