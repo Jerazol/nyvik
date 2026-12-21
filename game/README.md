@@ -18,13 +18,16 @@ From the repository root:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:8000/game/>. The start screen shows one card per act, with its status
-(not started / in progress / finished). Each act has its own save in the browser (localStorage), so
+Then open <http://127.0.0.1:8000/game/>. The start page (`index.html`) lets the pupil pick subject and
+grade (8.–10. trinn) and shows the acts for each term, with their status (not started / in progress /
+finished). The game itself is `game.html`; opened without parameters it shows a plain list of the
+8th-grade acts. Each act has its own save in the browser (localStorage), so
 acts can be played in any order. When an act is finished, the summary has a «Videre til neste akt» button.
 It needs internet access the first time, because Three.js is loaded from unpkg.
 
-- `?akt=akt1&autostart=ny` (or `fortsett`) starts an act directly.
-- `?sjekk=1` runs the language check for **all** acts and writes any problems to the console.
+- `game.html?akt=akt1&autostart=ny` (or `fortsett`) starts an act directly. Old links without
+  `game.html` (`/?akt=…`) are forwarded by the start page.
+- `game.html?sjekk=1` runs the language check for **all** acts and writes any problems to the console.
 - Graphics level: Auto / Lav / Middels / Høy on the start screen.
 
 Controls:
@@ -166,7 +169,8 @@ Lines look like `['ivar', 'Eg …']`: who is speaking, then the text.
 - Act I builds its own world (`world/camp.js`): lavvos, a turf hut, the fire, the shelter that is built piece by piece, rain lines around the player during the storm.
 
 ```
-index.html             HUD/dialogue/menu + all CSS
+index.html             start page: subject, grade, term and act cards (js/start.js, js/catalog.js); no Three.js
+game.html              the game: HUD/dialogue + all CSS, and a plain act list when opened without ?akt=
 js/acts.js             the act registry: quests, deep dives, start position, era, next act
 js/main.js             start menu with act cards
 js/game.js             boots one act: world, cast, interiors, phone, main loop

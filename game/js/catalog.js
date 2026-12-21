@@ -27,7 +27,7 @@ export const SUBJECTS = [
     id: 'saf', name: 'Samfunnsfag', icon: '🏘️', status: 'klar',
     curriculum: 'SAF01-05',            // LK20, læreplan i samfunnsfag
     world: 'Nyvik',
-    play: 'index.html',                // the page that runs this subject's acts
+    play: 'game.html',                 // the page that runs this subject's acts
     registry: () => import('./acts.js'),
     grades: {
       8: {

@@ -69,11 +69,11 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   cast = G.cast = createCast(scene, world, preset, folk);
   G.save = () => { state.player = { x: player.pos.x, z: player.pos.z, yaw: player.yaw }; saveState(state); };
   G.restart = () => { clearSave(act.id); location.href = `?akt=${act.id}&autostart=ny`; };
-  // Back to the start page the pupil came from: start.html remembers itself as «home».
+  // Back to the start page (index.html) – or to the plain act list on game.html if the pupil came from there.
   G.toStart = () => {
     if (!G.busy()) G.save();
     let home = null; try { home = localStorage.getItem('nyvik-startside'); } catch { /* blocked */ }
-    location.href = home === 'start.html' ? new URL('start.html', location.href).pathname : location.pathname;
+    location.href = home === 'aktliste' ? location.pathname : new URL('./', location.href).pathname;
   };
   G.gotoAct = id => { G.save(); location.href = `?akt=${id}&autostart=fortsett`; };
   G.peek = peekSave;

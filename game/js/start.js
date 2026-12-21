@@ -1,4 +1,4 @@
-// start.html: pick subject and grade, see each term's acts and your progress.
+// index.html (the start page): pick subject and grade, see each term's acts and your progress.
 // Deliberately light: no Three.js and no game engine. Choosing an act opens the
 // subject's game page with ?akt=…&autostart=ny|fortsett, the same links «Videre til
 // neste akt» and the tests use, so the game itself needs no changes.
@@ -9,13 +9,16 @@ import { GRADES, TERMS, SUBJECTS, subjectById, actsFor, gradeStatus } from './ca
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const params = new URLSearchParams(location.search);
+// Old links went straight to the game on this address (?akt=akt2&autostart=fortsett, ?ove=akt3):
+// the game now lives in game.html, so send them on.
+if (params.has('akt') || params.has('ove') || params.has('autostart')) location.replace('game.html' + location.search);
 if (params.get('touch') === '1' || matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 
 // Remember this page as «home», so ☰ → «Til startsiden» in the game comes back here.
 const HOME = 'nyvik-startside', CHOICE = 'nyvik-valg';
 const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* blocked */ } };
-store(HOME, 'start.html');
-$('classic').onclick = () => store(HOME, null);
+store(HOME, null);   // this page is the default «home»
+$('classic').onclick = () => store(HOME, 'aktliste');
 
 const STATUS = { klar: 'Klar', arbeid: 'Under arbeid', ukjent: 'Ikke planlagt ennå', kommer: 'Kommer' };
 
