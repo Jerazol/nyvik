@@ -56,10 +56,19 @@
  {
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:65",
-  "statement": "Den offentlige tannhelsetjenesten er gratis for barn og unge til og med det året de fyller 18.",
-  "url": "https://www.helsenorge.no/tannhelse/",
-  "status": "åpen",
-  "note": "Sjekk gjeldende regler (aldersgrenser og redusert egenandel for 19–24 år endres i statsbudsjettene).",
+  "statement": "Den offentlige tannhelsetjenesten er gratis for barn og unge til og med det året de fyller 18. Unge voksne fra 19 til og med det året de fyller 28 betaler 25 prosent.",
+  "url": "https://www.regjeringen.no/contentassets/efceea0d55494b87a37d5b19094ce9b2/horingsnotat-forslag-til-ny-lov-om-fylkeskommunale-tannhelsetjenester-mv.pdf",
+  "status": "kontrollert",
+  "note": "Høringsnotat om ny lov om fylkeskommunale tannhelsetjenester (regjeringen.no), omtalen av tannhelsetjenesteloven § 1-3 bokstav d: unge voksne 19–28 år, egenandel maks 25 prosent. Rettet 21.12.2026 etter tilbakemelding (spillet sa før bare «til og med 18»).",
+  "fiction": false
+ },
+ {
+  "quest": "Hverdagsjakten",
+  "where": "content/saf10/velferd/q1_hverdagsjakten.js:65",
+  "statement": "Tilbudet til unge voksne er utvidet i flere omganger: 21- og 22-åringer i 2022, flere årskull i 2023 og 2024, og til og med 28 år fra 1. juli 2025.",
+  "url": "https://www.regjeringen.no/contentassets/efceea0d55494b87a37d5b19094ce9b2/horingsnotat-forslag-til-ny-lov-om-fylkeskommunale-tannhelsetjenester-mv.pdf",
+  "status": "kontrollert",
+  "note": "Samme høringsnotat: 21–22 år i 2022 (50 % egenbetaling, Rundskriv I-2/2022), 21–24 år med 25 % fra 2023 (Prop. 118 S (2022–2023)), 25–26 år i 2024 (Rundskriv I-3/2024), 25–28 år lovfestet fra 1. juli 2025 (Prop. 124 L (2024–2025)).",
   "fiction": false
  },
  {

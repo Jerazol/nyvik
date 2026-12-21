@@ -52,7 +52,7 @@ export default {
     },
     barnehage: {
       label: 'Barnehagen', title: 'Barnehagen',
-      say: ['forteller', 'Solsikken barnehage. Gjennom gjerdet ser du småbarn i flyverdresser som graver i sandkassa.'],
+      say: ['forteller', 'Solsikken barnehage. Gjennom gjerdet ser du småbarn i regntøy som graver i sandkassa.'],
       q: { by: 'forteller', q: 'Hvorfor er barnehager viktige for velferdsstaten?',
         options: ['Da kan begge foreldrene jobbe og betale skatt – og barna får trygg omsorg og lek', 'Fordi barn ikke får lov til å være hjemme', 'Fordi barnehagene tjener mye penger', 'Fordi barna lærer å lese der'],
         correct: 0, explain: 'Velferdsstaten bygger på at mange jobber og betaler skatt. Barnehagen gjør at både mødre og fedre kan jobbe.' },
@@ -60,10 +60,10 @@ export default {
     },
     tannlege: {
       label: 'Tannlegen', title: 'Den offentlige tannhelsetjenesten',
-      say: ['forteller', 'Tannklinikken. Du var her i fjor høst og fikk en fylling. Du betalte ingenting.'],
-      q: { by: 'forteller', q: 'Hvem får gratis tannlege i Norge?',
-        options: ['Barn og unge, til og med det året de fyller 18', 'Alle, hele livet', 'Bare de som har pusset tennene godt', 'Ingen'],
-        correct: 0, explain: 'Voksne må stort sett betale tannlegen selv – men barn og unge får det gratis fra fellesskapet.' },
+      say: ['forteller', 'Tannklinikken. Du var her i fjor høst og fikk en fylling. Du betalte ingenting. På veggen henger en plakat: «Er du mellom 19 og 28 år? Da betaler du bare 25 prosent.»'],
+      q: { by: 'forteller', q: 'Hva betaler du hos den offentlige tannhelsetjenesten?',
+        options: ['Ingenting til og med det året du fyller 18 – og 25 prosent av prisen fra 19 til og med 28 år', 'Ingenting, hele livet', 'Ingenting til du fyller 18 – etter det betaler alle hele prisen selv', 'Bare de som har pusset tennene godt, slipper å betale'],
+        correct: 0, explain: 'Tilbudet til unge voksne er utvidet flere ganger: 21- og 22-åringer kom med i 2022, flere årskull i 2023 og 2024, og fra 1. juli 2025 gjelder det til og med året du fyller 28. Voksne over 28 må stort sett betale tannlegen selv. Slik endrer velferdsstaten seg gjennom politiske vedtak.' },
       whatif: 'Uten gratis tannlege for barn: Mange familier ville spart på tannlegen. Små hull blir store – og vonde.',
     },
     buss: {
