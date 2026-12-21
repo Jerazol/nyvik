@@ -196,7 +196,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     const h = document.createElement('h3'); h.textContent = act.title;
     gm.replaceChildren(h);
     if (state.finished) {
-      if (act.next) gm.append(btn(`Videre til ${ACTS[act.next].title} ▸`, () => G.gotoAct(act.next)));
+      if (ACTS[act.next]) gm.append(btn(`Videre til ${ACTS[act.next].title} ▸`, () => G.gotoAct(act.next)));
       gm.append(btn('Vis oppsummeringen', () => G.showSummary(), 'secondary'));
     }
     gm.append(btn('Øv til prøven', () => { if (!G.busy()) G.save(); location.href = `${location.pathname}?ove=${act.id}`; }, 'secondary'));

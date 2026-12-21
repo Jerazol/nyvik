@@ -121,5 +121,29 @@ export const ACTS = {
     contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945'],
     next: null,
   },
+  saf10_berekraft: {
+    id: 'saf10_berekraft', subject: 'saf', grade: 10, term: 'haust', weeks: [42, 46], draft: true,
+    number: '3', title: 'Akt 3: Storfjellet', kicker: '10. trinn · Bærekraftig utvikling',
+    desc: 'Et vindkraftverk er planlagt på Storfjellet, der reinen til familien Sara kalver og flytter. Sorter konsekvenser i tre sirkler, tell lakselus i fjorden, grav etter beite på vidda – og regn ut ditt eget fotavtrykk.',
+    era: 'by', year: 'I dag', place: 'Nyvik',
+    dir: 'saf10/berekraft',
+    addon: () => import('./world/storfjellet.js'),
+    folk: () => import('../content/saf10/berekraft/folk.js'),
+    codex: () => import('../content/saf10/berekraft/begreper.js'),
+    glimpseText: () => import('../content/saf10/berekraft/tidsglimt.js'),
+    quests: [
+      ['sirkler', () => import('./quests/saf10/berekraft/q1_tresirkler.js')],
+      ['fjorden', () => import('./quests/saf10/berekraft/q2_fjorden.js')],
+      ['beiter',  () => import('./quests/saf10/berekraft/q3_lasteberiter.js')],
+      ['fotavtrykk', () => import('./quests/saf10/berekraft/q4_fotavtrykket.js')],
+    ],
+    glimpses: {
+      glimt_brundtland: { x: -26, z: 9, key: 'brundtland', open: s => s.q.sirkler?.step === 'done' },
+      glimt_alta:       { x: 28, z: 6,  key: 'alta',       open: s => s.q.beiter?.step === 'done' },
+    },
+    start: { x: 4, z: -18, face: [9, -25] },
+    contentFiles: ['folk', 'q1_tresirkler', 'q2_fjorden', 'q3_lasteberiter', 'q4_fotavtrykket', 'tidsglimt'],
+    next: 'saf10_sapmi',
+  },
 };
-export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd'];
+export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd', 'saf10_berekraft'];
