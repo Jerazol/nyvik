@@ -69,7 +69,12 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   cast = G.cast = createCast(scene, world, preset, folk);
   G.save = () => { state.player = { x: player.pos.x, z: player.pos.z, yaw: player.yaw }; saveState(state); };
   G.restart = () => { clearSave(act.id); location.href = `?akt=${act.id}&autostart=ny`; };
-  G.toStart = () => { if (!G.busy()) G.save(); location.href = location.pathname; };
+  // Back to the start page the pupil came from: start.html remembers itself as «home».
+  G.toStart = () => {
+    if (!G.busy()) G.save();
+    let home = null; try { home = localStorage.getItem('nyvik-startside'); } catch { /* blocked */ }
+    location.href = home === 'start.html' ? new URL('start.html', location.href).pathname : location.pathname;
+  };
   G.gotoAct = id => { G.save(); location.href = `?akt=${id}&autostart=fortsett`; };
   G.peek = peekSave;
   const ui = G.ui = createUI({ input, state, save: () => G.save() });
