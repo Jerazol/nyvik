@@ -1,6 +1,7 @@
 // The algorithm glimpse: a feed that learns. The pupil likes posts for a few rounds;
 // after each round the feed shows more of what was liked. At the end the pupil sees how
 // narrow the feed has become – a filter bubble.
+import { enterPresses } from './enter.js';
 const TOPICS = {
   fotball: { name: 'Fotball', color: '#3a8a4a', posts: ['Nyvik IL vant 3–1 i går!', 'Se den vanvittige scoringen!', 'Ny trener på A-laget', 'Treningstidene endres fra mandag', 'Topp 10 frisparkmål', 'Keeperen reddet straffe igjen'] },
   dyr:     { name: 'Dyr', color: '#b8862a', posts: ['Katten som lærte seg å åpne døra', 'Se valpen møte snø for første gang', 'Oteren er tilbake i fjorden!', 'Hamsteren som stjeler gulrøtter', 'Reven på skolegården i dag', 'Hesten som elsker gulrøtter'] },
@@ -22,7 +23,7 @@ export async function run(G, g) {
     const info = el('div', 'tally-info');
     const list = el('div', 'bubble-feed');
     const next = el('button', null, 'Oppdater feeden ▸');
-    box.append(info, list, next);
+    box.append(info, list, next); enterPresses(next);
     document.body.append(box);
     let round = 0;
 

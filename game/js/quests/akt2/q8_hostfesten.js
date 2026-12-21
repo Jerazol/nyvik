@@ -29,7 +29,18 @@ function decorate(G) {
   }
   // food table and the identity wall
   const wood = new THREE.MeshStandardMaterial({ color: 0x6e5034 });
-  const t = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.1, 0.9), wood); t.position.set(4.6, world.heightAt(4.6, -2.6) + 0.78, -2.6); scene.add(t);
+  {
+    const t = new THREE.Group(); t.position.set(4.6, world.heightAt(4.6, -2.6), -2.6); t.rotation.y = Math.atan2(-4.6, 2.6);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.1, 0.9), wood); top.position.y = 0.78; t.add(top);
+    const legGeo = new THREE.BoxGeometry(0.09, 0.78, 0.09);
+    for (const [px, pz] of [[-1.05, -0.35], [1.05, -0.35], [-1.05, 0.35], [1.05, 0.35]]) { const l = new THREE.Mesh(legGeo, wood); l.position.set(px, 0.39, pz); t.add(l); }
+    // bowls, bread and apples for the feast
+    const bowl = new THREE.MeshStandardMaterial({ color: 0xc9b48a }), bread = new THREE.MeshStandardMaterial({ color: 0xb07a3a }), apple = new THREE.MeshStandardMaterial({ color: 0xb8322a });
+    for (const bx of [-0.8, 0.1, 0.9]) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.1, 0.1, 10), bowl); b.position.set(bx, 0.88, -0.1); t.add(b); }
+    for (const bx of [-0.35, 0.5]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), bread); b.scale.set(1.4, 0.6, 0.9); b.position.set(bx, 0.88, 0.22); t.add(b); }
+    for (let i = 0; i < 5; i++) { const a = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 5), apple); a.position.set(0.9 + (i % 3) * 0.08 - 0.08, 0.95 + (i > 2 ? 0.05 : 0), -0.1 + (i % 2) * 0.06); t.add(a); }
+    scene.add(t);
+  }
   const c = document.createElement('canvas'); c.width = 256; c.height = 128;
   const x = c.getContext('2d'); x.fillStyle = '#e8dcc0'; x.fillRect(0, 0, 256, 128);
   x.fillStyle = '#3a2a1c'; x.font = 'bold 26px Georgia'; x.textAlign = 'center'; x.fillText('Identitetsveggen', 128, 34);

@@ -1,5 +1,6 @@
 // Vote counting at the ting: ballots are shown one at a time and the pupil puts each one
 // in the right pile. Ends with a bar chart of the result. Resolves { counts, mistakes }.
+import { enterPresses } from './enter.js';
 export function countVotes({ el, $, title, candidates, ballots }) {
   return new Promise(res => {
     const box = el('div', 'tally panel');
@@ -37,7 +38,7 @@ export function countVotes({ el, $, title, candidates, ballots }) {
       info.textContent = 'Opptellingen er ferdig!';
       const ok = el('button', null, 'Fortsett ▸');
       ok.onclick = () => { removeEventListener('keydown', onKey, true); box.remove(); res({ counts, mistakes }); };
-      box.append(chart, ok);
+      box.append(chart, ok); enterPresses(ok);
     };
     const onKey = e => { const m = e.code.match(/^(?:Digit|Numpad)(\d)$/); if (m && +m[1] <= candidates.length) { e.stopPropagation(); pick(+m[1] - 1); } };
     addEventListener('keydown', onKey, true);

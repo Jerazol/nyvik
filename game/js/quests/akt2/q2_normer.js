@@ -64,7 +64,7 @@ export default {
     if (s.step === 'start') return C.obj.start;
     if (this.ready(G, s)) return C.obj.back;
     const found = NORM_IDS.filter(i => G.state.norms.includes(i)).length;
-    return `${C.obj.hunt} (${found}/4)` + (s.laws ? '' : ' · ' + C.obj.laws);
+    return `${C.obj.hunt} (${found}/4)` + (s.laws ? '' : ' · ' + C.obj.laws) + (found < 4 ? ' · ' + C.obj.tips : '');
   },
   target(G, s) {
     if (s.step === 'start' || this.ready(G, s)) return 'sigrid';

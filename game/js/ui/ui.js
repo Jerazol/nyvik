@@ -19,7 +19,7 @@ export function createUI({ input, state, save }) {
   let toastT;
   ui.toast = (msg, kind = '') => {
     const t = $('toast'); t.textContent = msg; t.className = 'panel show ' + kind;
-    clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'panel'; }, 2600);
+    clearTimeout(toastT); toastT = setTimeout(() => { t.className = 'panel'; }, Math.max(2600, msg.length * 75));   // ~13 characters a second
   };
   ui.prompt = text => {
     const p = $('prompt');
@@ -148,7 +148,17 @@ export function createUI({ input, state, save }) {
   });
 
   // Multiple choice with a correct answer (correct may be an array: pick all that apply).
+  // The options are shuffled every time, so the right answer has no fixed place in the list.
+  // (A question can opt out with keepOrder: true, e.g. a scale from low to high.)
+  const shuffled = q => {
+    if (q.keepOrder) return q;
+    const order = q.options.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const to = i => order.indexOf(i);
+    return { ...q, options: order.map(i => q.options[i]), correct: Array.isArray(q.correct) ? q.correct.map(to).sort((a, b) => a - b) : to(q.correct) };
+  };
   ui.ask = (q, questId) => new Promise(res => {
+    q = shuffled(q);
     openDialog(q.by);
     $('text').textContent = q.q;
     hook('ask', q);

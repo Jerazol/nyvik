@@ -10,7 +10,11 @@ function stage(G, s) {
   const brand = G.cast.get('brand');
   if (['tavle', 'arrest', 'korn'].includes(s.step)) brand.place(0, -3.3, 0);
   if (s.step === 'tavle') g.place(4.8, -5.6);
-  if (s.step === 'arrest') { g.place(8.4, 10.6); sindre.place(7.6, 11.2); sindre.mood = 'lei'; }
+  if (s.step === 'arrest') {
+    g.place(8.4, 10.6); sindre.place(7.6, 11.2); sindre.mood = 'lei';
+    // the neighbours who usually stand here step back and watch
+    for (const [id, x, z] of [['kari', 10.2, 13.4], ['per', 11.0, 11.8]]) { const n = G.cast.get(id); n.place(x, z); n.face(7.9, 11); }
+  }
   if (s.step === 'korn') { g.place(STAB[0] + 1, STAB[1]); G.cast.get('gunhild').place(STAB[0] - 1.2, STAB[1] + 1); G.cast.get('halvor').place(STAB[0] - 2.4, STAB[1] + 0.2); }
 }
 

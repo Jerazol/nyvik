@@ -79,7 +79,7 @@ export function buildVillage(scene, world, preset) {
     kit.put(prism(3.6, 1.5, 3.2), M.log, 0, 3.3, 0);
     const ang = Math.atan2(1.5, 1.8), len = Math.hypot(1.8, 1.5) + 0.5;
     for (const s of [-1, 1]) kit.put(box(len, 0.25, 4), M.turf, s * 0.95, 3.3 + 0.75 + 0.12, 0, 0, 0, -s * ang);
-    kit.put(box(0.9, 0.12, 1.6), M.wood, -0.6, 0.6, 2.2, 0, -0.6);
+    kit.put(box(0.9, 0.12, 1.6), M.wood, -0.6, 0.6, 2.2, 0, 0.6);   // plank from the ground up to the door
     kit.put(box(0.8, 1.6, 0.1), M.door, -0.6, 2.1, 1.62);
     kit.pop();
     addBoxCollider(x, z, 4, 3.6, rot);
@@ -189,7 +189,10 @@ export function buildVillage(scene, world, preset) {
     kit.push(x, y, z, rot);
     kit.put(box(2.4, 0.1, 0.9), M.wood, 0, 0.78, 0);
     for (const [px, pz] of [[-1, -0.35], [1, -0.35], [-1, 0.35], [1, 0.35]]) kit.put(box(0.09, 0.78, 0.09), M.dark, px, 0.39, pz);
-    for (const s of [-1, 1]) kit.put(box(2.2, 0.08, 0.3), M.wood, 0, 0.45, s * 0.75);
+    for (const s of [-1, 1]) {
+      kit.put(box(2.2, 0.08, 0.3), M.wood, 0, 0.45, s * 0.75);
+      for (const bx of [-0.9, 0.9]) kit.put(box(0.08, 0.42, 0.24), M.dark, bx, 0.21, s * 0.75);
+    }
     for (const bx of [-0.7, 0, 0.7]) kit.put(new THREE.CylinderGeometry(0.14, 0.09, 0.08, 10), M.light, bx, 0.87, 0);
     kit.pop();
     addBoxCollider(x, z, 2.5, 1.0, rot);
@@ -225,17 +228,27 @@ export function buildVillage(scene, world, preset) {
 
   // --- jetty and boat ---
   {
-    const x = 4, z0 = 36, len = 16;
-    for (let i = 0; i < len; i++) {
-      const z = z0 + i;
+    // the deck starts on dry land (where the beach is level with it) and runs out to z = 52
+    const x = 4, end = 52;
+    let z0 = 36; while (z0 > 24 && world.groundAt(x, z0 - 0.5) < -0.05) z0--;
+    for (let z = z0; z < end; z++) {
       kit.put(box(2.2, 0.1, 0.95), M.wood, x, 0.15, z + 0.5);
-      if (i % 3 === 0) for (const s of [-1, 1]) kit.put(cyl(0.1, 0.12, 3), M.dark, x + s * 1.05, -1, z + 0.5);
+      if ((z - z0) % 3 === 0 && world.groundAt(x, z + 0.5) < 0.05) for (const s of [-1, 1]) kit.put(cyl(0.1, 0.12, 3), M.dark, x + s * 1.05, -1, z + 0.5);
     }
-    world.addPlatform(x - 1.1, x + 1.1, z0 - 0.5, z0 + len, 0.2);
-    const hull = new THREE.CylinderGeometry(0.8, 0.8, 4.2, 10, 1, false, -Math.PI / 2, Math.PI);
-    kit.put(hull, M.wood, x + 3, WATER_LEVEL(), z0 + 10, 0, Math.PI / 2, 0, 1, 1, 0.45);
+    world.addPlatform(x - 1.1, x + 1.1, z0, end, 0.2);
+    rowingBoat(x + 2.9, 46, 0.12);
   }
-  function WATER_LEVEL() { return world.WATER_Y + 0.25; }
+  // A small wooden rowing boat floating on the water, tied up by the jetty
+  function rowingBoat(bx, bz, rot) {
+    kit.push(bx, world.WATER_Y, bz, rot);
+    kit.put(box(1.1, 0.12, 3.2), M.wood, 0, 0.02, 0);                                    // bottom
+    for (const s of [-1, 1]) kit.put(box(0.08, 0.5, 3.4), M.wood, s * 0.62, 0.25, 0, 0, 0, s * 0.18);   // sides, flaring out
+    kit.put(box(1.3, 0.5, 0.08), M.wood, 0, 0.25, -1.68);                                // stern
+    kit.put(box(0.92, 0.5, 0.92), M.wood, 0, 0.25, 1.62, Math.PI / 4);                     // pointed bow
+    for (const z of [-0.7, 0.5]) kit.put(box(1.2, 0.06, 0.3), M.light, 0, 0.36, z);       // thwarts
+    for (const s of [-1, 1]) kit.put(cyl(0.03, 0.03, 2.6, 5), M.light, s * 0.3, 0.42, 0.2, 0.1 * s, Math.PI / 2);   // oars
+    kit.pop();
+  }
 
   // --- the field: fence and grain ---
   {

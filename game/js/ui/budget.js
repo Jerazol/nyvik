@@ -1,5 +1,6 @@
 // Time glimpse «Statsbudsjettet»: share out 100 kroner between the big posts of the state budget,
 // then compare with roughly how Norway actually does it.
+import { enterPresses } from './enter.js';
 export function run(G, g) {
   const { el } = G.ui;
   return new Promise(res => {
@@ -36,7 +37,7 @@ export function run(G, g) {
       done.textContent = 'Fortsett ▸'; done.disabled = false;
       done.onclick = () => { box.remove(); res(vals); };
     };
-    box.append(info, rows, done);
+    box.append(info, rows, done); enterPresses(done);
     document.body.append(box);
     upd();
     window.__budget = { solve: () => { g.posts.forEach((p, i) => { inputs[i].value = p.real; inputs[i].oninput(); }); done.click(); done.click(); } };

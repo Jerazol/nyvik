@@ -80,7 +80,9 @@ export default {
     if (s.step === 'bring' && id === 'gunhild') {
       const ylva = G.cast.get('ylva');
       ylva.follow(false);
-      ylva.place(-10.5, 10.8);
+      // beside Gunhild – on whichever side is furthest from the player, so she never lands on them
+      const p = G.player.pos, spots = [[-10.5, 10.8], [-12.2, 9.4], [-8.8, 11.6], [-11.6, 12.2]];
+      ylva.place(...spots.reduce((a, b) => (Math.hypot(b[0] - p.x, b[1] - p.z) > Math.hypot(a[0] - p.x, a[1] - p.z) ? b : a)));
       await ui.say(C.ylvaHome);
       await ui.lines(C.quizIntro);
       await ui.ask(C.q_rolle, 'roller');

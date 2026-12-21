@@ -13,7 +13,10 @@ export function createPlayer({ camera, scene, world, input, blockedByNpc }) {
   scene.add(camera);
   const hand = new THREE.Group(); hand.position.set(0.35, -0.38, -0.7); camera.add(hand);
 
-  const walkable = (x, z) => !world.blocked(x, z, R) && !blockedByNpc(x, z, R) && world.heightAt(x, z) > world.WATER_Y - 0.5;
+  // If the player already overlaps someone or something (a person was placed on top of them, or a
+  // scene moved them), any step is allowed until they are free again – otherwise they would be stuck.
+  const hit = (x, z) => world.blocked(x, z, R) || blockedByNpc(x, z, R);
+  const walkable = (x, z) => (!hit(x, z) || hit(p.pos.x, p.pos.z)) && world.heightAt(x, z) > world.WATER_Y - 0.5;
 
   p.place = (x, z, yaw = p.yaw) => { p.pos.set(x, world.heightAt(x, z), z); p.yaw = yaw; p.vy = 0; p.grounded = true; };
   p.carry = mesh => { hand.clear(); p.carrying = mesh ? mesh.name || 'ting' : null; if (mesh) hand.add(mesh); };

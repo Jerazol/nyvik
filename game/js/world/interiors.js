@@ -61,6 +61,16 @@ export function buildInterior(G, name) {
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
   const col = (lx, lz, r) => world.addCollider(ox + lx, oz + lz, r);
   const boxCol = (lx, lz, bw, bd, rot = 0) => world.addBoxCollider(ox + lx, oz + lz, bw, bd, rot);
+  // A chair with four legs and a back (cushioned in `cushion`); the sitter faces local +z, turned by `ry`.
+  const chair = (lx, lz, ry, cushion, { y = 0, back = 0.75 } = {}) => {
+    kit.push(lx, y, lz, ry);
+    kit.put(box(0.55, 0.08, 0.5), M.desk, 0, 0.46, 0);
+    for (const [px, pz] of [[-0.23, -0.2], [0.23, -0.2], [-0.23, 0.2], [0.23, 0.2]]) kit.put(box(0.05, 0.44, 0.05), M.dark, px, 0.22, pz);
+    kit.put(box(0.55, back, 0.07), M.desk, 0, 0.5 + back / 2, -0.24);
+    kit.put(box(0.45, back * 0.75, 0.03), cushion, 0, 0.5 + back / 2, -0.2);
+    kit.put(box(0.47, 0.05, 0.42), cushion, 0, 0.52, 0.01);
+    kit.pop();
+  };
 
   // shell: floor, walls, ceiling
   kit.put(box(w, 0.2, d), name === 'storting' ? M.carpet : M.floor, 0, -0.1, 0);
@@ -150,8 +160,8 @@ export function buildInterior(G, name) {
     kit.put(box(7, 0.1, 2.2), M.desk, 0, 0.8, -1.5);
     for (const [x, z] of [[-3, 0.5], [3, 0.5], [-3, -3.5], [3, -3.5]]) kit.put(box(0.1, 0.8, 0.1), M.dark, x, 0.4, z * 0.4 - 0.9);
     boxCol(0, -1.5, 7.2, 2.4);
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) kit.put(box(0.5, 1.0, 0.5), M.blue, -2.8 + i * 1.1, 0.5, -1.5 + s * 1.5);
-    kit.put(box(0.6, 1.3, 0.6), M.blue, -4.1, 0.65, -1.5);
+    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) chair(-2.8 + i * 1.1, -1.5 + s * 1.5, s < 0 ? 0 : Math.PI, M.blue);
+    chair(-4.1, -1.5, Math.PI / 2, M.blue, { back: 1.0 });   // the prime minister at the end of the table
     for (const x of [-5.5, -2, 2, 5.5]) {
       const p = picture((ctx, cw, ch) => {
         ctx.fillStyle = '#4a3a2a'; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = `hsl(${(x * 40 + 400) % 360},25%,55%)`; ctx.fillRect(12, 12, cw - 24, ch - 24);
@@ -172,7 +182,9 @@ export function buildInterior(G, name) {
     kit.put(box(7, 0.4, 2.6), M.desk, 0, 0.2, -6.4);
     kit.put(box(7, 0.8, 0.3), M.desk, 0, 0.8, -5.2);
     kit.put(box(7.2, 0.08, 0.9), M.desk, 0, 1.24, -5.5);
-    for (const x of [-2.2, 0, 2.2]) kit.put(box(0.7, 1.5, 0.6), x ? M.blue : M.red, x, 1.15, -7.0);
+    // high-backed chairs behind the bench, on the raised floor (the dais is walkable)
+    for (const x of [-2.2, 0, 2.2]) chair(x, -7.4, 0, x ? M.blue : M.red, { y: 0.4, back: x ? 0.9 : 1.25 });
+    world.addPlatform(ox - 3.5, ox + 3.5, oz - 7.7, oz - 6.0, FLOOR + 0.4);
     boxCol(0, -5.6, 7.2, 0.8);
     // coat of arms
     const arms = picture((ctx, cw, ch) => {

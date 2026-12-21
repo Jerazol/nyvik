@@ -175,12 +175,14 @@ export function buildTown(scene, world, preset) {
   }
   // --- marina: a longer jetty and two small boats ---
   {
-    const x = 4, z0 = 36, len = 16;
-    for (let i = 0; i < len; i++) {
-      kit.put(box(2.4, 0.1, 0.95), M.wood, x, 0.15, z0 + i + 0.5);
-      if (i % 3 === 0) for (const s of [-1, 1]) kit.put(cyl(0.1, 0.12, 3), M.concrete, x + s * 1.15, -1, z0 + i + 0.5);
+    // the deck starts on dry land (where the shore is level with it) and runs out to z = 52
+    const x = 4, z0 = 36, end = 52;
+    let zs = z0; while (zs > 24 && world.groundAt(x, zs - 0.5) < -0.05) zs--;
+    for (let z = zs; z < end; z++) {
+      kit.put(box(2.4, 0.1, 0.95), M.wood, x, 0.15, z + 0.5);
+      if ((z - zs) % 3 === 0 && world.groundAt(x, z + 0.5) < 0.05) for (const s of [-1, 1]) kit.put(cyl(0.1, 0.12, 3), M.concrete, x + s * 1.15, -1, z + 0.5);
     }
-    world.addPlatform(x - 1.2, x + 1.2, z0 - 0.5, z0 + len, 0.2);
+    world.addPlatform(x - 1.2, x + 1.2, zs, end, 0.2);
     for (const [bx, bz, c] of [[x + 3, z0 + 8, 2], [x - 3.2, z0 + 12, 0]]) {
       kit.push(bx, world.WATER_Y + 0.2, bz, 0.1);
       kit.put(box(1.6, 0.5, 4.2), M.car[c], 0, 0.25, 0); kit.put(box(1.0, 0.6, 1.2), M.white2, 0, 0.75, -0.4);

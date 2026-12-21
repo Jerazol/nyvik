@@ -78,6 +78,7 @@ export default {
     start: 'Snakk med gamle Sigrid ved lovsteinen',
     hunt: 'Finn fire uskrevne regler i bygda',
     laws: 'Les lovsteinen',
+    tips: 'Tips: brønnen, døra til Halvor, høgsetet og bordet hos Gunhild',
     back: 'Gå tilbake til Sigrid',
   },
 };
