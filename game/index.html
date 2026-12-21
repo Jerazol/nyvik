@@ -2,7 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nyvik – et samfunn blir til</title>
 <script type="importmap">
 { "imports": {
@@ -256,6 +256,44 @@
   .bubble-like { margin-left: auto; border: 0; background: none; font-size: 22px; color: var(--accent); cursor: pointer; }
   .bubble-note { font-size: 14px; line-height: 1.5; }
   .bubble .tally-row { grid-template-columns: 90px 1fr 50px; }
+
+  /* ---------- touch controls ---------- */
+  .touchkeys, .tstick, .tact { display: none; }
+  body.touch .keys:not(.touchkeys) { display: none; }
+  body.touch .touchkeys { display: block; }
+  body.touch #c { touch-action: none; }
+  body.touch { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  body.touch button, body.touch .opt { touch-action: manipulation; }
+  body.touch textarea, body.touch input { -webkit-user-select: text; user-select: text; }
+  body.touch .tstick { display: block; position: fixed; left: calc(90px + env(safe-area-inset-left)); top: calc(100% - 100px - env(safe-area-inset-bottom)); width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.45); box-shadow: 0 2px 12px rgba(0,0,0,.25); touch-action: none; opacity: .75; transition: opacity .2s; }
+  body.touch .tstick.on { opacity: 1; }
+  .tknob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(247,241,227,.9); box-shadow: 0 2px 8px rgba(0,0,0,.35); pointer-events: none; }
+  body.touch .tact { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; right: calc(22px + env(safe-area-inset-right)); bottom: calc(26px + env(safe-area-inset-bottom)); width: 88px; height: 88px; border-radius: 50%; border: 3px solid rgba(255,255,255,.6); background: rgba(29,36,51,.55); color: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.35); opacity: .6; }
+  .tact span { font-size: 30px; line-height: 1; } .tact small { font-size: 10px; font-weight: 700; margin-top: 3px; }
+  body.touch .tact.ready { opacity: 1; background: var(--accent); border-color: #fff; animation: tready 1s ease-in-out infinite alternate; }
+  @keyframes tready { to { transform: scale(1.08); } }
+  body.touch #prompt { cursor: pointer; bottom: calc(128px + env(safe-area-inset-bottom)); }
+  body.touch #prompt kbd { display: none; }
+  body.touch #prompt::before { content: '✋ '; }
+  body.touch #help { display: none; }
+  body.touch #roles { bottom: auto; top: 50%; transform: translateY(-50%); left: calc(10px + env(safe-area-inset-left)); flex-direction: column; }
+  body.touch #roles kbd { display: none; }
+  body.touch #carry { bottom: calc(180px + env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); }
+  body.touch .phone-btn { bottom: calc(132px + env(safe-area-inset-bottom)); right: calc(30px + env(safe-area-inset-right)); }
+  body.touch #codexbtn kbd, body.touch #dialog kbd, body.touch .phone-btn kbd { display: none; }
+  .tfull { border: 0; font-size: 18px; }
+  body.phone-open .tstick, body.phone-open .tact { display: none !important; }
+  @media (max-width: 700px) {
+    #objective { max-width: calc(100vw - 190px); font-size: 13px; padding: 8px 10px; }
+    #hudright { gap: 5px; } #hudright .panel { padding: 6px 9px; }
+    #toast { max-width: calc(100vw - 28px); }
+    #prompt { white-space: normal; max-width: calc(100vw - 40px); text-align: center; }
+  }
+  @media (max-height: 500px) {
+    #dialog { bottom: 8px; padding: 12px 16px 10px; max-height: calc(100vh - 16px); }
+    #pic { height: 38vh; }
+    #compass { top: 60px; }
+  }
 </style>
 </head>
 <body>
@@ -305,6 +343,7 @@
       <div id="loadtext">Laster …</div>
     </div>
     <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gå · <kbd>Shift</kbd> løp · <kbd>E</kbd> snakk/bruk · <kbd>1</kbd>–<kbd>4</kbd> roller · <kbd>B</kbd> begrepsboka · <kbd>M</kbd> mobilen (akt IV) · Klikk i bildet for å styre med musa (<kbd>Esc</kbd> slipper musa)</div>
+    <div class="keys touchkeys">På mobil og nettbrett: venstre tommel går og snur · dra med fingeren for å se rundt · ✋ snakk / bruk · trykk på knappene for roller, 📖 begrepsboka og 📱 mobilen. Snu gjerne skjermen på tvers.</div>
   </div>
 </div>
 

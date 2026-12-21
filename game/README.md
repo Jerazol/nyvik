@@ -32,6 +32,13 @@ Controls:
 - **E** to talk/use, **1–4** to switch role, **B** for Begrepsboka.
 - **M** for the phone (Act IV).
 
+On phones, tablets and touch-screen Chromebooks, on-screen controls appear by themselves (`js/core/touch.js`, loaded only when needed):
+- The left thumb steers a joystick: up/down walks, left/right turns, and pushing it all the way runs.
+- Dragging a finger anywhere else on the view looks around.
+- The round ✋ button, or tapping the prompt itself, talks/uses.
+- Roles, Begrepsboka and the phone are buttons. ⛶ switches to full screen. Landscape works best.
+- `?touch=1` forces the touch controls on a desktop.
+
 ## Act I – Flokken (max 2–3 questions per interaction)
 
 The pupil is a teenager from today who wakes up in a camp by the fjord, long before Nyvik was a village,

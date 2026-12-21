@@ -174,6 +174,11 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   } else if (state.player) player.place(state.player.x, state.player.z, state.player.yaw);
   else { const s = act.start; player.place(s.x, s.z, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z))); }
 
+  // touch controls: right away on a phone/tablet, or on the first touch (touch-screen laptops)
+  const loadTouch = () => import('./core/touch.js').then(m => m.enableTouch(G));
+  if (document.body.classList.contains('touch')) loadTouch();
+  else addEventListener('touchstart', loadTouch, { once: true, passive: true });
+
   if (checkLang) runLanguageCheck(ui);
 
   addEventListener('resize', () => {

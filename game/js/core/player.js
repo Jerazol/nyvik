@@ -30,10 +30,13 @@ export function createPlayer({ camera, scene, world, input, blockedByNpc }) {
       const turn = (k.ArrowLeft || (!locked && k.KeyA) ? 1 : 0) - (k.ArrowRight || (!locked && k.KeyD) ? 1 : 0);
       const fwd = (k.ArrowUp || k.KeyW ? 1 : 0) - (k.ArrowDown || k.KeyS ? 1 : 0);
       const strafe = locked ? (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0) : 0;
-      p.yaw += turn * TURN * dt;
-      const speed = (k.ShiftLeft || k.ShiftRight) ? RUN : WALK;
-      let mx = -Math.sin(p.yaw) * fwd + Math.cos(p.yaw) * strafe;
-      let mz = -Math.cos(p.yaw) * fwd - Math.sin(p.yaw) * strafe;
+      const m = input.move;
+      p.yaw += (turn - m.x * 0.85) * TURN * dt;
+      const ahead = fwd || m.y;
+      let speed = (k.ShiftLeft || k.ShiftRight || m.run) ? RUN : WALK;
+      if (!fwd && m.y && !m.run) speed *= Math.min(1, Math.max(0.4, Math.abs(m.y) / 0.8));   // a gentle push walks slowly
+      let mx = -Math.sin(p.yaw) * ahead + Math.cos(p.yaw) * strafe;
+      let mz = -Math.cos(p.yaw) * ahead - Math.sin(p.yaw) * strafe;
       const len = Math.hypot(mx, mz);
       if (len > 0) {
         mx /= len; mz /= len; moving = true;

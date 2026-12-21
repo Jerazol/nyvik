@@ -8,6 +8,7 @@ import { ACTS, ACT_ORDER } from './acts.js';
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const params = new URLSearchParams(location.search);
+if (params.get('touch') === '1' || matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 
 // Start downloading the engine in the background while the menu is open.
 const engine = () => import('./game.js');

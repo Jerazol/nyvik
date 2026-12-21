@@ -5,6 +5,7 @@ export function createInput(canvas) {
     keys: {},
     locked: false,
     look: { dx: 0, dy: 0 },
+    move: { x: 0, y: 0, run: false },   // analog movement from the touch joystick
     uiHandler: null,         // function(e) → true if consumed
     gameHandlers: [],        // functions(e) for game keys (E, 1–4, B …)
     blocked: false,          // set while a dialog/panel is open
@@ -25,7 +26,10 @@ export function createInput(canvas) {
   addEventListener('keyup', e => { input.keys[e.code] = false; });
   addEventListener('blur', () => input.clear());
 
-  canvas.addEventListener('click', () => { if (!input.blocked && !input.locked) canvas.requestPointerLock?.(); });
+  // pointer lock is for mice only; a finger that taps the view must not grab it
+  let lastTouch = 0;
+  canvas.addEventListener('touchstart', () => { lastTouch = performance.now(); }, { passive: true });
+  canvas.addEventListener('click', () => { if (!input.blocked && !input.locked && performance.now() - lastTouch > 800) canvas.requestPointerLock?.(); });
   document.addEventListener('pointerlockchange', () => {
     input.locked = document.pointerLockElement === canvas;
     document.body.classList.toggle('locked', input.locked);
@@ -37,7 +41,7 @@ export function createInput(canvas) {
 
   input.block = on => {
     input.blocked = on;
-    if (on) { input.clear(); if (input.locked) document.exitPointerLock?.(); }
+    if (on) { input.clear(); input.move.x = input.move.y = 0; if (input.locked) document.exitPointerLock?.(); }
   };
   return input;
 }
