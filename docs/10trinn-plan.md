@@ -58,7 +58,7 @@ Relevant LK20 competence aims after 10th grade (SAF01-04, paraphrased):
   This leaves **«ett år etter»** free for a future 9th-grade track.
 - **The player.** As before, the player belongs to the host family (heim, nb). Guro has moved on from the local paper and works as a **nurse at Nyvik helsehus** (*helsehus* is a local health and care centre). That gives a natural way into the welfare state.
 - **The time portal.** The law stone (Act I) is still the portal. Its carvings now include **«Alle skal med»**, Nyvik's welfare-state motto, so the stone keeps tying the eras together.
-- **The new driving conflict.** Nyvik kommune and an energy company plan **Storfjellet vindkraftverk** on the mountain behind Nyvik. That mountain is the **winter pasture** of a Sami reindeer-herding family who have used it for generations. The conflict runs through the whole track:
+- **The new driving conflict.** Nyvik kommune and an energy company plan **Storfjellet vindkraftverk** on the mountain behind Nyvik. That mountain is the **spring/calving land and migration route (flyttlei)** of a Sami reindeer-herding family who have used it for generations; their winter pasture is inland on the vidda and their summer pasture by the coast (decision on checklist item 5.5, see below). The conflict runs through the whole track:
   - it starts as a background rumour in Act V (it would bring jobs and tax money for the welfare state);
   - it gets a legal angle in Act VI;
   - it is the main story in Acts VII–VIII.
@@ -141,6 +141,8 @@ Short (4 quests), because the 8th-grade Act III already covers the courts and th
 ### Akt VII – Storfjellet (sustainable development) · weeks 42–46
 
 - **Setting:** Nyvik and the mountain above it. New terrain «Storfjellet»: a plateau with lakes, a reindeer fence, a wind-measuring mast, and a fish farm in the fjord.
+- **Pasture decision (checklist 5.5, decided while building Akt VII):** winter pastures are usually inland, so Storfjellet is **not** the Sara family's winter pasture. It is their **spring/calving land and the migration route (flyttlei)** between the winter pasture on the inland vidda and the summer pasture by the coast. The planned wind farm sits on the calving land and across the flyttlei. «Låste beiter» therefore takes place on the inland winter pasture (a winter-holiday trip), and the app view shows Storfjellet with turbines. Akt VIII and the hearing must use the same geography. Recorded at the top of `docs/fakta/saf10_berekraft.json`.
+- **Built order:** Tre sirkler (October) → Fjorden → Låste beiter (February winter holiday) → Fotavtrykket. Fjorden comes before Låste beiter so the seasons run in order.
 - **Main mechanic:** the **three-dimension sorter**, sorting into three overlapping circles (economic / social / environmental), used throughout. A consequence can land in an overlap.
 
 | # | Quest | What the player does | Concepts |

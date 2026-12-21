@@ -271,6 +271,15 @@ export function createUI({ input, state, save }) {
   let recorder = null;
   ui.setRecorder = fn => { recorder = fn; };
 
+  // A custom mini-game inside the dialogue box, loaded by the quest that needs it.
+  // run({ el, $, action, setPrimary }) resolves with whatever the mini-game returns.
+  // Test hook: the mini-game sets window.__solve to finish itself.
+  ui.custom = (by, kind, run) => {
+    openDialog(by === 'forteller' ? null : by);
+    hook('custom', { kind, by });
+    return run({ el, $, action, setPrimary: f => { primary = f; } });
+  };
+
   function record(questId, q, first) {
     if (recorder) return void recorder(questId, q, first);
     state.results.push({ quest: questId, q, firstTry: first });

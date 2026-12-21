@@ -28,6 +28,8 @@ export const FAMILIES = {
   ukjent:    { name: 'Ukjent profil', lang: 'nb' },
   // 10. trinn
   sara:      { name: 'Familien Sara, nordsamisk reindriftsfamilie (Ánde – og senere Elle og Biret). Samiske ord i kursiv, se docs/10trinn-samisk-faktasjekk.md', lang: 'nb' },
+  kraft:     { name: 'Prosjektleder Terje Holm i kraftselskapet', lang: 'nb' },
+  natur:     { name: 'Vilde Myren i ein miljøorganisasjon', lang: 'nn' },
 };
 
 // Alltid med: fortelleren og spilleren.
