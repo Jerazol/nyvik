@@ -5,12 +5,12 @@ export default {
     slides: [
       ['forteller', 'Steinen lyser, og du står i en sal på Eidsvoll i 1814. Rundt deg sitter 112 menn og diskuterer.'],
       ['forteller', 'Norge har nettopp blitt skilt fra Danmark. Nå skal landet få sin egen grunnlov – den viktigste loven av alle.'],
-      ['forteller', 'Grunnloven blir vedtatt og signert 17. mai 1814. Den deler makta i tre: en nasjonalforsamling (Stortinget), en konge og domstoler. Derfor feirer vi 17. mai.'],
+      ['forteller', 'Grunnloven blir vedtatt 16. mai og datert og signert 17. mai 1814. Den deler makta i tre: en nasjonalforsamling (Stortinget), en konge og domstoler. Derfor feirer vi 17. mai.'],
       ['forteller', 'Men ikke alle fikk være med å bestemme. Bare noen menn fikk stemmerett. Alle menn fikk stemmerett i 1898, og alle kvinner i 1913.'],
     ],
     q: {
       by: 'forteller', q: 'Hvorfor feirer vi 17. mai i Norge?',
-      options: ['Fordi Grunnloven ble vedtatt og signert 17. mai 1814', 'Fordi kvinner fikk stemmerett', 'Fordi Stortinget ble bygget', 'Fordi Norge fikk sin første konge'],
+      options: ['Fordi Grunnloven ble datert og signert 17. mai 1814', 'Fordi kvinner fikk stemmerett', 'Fordi Stortinget ble bygget', 'Fordi Norge fikk sin første konge'],
       correct: 0, explain: 'Grunnloven fra 1814 er en av de eldste grunnlovene i verden som fortsatt er i bruk.',
     },
     term: 'grunnloven',

@@ -26,7 +26,7 @@ export default {
       talk: [['siri', 'Eg blir gjerne med. Veit du, det verste for eit menneske er ikkje kulde eller svolt.'], ['siri', 'Det verste er å bli halden utanfor.']],
       q: { by: 'siri', q: 'Kva kan skje med menneske som blir haldne utanfor fellesskapet over lang tid?',
         options: ['Ingenting – menneske klarer seg fint åleine', 'Dei blir automatisk sterkare og gladare', 'Mange blir einsame, og det kan gå ut over både den psykiske og den fysiske helsa'], correct: 2,
-        explain: 'Einsemd over lang tid kan vere like skadeleg for helsa som røyking. Å høyre til i eit fellesskap er eit grunnleggjande behov.' },
+        explain: 'Einsemd over lang tid kan vere skadeleg for helsa. Å høyre til i eit fellesskap er eit grunnleggjande behov.' },
       join: ['siri', 'Vi går saman. Ingen skal vere åleine i natt.'], term: 'utenforskap' },
   ],
   liftReady: ['forteller', 'Alle fire tar tak i stokken.'],

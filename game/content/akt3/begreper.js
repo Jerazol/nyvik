@@ -24,7 +24,7 @@ export default {
   domstolene:     { term: 'Domstolene', def: 'Tingretten (der de fleste saker starter), lagmannsretten (der saker kan ankes) og Høyesterett (den høyeste domstolen, som tar prinsipielt viktige saker). Domstolene er uavhengige.' },
   anke:           { term: 'Anke', def: 'Å be en høyere domstol om å behandle en sak på nytt fordi man mener dommen er feil.' },
   uskyldig:       { term: 'Uskyldig til det motsatte er bevist', def: 'Ingen skal dømmes uten bevis. Er det rimelig tvil, skal tvilen komme den tiltalte til gode.' },
-  grunnloven:     { term: 'Grunnloven', def: 'Norges viktigste lov, vedtatt og signert på Eidsvoll 17. mai 1814. Den bygger på maktfordeling. (Tidsglimt)' },
+  grunnloven:     { term: 'Grunnloven', def: 'Norges viktigste lov, vedtatt på Eidsvoll 16. mai og datert og signert 17. mai 1814. Den bygger på maktfordeling. (Tidsglimt)' },
   montesquieu:    { term: 'Montesquieu', def: 'Fransk tenker som i 1748 skrev at makta bør deles i tre for ikke å bli misbrukt. (Tidsglimt)' },
   sametinget:     { term: 'Sametinget', def: 'Det folkevalgte organet for samene i Norge, åpnet i 1989 i Karasjok. Har 39 representanter. (Tidsglimt)' },
   statsbudsjettet: { term: 'Statsbudsjettet', def: 'Statens plan for inntekter og utgifter for ett år. Regjeringen foreslår, Stortinget vedtar. (Tidsglimt)' },

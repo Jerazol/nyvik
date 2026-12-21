@@ -98,5 +98,28 @@ export const ACTS = {
     contentFiles: ['folk', 'q1_ryktet', 'q2_fakta', 'q3_spor', 'q4_personvern', 'q5_avisa', 'tidsglimt'],
     next: null,
   },
+
+  // ------------------------------------------------------------ 10. trinn
+  // Every 10th-grade act stands alone: it needs no 8th-grade save (see docs/10trinn-plan.md).
+  // Content lives in content/<dir>/ instead of content/<id>/.
+  saf10_velferd: {
+    id: 'saf10_velferd', subject: 'saf', grade: 10, term: 'haust', weeks: [34, 41], draft: true,
+    number: '1', title: 'Akt 1: Fellesskapet', kicker: '10. trinn · Velferdsstaten',
+    desc: 'Nyvik i dag – og i 1945. Lekse: finn velferdsstaten i hverdagen din. Bli med oldemor Gudrun tilbake til gjenreisingen, og se hvordan velferdsstaten ble bygd. (Under arbeid: oppdrag 1–2 av 5.)',
+    era: 'by', year: 'I dag', place: 'Nyvik',
+    dir: 'saf10/velferd',
+    addon: () => import('./world/velferd.js'),
+    folk: () => import('../content/saf10/velferd/folk.js'),
+    codex: () => import('../content/saf10/velferd/begreper.js'),
+    glimpseText: () => import('../content/saf10/velferd/tidsglimt.js'),
+    quests: [
+      ['jakten', () => import('./quests/saf10/velferd/q1_hverdagsjakten.js')],
+      ['1945',   () => import('./quests/saf10/velferd/q2_gudrun1945.js')],
+    ],
+    glimpses: {},
+    start: { x: -6, z: 7, face: [0, 0] },
+    contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945'],
+    next: null,
+  },
 };
-export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4'];
+export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd'];

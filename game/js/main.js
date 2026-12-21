@@ -27,7 +27,7 @@ function menu() {
 
   const list = $('acts');
   list.replaceChildren();
-  for (const id of ACT_ORDER) {
+  for (const id of ACT_ORDER.filter(id => (ACTS[id].grade ?? 8) === 8)) {   // this plain list is 8th grade only
     const a = ACTS[id], save = peekSave(id);
     const card = el('div', 'act');
     const body = el('div', 'actbody');

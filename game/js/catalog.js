@@ -47,7 +47,7 @@ export const SUBJECTS = [
       10: {
         blurb: 'Nyvik-verdenen utvides til 10. trinn.',
         terms: {
-          haust: { status: 'arbeid', note: 'Arbeidsplanen for høsten finnes, og aktene planlegges nå.' },
+          haust: { status: 'arbeid', note: 'Den første akten er et utkast med to av fem oppdrag. Resten av høsten planlegges nå.' },
           var:   { status: 'ukjent' },
         },
       },

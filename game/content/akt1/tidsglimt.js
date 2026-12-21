@@ -8,7 +8,7 @@ export default {
       ['forteller', 'Steinen lyser, og du står på en naken kyst. Innerst i fjorden ligger en enorm isbre og smelter. Istiden er på hell.'],
       ['forteller', 'For rundt 11 000 år siden kom de første menneskene til Norge. De fulgte kysten i båter av skinn, og levde av sel, fisk, fugl og det de fant i naturen. Vi kaller dem jegere og samlere.'],
       ['forteller', 'De levde i små flokker på 20–30 personer. Alene hadde ingen klart seg gjennom vinteren.'],
-      ['forteller', 'I Alta har folk hugget tusenvis av bilder i fjellet: elg, rein, båter og mennesker. De eldste er rundt 7000 år gamle. Kanskje fortalte de hvem flokken var?'],
+      ['forteller', 'I Alta har folk hugget tusenvis av bilder i fjellet: elg, rein, båter og mennesker. De eldste er over 6000 år gamle. Kanskje fortalte de hvem flokken var?'],
     ],
     q: {
       by: 'forteller', q: 'Hvordan levde de første menneskene i Norge?',

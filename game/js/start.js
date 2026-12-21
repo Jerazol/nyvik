@@ -78,7 +78,7 @@ function actCard(subject, a, isNext) {
   const body = el('div', 'actbody');
   const status = save?.finished ? `✓ Fullført · ⭐ ${save.score ?? 0}`
     : save ? `Pågår – ${done} av ${n} oppdrag` : isNext ? 'Neste akt' : 'Ikke startet';
-  body.append(el('b', null, a.title), el('span', 'kick', a.kicker), el('span', null, a.desc), el('span', 'status', status));
+  body.append(el('b', null, a.title), el('span', 'kick', a.kicker + (a.draft ? ' · utkast' : '')), el('span', null, a.desc), el('span', 'status', status));
   if (save) { const m = el('div', 'meter'), i = el('i'); i.style.width = `${save.finished ? 100 : Math.round(done / n * 100)}%`; m.append(i); body.append(m); }
   const btns = el('div', 'actbtns');
   if (save) {
@@ -128,11 +128,12 @@ async function render() {
     const info = g.terms?.[t.id] ?? { status: 'ukjent' };
     const sec = el('section', 'term'); sec.id = `termin-${t.id}`;
     const head = el('div', 'termhead');
-    const st = el('span'); st.append(el('span', `dot ${lists[i].length ? 'klar' : info.status}`), lists[i].length ? `${lists[i].length} akter` : STATUS[info.status]);
+    const n = lists[i].length, wip = info.status === 'arbeid';
+    const st = el('span'); st.append(el('span', `dot ${n && !wip ? 'klar' : info.status}`), n ? `${n} ${n === 1 ? 'akt' : 'akter'}${wip ? ' · under arbeid' : ''}` : STATUS[info.status]);
     head.append(el('h3', null, t.name), el('span', null, t.weeks), st);
     const acts = el('div', 'acts');
-    if (lists[i].length) acts.append(...lists[i].map(a => actCard(subject, a, a === next)));
-    else acts.append(slot(subject, grade, t, info));
+    if (n) acts.append(...lists[i].map(a => actCard(subject, a, a === next)));
+    if (!n || wip) acts.append(slot(subject, grade, t, info));   // a term still being made says so under its first acts
     sec.append(head, acts);
     out.push(sec);
   });
