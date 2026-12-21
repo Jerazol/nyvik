@@ -136,7 +136,8 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   // Rooms are built far outside the landscape the first time they are entered.
   G.inside = () => state.interior;
   G.enterInterior = async (name, at) => {
-    const { buildInterior } = await import('./world/interiors.js');
+    // an act can bring its own rooms (act.rooms: name → module with buildInterior); the rest are Act III's
+    const { buildInterior } = await (act.rooms?.[name]?.() ?? import('./world/interiors.js'));
     const room = G.rooms[name] ??= buildInterior(G, name);
     for (const o of outdoor) o.visible = false;
     sky.indoor(true);

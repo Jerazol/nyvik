@@ -31,6 +31,10 @@ export const FAMILIES = {
   kraft:     { name: 'Prosjektleder Terje Holm i kraftselskapet', lang: 'nb' },
   natur:     { name: 'Vilde Myren i ein miljøorganisasjon', lang: 'nn' },
   konflikt:  { name: 'Konfliktrådet (megler Randi Aas)', lang: 'nb' },
+  // 10. trinn, akt 4 – Sápmi
+  sametinget: { name: 'Sametingsrepresentant Ristin', lang: 'nb' },
+  redaksjon: { name: 'Redaktør Bente Moen i Nyvik Tidende', lang: 'nb' },
+  internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
 };
 
 // Alltid med: fortelleren og spilleren.

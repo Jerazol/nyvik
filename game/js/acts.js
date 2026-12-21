@@ -176,5 +176,36 @@ export const ACTS = {
     contentFiles: ['folk', 'q1_tresirkler', 'q2_fjorden', 'q3_lasteberiter', 'q4_fotavtrykket', 'tidsglimt'],
     next: 'saf10_sapmi',
   },
+
+  // Akt 4 – Sápmi. Utkast: det samiske innholdet skal gjennomgås av en samisk fagperson før lansering
+  // (docs/10trinn-samisk-faktasjekk.md). Rooms of its own: the boarding school (1936), Sametinget, the council hall.
+  saf10_sapmi: {
+    id: 'saf10_sapmi', subject: 'saf', grade: 10, term: 'haust', weeks: [46, 1], draft: true,
+    number: '4', title: 'Akt 4: Sápmi', kicker: '10. trinn · Urfolk, fornorsking og rettigheter',
+    desc: 'Klassekameraten Ánde og familien hans driver med rein ved Storfjellet. Hva er et urfolk? Bli med bestemora hans tilbake til internatskolen i 1936, finn rettighetene som verner samene, og argumenter i høringa om vindkraftverket. (Under faglig gjennomgang: det samiske innholdet sjekkes av en samisk fagperson.)',
+    era: 'by', year: 'I dag', place: 'Nyvik',
+    dir: 'saf10/sapmi',
+    addon: () => import('./world/sapmi.js'),
+    rooms: { internat: () => import('./world/sapmi_rooms.js'), sameting: () => import('./world/sapmi_rooms.js'), kommunestyre: () => import('./world/sapmi_rooms.js') },
+    folk: () => import('../content/saf10/sapmi/folk.js'),
+    codex: () => import('../content/saf10/sapmi/begreper.js'),
+    glimpseText: () => import('../content/saf10/sapmi/tidsglimt.js'),
+    quests: [
+      ['urfolk',   () => import('./quests/saf10/sapmi/q1_urfolk.js')],
+      ['internat', () => import('./quests/saf10/sapmi/q2_internat.js')],
+      ['vern',     () => import('./quests/saf10/sapmi/q3_rettsvern.js')],
+      ['hoyring',  () => import('./quests/saf10/sapmi/q4_hoyring.js')],
+      ['sak',      () => import('./quests/saf10/sapmi/q5_aktuellsak.js')],
+    ],
+    glimpses: {
+      glimt_samefolkets_dag: { x: -26, z: 9,  key: 'samefolketsdag', open: s => s.q.urfolk?.step === 'done' },
+      glimt_kvener:          { x: 28, z: 6,   key: 'kvener',         open: s => s.q.internat?.step === 'done' },
+      glimt_alta:            { x: 20, z: -24, key: 'alta',           open: s => s.q.vern?.step === 'done' },
+      glimt_fosen:           { x: -33, z: -5, key: 'fosen',         open: s => s.q.hoyring?.step === 'done' },
+    },
+    start: { x: -6, z: 7, face: [0, 0] },
+    contentFiles: ['folk', 'q1_urfolk', 'q2_internat', 'q3_rettsvern', 'q4_hoyring', 'q5_aktuellsak', 'saker', 'tidsglimt'],
+    next: null,
+  },
 };
-export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd', 'saf10_rettsstat', 'saf10_berekraft'];
+export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd', 'saf10_rettsstat', 'saf10_berekraft', 'saf10_sapmi'];
