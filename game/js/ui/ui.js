@@ -99,7 +99,8 @@ export function createUI({ input, state, save }) {
     document.body.append(f);
     await new Promise(r => requestAnimationFrame(() => { f.classList.add('on'); setTimeout(r, 700); }));
     await during?.();
-    await new Promise(r => setTimeout(r, 1400));
+    // keep the text up long enough to read it: about 15 characters a second, at least 1.6 s
+    await new Promise(r => setTimeout(r, Math.max(1600, (text?.length ?? 0) * 65)));
     f.classList.remove('on'); await new Promise(r => setTimeout(r, 700)); f.remove();
   };
 

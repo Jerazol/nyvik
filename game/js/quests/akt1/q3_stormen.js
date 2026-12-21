@@ -2,9 +2,28 @@
 // (one question each), lift it together, build the shelter while the storm comes in.
 import C from '../../../content/akt1/q3_stormen.js';
 import { HELPERS, yawTo } from './shared.js';
-import { SHELTER } from '../../world/camp.js';
+import { LOG, SHELTER } from '../../world/camp.js';
 
 const R = Object.fromEntries(C.recruits.map(r => [r.id, r]));
+
+// The three helpers take their places round the log (two on the far side, one on the near side),
+// facing it, so it is clear that everyone lifts together.
+// The log lies along (cos .4, -sin .4); places are [along, across], across > 0 towards the player.
+async function gatherAtLog(G) {
+  const ax = [Math.cos(0.4), -Math.sin(0.4)], sd = [Math.sin(0.4), Math.cos(0.4)];
+  const at = (a, b) => [LOG.x + ax[0] * a + sd[0] * b, LOG.z + ax[1] * a + sd[1] * b];
+  const places = { mira: [-1.7, -0.95], amir: [1.7, -0.95], siri: [1.7, 0.95] };   // [along, across]
+  // the player steps back a little on the near side, so all three are in view
+  const [px, pz] = at(-0.6, 3.6);
+  G.player.place(px, pz, yawTo(px, pz, ...at(0, 0)));
+  G.player.pitch = -0.2;
+  const walks = Object.entries(places).map(([n, [a, b]]) => { const p = G.cast.get(n); p.follow(false); return p.walkTo(...at(a, b), 2.2); });
+  await Promise.race([Promise.all(walks), new Promise(r => setTimeout(r, 2500))]);
+  for (const [n, [a, b]] of Object.entries(places)) {   // in case someone got stuck on the way
+    const [x, z] = at(a, b), [tx, tz] = at(a, 0);
+    G.cast.get(n).place(x, z, Math.atan2(tx - x, tz - z));   // facing the log
+  }
+}
 
 export default {
   async start(G, s) {
@@ -38,6 +57,7 @@ export default {
       return true;
     }
     if (s.step === 'lift' && id === 'log') {
+      await gatherAtLog(G);
       await ui.say(C.liftReady);
       await ui.lines(C.lift);
       ui.close();
