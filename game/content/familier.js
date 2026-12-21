@@ -30,6 +30,7 @@ export const FAMILIES = {
   sara:      { name: 'Familien Sara, nordsamisk reindriftsfamilie (Ánde – og senere Elle og Biret). Samiske ord i kursiv, se docs/10trinn-samisk-faktasjekk.md', lang: 'nb' },
   kraft:     { name: 'Prosjektleder Terje Holm i kraftselskapet', lang: 'nb' },
   natur:     { name: 'Vilde Myren i ein miljøorganisasjon', lang: 'nn' },
+  konflikt:  { name: 'Konfliktrådet (megler Randi Aas)', lang: 'nb' },
 };
 
 // Alltid med: fortelleren og spilleren.
