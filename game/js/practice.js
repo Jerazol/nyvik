@@ -18,7 +18,7 @@ const isSort = o => Array.isArray(o.categories) && Array.isArray(o.items) && typ
 // Every ask and sort in the act's quest content, in story order.
 async function collect(act) {
   const files = act.contentFiles.filter(f => /^q\d/.test(f));
-  const mods = await Promise.all(files.map(f => import(`../content/${act.id}/${f}.js`)));
+  const mods = await Promise.all(files.map(f => import(`../content/${act.dir ?? act.id}/${f}.js`)));
   const out = [], seen = new Set();
   const walk = (o, depth) => {
     if (!o || typeof o !== 'object' || depth > 6) return;
