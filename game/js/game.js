@@ -247,7 +247,7 @@ export async function runLanguageCheck(ui) {
     const act = ACTS[id];
     const langOf = langOfIn(await act.folk());
     for (const f of act.contentFiles) {
-      const mod = await import(`../content/${id}/${f}.js`);
+      const mod = await import(`../content/${act.dir ?? id}/${f}.js`);
       problems.push(...lintContent(f === 'folk' ? mod.IDLE : mod.default, langOf, `${id}/${f}`));
     }
   }

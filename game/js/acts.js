@@ -2,7 +2,7 @@
 // its people, its concept book, its quests (one module each) and its time glimpses.
 export const ACTS = {
   akt1: {
-    id: 'akt1', number: 'I', title: 'Akt I: Flokken', kicker: 'Identitet og fellesskap',
+    id: 'akt1', subject: 'saf', grade: 8, term: 'haust', number: 'I', title: 'Akt I: Flokken', kicker: 'Identitet og fellesskap',
     desc: 'Du våkner i en leir ved fjorden uten å huske hvem du er. Identitet, byggesteinene i identiteten, og hvorfor mennesker er flokkdyr – før stormen kommer.',
     era: 'leir', year: 'Flokken', place: 'leiren ved fjorden',
     folk: () => import('../content/akt1/folk.js'),
@@ -23,7 +23,7 @@ export const ACTS = {
     next: 'akt2',
   },
   akt2: {
-    id: 'akt2', number: 'II', title: 'Akt II: Bygda', kicker: 'Sammen i samfunn',
+    id: 'akt2', subject: 'saf', grade: 8, term: 'haust', number: 'II', title: 'Akt II: Bygda', kicker: 'Sammen i samfunn',
     desc: 'Flokken har blitt en bygd. Roller, normer, kjønnsroller, gruppepress, rollekonflikt, sosialisering, verdier og sanksjoner – og Høstfesten til slutt.',
     era: 'bygd', year: 'Bygda', place: 'Nyvik',
     folk: () => import('../content/akt2/folk.js'),
@@ -49,7 +49,7 @@ export const ACTS = {
     next: 'akt3',
   },
   akt3: {
-    id: 'akt3', number: 'III', title: 'Akt III: Tinget', kicker: 'Hvordan styres Norge',
+    id: 'akt3', subject: 'saf', grade: 8, term: 'haust', number: 'III', title: 'Akt III: Tinget', kicker: 'Hvordan styres Norge',
     desc: 'Brand vil bestemme alt. Demokrati og diktatur, monarki og republikk, maktfordeling – og et tidshopp til Stortinget, regjeringen og domstolene i dag.',
     era: 'bygd', year: 'Tinget', place: 'Nyvik',
     addon: () => import('./world/tinget.js'),
@@ -75,7 +75,7 @@ export const ACTS = {
     next: 'akt4',
   },
   akt4: {
-    id: 'akt4', number: 'IV', title: 'Akt IV: Nettet', kicker: 'Kildekritikk og digital bevissthet',
+    id: 'akt4', subject: 'saf', grade: 8, term: 'haust', number: 'IV', title: 'Akt IV: Nettet', kicker: 'Kildekritikk og digital bevissthet',
     desc: 'Nyvik i dag. Et rykte sprer seg på nettet. Kildekritikk, fakta og meninger, digitale spor og personvern – med mobilen i hånda.',
     era: 'by', year: 'I dag', place: 'Nyvik',
     folk: () => import('../content/akt4/folk.js'),
@@ -97,5 +97,28 @@ export const ACTS = {
     contentFiles: ['folk', 'q1_ryktet', 'q2_fakta', 'q3_spor', 'q4_personvern', 'q5_avisa', 'tidsglimt'],
     next: null,
   },
+
+  // ------------------------------------------------------------ 10. trinn
+  // Every 10th-grade act stands alone: it needs no 8th-grade save (see docs/10trinn-plan.md).
+  // Content lives in content/<dir>/ instead of content/<id>/.
+  saf10_velferd: {
+    id: 'saf10_velferd', subject: 'saf', grade: 10, term: 'haust', weeks: [34, 41], draft: true,
+    number: '1', title: 'Akt 1: Fellesskapet', kicker: '10. trinn · Velferdsstaten',
+    desc: 'Nyvik i dag – og i 1945. Lekse: finn velferdsstaten i hverdagen din. Bli med oldemor Gudrun tilbake til gjenreisingen, og se hvordan velferdsstaten ble bygd. (Under arbeid: oppdrag 1–2 av 5.)',
+    era: 'by', year: 'I dag', place: 'Nyvik',
+    dir: 'saf10/velferd',
+    addon: () => import('./world/velferd.js'),
+    folk: () => import('../content/saf10/velferd/folk.js'),
+    codex: () => import('../content/saf10/velferd/begreper.js'),
+    glimpseText: () => import('../content/saf10/velferd/tidsglimt.js'),
+    quests: [
+      ['jakten', () => import('./quests/saf10/velferd/q1_hverdagsjakten.js')],
+      ['1945',   () => import('./quests/saf10/velferd/q2_gudrun1945.js')],
+    ],
+    glimpses: {},
+    start: { x: -6, z: 7, face: [0, 0] },
+    contentFiles: ['folk', 'q1_hverdagsjakten', 'q2_gudrun1945'],
+    next: null,
+  },
 };
-export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4'];
+export const ACT_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd'];

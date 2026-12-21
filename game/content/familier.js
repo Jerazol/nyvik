@@ -5,7 +5,7 @@
 // Spilleren hører alltid til vertsfamilien (heim), så spillerens replikker og fortelleren er på bokmål.
 export const FAMILIES = {
   forteller: { name: '', lang: 'nb' },
-  heim:      { name: 'Vertsfamilien din (Gyda og Embla i leiren, Gunhild og Ylva i bygda – og Guro i vår tid)', lang: 'nb' },
+  heim:      { name: 'Vertsfamilien din (Gyda og Embla i leiren, Gunhild og Ylva i bygda, Ingrid og Gudrun i 1945 – og Guro og oldemor Gudrun i vår tid)', lang: 'nb' },
   smed:      { name: 'Smedfamilien (Tor i leiren, Ivar, Tuva og Jon i bygda – og Tiril og Eirik i vår tid)', lang: 'nn' },
   sigrid:    { name: 'Sigrids slekt (Siri i leiren, Sigrid og Solrun – og Signe og Solveig i vår tid)', lang: 'nn' },
   kremmer:   { name: 'Kremmerfamilien (Edvard – og Elias i vår tid)', lang: 'nb' },
@@ -26,6 +26,8 @@ export const FAMILIES = {
   berg:      { name: 'Forsvarer Nora Berg', lang: 'nb' },
   viken:     { name: 'Lærer Anders Viken', lang: 'nb' },
   ukjent:    { name: 'Ukjent profil', lang: 'nb' },
+  // 10. trinn
+  sara:      { name: 'Familien Sara, nordsamisk reindriftsfamilie (Ánde – og senere Elle og Biret). Samiske ord i kursiv, se docs/10trinn-samisk-faktasjekk.md', lang: 'nb' },
 };
 
 // Alltid med: fortelleren og spilleren.

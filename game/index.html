@@ -304,6 +304,12 @@
     #pic { height: 38vh; }
     #compass { top: 60px; }
   }
+
+  /* 10. trinn: «Hva om det ikke fantes?» turns the world grey; Gudrun's 1945 is an old photograph */
+  #c { transition: filter .6s; }
+  body.whatif #c { filter: grayscale(1) brightness(.75) contrast(1.1); }
+  body.past1945 #c { filter: sepia(.75) saturate(.7) contrast(1.05); }
+  body.past1945.whatif #c { filter: grayscale(1) sepia(.3) brightness(.75); }
 </style>
 </head>
 <body>
