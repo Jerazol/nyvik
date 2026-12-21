@@ -69,6 +69,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   cast = G.cast = createCast(scene, world, preset, folk);
   G.save = () => { state.player = { x: player.pos.x, z: player.pos.z, yaw: player.yaw }; saveState(state); };
   G.restart = () => { clearSave(act.id); location.href = `?akt=${act.id}&autostart=ny`; };
+  G.toStart = () => { if (!G.busy()) G.save(); location.href = location.pathname; };
   G.gotoAct = id => { G.save(); location.href = `?akt=${id}&autostart=fortsett`; };
   G.peek = peekSave;
   const ui = G.ui = createUI({ input, state, save: () => G.save() });
@@ -173,6 +174,31 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     await G.enterInterior(state.interior, at ? { x: at.x, z: at.z, yaw: at.yaw } : null);
   } else if (state.player) player.place(state.player.x, state.player.z, state.player.yaw);
   else { const s = act.start; player.place(s.x, s.z, Math.atan2(-(s.face[0] - s.x), -(s.face[1] - s.z))); }
+
+  // ---------------------------------------------------------------- game menu (☰)
+  // Always reachable: back to the start page, and – once the act is finished – the summary and
+  // the next act, so «Utforsk videre» never strands the pupil.
+  const gm = document.getElementById('gamemenu');
+  // In the middle of a conversation the dialogue keeps the keyboard; the menu then only adds buttons.
+  let menuBlocks = false;
+  const closeMenu = () => {
+    if (gm.hidden) return; gm.hidden = true;
+    if (menuBlocks) { menuBlocks = false; input.block(false); input.uiHandler = null; }
+  };
+  const openMenu = () => {
+    if (!document.getElementById('codex').hidden || document.body.classList.contains('phone-open')) return;
+    const btn = (label, fn, cls) => { const b = document.createElement('button'); b.textContent = label; if (cls) b.className = cls; b.onclick = () => { closeMenu(); fn(); }; return b; };
+    const h = document.createElement('h3'); h.textContent = act.title;
+    gm.replaceChildren(h);
+    if (state.finished) {
+      if (act.next) gm.append(btn(`Videre til ${ACTS[act.next].title} ▸`, () => G.gotoAct(act.next)));
+      gm.append(btn('Vis oppsummeringen', () => G.showSummary(), 'secondary'));
+    }
+    gm.append(btn('Til startsiden', () => G.toStart(), 'secondary'), btn('Lukk', () => {}, 'secondary'));
+    gm.hidden = false;
+    if (!input.blocked) { menuBlocks = true; input.block(true); input.uiHandler = e => { if (e.code === 'Escape') closeMenu(); }; }
+  };
+  document.getElementById('menubtn').onclick = () => (gm.hidden ? openMenu() : closeMenu());
 
   // touch controls: right away on a phone/tablet, or on the first touch (touch-screen laptops)
   const loadTouch = () => import('./core/touch.js').then(m => m.enableTouch(G));

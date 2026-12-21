@@ -48,8 +48,8 @@ export function createQuestManager(G) {
     quest = null;
     if (!state.finished) { state.finished = true; G.save(); }
     const [{ showSummary }, codex] = await Promise.all([import('../ui/summary.js'), G.act.codex()]);
-    ui.objective(`${G.act.title} er fullført!`);
-    showSummary({ state, codexDefs: codex.default, goals: codex.GOALS, title: G.act.title, onRestart: G.restart,
+    ui.objective(`${G.act.title} er fullført! Trykk ☰ øverst til høyre for å gå videre.`);
+    showSummary({ state, codexDefs: codex.default, goals: codex.GOALS, title: G.act.title, onRestart: G.restart, onStart: G.toStart,
       next: G.act.next, onNext: G.act.next ? () => G.gotoAct(G.act.next) : null });
   }
   G.showSummary = finale;

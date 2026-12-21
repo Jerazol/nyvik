@@ -140,6 +140,12 @@
   .budget .tally-row { grid-template-columns: 210px 1fr 80px; }
 
   /* ---------- codex ---------- */
+  #menubtn { border: 0; font-size: 18px; line-height: 1; }
+  #gamemenu { position: fixed; top: 62px; right: 14px; z-index: 20; width: min(300px, calc(100vw - 28px)); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  #gamemenu[hidden] { display: none; }
+  #gamemenu h3 { margin: 2px 4px 4px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  #gamemenu button { border: 0; border-radius: 9px; padding: 10px 14px; background: var(--ink); color: #fff; font-weight: 700; text-align: left; }
+  #gamemenu button.secondary { background: #e4dac4; color: var(--ink); }
   #codex { position: fixed; inset: 40px; max-width: 900px; margin: auto; padding: 22px 26px; overflow: auto; }
   #codex h2 { margin: 0 0 6px; }
   #codexclose { position: absolute; top: 14px; right: 16px; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 12px; }
@@ -306,6 +312,7 @@
 <div id="hud">
   <div id="objective" class="panel" hidden><div class="lbl">Oppdrag</div><div id="objtext"></div></div>
   <div id="hudright">
+    <button id="menubtn" class="panel" title="Meny" aria-label="Meny">☰</button>
     <div class="panel">⭐ <span id="scoreval">0</span></div>
     <button id="codexbtn" class="panel" title="Begrepsboka (B)">📖 <span id="codexcount">0</span> <kbd>B</kbd></button>
   </div>
@@ -327,6 +334,8 @@
   <div id="feedback"></div>
   <div id="actions"></div>
 </div>
+
+<div id="gamemenu" class="panel" hidden></div>
 
 <div id="codex" class="panel" hidden>
   <button id="codexclose">Lukk ✕</button>

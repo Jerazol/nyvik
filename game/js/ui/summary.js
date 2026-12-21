@@ -1,5 +1,5 @@
 // End-of-act summary for the pupil and teacher. Loaded only at the very end.
-export function showSummary({ state, codexDefs, goals, title, onRestart, onNext }) {
+export function showSummary({ state, codexDefs, goals, title, onRestart, onNext, onStart }) {
   document.querySelector('.screen.summary')?.remove();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const first = state.results.filter(r => r.firstTry).length;
@@ -43,9 +43,10 @@ export function showSummary({ state, codexDefs, goals, title, onRestart, onNext 
   const print = el('button', 'secondary', 'Skriv ut'); print.onclick = () => window.print();
   const again = el('button', 'secondary', 'Spill akten på nytt'); again.onclick = onRestart;
   const explore = el('button', 'secondary', 'Utforsk videre'); explore.onclick = () => screen.remove();
-  explore.title = 'Gå tilbake til spillet – for eksempel for å finne tidsglimt du ikke har sett ennå';
+  explore.title = 'Gå tilbake til spillet – for eksempel for å finne tidsglimt du ikke har sett ennå. Menyen ☰ øverst til høyre tar deg videre når du er klar.';
   if (onNext) { const next = el('button', null, 'Videre til neste akt ▸'); next.onclick = onNext; btns.append(next); }
-  btns.append(copy, print, explore, again);
+  const start = el('button', 'secondary', 'Til startsiden'); start.onclick = onStart;
+  btns.append(copy, print, explore, start, again);
   card.append(btns);
   document.body.append(screen);
 }
