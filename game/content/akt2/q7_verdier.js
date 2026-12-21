@@ -19,10 +19,24 @@ export default {
   },
   vote: { text: 'Hvilket forslag stemmer du for? Her finnes det ikke noe fasitsvar.', options: ['Edvards forslag', 'Sigrids forslag', 'Halvors forslag'] },
   q_samfunn: {
-    by: 'sigrid', q: 'Før vi går vidare: Kva er eigentleg eit samfunn?',
+    by: 'sigrid', q: 'Men fortel meg: Kva er eigentleg eit samfunn?',
     options: ['Ei gruppe menneske som lever saman og har felles reglar, normer og verdiar', 'Berre ein stad med mange hus', 'Ein familie', 'Eit anna ord for ein by'],
     correct: 0, explain: 'Eit samfunn kan vere lite, som Nyvik, eller stort, som Noreg – eller heile verda.',
   },
+  // Etter møtet: kva er eit samfunn, og ulike samfunn før og no
+  sigridAfter: [
+    ['sigrid', 'Du blei verande. Godt. Sjå ikkje så lei deg ut – usemje høyrer med når folk skal leve saman.'],
+    ['sigrid', 'Eg hugsar kva bestemor mi fortalde: Ein gong var vi berre ein liten flokk i ein leir ved fjorden. No er vi ei heil bygd.'],
+  ],
+  sort_samfunn: {
+    by: 'sigrid', prompt: 'Samfunn endrar seg. Kva høyrer til kva slags samfunn? Sorter korta.',
+    categories: ['Jegar- og sankarsamfunn (leiren)', 'Bondesamfunn (bygda)', 'Moderne samfunn (byen)'],
+    items: [['Folk flyttar etter dyra og maten', 0], ['Alle i flokken kjenner kvarandre', 0],
+      ['Folk bur fast på gardar og dyrkar korn', 1], ['Storfamilien tek vare på dei gamle og sjuke', 1],
+      ['Dei fleste har lønnsarbeid i mange ulike yrke', 2], ['Staten har ansvar for skule, helse og pensjon', 2]],
+    explain: 'Alle tre er samfunn: menneske som lever saman med felles reglar, normer og verdiar. Men måten dei lever på, har endra seg mykje.',
+  },
+  sigridEnd: ['sigrid', 'Flokken vart ei bygd. Ein dag blir bygda kanskje ein by. Men reglar og folk å stole på vil vi alltid trenge.'],
   argue: [
     ['edvard', 'Likt? Skal de late få like mye som de som slet hele høsten?'],
     ['halvor', 'Og kven skal passe på at ingen stel frå stabburet?'],
@@ -33,5 +47,5 @@ export default {
     ['gunhild', 'Høstfesten! Den har vi nesten glemt. I morgen skal hele bygda feire at kornet er i hus.'],
   ],
   choiceText: 'Om fordelingen av kornet stemte du for',
-  obj: { meeting: 'Bygdemøte ved bålet: snakk med Sigrid' },
+  obj: { meeting: 'Bygdemøte ved bålet: snakk med Sigrid', sigrid: 'Snakk med Gamle Sigrid før du går fra bålet' },
 };

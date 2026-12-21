@@ -52,6 +52,14 @@ export default {
     items: [['Møte presis om morgenen', 0], ['Gjøre det mesteren sier', 0], ['Passe på at lillesøster kommer trygt hjem', 1], ['Være et godt forbilde', 1], ['Stille opp når gjengen trenger deg', 2], ['Holde på en hemmelighet', 2]],
     explain: 'Det samme mennesket kan ha mange roller – og forventningene kan være helt ulike.',
   },
+  // Rollene eleven har i sitt eget liv. Ingen fasit; valget brukes igjen i oppdrag 5 (rollekonflikt).
+  egneRoller: {
+    by: 'gunhild', text: 'Her i Nyvik er du storesøsken, lærling og venn. Men hvilke roller har du i ditt eget liv? Velg alle som passer.',
+    options: ['Elev', 'Venn', 'Sønn eller datter', 'Søsken', 'Barnebarn', 'Lagkamerat', 'Nabo', 'Kunde i butikken', 'Gamer eller nettbruker', 'Medlem i korps, kor eller klubb', 'Barnevakt eller avisbud'],
+    replyOne: 'Bare én? Tenk etter – du er nok mer enn du tror. Hver rolle har sine forventninger.',
+    reply: 'Se der – {n} roller bare i ditt eget liv. Og hver av dem har sine forventninger.',
+    choiceText: 'Rollene dine i ditt eget liv:',
+  },
   outro: ['gunhild', 'Du er både storesøsken, lærling og venn – og snart mye mer. Slik er det for alle i Nyvik.'],
   // Teksten i oppdragsboksen øverst til venstre
   obj: {

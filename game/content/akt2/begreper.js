@@ -7,7 +7,7 @@ export const GOALS = [
   'Forklare begrepet «sanksjon», og gi eksempler på sanksjoner',
   'Forklare begrepene «gruppepress» og «rollekonflikt», og gi eksempler',
   'Forklare begrepet «sosialisering»',
-  'Forklare hva et samfunn er, og vise eksempler på ulike verdier',
+  'Forklare hva et samfunn er, gi eksempler på ulike samfunn og vise eksempler på ulike verdier',
   'Repetisjon på Høstfesten: identitet, roller, normer og sanksjoner',
 ];
 
@@ -24,6 +24,7 @@ export default {
   sosialisering:  { term: 'Sosialisering', def: 'Prosessen der vi lærer normene, verdiene og ferdighetene i samfunnet vi lever i. Primær sosialisering skjer i familien, sekundær sosialisering skjer gjennom skole, venner, media og resten av samfunnet.' },
   verdier:        { term: 'Verdier', def: 'Det vi mener er viktig og riktig, for eksempel frihet, likhet, trygghet og solidaritet. Ulike verdier gir ulike meninger om hvordan samfunnet bør være.' },
   samfunn:        { term: 'Samfunn', def: 'En gruppe mennesker som lever sammen og har felles regler, normer og verdier. Et samfunn kan være lite, som en bygd, eller stort, som et land.' },
+  samfunnstyper:  { term: 'Ulike samfunn', def: 'Samfunn kan være små eller store, og de endrer seg over tid. I et jeger- og sankersamfunn flytter folk etter maten. I et bondesamfunn bor folk fast og dyrker jorda. I et moderne samfunn har de fleste lønnsarbeid, og staten har ansvar for skole, helse og velferd.' },
   normendring:    { term: 'Normer endrer seg', def: 'Normer endrer seg når samfunnet, teknologien og verdiene endrer seg. (Tidsglimt)' },
   identitet:      { term: 'Identitet', def: 'Hvem du er og opplever deg selv som – formet både av det du er født med, og av det du lærer, velger og opplever sammen med andre. (Repetisjon fra akt I)' },
   likestilling:   { term: 'Likestilling', def: 'At alle skal ha de samme rettighetene og mulighetene, uansett kjønn. I Norge fikk kvinner stemmerett i 1913. (Tidsglimt)' },

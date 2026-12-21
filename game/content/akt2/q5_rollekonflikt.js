@@ -33,6 +33,8 @@ export default {
   write: {
     by: 'gunhild', key: 'Rollekonflikt fra eget liv', min: 30,
     prompt: 'Har du opplevd en rollekonflikt selv? Skriv et eksempel – for eksempel en gang trening, familie og venner ville ha deg samtidig.',
+    // used when the pupil picked their own roles in quest 1
+    promptOwn: 'Tidligere fortalte du at du er {roller}. Har to av disse rollene noen gang krevd noe forskjellig av deg samtidig? Skriv et eksempel.',
   },
   outro: [
     ['gunhild', 'Du valgte så godt du kunne. Det er det vi alle gjør.'],

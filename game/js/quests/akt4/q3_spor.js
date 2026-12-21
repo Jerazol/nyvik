@@ -1,6 +1,6 @@
 // Act IV Q3 – Sporene dine. The anonymous profile posts where the pupil has been today –
 // taken from the phone's own location log. The pupil fixes the privacy settings, then finds
-// out who is behind the profile.
+// out who is behind the profile – and, back with Guro, how to get things about yourself removed.
 import C from '../../../content/akt4/q3_spor.js';
 
 const allOff = G => Object.values(G.phone.settings).every(v => !v);
@@ -8,7 +8,7 @@ const allOff = G => Object.values(G.phone.settings).every(v => !v);
 export default {
   async start(G, s) {
     const guro = G.cast.get('guro');
-    if (['start', 'look', 'guro'].includes(s.step)) guro.place(G.village.spots.door_avis.x + 1.2, G.village.spots.door_avis.z + 0.4);
+    if (['start', 'look', 'guro', 'guro3'].includes(s.step)) guro.place(G.village.spots.door_avis.x + 1.2, G.village.spots.door_avis.z + 0.4);
     if (s.step === 'start') {
       // the creepy post: built from the pupil's own location log
       const trail = G.phone.trail.slice(-4).map(t => `${t.place} kl. ${t.time}`).join(', ') || `Brønntorget kl. ${G.phone.now()}`;
@@ -46,6 +46,14 @@ export default {
       await ui.sort(C.sort_spor, 'spor');
       ui.unlock('digitale_spor');
       await ui.ask(C.q_spor, 'spor');
+      s.step = 'guro3'; G.save(); return true;
+    }
+    if (s.step === 'guro3' && id === 'guro') {
+      await ui.lines(C.guro3);
+      await ui.ask(C.q_slette, 'spor');
+      ui.unlock('slette_spor');
+      const E = C.egneSpor;
+      await ui.write(E.by, E.prompt, E.min, E.key, { optional: true });
       await ui.say(C.outro);
       s.step = 'done'; G.complete(); return true;
     }
@@ -58,6 +66,7 @@ export default {
       case 'look': case 'guro': return ['guro'];
       case 'sander': return ['mari', 'sander'];
       case 'sander2': return ['sander'];
+      case 'guro3': return ['guro'];
     }
     return [];
   },

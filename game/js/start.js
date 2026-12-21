@@ -92,6 +92,10 @@ function actCard(subject, a, isNext) {
     s.onclick = () => play(subject, a, 'ny');
     btns.append(s);
   }
+  const ove = el('button', 'ovebtn', 'Øv til prøven'); ove.id = `ove-${a.id}`;
+  ove.title = 'Spørsmålene fra akten, uten å gå rundt i spillet';
+  ove.onclick = () => { location.href = `${subject.play}?ove=${encodeURIComponent(a.id)}`; };
+  btns.append(ove);
   card.append(el('div', 'actnum', a.number), body, btns);
   return card;
 }
