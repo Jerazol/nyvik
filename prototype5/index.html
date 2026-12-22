@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="color-scheme" content="only light">
+<title>Nyvik – prototype 5: grafikkstiler</title>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+} }
+</script>
+<link rel="modulepreload" href="js/main.js">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2433; font: 15px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; }
+  canvas { display: block; touch-action: none; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 700; background: #1d2433; z-index: 10; }
+  #hud { position: fixed; left: 12px; top: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; pointer-events: none; }
+  #styles { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+  #styles a, .btn { background: rgba(20,26,38,.72); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 99px; font-weight: 600; backdrop-filter: blur(4px); border: 2px solid transparent; cursor: pointer; }
+  #styles a b { color: #f2b950; margin-right: 3px; }
+  #styles a.on, .btn.on { border-color: #f2b950; background: rgba(60,46,20,.85); }
+  #info { flex-basis: 100%; max-width: 560px; background: rgba(20,26,38,.6); padding: 6px 12px; border-radius: 10px; font-size: 14px; }
+  #right { position: fixed; right: 12px; bottom: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  #fps { font: 12px ui-monospace, monospace; background: rgba(20,26,38,.6); padding: 3px 8px; border-radius: 6px; }
+  #help { position: fixed; left: 12px; bottom: 12px; background: rgba(20,26,38,.6); padding: 8px 12px; border-radius: 10px; font-size: 13px; max-width: 360px; }
+  #help kbd { background: #fff2; border-radius: 4px; padding: 0 5px; font: 12px ui-monospace, monospace; }
+  #tag { position: fixed; transform: translate(-50%, -100%); background: rgba(20,26,38,.8); padding: 4px 10px; border-radius: 8px; font-weight: 700; text-align: center; display: none; pointer-events: none; white-space: nowrap; }
+  #tag small { font-weight: 400; opacity: .8; } #tag span { display: block; font-size: 11px; color: #f2b950; font-weight: 600; }
+  #bubble { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #fbf8f1; color: #1d2433; padding: 10px 16px; border-radius: 14px; max-width: min(520px, 86vw); display: none; box-shadow: 0 6px 24px #0006; font-size: 16px; }
+  #bubble b { display: block; color: #c8553d; font-size: 13px; }
+  #touch { display: none; gap: 6px; }
+  @media (pointer: coarse) { #help { display: none; } #touch { display: flex; } }
+  body.nohud #hud, body.nohud #help, body.nohud #right { display: none; }
+</style>
+</head>
+<body>
+<div id="loading">Laster …</div>
+<div id="hud">
+  <div id="styles"></div>
+  <div id="info"></div>
+</div>
+<div id="tag"></div>
+<div id="bubble"></div>
+<div id="help">
+  <kbd>W A S D</kbd> gå · <kbd>Shift</kbd> løp · klikk og bruk musa for å se rundt · <kbd>hjul</kbd> zoom<br>
+  <kbd>1</kbd>–<kbd>5</kbd> bytt stil · <kbd>E</kbd> snakk · <kbd>C</kbd> portrett (nærbilde av ansiktene) · <kbd>V</kbd> førsteperson · <kbd>H</kbd> skjul alt
+</div>
+<div id="right">
+  <div id="touch"><span class="btn" id="btnE">Snakk</span><span class="btn" id="btnC">Portrett</span><span class="btn" id="btnV">Kamera</span></div>
+  <span class="btn" id="q" style="pointer-events:auto"></span>
+  <div id="fps"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
