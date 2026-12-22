@@ -1,7 +1,7 @@
 # Nyvik – et samfunn blir til
 
 A 3D browser game for Samfunnsfag, 8th grade (LK20). The pupil follows the village of Nyvik by the
-fjord through the ages, from a camp of hunter-gatherers to a modern town. It covers blocks 1–7 of `../Parts`:
+fjord through the ages, from a camp of hunter-gatherers to a modern town. It covers blocks 1–7 of the 8th-grade topics (see `../docs/8trinn-gjennomgang.md`):
 
 | Act | Era | Theme |
 |---|---|---|

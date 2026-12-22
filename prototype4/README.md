@@ -2,7 +2,7 @@
 
 A 3D browser game for Samfunnsfag, 8th grade (LK20). The player follows the village of Nyvik by the
 fjord through the ages. Prototype 2 is Act I (Flokken). This prototype holds Acts II–IV and covers
-blocks 2–7 of `../Parts`:
+blocks 2–7 of the 8th-grade topics (see `../docs/8trinn-gjennomgang.md`):
 
 | Act | Era | Theme |
 |---|---|---|
