@@ -1,55 +1,163 @@
 #!/usr/bin/env python3
-"""Builds docs/fakta-10trinn.html from the per-act fact lists in docs/fakta/<actid>.json.
+"""Builds docs/fakta-8trinn.html and docs/fakta-10trinn.html from the per-act fact lists in docs/fakta/<actid>.json.
 
-Each act's builder lists every fact, concept and number the act teaches:
-  [{ "quest", "where", "statement", "url", "status": "kontrollert"|"åpen", "note", "fiction" }]
+Each item:
+  { "id": "f10-1-07",            stable id, also the anchor on the page and the key in the GitHub issues
+    "quest", "where", "statement", "url", "note",
+    "status": "faktasjekket" | "kontrollert" | "åpen",
+    "fiction": true|false,
+    "checked_by", "checked_on",  only for "faktasjekket": who checked it (a name or role) and the date (YYYY-MM-DD)
+    "issue": 12 }                the GitHub issue that tracks the item, if any
+
+The four categories on the page:
+  Faktasjekket       – status "faktasjekket": a person has checked it against the source
+  Kontrollert av KI  – status "kontrollert": Claude fetched the source, and it contains the key word or number
+  Åpen               – status "åpen": not confirmed, simplified or disputed; must be fact-checked
+  Fiksjon            – fiction: true; made up for the story (overrides the status)
+
 Run from anywhere:  python3 docs/fakta/lag_side.py
+Workflow: see docs/faktasjekk.md.
 """
 import html, json, os, re, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(HERE)
-ACTS = [  # play order, as in game/js/acts.js
-    ('saf10_velferd', 'Akt 1: Fellesskapet', 'Velferdsstaten · uke 34–41'),
-    ('saf10_rettsstat', 'Akt 2: Rettsstaten', 'Rettssikkerhet og rettsstaten · uke 36–39'),
-    ('saf10_berekraft', 'Akt 3: Storfjellet', 'Bærekraftig utvikling · uke 42–46'),
-    ('saf10_sapmi', 'Akt 4: Sápmi', 'Urfolk, fornorskning og rettigheter · uke 46–01'),
-]
+REPO = 'https://github.com/Jerazol/nyvik'
 e = html.escape
 
+PAGES = {
+    8: {
+        'file': 'fakta-8trinn.html',
+        'acts': [  # play order, as in game/js/acts.js
+            ('akt1', 'Akt I: Flokken', 'Identitet og fellesskap'),
+            ('akt2', 'Akt II: Bygda', 'Sammen i samfunn'),
+            ('akt3', 'Akt III: Tinget', 'Hvordan styres Norge'),
+            ('akt4', 'Akt IV: Nettet', 'Kildekritikk og digital bevissthet'),
+        ],
+        'intro': 'Oversikt over alt spillet lærer bort i akt I–IV: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og svarene spillet regner som riktige.',
+        'before': '8trinn_rettet.html',  # extra fragments, kept by hand
+        'after': '8trinn_fasit.html',
+        'after_nav': ('fasit', 'Fasit i spillet'),
+        'notice': '',
+    },
+    10: {
+        'file': 'fakta-10trinn.html',
+        'acts': [
+            ('saf10_velferd', 'Akt 1: Fellesskapet', 'Velferdsstaten · uke 34–41'),
+            ('saf10_rettsstat', 'Akt 2: Rettsstaten', 'Rettssikkerhet og rettsstaten · uke 36–39'),
+            ('saf10_berekraft', 'Akt 3: Storfjellet', 'Bærekraftig utvikling · uke 42–46'),
+            ('saf10_sapmi', 'Akt 4: Sápmi', 'Urfolk, fornorskning og rettigheter · uke 46–01'),
+        ],
+        'intro': 'Oversikt over alt spillet lærer bort på 10. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet.',
+        'before': None,
+        'after': None,
+        'after_nav': None,
+        'notice': '<div class="box fix"><b>Samisk innhold må gjennomgås.</b> Alt som handler om samisk språk, kultur, reindrift og historie (særlig Akt 3 og Akt 4) skal kontrolleres av en samisk fagperson før det tas i bruk i klassen. Se også sjekklista i <code>docs/10trinn-samisk-faktasjekk.md</code>.</div>',
+    },
+}
 
-def style():
-    """Same look as the 8th-grade page."""
-    with open(os.path.join(DOCS, 'fakta-8trinn.html'), encoding='utf-8') as f:
-        return re.search(r'<style>.*?</style>', f.read(), re.S).group(0)
+# key, css class, badge text, explanation
+CATS = [
+    ('faktasjekket', 'human', 'Faktasjekket', 'en person har kontrollert påstanden mot kilden.'),
+    ('kontrollert', 'ok', 'Kontrollert av KI', 'KI (Claude) hentet referansesiden, og den inneholder det sentrale ordet eller tallet i påstanden. Bør faktasjekkes av en person.'),
+    ('åpen', 'open', 'Åpen – må faktasjekkes', 'påstanden kunne ikke bekreftes, er forenklet eller er omdiskutert.'),
+    ('fiksjon', 'fiksjon', 'Fiksjon', 'oppdiktede deler av fortellingen.'),
+]
+CAT = {k: (cls, badge) for k, cls, badge, _ in CATS}
+MONTHS = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember']
+
+STYLE = '''<style>
+:root { --ink:#1d2433; --paper:#fbf8f1; --line:#e4dac2; --human:#1f5e8a; --ok:#2f7a4c; --open:#b3471f; --fic:#5b6b8c; --muted:#6a6355; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--paper); }
+main { max-width: 980px; margin: 0 auto; padding: 28px 22px 60px; }
+h1 { font-size: 30px; margin: 4px 0 6px; } h2 { margin: 34px 0 4px; font-size: 24px; border-bottom: 3px solid var(--line); padding-bottom: 4px; }
+h3 { margin: 22px 0 8px; font-size: 17px; color: #4a3f2a; } .kick { color: #c8553d; font-weight: 800; letter-spacing: .12em; font-size: 12px; text-transform: uppercase; }
+.lead { color: var(--muted); } .sum { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.sum span { padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: 14px; }
+dl.cats { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 10px 0 16px; font-size: 14.5px; } dl.cats dd { margin: 0; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td.where { white-space: nowrap; font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+td.where a { color: var(--muted); } .id { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.st { display: inline-block; padding: 2px 9px; border-radius: 99px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+.st.human { background: #d6e7f5; color: var(--human); border: 1px solid #8fb6d6; }
+.st.ok { background: #dcefe2; color: var(--ok); } .st.open { background: #fde3d6; color: var(--open); border: 1px solid #e9a283; }
+.st.fiksjon { background: #e3e8f3; color: var(--fic); }
+tr.open td { background: #fff6f1; } tr:target td { outline: 2px solid #c8553d; outline-offset: -2px; }
+.note { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+.box { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+.box.fix { border-color: #e9a283; background: #fff6f1; }
+.quiz li { margin: 4px 0; } .quiz .a { color: var(--ok); font-weight: 600; }
+a { color: #2d5f9a; } nav a { margin-right: 12px; }
+@media (max-width: 640px) { td.where { white-space: normal; word-break: break-all; } }
+@media print { body { background: #fff; font-size: 12px; } main { max-width: none; padding: 0; } tr { page-break-inside: avoid; } h2 { page-break-before: always; } nav { display: none; } a { color: inherit; } }
+</style>'''
+
+
+def category(it):
+    if it.get('fiction'):
+        return 'fiksjon'
+    return it.get('status') if it.get('status') in CAT else 'åpen'
+
+
+def src_link(where):
+    """content/akt1/begreper.js:14 -> link to the line on GitHub."""
+    m = re.match(r'(.*?):(\d+)$', where or '')
+    path, line = (m.group(1), m.group(2)) if m else (where, None)
+    if not path:
+        return ''
+    short = e(where.replace('content/', ''))
+    return f'<a href="{REPO}/blob/main/game/{e(path)}' + (f'#L{line}' if line else '') + f'">{short}</a>'
 
 
 def row(it):
-    fic, ok = it.get('fiction'), it.get('status') == 'kontrollert'
-    cls, badge = ('fiksjon', 'Fiksjon') if fic else ('ok', 'Kontrollert') if ok else ('open', 'Åpen – må faktasjekkes')
-    note = f'<span class="note">{e(it["note"])}</span>' if it.get('note') else ''
+    cat = category(it)
+    cls, badge = CAT[cat]
+    notes = [e(it['note'])] if it.get('note') else []
+    if cat == 'faktasjekket' and it.get('checked_by'):
+        notes.append(f'Faktasjekket av {e(it["checked_by"])}' + (f' ({e(it["checked_on"])})' if it.get('checked_on') else '') + '.')
+    note = f'<span class="note">{" ".join(notes)}</span>' if notes else ''
     url = it.get('url') or ''
     link = f'<a href="{e(url)}">{e(re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))}</a>' if url else '–'
-    where = e(it.get('where', '')).replace('content/', '')
-    return f'<tr class="{cls}"><td>{e(it["statement"])}{note}</td><td>{link}</td><td><span class="st {cls}">{badge}</span></td><td class="where">{where}</td></tr>'
+    issue = f' <a class="id" href="{REPO}/issues/{it["issue"]}">#{it["issue"]}</a>' if it.get('issue') else ''
+    return (f'<tr id="{e(it["id"])}" class="{cls}"><td>{e(it["statement"])}{note}</td><td>{link}</td>'
+            f'<td><span class="st {cls}">{badge}</span><br><span class="id">{e(it["id"])}</span>{issue}</td>'
+            f'<td class="where">{src_link(it.get("where"))}</td></tr>')
 
 
-def main():
-    sections, counts, open_items, missing = [], {'ok': 0, 'open': 0, 'fiksjon': 0}, [], []
-    for act_id, title, lead in ACTS:
-        path = os.path.join(HERE, act_id + '.json')
-        if not os.path.exists(path):
+def load(act_id):
+    path = os.path.join(HERE, act_id + '.json')
+    if not os.path.exists(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def fragment(name):
+    if not name:
+        return ''
+    with open(os.path.join(HERE, name), encoding='utf-8') as f:
+        return f.read()
+
+
+def build(grade, page):
+    sections, missing, open_items = [], [], []
+    counts = {k: 0 for k, *_ in CATS}
+    first_id = None
+    for act_id, title, lead in page['acts']:
+        items = load(act_id)
+        if items is None:
             missing.append(title)
             sections.append(f'<h2 id="{act_id}">{e(title)}</h2><div class="lead">{e(lead)}</div><p class="box">Faktalista for denne akten er ikke laget ennå.</p>')
             continue
-        with open(path, encoding='utf-8') as f:
-            items = json.load(f)
         quests = {}
         for it in items:
+            first_id = first_id or it['id']
             quests.setdefault(it.get('quest') or 'Generelt', []).append(it)
-            k = 'fiksjon' if it.get('fiction') else 'ok' if it.get('status') == 'kontrollert' else 'open'
-            counts[k] += 1
-            if k == 'open':
+            counts[category(it)] += 1
+            if category(it) == 'åpen':
                 open_items.append((title, it))
         parts = [f'<h2 id="{act_id}">{e(title)}</h2><div class="lead">{e(lead)}</div>']
         for q, its in quests.items():
@@ -59,25 +167,39 @@ def main():
         sections.append('\n'.join(parts))
 
     today = datetime.date.today()
-    nav = ''.join(f'<a href="#{a}">{e(t)}</a>' for a, t, _ in ACTS) + '<a href="#apne">Åpne punkter</a>'
-    open_list = ''.join(f'<li><b>{e(t)}</b> – {e(it["statement"])}' + (f' <span class="note" style="display:inline">({e(it["note"])})</span>' if it.get('note') else '') + '</li>' for t, it in open_items)
-    out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik 10. trinn – fakta, begreper og kilder</title>{style()}</head><body><main>
-<div class="kick">Nyvik · samfunnsfag · 10. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>
-<p class="lead">Oversikt over alt spillet lærer bort på 10. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet. Hvert punkt har en ekstern referanse. Lenkene er ment som et utgangspunkt for lærere – ikke som en fullstendig kildeliste.</p>
-<p class="lead">Sist bygd: {today.day}. {['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'][today.month-1]} {today.year}. <b>Kontrollert</b> betyr at referansesiden ble hentet og inneholder det sentrale ordet eller tallet i påstanden. <b>Åpen – må faktasjekkes</b> betyr at påstanden ikke kunne bekreftes, er forenklet eller er omdiskutert. <b>Fiksjon</b> er oppdiktede deler av fortellingen.</p>
-<div class="box fix"><b>Samisk innhold må gjennomgås.</b> Alt som handler om samisk språk, kultur, reindrift og historie (særlig Akt 3 og Akt 4) skal kontrolleres av en samisk fagperson før det tas i bruk i klassen. Se også sjekklista i <code>docs/10trinn-samisk-faktasjekk.md</code>.</div>
-<div class="sum"><span class="st ok">Kontrollert: {counts["ok"]}</span><span class="st open">Åpen – må faktasjekkes: {counts["open"]}</span><span class="st fiksjon">Fiksjon: {counts["fiksjon"]}</span></div>
+    nav = ''.join(f'<a href="#{a}">{e(t)}</a>' for a, t, _ in page['acts'])
+    if page['after_nav']:
+        nav += f'<a href="#{page["after_nav"][0]}">{e(page["after_nav"][1])}</a>'
+    nav += '<a href="#apne">Åpne punkter</a>'
+    sums = ''.join(f'<span class="st {cls}">{badge}: {counts[k]}</span>' for k, cls, badge, _ in CATS)
+    cats = ''.join(f'<dt><span class="st {cls}">{badge}</span></dt><dd>{e(text[0].upper() + text[1:])}</dd>' for k, cls, badge, text in CATS)
+    open_list = ''.join(f'<li><a class="id" href="#{e(it["id"])}">{e(it["id"])}</a> <b>{e(t)}</b> – {e(it["statement"])}'
+                        + (f' <span class="note" style="display:inline">({e(it["note"])})</span>' if it.get('note') else '') + '</li>' for t, it in open_items)
+    issues = f'{REPO}/issues?q=is%3Aissue+label%3Afaktasjekk+label%3A%22{grade}.+trinn%22'
+    out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik {grade}. trinn – fakta, begreper og kilder</title>
+{STYLE}</head><body><main>
+<div class="kick">Nyvik · samfunnsfag · {grade}. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>
+<p class="lead">{e(page["intro"])} Hvert punkt har en ekstern referanse. Lenkene er ment som et utgangspunkt for lærere – ikke som en fullstendig kildeliste.</p>
+<p class="lead">Sist bygd: {today.day}. {MONTHS[today.month - 1]} {today.year}. Hvert punkt har én av fire statuser:</p>
+<dl class="cats">{cats}</dl>
+<p class="lead">Faktasjekken følges opp i <a href="{issues}">sakene merket «faktasjekk» på GitHub</a>. Har du funnet en feil? Opprett en sak og oppgi id-en til punktet (f.eks. <span class="id">{e(first_id or "")}</span>).</p>
+{page["notice"]}
+<div class="sum">{sums}</div>
 <nav>{nav}</nav>
 {"".join(f'<p class="box">Mangler faktaliste: {e(m)}</p>' for m in missing)}
+{fragment(page["before"])}
 {chr(10).join(sections)}
-<h2 id="apne">Åpne punkter som må faktasjekkes ({counts["open"]})</h2>
+{fragment(page["after"])}
+<h2 id="apne">Åpne punkter som må faktasjekkes ({counts["åpen"]})</h2>
 <ul class="quiz">{open_list or '<li>Ingen.</li>'}</ul>
+<p class="lead" style="margin-top:30px">Laget for læreres gjennomgang. Ingen opplysninger fra skolenes arbeidsplaner er tatt med.</p>
 </main></body></html>
 '''
-    with open(os.path.join(DOCS, 'fakta-10trinn.html'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(DOCS, page['file']), 'w', encoding='utf-8') as f:
         f.write(out)
-    print('fakta-10trinn.html:', counts, 'missing:', missing)
+    print(f'{page["file"]}:', counts, 'missing:', missing)
 
 
 if __name__ == '__main__':
-    main()
+    for grade, page in PAGES.items():
+        build(grade, page)

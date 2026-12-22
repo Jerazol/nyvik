@@ -1,0 +1,222 @@
+[
+ {
+  "id": "f8-1-01",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:11",
+  "statement": "Identitet: hvem du er – hvordan du ser på deg selv og hvordan andre ser deg. Fra latin «idem», «den samme». Utvikler seg gjennom hele livet.",
+  "url": "https://snl.no/identitet",
+  "status": "kontrollert",
+  "note": "SNL: «av latin ‘det samme’».",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-02",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:12",
+  "statement": "Personlig identitet: det som gjør deg unik – tanker, følelser, interesser og erfaringer.",
+  "url": "https://snl.no/identitet",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-03",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:13",
+  "statement": "Sosial identitet: den delen av identiteten som handler om gruppene du hører til (familie, venner, lag, språk, kultur, hjemsted).",
+  "url": "https://snl.no/identitet",
+  "status": "kontrollert",
+  "note": "SNL kaller dette «kollektiv identitet» (tilhørighet til grupper). «Sosial identitet» er lærebokas ord.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-04",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:14",
+  "statement": "Tilhørighet: følelsen av å høre til et fellesskap; mange har flere tilhørigheter samtidig.",
+  "url": "https://ndla.no/search?query=tilh%C3%B8righet",
+  "status": "åpen",
+  "note": "Fant ikke en egen oppslagsartikkel om begrepet. Hverdagsbegrep – bør sjekkes mot læreboka.",
+  "fiction": false,
+  "issue": 1
+ },
+ {
+  "id": "f8-1-05",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:15",
+  "statement": "Selvbilde: hvordan du ser på og vurderer deg selv; påvirkes av erfaringer og andres reaksjoner.",
+  "url": "https://snl.no/selvbilde",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-06",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:16",
+  "statement": "Flokkdyr: mennesker har gjennom historien overlevd ved å leve og samarbeide i grupper.",
+  "url": "https://snl.no/jegere_og_sankere",
+  "status": "kontrollert",
+  "note": "Metafor brukt i læreplanmålet («mennesker er flokkdyr»). Referansen viser at jegere og sankere levde i små grupper.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-07",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:17",
+  "statement": "Arbeidsdeling: folk fordeler oppgavene slik at hver gjør det de er gode på.",
+  "url": "https://snl.no/arbeidsdeling",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-08",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:18",
+  "statement": "Utenforskap: å bli holdt utenfor eller ikke føle seg som en del av fellesskapet.",
+  "url": "https://snl.no/utenforskap",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-09",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:19",
+  "statement": "Samfunn: en gruppe mennesker som lever sammen, samarbeider og følger felles regler og normer.",
+  "url": "https://snl.no/samfunn",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-10",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:20",
+  "statement": "Regler og normer: skrevne og uskrevne regler som gjør at vi vet hva vi kan forvente av hverandre.",
+  "url": "https://snl.no/norm",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-11",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:21",
+  "statement": "Jegere og samlere (sankere): levde av jakt, fiske og det de fant i naturen, før jordbruket.",
+  "url": "https://snl.no/jegere_og_sankere",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-12",
+  "quest": "Begreper",
+  "where": "content/akt1/begreper.js:22",
+  "statement": "Behov: Abraham Maslow mente at tilhørighet og kjærlighet er et grunnleggende behov, like etter mat, søvn og trygghet.",
+  "url": "https://snl.no/Abraham_Maslow",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-13",
+  "quest": "Oppdrag 3: Stormen",
+  "where": "content/akt1/q3_stormen.js:28",
+  "statement": "Langvarig ensomhet kan gå ut over både den psykiske og den fysiske helsen.",
+  "url": "https://snl.no/ensomhet",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-14",
+  "quest": "Oppdrag 3: Stormen",
+  "where": "content/akt1/q3_stormen.js:29",
+  "statement": "«Einsemd over lang tid kan vere skadeleg for helsa.»",
+  "url": "https://snl.no/ensomhet",
+  "status": "kontrollert",
+  "note": "Rettet 21.12.2026: sammenligningen med røyking er tatt ut.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-15",
+  "quest": "Tidsglimt: Istida",
+  "where": "content/akt1/tidsglimt.js:9",
+  "statement": "De første menneskene kom til Norge for rundt 11 000 år siden, langs kysten.",
+  "url": "https://snl.no/Norges_historie",
+  "status": "kontrollert",
+  "note": "SNL: steinalderen i Norge varte fra ca. 10 000 fvt. Vanlige anslag for den første bosetningen er 11 000–12 000 år siden.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-16",
+  "quest": "Tidsglimt: Istida",
+  "where": "content/akt1/tidsglimt.js:10",
+  "statement": "De levde i små flokker på 20–30 personer.",
+  "url": "https://snl.no/jegere_og_sankere",
+  "status": "åpen",
+  "note": "Tallet 20–30 er et anslag; referansen sier bare «små grupper».",
+  "fiction": false,
+  "issue": 1
+ },
+ {
+  "id": "f8-1-17",
+  "quest": "Tidsglimt: Istida",
+  "where": "content/akt1/tidsglimt.js:11",
+  "statement": "Helleristningene i Alta: tusenvis av figurer; de eldste er over 6000 år gamle.",
+  "url": "https://snl.no/Alta-ristningene",
+  "status": "kontrollert",
+  "note": "Rettet 21.12.2026 (var «rundt 7000»). SNL: 4200–3600 fvt.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-18",
+  "quest": "Tidsglimt: Istida",
+  "where": "content/akt1/tidsglimt.js:16",
+  "statement": "Jordbruket kom til Norge for rundt 6000 år siden.",
+  "url": "https://snl.no/steinalderen_i_Norge",
+  "status": "kontrollert",
+  "note": "Ca. 4000 f.Kr. = ca. 6000 år siden.",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-19",
+  "quest": "Tidsglimt: Behov",
+  "where": "content/akt1/tidsglimt.js:21",
+  "statement": "Maslows behovspyramide (1943): mat/søvn → trygghet → tilhørighet og kjærlighet → anerkjennelse → selvrealisering.",
+  "url": "https://snl.no/Abraham_Maslow",
+  "status": "kontrollert",
+  "note": "",
+  "fiction": false,
+  "issue": 2
+ },
+ {
+  "id": "f8-1-20",
+  "quest": "Hele akten",
+  "where": "content/akt1/q1_identitet.js:20",
+  "statement": "Leiren, stormen, lovsteinen og personene i flokken (Gyda, Embla, Aslak, Amir …).",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Oppdiktet fortelling i steinalderen. Steinalderfakta står i tidsglimtet.",
+  "fiction": true,
+  "issue": 3
+ }
+]

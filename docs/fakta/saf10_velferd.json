@@ -1,371 +1,453 @@
 [
  {
+  "id": "f10-1-01",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:7",
   "statement": "Nyvik, lovsteinen, Gudrun, Guro og alle andre personer er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 15
  },
  {
+  "id": "f10-1-02",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:25",
   "statement": "Grunnskolen er gratis og betales av fellesskapet gjennom skatt til kommunen og staten.",
   "url": "https://snl.no/velferdsstat",
   "status": "kontrollert",
   "note": "SNL: velferdsordninger finansieres med generelle skatter; offentlig skole nevnt.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-03",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:33",
   "statement": "Hjemmesykepleie og sykehjemsplass gis etter behov; du betaler en egenandel etter inntekt, resten betaler fellesskapet.",
   "url": "https://snl.no/sykehjem",
   "status": "åpen",
   "note": "Egenandel etter inntekt (vederlag) bør sjekkes mot helsenorge.no/lovdata (forskrift om egenandel for kommunale helse- og omsorgstjenester).",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-04",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:42",
   "statement": "Biblioteket er gratis og en universell ordning betalt med skatt.",
   "url": "https://snl.no/folkebibliotek",
   "status": "åpen",
   "note": "Ikke hentet; folkebibliotekloven sier at utlån er gratis – sjekk lovdata.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-05",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:50",
   "statement": "NAV (Arbeids- og velferdsforvaltningen) betaler ut trygder og pensjoner som dagpenger, pensjon og barnetrygd, og hjelper folk i arbeid.",
   "url": "https://snl.no/Nav",
   "status": "kontrollert",
   "note": "SNL nevner sykepenger, dagpenger, pensjon og barnetrygd. Merk: SNL bruker «Arbeids- og velferdsetaten»; «forvaltningen» = etaten + kommunale tjenester – greit, men kan presiseres.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-06",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:58",
   "statement": "Barnehagen gjør at begge foreldrene kan jobbe og betale skatt.",
   "url": "https://snl.no/barnehage",
   "status": "åpen",
   "note": "Generell samfunnsfaglig sammenheng; ikke kontrollert mot kilde.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-07",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:65",
   "statement": "Den offentlige tannhelsetjenesten er gratis for barn og unge til og med det året de fyller 18. Unge voksne fra 19 til og med det året de fyller 28 betaler 25 prosent.",
   "url": "https://www.regjeringen.no/contentassets/efceea0d55494b87a37d5b19094ce9b2/horingsnotat-forslag-til-ny-lov-om-fylkeskommunale-tannhelsetjenester-mv.pdf",
   "status": "kontrollert",
   "note": "Høringsnotat om ny lov om fylkeskommunale tannhelsetjenester (regjeringen.no), omtalen av tannhelsetjenesteloven § 1-3 bokstav d: unge voksne 19–28 år, egenandel maks 25 prosent. Rettet 21.12.2026 etter tilbakemelding (spillet sa før bare «til og med 18»).",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-08",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:65",
   "statement": "Tilbudet til unge voksne er utvidet i flere omganger: 21- og 22-åringer i 2022, flere årskull i 2023 og 2024, og til og med 28 år fra 1. juli 2025.",
   "url": "https://www.regjeringen.no/contentassets/efceea0d55494b87a37d5b19094ce9b2/horingsnotat-forslag-til-ny-lov-om-fylkeskommunale-tannhelsetjenester-mv.pdf",
   "status": "kontrollert",
   "note": "Samme høringsnotat: 21–22 år i 2022 (50 % egenbetaling, Rundskriv I-2/2022), 21–24 år med 25 % fra 2023 (Prop. 118 S (2022–2023)), 25–26 år i 2024 (Rundskriv I-3/2024), 25–28 år lovfestet fra 1. juli 2025 (Prop. 124 L (2024–2025)).",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-09",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:73",
   "statement": "Fylkeskommunen betaler mye av kollektivtransporten med skattepenger.",
   "url": "https://snl.no/fylkeskommune",
   "status": "åpen",
   "note": "Ikke hentet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-10",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/q1_hverdagsjakten.js:86",
   "statement": "En velferdsstat tar ansvar for at alle har trygghet – skole, helse, trygd og pensjon – betalt med skatt.",
   "url": "https://snl.no/velferdsstat",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-11",
   "quest": "Hverdagsjakten",
   "where": "content/saf10/velferd/begreper.js:15",
   "statement": "Universelle ordninger gjelder alle (f.eks. barnetrygd); behovsprøvde gis etter inntekt/behov (f.eks. sosialhjelp, bostøtte).",
   "url": "https://snl.no/velferdsstat",
   "status": "kontrollert",
   "note": "SNL: «universelle velferdsrettigheter … Motsatsen er behovsprøvde». Bostøtte: snl.no/bostøtte (lave inntekter) kontrollert.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-12",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:13",
   "statement": "Norge hadde rasjonering under og etter krigen; varer som sukker, kaffe og klær krevde rasjoneringskort.",
   "url": "https://snl.no/rasjonering",
   "status": "åpen",
   "note": "SNL forklarer rasjonering generelt, men nevner ikke Norge 1945 og varene. Sjekk f.eks. lokalhistoriewiki/NDLA.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-13",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:48",
   "statement": "Barnetrygd ble innført i 1946 (universell).",
   "url": "https://snl.no/barnetrygd",
   "status": "kontrollert",
   "note": "«Universell barnetrygd ble innført i Norge i 1946.» (Til 1970-tallet gjaldt den fra 2. barn – ikke nevnt i spillet.)",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-14",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:49",
   "statement": "Syketrygd for alle arbeidstakere kom i 1956.",
   "url": "https://snl.no/syketrygd",
   "status": "åpen",
   "note": "SNL-artikkelen nevner ikke 1956 (obligatorisk syketrygd for hele befolkningen fra 1956). Sjekk mot lærebok.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-15",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:50",
   "statement": "Alderstrygd uten behovsprøving ble vedtatt i 1957.",
   "url": "https://snl.no/alderstrygd",
   "status": "kontrollert",
   "note": "SNL: behovsprøvingen ble vedtatt opphevet i 1957 med virkning fra 1. januar 1959.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-16",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:51",
   "statement": "Folketrygden (1967) samlet alderspensjon, uføretrygd, sykepenger m.m. i én ordning alle er med i.",
   "url": "https://snl.no/folketrygden",
   "status": "kontrollert",
   "note": "«Utbyggingen av folketrygden 1967 …»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-17",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:52",
   "statement": "Niårig skole for alle kom i 1969.",
   "url": "https://snl.no/realskole",
   "status": "kontrollert",
   "note": "SNL (realskole): «Først i 1969 ble lov om niårig skole innført.»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-18",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:53",
   "statement": "Den første barnehageloven kom i 1975.",
   "url": "https://snl.no/barnehageloven",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-19",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/begreper.js:19",
   "statement": "Fattigkassa/fattigvesenet ble avløst av sosialhjelp i 1964.",
   "url": "https://snl.no/fattigvesen",
   "status": "kontrollert",
   "note": "Lover om fattigvesenet fra 1845 til 1964.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-20",
   "quest": "Gudruns 1945",
   "where": "content/saf10/velferd/q2_gudrun1945.js:72",
   "statement": "Velferdsstaten vokste etter 1945 fordi folk ville bygge et samfunn der ingen falt utenfor, og fordi økonomien vokste.",
   "url": "https://snl.no/velferdsstat",
   "status": "åpen",
   "note": "Forenklet forklaring; bør sjekkes mot læreboka.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-21",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/q3_spleiselaget.js:17",
   "statement": "Kommunens største inntekter er skatt fra innbyggerne og rammetilskudd fra staten; eiendomsskatt kan komme i tillegg.",
   "url": "https://snl.no/kommune",
   "status": "åpen",
   "note": "SNL-artikkelen om rammetilskudd finnes ikke (404). Sjekk regjeringen.no (kommuneøkonomi) eller SSB KOSTRA.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-22",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/q3_spleiselaget.js:19",
   "statement": "Det meste av kommunens penger går til skole, barnehage og helse og omsorg.",
   "url": "https://snl.no/kommune",
   "status": "kontrollert",
   "note": "SNL: helse- og sosialtjenester, barnehager og grunnskole er de største områdene økonomisk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-23",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/begreper.js:23",
   "statement": "Eiendomsskatt er en skatt kommunen selv kan velge å ta på faste eiendommer.",
   "url": "https://snl.no/eiendomsskatt",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-24",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/q3_spleiselaget.js:56",
   "statement": "Omfordeling: skatt og velferd flytter penger fra dem som har mye, til dem som trenger det.",
   "url": "https://snl.no/velferdsstat",
   "status": "åpen",
   "note": "SNL har ingen egen artikkel «omfordeling» (404). Sjekk NDLA/lærebok.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-25",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/q3_spleiselaget.js:61",
   "statement": "Trinnskatt gjør at den som tjener mer, betaler en høyere sats på inntekten over visse grenser (progressiv skatt).",
   "url": "https://snl.no/trinnskatt",
   "status": "kontrollert",
   "note": "«Trinnskatt er en skatt til staten og er en progressiv skatt …»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-26",
   "quest": "Spleiselaget",
   "where": "content/saf10/velferd/q3_spleiselaget.js:21",
   "statement": "Kommunestyret i Nyvik og de fire tiltakene er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon (rollespill).",
-  "fiction": true
+  "fiction": true,
+  "issue": 15
  },
  {
+  "id": "f10-1-27",
   "quest": "Eldrebølgen",
   "where": "content/saf10/velferd/q4_eldrebolgen.js:12",
   "statement": "Befolkningstallene for Nyvik 2025–2060 er tenkte.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon, men retningen følger SSB.",
-  "fiction": true
+  "fiction": true,
+  "issue": 15
  },
  {
+  "id": "f10-1-28",
   "quest": "Eldrebølgen",
   "where": "content/saf10/velferd/q4_eldrebolgen.js:21",
   "statement": "SSB venter at befolkningen blir eldre: andelen eldre øker raskt, og rundt 2032 blir det flere over 65 enn under 20 år.",
   "url": "https://www.ssb.no/befolkning/befolkningsframskrivinger/statistikk/nasjonale-befolkningsframskrivinger",
   "status": "kontrollert",
   "note": "SSB 12.06.2026: «Et symbolsk vendepunkt kommer i år 2032 da antall eldre over 65 år passerer antall unge under 20 år.» (2032 står ikke i spillet.)",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-29",
   "quest": "Eldrebølgen",
   "where": "content/saf10/velferd/q4_eldrebolgen.js:37",
   "statement": "Pensjon og pleie betales i hovedsak av skatt fra dem som jobber; flere eldre og ikke flere i arbeid gir større byrde per arbeidstaker.",
   "url": "https://snl.no/eldrebølgen",
   "status": "åpen",
   "note": "SNL-artikkelen finnes, men innholdet ble ikke lest ut (kort side). Sjekk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-30",
   "quest": "Eldrebølgen",
   "where": "content/saf10/velferd/q4_eldrebolgen.js:51",
   "statement": "Inntektene fra olje og gass vil bli mindre over tid.",
   "url": "https://www.regjeringen.no/no/tema/okonomi-og-budsjett/norsk_okonomi/perspektivmeldingen/",
   "status": "åpen",
   "note": "Perspektivmeldingen sier dette; lenken ikke hentet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-31",
   "quest": "Eldrebølgen",
   "where": "content/saf10/velferd/q4_eldrebolgen.js:57",
   "statement": "Samfunnskontrakten: alle som kan, jobber og betaler skatt – og alle får hjelp når de trenger det.",
   "url": "https://snl.no/samfunnskontrakt",
   "status": "åpen",
   "note": "SNL-artikkelen handler om samfunnskontrakt i filosofisk betydning (Hobbes, Locke, Rousseau). Bruken om velferdsstaten er vanlig i lærebøker, men bør sjekkes mot læreboka.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-32",
   "quest": "Velferdsquizen",
   "where": "content/saf10/velferd/q5_proven.js:13",
   "statement": "Folketrygden kom i 1967, og alle som bor eller jobber i Norge, er med.",
   "url": "https://snl.no/folketrygden",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-33",
   "quest": "Velferdsquizen",
   "where": "content/saf10/velferd/q5_proven.js:49",
   "statement": "Barn i husholdninger med lav inntekt har rett til 20 timer gratis kjernetid i barnehagen per uke (behovsprøvd).",
   "url": "https://www.udir.no/regelverk-og-tilsyn/barnehage/foreldrebetaling/",
   "status": "kontrollert",
   "note": "udir: «… lav inntekt, har rett til å få 20 timer gratis oppholdstid i barnehage per uke.»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-34",
   "quest": "Velferdsquizen",
   "where": "content/saf10/velferd/q5_proven.js:35",
   "statement": "Velferden betales i hovedsak med skatt og avgifter, og staten kan bruke litt av avkastningen fra oljefondet hvert år.",
   "url": "https://snl.no/handlingsregelen",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-35",
   "quest": "Tidsglimt: Gjenreisingen",
   "where": "content/saf10/velferd/tidsglimt.js:7",
   "statement": "Einar Gerhardsen var statsminister i til sammen 17 år (1945–1965) og ble kalt «landsfaderen».",
   "url": "https://snl.no/Einar_Gerhardsen",
   "status": "kontrollert",
   "note": "«… til saman 17 år fordelt på fire periodar: 1945, 1945–1951, 1955–1963 og 1963–1965.»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-36",
   "quest": "Tidsglimt: Oljefondet",
   "where": "content/saf10/velferd/tidsglimt.js:22",
   "statement": "Oljefondet (Statens pensjonsfond utland) ble opprettet i 1990; første innskudd i 1996.",
   "url": "https://snl.no/Statens_pensjonsfond_utland",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-37",
   "quest": "Tidsglimt: Oljefondet",
   "where": "content/saf10/velferd/tidsglimt.js:23",
   "statement": "I 2024 var fondet verdt rundt 19 000 milliarder kroner.",
   "url": "https://snl.no/Statens_pensjonsfond_utland",
   "status": "kontrollert",
   "note": "«… hadde i september 2024 en verdi på 19 billioner kroner.»",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-38",
   "quest": "Tidsglimt: Oljefondet",
   "where": "content/saf10/velferd/tidsglimt.js:24",
   "statement": "Handlingsregelen: staten kan bruke omtrent forventet realavkastning, i dag tre prosent (fire prosent fra 2001, tre prosent fra 2017).",
   "url": "https://snl.no/handlingsregelen",
   "status": "kontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 14
  },
  {
+  "id": "f10-1-39",
   "quest": "Tidsglimt: Oljefondet",
   "where": "content/saf10/velferd/tidsglimt.js:32",
   "statement": "Å bruke mye mer oljepenger kan gi prisvekst og tømme fondet over tid.",
   "url": "https://snl.no/handlingsregelen",
   "status": "åpen",
   "note": "Forenklet; SNL nevner stabilitet i økonomien. Sjekk formuleringen.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-40",
   "quest": "Tidsglimt: Velferd i verden",
   "where": "content/saf10/velferd/tidsglimt.js:48",
   "statement": "I USA har mange helseforsikring gjennom jobben, og de uten god forsikring kan få store regninger.",
   "url": "https://snl.no/USAs_helsevesen",
   "status": "åpen",
   "note": "Ikke hentet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  },
  {
+  "id": "f10-1-41",
   "quest": "Tidsglimt: Velferd i verden",
   "where": "content/saf10/velferd/tidsglimt.js:47",
   "statement": "Den nordiske modellen: brede, universelle ordninger finansiert i hovedsak med skatt.",
   "url": "https://snl.no/velferdsstat",
   "status": "åpen",
   "note": "SNL bekrefter universelle rettigheter i Norge; «nordisk modell» som begrep bør sjekkes (snl.no/den_nordiske_modellen gir 404).",
-  "fiction": false
+  "fiction": false,
+  "issue": 13
  }
 ]

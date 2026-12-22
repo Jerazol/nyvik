@@ -1,245 +1,299 @@
 [
  {
+  "id": "f10-3-01",
   "quest": "beslutning",
   "where": "content/saf10/berekraft/q1_tresirkler.js:10",
   "statement": "BESLUTNING OM BEITET (sjekkliste 5.5): Storfjellet er vår- og kalvingsland og flyttlei for reinen til familien Sara. Vinterbeitet ligger inne på vidda, sommerbeitet ved kysten. Vindkraftverket er planlagt på Storfjellet, altså på kalvingslandet og over flyttleia – ikke på vinterbeitet.",
   "url": "https://snl.no/reindrift",
   "status": "kontrollert",
   "note": "Beslutning tatt i akt 3 for å løse risikoen i sjekklistepunkt 5.5. Det generelle mønsteret (vinterbeite på Finnmarksvidda, sommerbeite ved kysten) står i SNL «reindrift»: «I Nord-Norge er det vanlig å flytte reinen fra vinterbeitet på Finnmarksvidda til sommerbeite ute ved kysten.» At kalvingslandet ligger mellom disse (vårbeite), er ikke kontrollert – se 2.2. Selve Storfjellet er oppdiktet. Akt 4 må bruke samme geografi.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-02",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/begreper.js:12",
   "statement": "Bærekraftig utvikling er utvikling som dekker behovene i dag uten å ødelegge mulighetene for kommende generasjoner. Definisjonen kommer fra Brundtland-rapporten fra 1987.",
   "url": "https://snl.no/bærekraftig_utvikling",
   "status": "kontrollert",
   "note": "SNL: «1987 Brundtlandkommisjonen la fram sin sluttrapporten Vår felles framtid. Det var i denne rapporten at begrepet bæ[rekraftig utvikling]…» og «fremtidige generasjoners muligheter til å tilfredsstille sine behov».",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-03",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/begreper.js:13",
   "statement": "Bærekraft har tre dimensjoner: økonomisk, sosial og miljømessig.",
   "url": "https://snl.no/bærekraftig_utvikling",
   "status": "kontrollert",
   "note": "SNL: «miljømessig (økologisk), sosial og økonomisk bærekraft. Dette omtales gjerne som de tre dimensjonene til bærekraftig utvikling.»",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-04",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/begreper.js:14",
   "statement": "Vind, vann og sol er fornybare energikilder med lite klimagassutslipp, men kraftverkene tar ofte natur.",
   "url": "https://snl.no/fornybar_energi",
   "status": "åpen",
   "note": "Allmenn kunnskap; ikke hentet og grep-kontrollert.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-05",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/q1_tresirkler.js:33",
   "statement": "Rein er sky. Holder den seg unna turbinene og veiene, mister reindrifta mer beite enn bare der turbinene står.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Sjekkliste 2.7 (H). Framstilt som reindriftas argument (Terje/kraftselskapet har motargumentet). Omfanget er omdiskutert; må kontrolleres mot kilde før det framstilles som faktum.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-06",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/q1_tresirkler.js:29",
   "statement": "Fugler kan kollidere med turbinbladene på vindkraftverk.",
   "url": "https://www.miljodirektoratet.no/",
   "status": "åpen",
   "note": "Ikke kontrollert mot kilde.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-07",
   "quest": "sirkler",
   "where": "content/saf10/berekraft/q1_tresirkler.js:10",
   "statement": "Storfjellet vindkraftverk (7 turbiner), kraftselskapet og Terje Holm.",
   "url": "",
   "status": "kontrollert",
   "note": "Oppdiktet. Ingen virkelig utbygging eller virkelig selskap er ment.",
-  "fiction": true
+  "fiction": true,
+  "issue": 21
  },
  {
+  "id": "f10-3-08",
   "quest": "fjorden",
   "where": "content/saf10/berekraft/q2_fjorden.js:12",
   "statement": "Grensen er en halv voksen hunnlus per fisk i snitt.",
   "url": "https://lovdata.no/dokument/SF/forskrift/2012-12-05-1140",
   "status": "kontrollert",
   "note": "Lakselusforskriften § 8: «færre enn 0,5 voksen hunnlus av lakselus i gjennomsnitt per fisk i akvakulturanlegget» (to sesongperioder etter landsdel).",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-09",
   "quest": "fjorden",
   "where": "content/saf10/berekraft/q2_fjorden.js:10",
   "statement": "Oppdrettsanlegget teller lakselus hver uke og rapporterer tallet til myndighetene.",
   "url": "https://lovdata.no/dokument/SF/forskrift/2012-12-05-1140",
   "status": "kontrollert",
   "note": "§ 6: telling «minst hver 7. dag ved temperaturer lik eller over 4 °C, og minst hver 14. dag ved temperaturer under» – spillet sier «kvar veke», som stemmer når sjøen er minst 4 °C. § 10: rapportering «for hver uke» til Mattilsynet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-10",
   "quest": "fjorden",
   "where": "content/saf10/berekraft/q2_fjorden.js:26",
   "statement": "Lus fra oppdrettsanlegg kan spre seg til villaksen.",
   "url": "https://www.hi.no/",
   "status": "åpen",
   "note": "Ikke kontrollert i denne runden (Havforskningsinstituttets risikovurdering er aktuell kilde).",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-11",
   "quest": "fjorden",
   "where": "content/saf10/berekraft/q2_fjorden.js:50",
   "statement": "Vind, fisk og skog er fornybare ressurser; olje, gass, mineraler og kull tar slutt.",
   "url": "https://snl.no/naturressurs",
   "status": "åpen",
   "note": "Allmenn kunnskap; ikke hentet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-12",
   "quest": "fjorden",
   "where": "content/saf10/berekraft/q2_fjorden.js:10",
   "statement": "Oppdrettsanlegget i Nyvik, Mari som lærling og Even og familien hans.",
   "url": "",
   "status": "kontrollert",
   "note": "Oppdiktet.",
-  "fiction": true
+  "fiction": true,
+  "issue": 21
  },
  {
+  "id": "f10-3-13",
   "quest": "beiter",
   "where": "content/saf10/berekraft/q3_lasteberiter.js:11",
   "statement": "Vinterbeitet til reinen ligger inne på vidda.",
   "url": "https://snl.no/reindrift",
   "status": "kontrollert",
   "note": "Sjekkliste 2.2. SNL: «vinterbeitet på Finnmarksvidda». Gjelder Nord-Norge; familien Sara er nordsamisk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-14",
   "quest": "beiter",
   "where": "content/saf10/berekraft/q3_lasteberiter.js:12",
   "statement": "Om vinteren graver reinen seg gjennom snøen med hovene for å komme til laven.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Sjekkliste 2.3 (H). Ikke funnet i SNL «reindrift»-teksten som ble hentet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-15",
   "quest": "beiter",
   "where": "content/saf10/berekraft/q3_lasteberiter.js:13",
   "statement": "Regn på snø som fryser, legger et islag over beitet: låste beiter. Da må flokken flyttes eller fôres.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Sjekkliste 2.3 (H). Spillet bruker bare det norske uttrykket «låste beiter», ingen samiske ord. Ikke kontrollert mot kilde (snl.no/låste_beiter og snl.no/beitekrise gir 404).",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-16",
   "quest": "beiter",
   "where": "content/saf10/berekraft/q3_lasteberiter.js:32",
   "statement": "Klimaendringer gir mildere vintre med mer regn på snø, og låste beiter kan bli vanligere.",
   "url": "https://www.miljodirektoratet.no/ansvarsomrader/klima/",
   "status": "åpen",
   "note": "Sjekkliste 2.4. Siden ble hentet (200), men påstanden ble ikke funnet der. Ikke overdriv.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-17",
   "quest": "beiter",
   "where": "content/saf10/berekraft/begreper.js:22",
   "statement": "Reindrift er en samisk næring der familier eier rein og flytter med flokken mellom beiter gjennom året, og bruker snøscooter, GPS og mobil.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Sjekkliste 2.2 og 2.5. Flytting vår og høst (10–500 km) står i SNL; moderne utstyr ikke kontrollert.",
-  "fiction": false
+  "fiction": false,
+  "issue": 19
  },
  {
+  "id": "f10-3-18",
   "quest": "beiter",
   "where": "content/saf10/berekraft/begreper.js:23",
   "statement": "En siida er et arbeidsfellesskap av familier som driver reindrift sammen på et felles område.",
   "url": "https://snl.no/siida",
   "status": "kontrollert",
   "note": "Sjekkliste 2.1 og 1.4. SNL (nynorsk): «Siida er ei særeiga organisasjonsform for reindriftssamane og har ein sentral plass i dagens reindriftslovgiving.» Ordet betyr bl.a. «fellesskap» på nordsamisk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-19",
   "quest": "beiter",
   "where": "content/saf10/berekraft/q3_lasteberiter.js:11",
   "statement": "Elle og Ánde Sara, siidaen deres og vinterbeitet de bruker.",
   "url": "",
   "status": "kontrollert",
   "note": "Oppdiktet familie (sjekkliste 1.1/1.2 om navnene er åpen der).",
-  "fiction": true
+  "fiction": true,
+  "issue": 21
  },
  {
+  "id": "f10-3-20",
   "quest": "fotavtrykk",
   "where": "content/saf10/berekraft/begreper.js:25",
   "statement": "FNs bærekraftsmål er 17 mål som alle FNs medlemsland ble enige om i 2015, og som skal nås innen 2030.",
   "url": "https://www.fn.no/om-fn/fns-baerekraftsmaal",
   "status": "kontrollert",
   "note": "fn.no: «FNs bærekraftsmål består av 17 mål og 169 delmål», «I hvilket år vedtok FNs medlemsland bærekraftsmålene? Riktig svar: 2015», «innen 2030».",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-21",
   "quest": "fotavtrykk",
   "where": "content/saf10/berekraft/begreper.js:26",
   "statement": "Parisavtalen fra 2015: holde oppvarmingen godt under 2 grader og helst under 1,5 grader.",
   "url": "https://snl.no/Parisavtalen",
   "status": "kontrollert",
   "note": "SNL: «begrense temperaturstigningen på jorda til «godt under» 2 °C, og helst til 1,5 °C»; klimatoppmøtet i Paris 2015.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-22",
   "quest": "fotavtrykk",
   "where": "content/saf10/berekraft/q4_fotavtrykket.js:14",
   "statement": "Fotavtrykk-måleren viser bare lite / middels / mye ut fra transport, mat, forbruk og ferie.",
   "url": "",
   "status": "kontrollert",
   "note": "Forenklet læringsverktøy uten tall; rekkefølgen (gå/sykle < buss < bil < fly, grønnsaker < rødt kjøtt) er allmenn kunnskap, ikke kildekontrollert.",
-  "fiction": true
+  "fiction": true,
+  "issue": 21
  },
  {
+  "id": "f10-3-23",
   "quest": "tidsglimt",
   "where": "content/saf10/berekraft/tidsglimt.js:8",
   "statement": "Brundtland-rapporten «Vår felles framtid» (1987) ble laget av FN-kommisjonen for miljø og utvikling, ledet av Gro Harlem Brundtland.",
   "url": "https://snl.no/bærekraftig_utvikling",
   "status": "kontrollert",
   "note": "SNL: «Verdenskommisjonen for miljø og utvikling ble nedsatt av FNs generalsekretær med Gro Harlem Brundtland som leder. 1987 … Vår felles framtid».",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-24",
   "quest": "tidsglimt",
   "where": "content/saf10/berekraft/tidsglimt.js:24",
   "statement": "Under Alta-saken sultestreiket samer utenfor Stortinget, og demonstranter lenket seg fast.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "Sjekkliste 4.10. SNL: «satte samene i gang sultestreik»; bildetekst «Demonstranter har lenket seg sammen». At de lenket seg ved anleggsveien er spillets formulering.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-25",
   "quest": "tidsglimt",
   "where": "content/saf10/berekraft/tidsglimt.js:23",
   "statement": "Motstanden mot Alta-utbyggingen bygde på samiske interesser, reindrift og miljøvern.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL: «Motstanden mot utbygginga var basert på samiske interesser, reindriftsinteresser og miljøverninteresser». Laksefiske nevnes ikke i den delen som ble grep-kontrollert.",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-26",
   "quest": "tidsglimt",
   "where": "content/saf10/berekraft/tidsglimt.js:25",
   "statement": "Etter Alta-saken kom en samelov, og Sametinget ble åpnet i 1989.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "Sjekkliste 4.4/4.5/4.10. SNL: «ny samelov i 1987 … og Sametinget ble åpna i 1989».",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  },
  {
+  "id": "f10-3-27",
   "quest": "tidsglimt",
   "where": "content/saf10/berekraft/begreper.js:28",
   "statement": "Alta-saken varte rundt 1979–1982.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL-tittel «Alta-saken 1979–1982».",
-  "fiction": false
+  "fiction": false,
+  "issue": 20
  }
 ]

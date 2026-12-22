@@ -1,389 +1,475 @@
 [
  {
+  "id": "f10-4-01",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:33",
   "statement": "Urfolk stammer fra folk som bodde i området før dagens statsgrenser, har beholdt eget språk/kultur/samfunnsordninger og ser seg selv som et eget folk.",
   "url": "https://snl.no/urfolk",
   "status": "kontrollert",
   "note": "SNL siterer ILO 169 sin beskrivelse («nedstammer fra …»). Sjekkliste 4.1.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-02",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:36",
   "statement": "Samene er urfolk i Norge, Sverige, Finland og Russland.",
   "url": "https://snl.no/samer",
   "status": "kontrollert",
   "note": "SNL: «samer – et urfolk i Norge, Sverige, Finland og Russland». Sjekkliste 1.x/4.1.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-03",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:40",
   "statement": "Norges nasjonale minoriteter er kvener/norskfinner, skogfinner, jøder, rom og romanifolk/tatere; samene er urfolk, ikke nasjonal minoritet.",
   "url": "https://www.regjeringen.no/no/tema/urfolk-og-minoriteter/nasjonale-minoriteter/id1404/",
   "status": "kontrollert",
   "note": "Regjeringen.no lister de fem gruppene. Sjekkliste 4.12.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-04",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:20",
   "statement": "Bare en liten del av samene driver med reindrift.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Ikke oppgitt tall med vilje. Bør bekreftes med tall fra Landbruksdirektoratet/SNL. Sjekkliste 2.9.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-05",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:18",
   "statement": "Reindrifta bruker i dag GPS-halsbånd, snøscooter og firehjuling.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Allment kjent, men ikke kontrollert mot kilde. Sjekkliste 2.x / 6 (moderne familie).",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-06",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:25",
   "statement": "Reindrifta følger årstidene: vinterbeite i innlandet, kalving om våren, sommerbeite ved kysten.",
   "url": "https://snl.no/reindrift",
   "status": "åpen",
   "note": "Gjelder mange nordsamiske distrikter (Finnmark), ikke alle. Sjekkliste 2.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-07",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:26",
   "statement": "En siida er et fellesskap av familier som driver reindrift sammen.",
   "url": "https://snl.no/siida",
   "status": "åpen",
   "note": "SNL-artikkelen finnes (200), men ordlyden er ikke sjekket i detalj. Sjekkliste 2.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-08",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:10",
   "statement": "Storfjellet er kalvingslandet og flyttleia til familien Sara; et vindkraftverk er planlagt der.",
   "url": "",
   "status": "åpen",
   "note": "Oppdiktet sted og konflikt (felles geografi med akt 3). Sjekkliste 5.5, 6.",
-  "fiction": true
+  "fiction": true,
+  "issue": 24
  },
  {
+  "id": "f10-4-09",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:13",
   "statement": "«Bures» = hei (nordsamisk).",
   "url": "https://satni.org/bures",
   "status": "åpen",
   "note": "Ordbok-oppslag svarte 200, men skal godkjennes i språkgjennomgang. Sjekkliste 1.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-10",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:23",
   "statement": "«Giitu» = takk (nordsamisk).",
   "url": "",
   "status": "åpen",
   "note": "Til språkgjennomgang. Sjekkliste 1.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-11",
   "quest": "urfolk",
   "where": "content/saf10/sapmi/q1_urfolk.js:24",
   "statement": "«Boazu» = rein, «lávvu» = lett telt (nordsamisk).",
   "url": "https://snl.no/lavvo",
   "status": "åpen",
   "note": "Til språkgjennomgang. Sjekkliste 1.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-12",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:8",
   "statement": "«Áhkku» = bestemor (nordsamisk).",
   "url": "",
   "status": "åpen",
   "note": "Til språkgjennomgang (kan skille farmor/mormor i noen varianter). Sjekkliste 1.x.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-13",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:25",
   "statement": "Internatskolen i 1936: Norsk var undervisningsspråket, og bruk av samisk var ofte forbudt.",
   "url": "https://snl.no/internatskoler_for_samer",
   "status": "kontrollert",
   "note": "SNL: «en skolekultur der bruk av samisk ofte var forbudt»; norsk eneste undervisningsspråk til 1959 (SNL samisk_utdanningshistorie). Sjekkliste 3.2/3.3.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-14",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:51",
   "statement": "Erfaringene varierte: noen trivdes, andre ble straffet for språket.",
   "url": "https://snl.no/internatskoler_for_samer",
   "status": "kontrollert",
   "note": "SNL: «Det var store forskjeller mellom skoler, lærere og internater … gjaldt ikke dette overalt.» Sjekkliste 3.4.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-15",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:32",
   "statement": "Frøken Dahl, unge Biret og scenen på internatet er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon, nøktern framstilling. Sjekkliste 6.",
-  "fiction": true
+  "fiction": true,
+  "issue": 24
  },
  {
+  "id": "f10-4-16",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:64",
   "statement": "Fornorskingspolitikken varte i omkring 100 år fra ca. 1850.",
   "url": "https://snl.no/fornorskingspolitikk",
   "status": "kontrollert",
   "note": "SNL: «I om lag 100 år (fra cirka 1850)». Sjekkliste 3.1.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-17",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:58",
   "statement": "Sannhets- og forsoningskommisjonen la fram rapporten for Stortinget i 2023.",
   "url": "https://snl.no/Sannhets-_og_forsoningskommisjonen",
   "status": "kontrollert",
   "note": "SNL: opprettet juni 2018, rapport til Stortinget juni 2023. Sjekkliste 3.7.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-18",
   "quest": "internat",
   "where": "content/saf10/sapmi/q2_internat.js:70",
   "statement": "Barn kan i dag få opplæring i samisk; samisk ble igjen tillatt i undervisningen i 1959.",
   "url": "https://snl.no/samisk_utdanningshistorie",
   "status": "kontrollert",
   "note": "SNL: «I 1959 ble det igjen lov å bruke samisk i undervisningen». Sjekkliste 3.6.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-19",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:15",
   "statement": "Grunnloven § 108 (sitert ordrett).",
   "url": "https://lovdata.no/dokument/NL/lov/1814-05-17",
   "status": "kontrollert",
   "note": "Ordlyden er hentet fra Lovdata (bokmål). Sjekkliste 4.3.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-20",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:16",
   "statement": "Grunnlovsparagrafen om samene kom i 1988, etter Alta-saken.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL: «en egen grunnlovsparagraf … i 1988» som følge av Samerettsutvalget. Sjekkliste 4.3/4.10.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-21",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:23",
   "statement": "Norge var første land som ratifiserte ILO 169, i 1990.",
   "url": "https://snl.no/ILO-konvensjonen_om_urfolk_og_stammefolk",
   "status": "kontrollert",
   "note": "SNL: «ratifisert av Norge som første stat 20. juni 1990». Sjekkliste 4.2.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-22",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:32",
   "statement": "Sametinget har 39 representanter.",
   "url": "https://snl.no/Sametinget",
   "status": "kontrollert",
   "note": "SNL: «Sametinget har 39 plasser». Sjekkliste 4.5.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-23",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:33",
   "statement": "Sametinget ble åpnet i 1989; valg hvert fjerde år samtidig med stortingsvalg; man må stå i valgmanntallet.",
   "url": "https://snl.no/Sametinget",
   "status": "kontrollert",
   "note": "SNL: åpnet 9. oktober 1989; valg hvert fjerde år samtidig med stortingsvalg. Sjekkliste 4.5.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-24",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:34",
   "statement": "Sametinget lager ikke lover, men fordeler midler og gir råd.",
   "url": "https://snl.no/Sametinget",
   "status": "åpen",
   "note": "Rimelig, men formuleringen om myndighet bør sjekkes mot sametinget.no. Sjekkliste 4.6.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-25",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:35",
   "statement": "Sameloven: samisk og norsk er likeverdige språk.",
   "url": "https://lovdata.no/dokument/NL/lov/1987-06-12-56",
   "status": "kontrollert",
   "note": "Sameloven § 1-5: «De samiske språkene og norsk er likeverdige språk.» Sjekkliste 4.4.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-26",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:40",
   "statement": "Konsultasjonsplikten for stat, fylkeskommuner og kommuner står i sameloven kap. 4 siden 2021.",
   "url": "https://snl.no/konsultasjonsplikt",
   "status": "kontrollert",
   "note": "SNL: lovfestet juni 2021, gjelder staten, fylkeskommuner og kommuner. Sjekkliste 4.4.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-27",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:41",
   "statement": "Konsultasjon gir rett til å bli hørt, ikke vetorett.",
   "url": "https://snl.no/konsultasjonsplikt",
   "status": "åpen",
   "note": "Juridisk riktig etter vår forståelse, men ikke sitatkontrollert. Sjekkliste 4.4/4.6.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-28",
   "quest": "vern",
   "where": "content/saf10/sapmi/q3_rettsvern.js:32",
   "statement": "Sametingsrepresentanten Ristin og konsultasjonsmøtet er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 24
  },
  {
+  "id": "f10-4-29",
   "quest": "hoyring",
   "where": "content/saf10/sapmi/q4_hoyring.js:28",
   "statement": "I Fosen-saken kom Høyesterett fram til at vindkraftutbyggingen krenket retten til samisk kulturutøvelse.",
   "url": "https://www.domstol.no/no/hoyesterett/avgjorelser/2021/hoyesterett-sivil/hr-2021-1975-s/",
   "status": "kontrollert",
   "note": "HR-2021-1975-S. Sjekkliste 4.7.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-30",
   "quest": "hoyring",
   "where": "content/saf10/sapmi/q4_hoyring.js:163",
   "statement": "I virkeligheten gir staten konsesjon til store vindkraftverk, og kommunen må først avklare området i arealplanen.",
   "url": "",
   "status": "åpen",
   "note": "Forenkling i spillet. Bør sjekkes mot NVE/regjeringen (energiloven endret 2023).",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-31",
   "quest": "hoyring",
   "where": "content/saf10/sapmi/q4_hoyring.js:23",
   "statement": "Høringa, partene og de fire utfallene er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon. Ingen latterliggjøring av svake argumenter. Sjekkliste 6.",
-  "fiction": true
+  "fiction": true,
+  "issue": 24
  },
  {
+  "id": "f10-4-32",
   "quest": "sak",
   "where": "content/saf10/sapmi/saker.js:64",
   "statement": "Rapportens tittel: «Sannhet og forsoning – grunnlag for et oppgjør med fornorskingspolitikk og urett mot samer, kvener/norskfinner og skogfinner».",
   "url": "https://snl.no/Sannhets-_og_forsoningskommisjonen",
   "status": "åpen",
   "note": "Tittelen er ikke sjekket ordrett mot Stortinget (lenken der svarte 404). Sjekkliste 3.7.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-33",
   "quest": "sak",
   "where": "content/saf10/sapmi/saker.js:67",
   "statement": "Mange hundre mennesker fortalte om erfaringene sine til kommisjonen.",
   "url": "https://snl.no/Sannhets-_og_forsoningskommisjonen",
   "status": "åpen",
   "note": "Ikke tallkontrollert. Sjekkliste 3.7.",
-  "fiction": false
+  "fiction": false,
+  "issue": 22
  },
  {
+  "id": "f10-4-34",
   "quest": "sak",
   "where": "content/saf10/sapmi/saker.js:6",
   "statement": "Sakene «Samisk på timeplanen» og «Avtale på fjellet», avisene og personene er oppdiktet.",
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon; læreren kan bytte saker i saker.js.",
-  "fiction": true
+  "fiction": true,
+  "issue": 24
  },
  {
+  "id": "f10-4-35",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:9",
   "statement": "Samenes nasjonaldag 6. februar minner om landsmøtet i Trondheim 6.–9. februar 1917.",
   "url": "https://snl.no/samenes_nasjonaldag",
   "status": "kontrollert",
   "note": "SNL. Sjekkliste 4.13.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-36",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:8",
   "statement": "Elsa Laula Renberg tok initiativet til møtet i 1917.",
   "url": "https://snl.no/samenes_nasjonaldag",
   "status": "kontrollert",
   "note": "SNL: «Hun som foreslo å arrangere dette møtet var Elsa Laula Renberg».",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-37",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:22",
   "statement": "Skogfinnene kom til Sørøst-Norge fra 1600-tallet.",
   "url": "https://snl.no/skogfinner",
   "status": "kontrollert",
   "note": "SNL: «til det sørøstlige Norge fra 1640-årene». Sjekkliste 3.8.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-38",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:25",
   "statement": "Kvener og skogfinner har vært nasjonale minoriteter siden 1998; Kvenfolkets dag 16. mars.",
   "url": "https://snl.no/kvener",
   "status": "kontrollert",
   "note": "SNL kvener og skogfinner. Sjekkliste 3.8/4.12.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-39",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:37",
   "statement": "Høsten 1979 slo en gruppe samer opp telt foran Stortinget og sultestreiket.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL. Sjekkliste 4.10.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-40",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:39",
   "statement": "Høyesterett kom i 1982 fram til at Alta-utbyggingen var lovlig.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL. Sjekkliste 4.10.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-41",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:40",
   "statement": "Alta-saken førte til sameloven 1987, grunnlovsparagraf 1988 og Sametinget 1989.",
   "url": "https://snl.no/Alta-saken",
   "status": "kontrollert",
   "note": "SNL «Etterspill». Sjekkliste 4.3–4.5.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-42",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:52",
   "statement": "Høyesteretts Fosen-dom 11. oktober 2021: enstemmig, SP artikkel 27, vedtakene ugyldige; vinterbeiter på Storheia og Roan.",
   "url": "https://www.domstol.no/no/hoyesterett/avgjorelser/2021/hoyesterett-sivil/hr-2021-1975-s/",
   "status": "kontrollert",
   "note": "domstol.no. Sjekkliste 4.7.",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  },
  {
+  "id": "f10-4-43",
   "quest": "tidsglimt",
   "where": "content/saf10/sapmi/tidsglimt.js:55",
   "statement": "I 2023 aksjonerte unge samer og naturvernere i Oslo fordi turbinene på Fosen sto.",
   "url": "https://snl.no/Fosen-saken",
   "status": "kontrollert",
   "note": "SNL: demonstrasjoner februar/mars 2023 (Natur og Ungdom, NSR Nuorat).",
-  "fiction": false
+  "fiction": false,
+  "issue": 23
  }
 ]
