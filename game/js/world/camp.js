@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { canvasTex, rand } from './terrain.js';
 import { Batcher, Kit, box, cyl } from './kit.js';
+import { MAT } from './style.js';
 
 // Where the memory shards lie (Act I, quest 2)
 export const SHARDS = {
@@ -32,12 +33,12 @@ export function buildCamp(scene, world, preset) {
   }, { repeat: 1 });
   const M = {
     hide: std({ map: hideTex, side: THREE.DoubleSide }), hideDark: std({ color: 0x6a5238, side: THREE.DoubleSide }),
-    pole: std({ color: 0x7a5c3c }), dark: std({ color: 0x3a2a1c }), turf: std({ color: 0x4f5e2c, flatShading: true, roughness: 1 }),
-    stone: std({ color: 0x5f5b56, flatShading: true }), spruce: std({ color: 0x2c4a26, flatShading: true }),
+    pole: MAT('greyWood', 0xb89a78), dark: MAT('dark'), turf: MAT('turf'),
+    stone: MAT('stone'), spruce: MAT('pine'),
     fish: std({ color: 0xa8b4c0, metalness: 0.4, roughness: 0.4 }), herb: std({ color: 0x6a7a3a, flatShading: true }),
     flower: std({ color: 0xb89ad0 }), basket: std({ color: 0xb08a50 }), flint: std({ color: 0x3a3a40, flatShading: true, roughness: 0.4 }),
     ember: new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff5a10, emissiveIntensity: 2.5 }),
-    bark: std({ color: 0x5a4433 }),
+    bark: MAT('pineBark'),
   };
 
   // --- lavvo: a cone of hides over long poles (door faces the fire) ---

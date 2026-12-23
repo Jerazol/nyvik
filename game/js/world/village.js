@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, rand, FIELD, distToPaths } from './terrain.js';
-import { Batcher, Kit, box, cyl, prism } from './kit.js';
+import { Batcher, Kit, box, cyl, prism, rbox } from './kit.js';
+import { MAT } from './style.js';
 
 export function buildVillage(scene, world, preset) {
   const { heightAt, addCollider, addBoxCollider } = world;
@@ -23,11 +24,10 @@ export function buildVillage(scene, world, preset) {
   const M = {
     log: std({ map: logTex }),
     logRed: std({ map: logTex, color: 0xd08a78 }),
-    turf: std({ color: 0x4f5e2c, flatShading: true, roughness: 1 }),
-    wood: std({ color: 0x6e5034 }), dark: std({ color: 0x3a2a1c }), light: std({ color: 0x9a7a52 }),
-    stone: std({ color: 0x5f5b56, flatShading: true }), door: std({ color: 0x4a3322 }),
-    window: std({ color: 0xffd89a, emissive: 0xffb050, emissiveIntensity: 0.15 }),
-    cloth: std({ color: 0xa8483a, side: THREE.DoubleSide }), straw: std({ color: 0xc9a85a, roughness: 1 }),
+    turf: MAT('turf'), wood: MAT('plank', 0xb89470), dark: MAT('dark'), light: MAT('plank', 0xe0c8a0),
+    stone: MAT('stone'), door: MAT('door'), frame: MAT('frame'), bark: MAT('bark'), tuft: MAT('grassTuft'), iron2: MAT('iron'),
+    window: std({ color: 0x3a4650, roughness: 0.1, metalness: 0.3, emissive: 0xffb050, emissiveIntensity: 0.15 }),
+    cloth: std({ color: 0xa8483a, side: THREE.DoubleSide }), straw: MAT('hay'),
     iron: std({ color: 0x3c3c40, metalness: 0.7, roughness: 0.5 }),
     ember: new THREE.MeshStandardMaterial({ color: 0xff7a2a, emissive: 0xff5a10, emissiveIntensity: 2.5 }),
     water: std({ color: 0x1e3640, roughness: 0.15 }), apple: std({ color: 0xb8302a, roughness: 0.5 }),
@@ -38,24 +38,64 @@ export function buildVillage(scene, world, preset) {
   const spot = (id, x, z, r, label) => { spots[id] = { id, x, z, r, label }; };
   const facing = (x, z, tx = 0, tz = 0) => Math.atan2(tx - x, tz - z);
 
-  // --- log house with turf roof (door on local +z) ---
+  // --- laftehus: stacked logs with corner overhangs, turf roof with tufts, framed door and windows (door on local +z) ---
+  const tuftGeo = new THREE.ConeGeometry(0.12, 0.35, 5);
   function house({ x, z, w = 6, d = 5, h = 2.6, rot = facing(x, z), mat = M.log, chimney = true, window: win = true }) {
-    const y = ground(x, z) - 0.15;
+    const y = ground(x, z) - 0.15, wall = mat === M.logRed ? MAT('logRed') : MAT('log'), seg = 10;
     kit.push(x, y, z, rot);
-    kit.put(box(w + 0.3, 0.5, d + 0.3), M.stone, 0, 0.1, 0);
-    kit.put(box(w, h, d), mat, 0, h / 2 + 0.3, 0);
-    const rh = w * 0.42;
-    kit.put(prism(w, rh, d), mat, 0, h + 0.3, 0);
-    const ang = Math.atan2(rh, w / 2), len = Math.hypot(w / 2, rh) + 0.5;
-    for (const s of [-1, 1]) {
-      kit.put(box(len, 0.32, d + 0.8), M.turf, s * (w / 4 + 0.05), h + 0.3 + rh / 2 + 0.17, 0, 0, 0, -s * ang);
-      kit.put(box(len, 0.06, d + 0.9), M.dark, s * (w / 4 + 0.05), h + 0.3 + rh / 2 - 0.02, 0, 0, 0, -s * ang);
+    kit.put(rbox(w + 0.5, 0.55, d + 0.5, 0.08), M.stone, 0, 0.1, 0);                  // stone foundation
+    const r = 0.16, step = 0.29, n = Math.round(h / step);
+    const logX = cyl(r, r, w + 0.7, seg), logZ = cyl(r, r, d + 0.7, seg);
+    for (let i = 0; i < n; i++) {                                                    // alternating levels, like real laft
+      const ly = 0.47 + i * step;
+      for (const s of [-1, 1]) {
+        kit.put(logX, wall, 0, ly + (i % 2 ? step / 2 : 0), s * d / 2, 0, 0, Math.PI / 2);
+        kit.put(logZ, wall, s * w / 2, ly + (i % 2 ? 0 : step / 2), 0, 0, Math.PI / 2, 0);
+      }
     }
-    kit.put(box(1.0, 1.9, 0.12), M.door, -w * 0.2, 1.25, d / 2 + 0.02);
-    if (win) { kit.put(box(0.9, 0.7, 0.1), M.window, w * 0.22, 1.6, d / 2 + 0.03); kit.put(box(1.05, 0.85, 0.06), M.dark, w * 0.22, 1.6, d / 2 + 0.01); }
-    if (chimney) kit.put(box(0.6, 1.4, 0.6), M.stone, w * 0.25, h + rh * 0.6 + 0.6, -d * 0.15);
+    kit.put(box(w - 0.1, h, d - 0.1), wall, 0, h / 2 + 0.4, 0);                         // fills the gaps behind the logs
+    const rh = w * 0.42, top = h + 0.35, gn = Math.floor(rh / step);
+    for (let j = 0; j < gn; j++) {                                                   // gables: shorter logs towards the ridge
+      const len = w * (1 - (j + 0.5) / gn) + 0.1;
+      for (const s of [-1, 1]) kit.put(cyl(r, r, len, seg), wall, 0, top + 0.12 + j * step, s * d / 2, 0, 0, Math.PI / 2);
+    }
+    kit.put(prism(w - 0.2, rh, d - 0.2), wall, 0, top, 0);
+    const ang = Math.atan2(rh, w / 2), len = Math.hypot(w / 2, rh) + 0.6;
+    for (const s of [-1, 1]) {
+      kit.push(s * (w / 4 + 0.05), top + rh / 2, 0, 0, 0, -s * ang);
+      kit.put(rbox(len, 0.08, d + 1.0, 0.03), M.wood, 0, 0.02, 0);                   // roof boards
+      kit.put(rbox(len, 0.06, d + 1.06, 0.02), M.bark, 0, 0.08, 0);                  // birch bark under the turf
+      kit.put(rbox(len - 0.1, 0.3, d + 0.9, 0.12), M.turf, 0, 0.26, 0);
+      kit.put(cyl(0.11, 0.11, d + 0.9, seg), wall, s * (len / 2 - 0.1), 0.2, 0, 0, Math.PI / 2); // torvvol: the log that holds the turf
+      for (let i = 0; i < 22; i++) kit.put(tuftGeo, M.tuft, (rand() - 0.5) * (len - 0.4), 0.5, (rand() - 0.5) * (d + 0.6), rand() * 6, (rand() - 0.5) * 0.4, 0);
+      kit.pop();
+    }
+    kit.put(cyl(0.12, 0.12, d + 1.0, seg), wall, 0, top + rh + 0.38, 0, 0, Math.PI / 2); // ridge
+    const fz = d / 2 + 0.18;
+    kit.put(rbox(1.2, 2.1, 0.1, 0.02), M.frame, -w * 0.2, 1.45, fz - 0.02);
+    kit.put(rbox(1.0, 1.9, 0.1, 0.02), M.door, -w * 0.2, 1.38, fz + 0.02);
+    for (const k of [-0.3, 0, 0.3]) kit.put(box(0.02, 1.85, 0.03), M.dark, -w * 0.2 + k + 0.15, 1.38, fz + 0.08);
+    kit.put(box(0.06, 0.18, 0.06), M.iron2, -w * 0.2 + 0.35, 1.35, fz + 0.1);
+    kit.put(rbox(1.5, 0.18, 0.7, 0.03), M.stone, -w * 0.2, 0.35, fz + 0.4);         // door step
+    if (win) {
+      const wx = w * 0.22;
+      kit.put(rbox(1.15, 0.95, 0.1, 0.02), M.frame, wx, 1.7, fz);
+      kit.put(box(0.95, 0.75, 0.06), M.window, wx, 1.7, fz + 0.02);
+      kit.put(box(0.05, 0.78, 0.08), M.frame, wx, 1.7, fz + 0.04);
+      kit.put(box(0.98, 0.05, 0.08), M.frame, wx, 1.7, fz + 0.04);
+      kit.put(rbox(1.3, 0.08, 0.22, 0.02), M.frame, wx, 1.2, fz + 0.08);
+      kit.push(w / 2 + 0.18, 0, 0, Math.PI / 2);                                      // a side window
+      kit.put(rbox(1.0, 0.85, 0.1, 0.02), M.frame, 0, 1.7, 0);
+      kit.put(box(0.82, 0.66, 0.06), M.window, 0, 1.7, 0.02);
+      kit.put(box(0.05, 0.7, 0.08), M.frame, 0, 1.7, 0.04);
+      kit.pop();
+    }
+    if (chimney) {
+      kit.put(rbox(0.65, 1.6, 0.65, 0.06), M.stone, w * 0.25, top + rh * 0.55 + 0.7, -d * 0.15);
+      kit.put(rbox(0.8, 0.12, 0.8, 0.03), M.stone, w * 0.25, top + rh * 0.55 + 1.5, -d * 0.15);
+    }
     kit.pop();
-    addBoxCollider(x, z, w + 0.4, d + 0.4, rot);
+    addBoxCollider(x, z, w + 0.6, d + 0.6, rot);
     // world position of the door (for «knock on the door» etc.)
     const dx = -w * 0.2, dz = d / 2 + 1.2;
     return { door: { x: x + dx * Math.cos(rot) + dz * Math.sin(rot), z: z - dx * Math.sin(rot) + dz * Math.cos(rot) }, rot };

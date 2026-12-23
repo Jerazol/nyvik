@@ -46,3 +46,19 @@ export function prism(w, h, d) { // triangular gable prism, base on y=0, apex at
   const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); g.translate(0, 0, -d / 2); return g;
 }
 
+
+// a box with rounded edges and corners (cached)
+const rcache = new Map();
+export function rbox(x, y, z, r) {
+  const k = `${x},${y},${z},${r}`;
+  if (rcache.has(k)) return rcache.get(k);
+  const g = new THREE.BoxGeometry(x, y, z, 2, 2, 2), p = g.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+  const hx = x / 2 - r, hy = y / 2 - r, hz = z / 2 - r;
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    c.set(Math.max(-hx, Math.min(hx, v.x)), Math.max(-hy, Math.min(hy, v.y)), Math.max(-hz, Math.min(hz, v.z)));
+    const d = v.clone().sub(c); if (d.lengthSq() > 0) d.setLength(r);
+    p.setXYZ(i, c.x + d.x, c.y + d.y, c.z + d.z);
+  }
+  g.computeVertexNormals(); rcache.set(k, g); return g;
+}

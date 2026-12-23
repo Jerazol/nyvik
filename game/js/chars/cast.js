@@ -1,7 +1,7 @@
 // The people of Nyvik: appearance, starting positions and a small NPC controller
 // (place, walk to, follow the player, face, mood).
 import * as THREE from 'three';
-import { buildPerson, animate, setShadowCasting } from './rig.js';
+import { buildPerson, animate, setShadowCasting, setDetail } from './rig.js';
 // The act's people come from content/<act>/folk.js: { PEOPLE, FAMILIES, IDLE, LOOKS, HOMES }.
 export const langOfIn = folk => id => folk.FAMILIES[folk.PEOPLE[id]?.family]?.lang ?? null;
 
@@ -9,6 +9,7 @@ export function createCast(scene, world, preset, folk) {
   const { PEOPLE, IDLE, LOOKS, HOMES } = folk;
   const langOf = langOfIn(folk);
   setShadowCasting(preset.shadows);
+  setDetail(preset.label === 'Lav' ? 'lav' : preset.label === 'Høy' ? 'hoy' : 'middels');
   const npcs = new Map();
   const q = new THREE.Quaternion();
 
@@ -75,6 +76,8 @@ export function createCast(scene, world, preset, folk) {
       pos.y += (world.heightAt(pos.x, pos.z) - pos.y) * Math.min(1, dt * 12);
       // Animation LOD: skip far-away people, animate mid-distance ones every other frame
       const dist = Math.hypot(pp.x - pos.x, pp.z - pos.z);
+      const near = dist < 14;
+      if (near !== n.c.fineOn) { n.c.fineOn = near; for (const m of n.c.fine) m.visible = near; }
       if (dist > preset.animDist) continue;
       if (dist > preset.animDist * 0.5 && (frame + n.id.length) % 2) continue;
       animate(n.c, dist > preset.animDist * 0.5 ? dt * 2 : dt, t, { moving, greet: n.greetT > 0, mood: n.mood });

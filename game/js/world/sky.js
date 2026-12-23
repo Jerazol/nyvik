@@ -4,9 +4,9 @@ import * as THREE from 'three';
 import { canvasTex } from './terrain.js';
 
 const TIMES = {
-  dag:   { elev: 32, az: 35, sun: 0xffeccc, sunI: 3.0, hemi: 0.45, top: '#6f9fd0', mid: '#a9c3da', fog: 0xb0c2cf, evening: 0 },
-  storm: { elev: 14, az: 250, sun: 0x9aa4b0, sunI: 0.5, hemi: 0.3, top: '#2a323c', mid: '#4a525c', fog: 0x4a525a, evening: 0.7 },
-  kveld: { elev: 4,  az: 280, sun: 0xff9a5a, sunI: 1.4, hemi: 0.22, top: '#2c3a6a', mid: '#e0915a', fog: 0x8a7a80, evening: 1 },
+  dag:   { elev: 32, az: 35, sun: 0xfff0d8, sunI: 2.3, hemi: 0.35, top: '#6f9fd0', mid: '#a9c3da', fog: 0xb4c6d2, evening: 0 },
+  storm: { elev: 14, az: 250, sun: 0x9aa4b0, sunI: 0.6, hemi: 0.34, top: '#2a323c', mid: '#4a525c', fog: 0x4a525a, evening: 0.7 },
+  kveld: { elev: 4,  az: 280, sun: 0xff9a5a, sunI: 1.65, hemi: 0.26, top: '#2c3a6a', mid: '#e0915a', fog: 0x8a7a80, evening: 1 },
 };
 
 export async function buildSky(scene, renderer, preset) {
@@ -66,6 +66,7 @@ export async function buildSky(scene, renderer, preset) {
     // Inside a building: the outdoor sun, sky light and environment are switched off.
     indoor(on) {
       sun.visible = hemi.visible = !on;
+      renderer.toneMappingExposure = on ? 0.95 : 0.8;      // rooms are lit by lamps tuned for the brighter setting
       if (on) { this._env = scene.environment; this._fog = scene.fog; scene.environment = null; scene.fog = null; }
       else if (this._env !== undefined) { scene.environment = this._env; scene.fog = this._fog; }
     },
