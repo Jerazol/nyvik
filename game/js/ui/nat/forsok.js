@@ -6,8 +6,9 @@
 // task = { change: { prompt, options, correct, wrong, right },
 //          run: { prompt, label, unit, values, y, yMax, counting, minRuns }, model,
 //          conclude: { prompt, options, correct, wrong, right } }
-// Models and the drawings of the bench are named here so content files stay plain data.
-// Resolves { first, rows: [[x, y]] }.
+// Models and the drawings of the bench are named here so content files stay plain data. An act can
+// bring its own without editing this file: runForsok({ …, models: { name: { scene, f } }, scenes: { name: fn } })
+// (see SCENES below for the drawing interface). Resolves { first, rows: [[x, y]] }.
 const MODELS = {
   // oxygen bubbles per minute from Canadian waterweed at a lamp distance d (cm): light falls off with
   // distance, and the plant cannot go faster than a top speed
@@ -35,10 +36,10 @@ const style = () => { if (!document.getElementById('forsok-css')) { const s = do
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
 
-export function runForsok({ task, el, $, action }) {
+export function runForsok({ task, el, $, action, models = {}, scenes = {} }) {
   style();
   return new Promise(res => {
-    const fb = $('feedback'), model = MODELS[task.model], R = task.run, xs = R.values;
+    const fb = $('feedback'), model = models[task.model] ?? MODELS[task.model], R = task.run, xs = R.values;
     const say = (cls, t) => { fb.className = cls; fb.textContent = t; };
     const wrap = el('div', 'forsok'), pick = el('div', 'pick');
     let mistakes = 0, busy = false, concluding = false;
@@ -48,7 +49,7 @@ export function runForsok({ task, el, $, action }) {
     const bench = svgEl('svg', { viewBox: '0 0 300 190' });
     const counter = svgEl('text', { x: 150, y: 30, 'text-anchor': 'middle', fill: '#fff', 'font-size': 14, 'font-weight': 700 }, '');
     const xLabel = svgEl('text', { x: 10, y: 182, fill: '#fff', 'font-size': 12 }, '');
-    const scene = SCENES[model.scene](bench, R, model.f);
+    const scene = (scenes[model.scene] ?? SCENES[model.scene])(bench, R, model.f);
     if (scene.counter) for (const [k, v] of Object.entries(scene.counter)) counter.setAttribute(k, v);
     bench.append(counter, xLabel);
     const setX = x => { scene.set(x); xLabel.textContent = `${R.label}: ${x} ${R.unit}`; };

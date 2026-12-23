@@ -1,5 +1,12 @@
 // Naturfag acts (plan: docs/naturfag-plan.md). Each act has subject 'nat' and is placed on the start
 // page by its grade and term (see ../catalog.js). js/acts.js merges this list into the game's registry.
+// The other acts each have their own registry file in ./nat/ (same shape), merged below.
+import * as F8 from './nat/nat8_forskar.js';
+import * as J10 from './nat/nat10_jorda.js';
+import * as A10 from './nat/nat10_arven.js';
+import * as E10 from './nat/nat10_evolusjon.js';
+const PARTS = [F8, J10, A10, E10];
+
 export const ACTS = {
   nat8_tjernet: {
     id: 'nat8_tjernet', subject: 'nat', grade: 8, term: 'haust', weeks: [36, 42], draft: true,
@@ -34,4 +41,5 @@ export const ACTS = {
     next: null,
   },
 };
-export const ACT_ORDER = ['nat8_tjernet'];
+Object.assign(ACTS, ...PARTS.map(p => p.ACTS));
+export const ACT_ORDER = ['nat8_tjernet', ...PARTS.flatMap(p => p.ORDER)];

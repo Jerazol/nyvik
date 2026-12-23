@@ -37,6 +37,8 @@ export const FAMILIES = {
   internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
   // Naturfag (docs/naturfag-plan.md)
   dale:      { name: 'Naturfaglærar Ingvild Dale', lang: 'nn' },
+  lab:       { name: 'Forsker Nadia Rahimi ved et universitetslaboratorium', lang: 'nb' },
+  geo:       { name: 'Geolog Kristian Nes', lang: 'nb' },
 };
 
 // Alltid med: fortelleren og spilleren.
