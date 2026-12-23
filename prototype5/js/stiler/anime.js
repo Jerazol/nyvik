@@ -192,9 +192,27 @@ function animeHead(look, P, { skin }, K) {
   }
   if (look.beard) {
     const bm = K.cloth(look.beard, 'hair');
-    const b = add(GG('beard' + r, () => { const s = new THREE.SphereGeometry(r * 1.02, 28, 16, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48); const p = s.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).divideScalar(r * 1.02); skullFn(v); v.multiplyScalar(r * 1.06); v.y *= 1.25; p.setXYZ(i, v.x, v.y, v.z); } s.computeVertexNormals(); return s; }), bm, 0, -r * 0.02, r * 0.02);
-    void b;
-    mouthClosed.position.z += r * 0.1; mouthOpen.position.z += r * 0.1;
+    // the beard's upper edge runs from the sideburns (by the ears) down under the mouth at the front,
+    // so the eyes, nose and mouth stay free
+    add(GG('beard' + r, () => {
+      const s = new THREE.SphereGeometry(1, 32, 14, 0, Math.PI * 2, 0, 1), p = s.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i);
+        const u = Math.acos(Math.max(-1, Math.min(1, v.y))), az = Math.atan2(v.x, v.z);   // u: 0 → top row, 1 → bottom row
+        const front = smooth(1.45, 0.5, Math.abs(az)), top = Math.PI * (0.56 + 0.17 * front);
+        const th = top + u * (Math.PI - top);
+        v.set(Math.sin(th) * Math.sin(az), Math.cos(th), Math.sin(th) * Math.cos(az));
+        skullFn(v); v.multiplyScalar(r * 1.035); v.y *= 1.06;
+        p.setXYZ(i, v.x, v.y, v.z);
+      }
+      s.computeVertexNormals(); return s;
+    }), bm, 0, -r * 0.02, r * 0.01);
+    for (const s of [1, -1]) {                                                       // moustache
+      const m = add(GG('mous' + r, () => new THREE.CapsuleGeometry(r * 0.05, r * 0.2, 3, 8)), bm, s * r * 0.11, -r * 0.45, 0);
+      m.position.z = skullFn(new THREE.Vector3(s * 0.11 / SX, -0.45, Math.sqrt(1 - (0.11 / SX) ** 2 - 0.45 ** 2))).z * r + r * 0.02;
+      m.rotation.z = s * 1.2;
+    }
+    mouthClosed.position.y -= r * 0.03; mouthOpen.position.y -= r * 0.03;
   }
 
   let blinkT = 2 + Math.random() * 3;

@@ -6,6 +6,52 @@ import * as THREE from 'three';
 const cache = new Map();
 const G = (k, f) => { if (!cache.has(k)) cache.set(k, f()); return cache.get(k); };
 
+// One sphere pushed out where the jaw is: a soft union of the skull ellipsoid and the jaw ellipsoid, measured
+// along each ray from the centre, so the face has one smooth surface.
+function skullGeo(seg) {
+  const g = new THREE.SphereGeometry(1, seg + 6, seg + 2), p = g.attributes.position, d = new THREE.Vector3();
+  const ray = (d, c, sx, sy, sz, R) => {                                          // distance to an offset ellipsoid
+    const dx = d.x / sx, dy = d.y / sy, dz = d.z / sz, cx = c[0] / sx, cy = c[1] / sy, cz = c[2] / sz;
+    const a = dx * dx + dy * dy + dz * dz, b = dx * cx + dy * cy + dz * cz, q = cx * cx + cy * cy + cz * cz - R * R;
+    const disc = b * b - a * q; return disc < 0 ? 0 : (b + Math.sqrt(disc)) / a;
+  };
+  const smax = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + h * h * k * 0.25; };
+  for (let i = 0; i < p.count; i++) {
+    d.fromBufferAttribute(p, i).normalize();
+    const t = smax(ray(d, [0, 0, 0], 0.95, 1.1, 1.05, 0.12), ray(d, [0, -0.06, 0.035], 1, 0.8, 1, 0.085), 0.03);
+    p.setXYZ(i, d.x * t, d.y * t, d.z * t);
+  }
+  g.computeVertexNormals(); return g;
+}
+
+// The skaut: a sphere cap whose lower edge goes down past the ears and the neck, but rises to the hairline
+// in front, so the face is free.
+const sm3 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function skautGeo(seg) {
+  const g = new THREE.SphereGeometry(0.145, seg + 8, seg, 0, Math.PI * 2, 0, 1), p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).divideScalar(0.145);
+    const u = Math.acos(Math.max(-1, Math.min(1, v.y))), az = Math.atan2(v.x, v.z);
+    const edge = Math.PI * (0.64 - 0.27 * sm3(1.2, 0.4, Math.abs(az)));
+    const th = u * edge;
+    p.setXYZ(i, 0.145 * Math.sin(th) * Math.sin(az), 0.145 * Math.cos(th), 0.145 * Math.sin(th) * Math.cos(az));
+  }
+  g.computeVertexNormals(); return g;
+}
+
+// The beard: the lower part of a sphere whose upper edge runs from the sideburns down under the mouth at the
+// front, so cheeks, eyes and mouth stay free.
+function beardGeo(seg) {
+  const R = 0.115, g = new THREE.SphereGeometry(R, seg + 8, Math.max(6, seg / 2), 0, Math.PI * 2, 0, 1), p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).divideScalar(R);
+    const u = Math.acos(Math.max(-1, Math.min(1, v.y))), az = Math.atan2(v.x, v.z);
+    const top = Math.PI * (0.5 + 0.12 * sm3(1.4, 0.3, Math.abs(az))), th = top + u * (Math.PI - top);
+    p.setXYZ(i, R * Math.sin(th) * Math.sin(az), R * Math.cos(th), R * Math.sin(th) * Math.cos(az));
+  }
+  g.computeVertexNormals(); return g;
+}
+
 export function chunkyHead(look, P, { skin }, K, opts = {}) {
   const seg = opts.seg ?? K.seg ?? 16, flatG = g => { if (opts.flat) { g = g.toNonIndexed(); g.computeVertexNormals(); } return g; };
   const sph = (r, w = seg + 4, h = seg) => G(`s${r},${w},${h},${!!opts.flat}`, () => flatG(new THREE.SphereGeometry(r, w, h)));
@@ -16,8 +62,7 @@ export function chunkyHead(look, P, { skin }, K, opts = {}) {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); parent.add(m); return m;
   };
   const hairM = K.cloth(look.hair ?? 0x4a3020, 'hair');
-  add(sph(0.12), skin, 0, 0, 0, 0.95, 1.1, 1.05);
-  add(sph(0.085), skin, 0, -0.06, 0.035, 1, 0.8, 1);                                  // jaw and cheeks
+  add(G(`skull${seg},${!!opts.flat}`, () => flatG(skullGeo(seg))), skin, 0, 0, 0);  // head and jaw as one surface (no seam)
   for (const s of [1, -1]) add(sph(0.03, 10, 8), skin, s * 0.112, -0.005, 0.0, 0.45, 1, 0.8); // ears
   add(sph(0.017, 10, 8), skin, 0, -0.018, 0.125, 0.85, 1, 1.1);                        // nose
 
@@ -68,11 +113,11 @@ export function chunkyHead(look, P, { skin }, K, opts = {}) {
       if (i === 6) add(sph(0.012, 8, 6), K.cloth(look.ribbon ?? 0xc83a3a, 'cloth'), s * 0.13, -0.36, 0.01);
     }
   }
-  if (look.scarf) {                                                                        // skaut
+  if (look.scarf) {                                                                        // skaut: covers crown, sides and back, open for the face
     const sm = K.cloth(look.scarf, 'scarf');
-    add(dome(0.145, 0.62), sm, 0, 0.0, -0.012, 1, 1.07, 1.12);
+    add(sph(0.03, 10, 8), hairM, 0, 0.058, 0.113, 1.9, 0.4, 0.45);                         // a little grey hair under the edge
+    add(G(`skaut${seg},${!!opts.flat}`, () => flatG(skautGeo(seg))), sm, 0, 0.0, -0.01, 1, 1.07, 1.1);
     add(G('knot', () => flatG(new THREE.ConeGeometry(0.06, 0.13, 8))), sm, 0, -0.12, -0.12).rotation.x = Math.PI + 0.4;
-    add(sph(0.03, 10, 8), hairM, 0, 0.085, 0.11, 2.2, 0.6, 0.5);                           // a little hair at the forehead
   }
   if (look.cap) {
     const cm = K.cloth(look.cap, 'wool');
@@ -87,7 +132,7 @@ export function chunkyHead(look, P, { skin }, K, opts = {}) {
   }
   if (look.beard) {
     const bm = K.cloth(look.beard, 'hair');
-    add(G('beard', () => flatG(new THREE.SphereGeometry(0.1, seg, seg, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5))), bm, 0, -0.03, 0.03, 1.08, 1.5, 1.02);
+    add(G(`beard${seg},${!!opts.flat}`, () => flatG(beardGeo(seg))), bm, 0, -0.02, 0.02, 1, 1.25, 1.05);
     for (const s of [1, -1]) add(G('mous', () => new THREE.CapsuleGeometry(0.014, 0.04, 3, 6)), bm, s * 0.025, -0.04, 0.131).rotation.z = s * 1.25;
     mouth.position.z = 0.134; mouth.position.y = -0.05;
   }

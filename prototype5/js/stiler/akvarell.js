@@ -76,7 +76,9 @@ export default {
   grass: { tex: () => TEX.grassTuft(30, 1.4), material: t => lam({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }) },
   body: makeBodyKit({
     prop: 'chunky', seg: 14,
-    skin: look => lam({ color: look.skin ?? 0xe0b090 }),
+    // skin is lit almost flat: a strong light/shade split on a face turns into two washes and an ink line,
+    // which reads as a mask
+    skin: look => { const c = new THREE.Color(look.skin ?? 0xe0b090); return lam({ color: c.clone().multiplyScalar(0.5), emissive: c.clone().multiplyScalar(0.5) }); },
     cloth: (color, kind) => cloth(kind + '#' + color, color),
     head: (look, P, mats, K) => chunkyHead(look, P, mats, K, { face: 'full', seg: 14 }),
   }),
