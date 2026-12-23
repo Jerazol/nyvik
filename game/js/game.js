@@ -12,6 +12,7 @@ import { buildNature } from './world/nature.js';
 import { buildSky } from './world/sky.js';
 import { addGlimpseStone, updateGlimpses } from './world/glimpses.js';
 import { createCast } from './chars/cast.js';
+import { buildPerson, animate } from './chars/rig.js';
 import { createQuestManager } from './quests/manager.js';
 import { ACTS, ACT_ORDER } from './acts.js';
 
@@ -65,8 +66,25 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   await step(0.78, 'Vekker folket …');
   const input = G.input = createInput(canvas);
   let cast = null;
-  const player = G.player = createPlayer({ camera, scene, world, input, blockedByNpc: (x, z, r) => cast?.blockedByNpc(x, z, r) });
+  const player = G.player = createPlayer({ camera, scene, world, input, animate, blockedByNpc: (x, z, r) => cast?.blockedByNpc(x, z, r) });
   cast = G.cast = createCast(scene, world, preset, folk);
+  // First or third person (key V or the 🎥 button); the choice is remembered on this device.
+  // The player's body is built the first time third person is used: the act's LOOKS.du, else one per era.
+  const VIEW_KEY = 'nyvik-visning';
+  const playerLook = () => folk.LOOKS?.du ?? {
+    scale: (act.grade ?? 8) >= 10 ? 0.98 : 0.93, skin: 0xeec4a2, eyes: 0x6a5a3a, hair: 0x6a4428,
+    ...(act.era === 'by' ? { top: 0x3a5a8a, hood: 0x3a5a8a, bottom: 0x2a3448, boots: 0xf0f0f0 }
+      : { top: 0x6a7a4a, bottom: 0x5a4a38, belt: 0x3a2a1a, boots: 0x3a2818 }),
+  };
+  G.setView = third => {
+    player.setView(third, third && !player.avatar ? buildPerson(playerLook()) : null);
+    try { localStorage.setItem(VIEW_KEY, third ? 'tredje' : 'forste'); } catch { /* blocked */ }
+    document.getElementById('viewbtn').firstChild.textContent = third ? '🎥 3. person ' : '🎥 1. person ';
+  };
+  G.toggleView = () => G.setView(!player.third);
+  document.getElementById('viewbtn').onclick = e => { e.currentTarget.blur(); G.toggleView(); };
+  let savedView = null; try { savedView = localStorage.getItem(VIEW_KEY); } catch { /* blocked */ }
+  G.setView(savedView === 'tredje');
   G.save = () => { state.player = { x: player.pos.x, z: player.pos.z, yaw: player.yaw }; saveState(state); };
   G.restart = () => { clearSave(act.id); location.href = `?akt=${act.id}&autostart=ny`; };
   // Back to the start page (index.html) – or to the plain act list on game.html if the pupil came from there.
@@ -145,6 +163,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     for (const n of cast.npcs.values()) n.root.visible = n.visible && room.contains(n.root.position.x, n.root.position.z);
     state.interior = name;
     const p = at ?? room.spawn; player.place(p.x, p.z, p.yaw ?? 0); player.pitch = 0;
+    player.ceiling = room.height ?? 3.4;
     G.save();
     return room;
   };
@@ -153,7 +172,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     sky.indoor(false);
     for (const r of Object.values(G.rooms)) r.group.visible = false;
     for (const n of cast.npcs.values()) n.root.visible = n.visible;
-    state.interior = null;
+    state.interior = null; player.ceiling = null;
     if (at) player.place(at.x, at.z, at.yaw ?? player.yaw);
     G.save();
   };
@@ -169,6 +188,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     if (e.code === 'KeyE') G.interact();
     else if (e.code === 'KeyB') ui.toggleCodex();
     else if (e.code === 'KeyM' && G.phone) G.phone.toggle();
+    else if (e.code === 'KeyV') G.toggleView();
     else {
       const m = e.code.match(/^Digit([1-4])$/);
       if (m && state.roles[+m[1] - 1]) G.setRole(state.roles[+m[1] - 1]);

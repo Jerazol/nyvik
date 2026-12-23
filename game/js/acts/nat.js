@@ -10,6 +10,7 @@ export const ACTS = {
     // the pond is part of the terrain: a bowl, a flat bog around it and no trees inside
     ponds: [{ x: -46, z: 6, r: 7.5, depth: 1.5 }],
     addon: () => import('../world/myrtjernet.js'),
+    rooms: { naturfagrom: () => import('../world/nat_rooms.js') },
     folk: () => import('../../content/nat8/tjernet/folk.js'),
     codex: () => import('../../content/nat8/tjernet/begreper.js'),
     glimpseText: () => import('../../content/nat8/tjernet/tidsglimt.js'),

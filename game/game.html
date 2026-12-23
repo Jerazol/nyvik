@@ -27,7 +27,7 @@
   #objective .lbl { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
   #hudright { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; }
   #hudright .panel { padding: 8px 12px; font-weight: 700; }
-  #codexbtn { border: 0; }
+  #codexbtn, #viewbtn { border: 0; }
   #compass { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); padding: 6px 12px; display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; }
   #arrow { display: inline-block; font-size: 20px; color: var(--accent); }
   #prompt { position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%); padding: 9px 16px; font-weight: 600; white-space: nowrap; }
@@ -298,7 +298,7 @@
   body.touch #carry { bottom: calc(180px + env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); }
   body.touch .phone-btn { bottom: calc(132px + env(safe-area-inset-bottom)); right: calc(30px + env(safe-area-inset-right)); }
   body.touch #actions .hint,
-  body.touch #codexbtn kbd, body.touch #dialog kbd, body.touch .phone-btn kbd { display: none; }
+  body.touch #codexbtn kbd, body.touch #viewbtn kbd, body.touch #dialog kbd, body.touch .phone-btn kbd { display: none; }
   .tfull { border: 0; font-size: 18px; }
   body.phone-open .tstick, body.phone-open .tact { display: none !important; }
   @media (max-width: 700px) {
@@ -341,6 +341,7 @@
   <div id="hudright">
     <button id="menubtn" class="panel" title="Meny" aria-label="Meny">☰</button>
     <div class="panel">⭐ <span id="scoreval">0</span></div>
+    <button id="viewbtn" class="panel" title="Bytt mellom første- og tredjeperson (V)">🎥 1. person <kbd>V</kbd></button>
     <button id="codexbtn" class="panel" title="Begrepsboka (B)">📖 <span id="codexcount">0</span> <kbd>B</kbd></button>
   </div>
   <div id="compass" class="panel" hidden><span id="arrow">▲</span><span id="dist"></span></div>
@@ -350,7 +351,7 @@
   <div id="roles" hidden></div>
   <div id="toast" class="panel"></div>
   <div id="crosshair"></div>
-  <div id="help">W A S D / piltaster: gå · Shift: løp · Klikk: se rundt med musa<br><kbd>E</kbd> snakk / bruk · <kbd>1</kbd>–<kbd>4</kbd> bytt rolle · <kbd>B</kbd> begrepsboka</div>
+  <div id="help">W A S D / piltaster: gå · Shift: løp · Klikk: se rundt med musa<br><kbd>E</kbd> snakk / bruk · <kbd>1</kbd>–<kbd>4</kbd> bytt rolle · <kbd>B</kbd> begrepsboka · <kbd>V</kbd> første/tredje person</div>
 </div>
 
 <div id="dialog" class="panel" hidden>
@@ -382,7 +383,7 @@
       <div class="bar"><div id="loadbar"></div></div>
       <div id="loadtext">Laster …</div>
     </div>
-    <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gå · <kbd>Shift</kbd> løp · <kbd>E</kbd> snakk/bruk · <kbd>1</kbd>–<kbd>4</kbd> roller · <kbd>B</kbd> begrepsboka · <kbd>M</kbd> mobilen (akt IV) · Klikk i bildet for å styre med musa (<kbd>Esc</kbd> slipper musa)</div>
+    <div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> gå · <kbd>Shift</kbd> løp · <kbd>E</kbd> snakk/bruk · <kbd>1</kbd>–<kbd>4</kbd> roller · <kbd>B</kbd> begrepsboka · <kbd>V</kbd> første- eller tredjeperson · <kbd>M</kbd> mobilen (akt IV) · Klikk i bildet for å styre med musa (<kbd>Esc</kbd> slipper musa)</div>
     <div class="keys touchkeys">På mobil og nettbrett: venstre tommel går og snur · dra med fingeren for å se rundt · ✋ snakk / bruk · trykk på knappene for roller, 📖 begrepsboka og 📱 mobilen. Snu gjerne skjermen på tvers.</div>
   </div>
 </div>

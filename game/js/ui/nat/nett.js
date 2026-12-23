@@ -14,6 +14,7 @@ const CSS = `
 .nett .sp.gone { opacity: .35; }
 .nett .sp text { font: 600 12px system-ui, sans-serif; fill: #1d2433; }
 .nett .sp .ic { font-size: 16px; }
+.nett .sp .nm.two { font-size: 11px; }
 .nett .note { font: 700 12px system-ui, sans-serif; fill: #a8392e; }
 .nett line.e { stroke: #2a5a8a; stroke-width: 2.2; }
 .nett line.e.chain { stroke: #d8742a; stroke-width: 3; }
@@ -24,7 +25,7 @@ const CSS = `
 const style = () => { if (!document.getElementById('nett-css')) { const s = document.createElement('style'); s.id = 'nett-css'; s.textContent = CSS; document.head.append(s); } };
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
-const W = 150, H = 34;   // node size
+const W = 132, H = 36;   // node size
 
 export function runNett({ task, el, $, action, webNeed = 6, gone = 'frosk' }) {
   style();
@@ -52,7 +53,11 @@ export function runNett({ task, el, $, action, webNeed = 6, gone = 'frosk' }) {
     const nodeEl = {};
     for (const [id, s] of Object.entries(S)) {
       const g = svgEl('g', { class: 'sp ' + s.role, transform: `translate(${s.x - W / 2} ${s.y - H / 2})` });
-      g.append(svgEl('rect', { width: W, height: H, rx: 9 }), svgEl('text', { x: 8, y: 22, class: 'ic' }, s.icon), svgEl('text', { x: 30, y: 21 }, s.name));
+      g.append(svgEl('rect', { width: W, height: H, rx: 9 }), svgEl('text', { x: 8, y: 23, class: 'ic' }, s.icon));
+      // a long name goes on two lines, split before a parenthesis: «Øyenstikkar» / «(larve)»
+      const cut = s.name.indexOf(' (');
+      const rows = cut > 0 ? [s.name.slice(0, cut), s.name.slice(cut + 1)] : [s.name];
+      rows.forEach((r, i) => g.append(svgEl('text', { x: 32, y: rows.length === 1 ? 22 : 15 + i * 13, class: rows.length === 1 ? 'nm' : 'nm two' }, r)));
       g.onclick = () => click(id);
       nodes.append(g); nodeEl[id] = g;
     }
@@ -105,6 +110,11 @@ export function runNett({ task, el, $, action, webNeed = 6, gone = 'frosk' }) {
     update();
     $('options').append(el('div', 'nett'), info);
     $('options').querySelector('.nett').append(svg);
+    // squeeze any name that would still reach past the right edge of its box
+    for (const t of svg.querySelectorAll('.sp .nm')) {
+      const room = W - 32 - 6;
+      if (t.getComputedTextLength() > room) { t.setAttribute('textLength', room); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    }
     // test hook: build a valid chain, the web and remove the species
     window.__solve = async () => {
       const wait = () => new Promise(r => setTimeout(r, 30));

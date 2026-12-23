@@ -94,6 +94,6 @@ export function enableTouch(G) {
     document.getElementById('hudright').append(fs);
   }
 
-  document.getElementById('help').innerHTML = 'Venstre tommel: gå og snu · Dra med fingeren: se rundt<br>✋ snakk / bruk · 📖 begrepsboka';
+  document.getElementById('help').innerHTML = 'Venstre tommel: gå og snu · Dra med fingeren: se rundt<br>✋ snakk / bruk · 📖 begrepsboka · 🎥 første/tredje person';
   G.touch = true;
 }

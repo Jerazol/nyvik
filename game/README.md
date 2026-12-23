@@ -10,6 +10,13 @@ fjord through the ages, from a camp of hunter-gatherers to a modern town. It cov
 | **III Tinget** | The village → today | Dictatorship/democracy, monarchy/republic, separation of powers, the Storting, the government, the courts. |
 | **IV Nettet** | Nyvik today | Source criticism, facts/opinions, freedom of expression, digital traces, privacy and consent. |
 
+## First or third person
+
+<kbd>V</kbd> (or the 🎥 button) switches between first and third person in every act; the choice is
+remembered on the device. The player's body is built on first use: an act's `LOOKS.du`, otherwise one
+per era (`G.setView` in `js/game.js`). In third person the camera stops before walls and colliders, and
+under the ceiling indoors (`room.height`, default 3.4 m).
+
 ## Graphics
 
 The look is «Forfinet», chosen from the five styles in `../prototype5/`:
@@ -148,7 +155,7 @@ the act's `ponds`, see `world/terrain.js`). Facts: `docs/fakta/nat8_tjernet.json
 |---|---|---|
 | 1 | Feltarbeid | Square analysis in three 1×1 m squares (shore, water, forest edge) with thermometer, pH paper, light meter, dip net and magnifier; the field notebook (`js/ui/nat/feltbok.js`); biotic/abiotic sort. |
 | 2 | Kven et kven? | A food chain, then a food web; the frogs disappear (`js/ui/nat/nett.js`). Producers, consumers, decomposers; the web is a model. |
-| 3 | Bobler i lyset | Waterweed under a lamp on the experiment bench (`js/ui/nat/forsok.js`): change one variable, table and graph, conclusion. The word equation from cards (`js/ui/nat/likning.js`) and a short explanation with a concept hint (`js/quests/nat/fritekst.js`). |
+| 3 | Bobler i lyset | Into the naturfag room at the school (`js/world/nat_rooms.js`: benches, sink with eye-wash station, fume cupboard, goggles by the door); goggles on, then waterweed under a lamp on the experiment bench (`js/ui/nat/forsok.js`): change one variable, table and graph, conclusion. The word equation from cards (`js/ui/nat/likning.js`) and a short explanation with a concept hint (`js/quests/nat/fritekst.js`). |
 
 Deep dive: Van Helmonts pil. Still to come in this act: Pusten, Kampen om plassen, Mangfoldet, Tjernmøtet.
 

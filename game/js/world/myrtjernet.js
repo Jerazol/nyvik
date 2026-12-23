@@ -16,14 +16,19 @@ const SQ = {
 };
 const CRATE = { dx: 8.4, dz: 2.6 }, SIGN = { dx: 9.4, dz: -5.4 };
 
+// The kommune's sign: a framed board with lines of text. Each line is shrunk until it fits inside the
+// frame with a margin, so no text is ever cut off. lines = [[text, bold, max size px, y (0–1)], …]
 function signTex(lines) {
-  return canvasTex(192, (ctx, w, h) => {
+  return canvasTex(400, (ctx, w, h) => {
     ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#1a3a6a'; ctx.lineWidth = 8; ctx.strokeRect(4, 4, w - 8, h - 8);
+    ctx.strokeStyle = '#1a3a6a'; ctx.lineWidth = 16; ctx.strokeRect(12, 12, w - 24, h - 24);
     ctx.fillStyle = '#1a3a6a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = 'bold 40px system-ui, sans-serif'; ctx.fillText(lines[0], w / 2, h * 0.32);
-    ctx.font = '26px system-ui, sans-serif'; ctx.fillText(lines[1], w / 2, h * 0.7);
-  }, { w: 384 });
+    for (const [text, bold, max, y] of lines) {
+      let size = max;
+      do ctx.font = `${bold ? 'bold ' : ''}${size--}px system-ui, sans-serif`; while (ctx.measureText(text).width > w - 90 && size > 10);
+      ctx.fillText(text, w / 2, h * y);
+    }
+  }, { w: 800 });
 }
 
 export function build(G) {
@@ -123,10 +128,11 @@ export function build(G) {
   // the kommune's sign: the car park that may come
   const sy = ground(signAt.x, signAt.z), srot = Math.atan2(-signAt.x, -signAt.z);   // faces the town
   kit.push(signAt.x, sy, signAt.z, srot);
-  for (const lx of [-0.75, 0.75]) kit.put(cyl(0.05, 0.05, 1.9, 6), dark, lx, 0.95, -0.03);
+  for (const lx of [-0.95, 0.95]) kit.put(cyl(0.05, 0.05, 2.2, 6), dark, lx, 1.1, -0.08);
+  kit.put(box(2.38, 1.22, 0.05), grey, 0, 1.6, -0.035);          // the board itself; the text is on the front
   kit.pop();
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.95), new THREE.MeshStandardMaterial({ map: signTex(['PLANLAGT PARKERING', 'Nyvik kommune · Idrettshallen']), side: THREE.DoubleSide }));
-  board.position.set(signAt.x, sy + 1.45, signAt.z); board.rotation.y = srot; scene.add(board);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.15), new THREE.MeshStandardMaterial({ map: signTex([['PLANLAGT', true, 130, 0.26], ['PARKERING', true, 130, 0.55], ['Nyvik kommune · Idrettshallen', false, 50, 0.82]]) }));
+  board.position.set(signAt.x, sy + 1.6, signAt.z); board.rotation.y = srot; scene.add(board);
   world.addCollider(signAt.x, signAt.z, 0.5);
 
   // Ingvild's crate with the field tools

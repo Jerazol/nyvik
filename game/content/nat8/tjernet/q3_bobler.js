@@ -6,11 +6,20 @@ export default {
   call: [
     ['ingvild', 'Vi har sett kven som et kven. Men kvar kjem energien frå i utgangspunktet? Vi går til naturfagrommet.'],
   ],
-  lab: [
-    ['forteller', 'Naturfagrommet lukter av plantejord og kaffe. På benken står et begerglass med en kvist vasspest under vann, og ei lampe.'],
-    ['ingvild', 'Før vi startar: vernebriller på, og langt hår i strikk. Augedusjen er ved vasken. Det er vanane til ein forskar.'],
+  enterFade: 'Dere går inn på naturfagrommet …',
+  labIntro: [
+    ['forteller', 'Naturfagrommet lukter av plantejord og kaffe. Fire laboratoriebenker, en vask med øyedusj, et avtrekkskap – og framme på lærerbenken står et begerglass med en kvist i vann, og ei lampe.'],
+    ['ingvild', 'Før vi startar: vernebriller på, og langt hår i strikk. Brillene heng på veggen ved døra.'],
+    ['ingvild', 'Og sjå deg rundt: Kvar er augedusjen? Kvar er avtrekkskapet? Det er vanane til ein forskar.'],
+  ],
+  brillerWaiting: ['ingvild', 'Ingen forsøk utan briller! Dei heng på veggen ved døra.'],
+  briller: [
+    ['forteller', 'Du tar på deg et par gule vernebriller. Verden blir litt gulere.'],
+    ['ingvild', 'Bra. Kom fram til lærerbenken.'],
+  ],
+  bench: [
     ['ingvild', 'Dette er vasspest, ei vassplante. Når ho driv med fotosyntese, lagar ho oksygen. Det ser du som små bobler.'],
-    ['ingvild', 'Spørsmålet vårt er: gir meir lys fleire bobler?'],
+    ['ingvild', 'Spørsmålet vårt står på tavla: gir meir lys fleire bobler?'],
     ['sander', 'Vi bare setter lampa helt inntil og ser om det bobler. Ferdig.'],
     ['ingvild', 'Og korleis veit vi då at det var lyset? Lampa er ei LED-lampe, så vatnet blir ikkje varmt. Men vi må framleis gjere eit ordentleg forsøk.'],
   ],
@@ -53,7 +62,7 @@ export default {
     correct: 0,
     explain: 'Endrar vi to ting samtidig, veit vi ikkje kva av dei som verka. Difor endrar vi berre éin variabel om gongen.',
   },
-  ingvildWaiting: ['ingvild', 'Kaja har korta til ordlikninga. Snakk med henne.'],
+  ingvildWaiting: ['ingvild', 'Kaja har korta til ordlikninga. Ho sit ved benken ved vindauget.'],
   kaja1: [
     ['kaja', 'Eg har skrive alle målingane inn i tabellen. Men kva er det eigentleg planta gjer med lyset?'],
     ['ingvild', 'Fotosyntesen kan vi skrive som ei ordlikning. Kaja, har du korta?'],
@@ -88,10 +97,14 @@ export default {
     ['ingvild', 'Det er fotosyntesen som held heile næringsnettet i gang. Utan produsentane – ikkje noko tjern.'],
     ['forteller', 'Her slutter utkastet til akten foreløpig. Snart kommer Pusten (celleånding), Kampen om plassen, Mangfoldet – og Tjernmøtet, der ordføreren skal bestemme seg.'],
   ],
+  exitFade: 'Timen er slutt. Dere tar av brillene og går ut i høstlufta.',
   choiceText: 'På naturfagrommet viste du at mer lys gir flere oksygenbobler fra vasspesten – og du forklarte fotosyntesen med egne ord.',
   // objectives per quest step (keys are step_<step>, so they are not read as speakers)
   obj: {
     step_skole: 'Gå til naturfagrommet på skolen.',
+    step_briller: 'Ta på deg vernebriller – de henger ved døra.',
+    step_benk: 'Gå fram til forsøksbenken.',
     step_kaja: 'Snakk med Kaja om ordlikningen.',
+    step_ute: 'Gå inn på naturfagrommet igjen (døra på skolen).',
   },
 };
