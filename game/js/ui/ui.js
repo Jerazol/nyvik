@@ -238,11 +238,11 @@ export function createUI({ input, state, save }) {
   });
 
   // Short free-text answer. With { optional: true } a «Hopp over» button resolves with ''.
-  ui.write = (speaker, prompt, minLen = 25, key, { optional = false } = {}) => new Promise(res => {
+  ui.write = (speaker, prompt, minLen = 25, key, { optional = false, initial = '' } = {}) => new Promise(res => {
     openDialog(speaker);
     $('text').textContent = prompt;
     hook('write', { prompt, minLen });
-    const ta = el('textarea'); ta.placeholder = 'Skriv her …';
+    const ta = el('textarea'); ta.placeholder = 'Skriv her …'; ta.value = initial;
     const count = el('div', 'count');
     $('options').append(ta, count);
     if (optional) action('Hopp over', () => res(''), { secondary: true });

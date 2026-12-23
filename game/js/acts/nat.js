@@ -1,0 +1,29 @@
+// Naturfag acts (plan: docs/naturfag-plan.md). Each act has subject 'nat' and is placed on the start
+// page by its grade and term (see ../catalog.js). js/acts.js merges this list into the game's registry.
+export const ACTS = {
+  nat8_tjernet: {
+    id: 'nat8_tjernet', subject: 'nat', grade: 8, term: 'haust', weeks: [36, 42], draft: true,
+    number: '1', title: 'Akt 1: Myrtjernet', kicker: '8. trinn · Levende natur',
+    desc: 'Kommunen vil fylle igjen Myrtjernet og lage parkeringsplass. Før noen bestemmer noe, skal klassen finne ut hva som lever der: feltarbeid, næringsnett og fotosyntese.',
+    era: 'by', year: 'I dag', place: 'Myrtjernet, Nyvik',
+    dir: 'nat8/tjernet',
+    // the pond is part of the terrain: a bowl, a flat bog around it and no trees inside
+    ponds: [{ x: -46, z: 6, r: 7.5, depth: 1.5 }],
+    addon: () => import('../world/myrtjernet.js'),
+    folk: () => import('../../content/nat8/tjernet/folk.js'),
+    codex: () => import('../../content/nat8/tjernet/begreper.js'),
+    glimpseText: () => import('../../content/nat8/tjernet/tidsglimt.js'),
+    quests: [
+      ['feltarbeid', () => import('../quests/nat8/tjernet/q1_feltarbeid.js')],
+      ['nett',       () => import('../quests/nat8/tjernet/q2_naeringsnett.js')],
+      ['bobler',     () => import('../quests/nat8/tjernet/q3_bobler.js')],
+    ],
+    glimpses: {
+      glimt_helmont: { x: -36, z: -3, key: 'helmont', open: s => s.q.bobler?.step === 'done' },
+    },
+    start: { x: -29.5, z: 7.5, face: [-46, 6] },
+    contentFiles: ['folk', 'q1_feltarbeid', 'q2_naeringsnett', 'q3_bobler', 'tidsglimt'],
+    next: null,
+  },
+};
+export const ACT_ORDER = ['nat8_tjernet'];

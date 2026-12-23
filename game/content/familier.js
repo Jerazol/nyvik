@@ -35,6 +35,8 @@ export const FAMILIES = {
   sametinget: { name: 'Sametingsrepresentant Ristin', lang: 'nb' },
   redaksjon: { name: 'Redaktør Bente Moen i Nyvik Tidende', lang: 'nb' },
   internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
+  // Naturfag (docs/naturfag-plan.md)
+  dale:      { name: 'Naturfaglærar Ingvild Dale', lang: 'nn' },
 };
 
 // Alltid med: fortelleren og spilleren.

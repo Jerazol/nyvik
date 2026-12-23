@@ -40,7 +40,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   // ---------------------------------------------------------------- world
   await step(0.18, 'Former landskapet …');
   const [folk, codex] = await Promise.all([act.folk(), act.codex()]);
-  const world = G.world = buildTerrain(scene, preset, { era: act.era });
+  const world = G.world = buildTerrain(scene, preset, { era: act.era, ponds: act.ponds });
   await step(0.32, { by: 'Bygger Nyvik sentrum …', leir: 'Slår opp leiren …' }[act.era] ?? 'Bygger Nyvik …');
   if (act.era === 'by') { const { buildTown } = await import('./world/town.js'); G.village = buildTown(scene, world, preset); }
   else if (act.era === 'leir') { const { buildCamp } = await import('./world/camp.js'); G.village = buildCamp(scene, world, preset); }

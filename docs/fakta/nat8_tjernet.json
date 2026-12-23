@@ -1,0 +1,142 @@
+[
+ {
+  "id": "n8-1-01",
+  "quest": "Feltarbeid",
+  "where": "content/nat8/tjernet/q1_feltarbeid.js",
+  "statement": "Myrtjernet, parkeringsplassen, Ingvild Dale, Vilde Myren og de andre personene er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n8-1-02",
+  "quest": "Feltarbeid",
+  "where": "content/nat8/tjernet/q1_feltarbeid.js",
+  "statement": "Biotiske faktorer er levende eller har vært levende (også døde blader); abiotiske faktorer er ikke-levende, som lys, temperatur, vann og pH.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-03",
+  "quest": "Feltarbeid",
+  "where": "content/nat8/tjernet/q1_feltarbeid.js",
+  "statement": "Vann i og ved myr er surt (pH omtrent 4–5,5), og torvmose gjør omgivelsene surere.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-04",
+  "quest": "Feltarbeid",
+  "where": "content/nat8/tjernet/q1_feltarbeid.js",
+  "statement": "Typiske måleverdier for et lite myrtjern i september: vann rundt 12 °C, lite lys under tett skog (rundt 15 %).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-05",
+  "quest": "Feltarbeid",
+  "where": "content/nat8/tjernet/q1_feltarbeid.js",
+  "statement": "Ruteanalyse: man merker av ruter (for eksempel 1 × 1 m) og registrerer arter og målinger i hver rute.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-06",
+  "quest": "Kven et kven?",
+  "where": "content/nat8/tjernet/q2_naeringsnett.js",
+  "statement": "Næringsnettet i tjernet: alger/vannplanter → vannlopper, mygglarver, vannsnegl → øyenstikkerlarver, frosk, abbor → gråhegre (forenklet modell).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-07",
+  "quest": "Kven et kven?",
+  "where": "content/nat8/tjernet/q2_naeringsnett.js",
+  "statement": "Pila i en næringskjede peker fra den som blir spist, til den som spiser (energiens retning).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-08",
+  "quest": "Kven et kven?",
+  "where": "content/nat8/tjernet/q2_naeringsnett.js",
+  "statement": "Nedbrytere er sopp, bakterier og smådyr (for eksempel meitemark) som bryter ned dødt materiale og fører næringsstoffer tilbake.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-09",
+  "quest": "Bobler i lyset",
+  "where": "content/nat8/tjernet/q3_bobler.js",
+  "statement": "Vasspest (Elodea canadensis) er en fremmed art i Norge (Fremmedartslista).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-10",
+  "quest": "Bobler i lyset",
+  "where": "content/nat8/tjernet/q3_bobler.js",
+  "statement": "Vasspest gir flere oksygenbobler med sterkere lys (opp til en grense); boblene er for det meste oksygen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-11",
+  "quest": "Bobler i lyset",
+  "where": "content/nat8/tjernet/q3_bobler.js",
+  "statement": "Fotosyntesen som ordlikning: karbondioksid + vann + lysenergi → glukose + oksygen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-12",
+  "quest": "Bobler i lyset",
+  "where": "content/nat8/tjernet/q3_bobler.js",
+  "statement": "Tallene i forsøket (omtrent 46 bobler per minutt ved 10 cm og 9 ved 50 cm) er laget av en enkel modell og er ikke målt.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n8-1-13",
+  "quest": "Tidsglimt: Van Helmont",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Van Helmonts pileforsøk (1600-tallet): treet økte rundt 74 kg på fem år, mens jorda bare mistet rundt 57 gram. Han trodde massen kom fra vannet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-14",
+  "quest": "Tidsglimt: Van Helmont",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Det meste av massen i et tre kommer fra karbondioksid i lufta, gjennom fotosyntesen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ }
+]

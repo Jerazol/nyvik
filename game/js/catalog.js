@@ -53,10 +53,28 @@ export const SUBJECTS = [
       },
     },
   },
+  {
+    id: 'nat', name: 'Naturfag', icon: '🌿', status: 'klar',
+    curriculum: 'NAT01-05',            // LK20, læreplan i naturfag
+    world: 'Nyvik',
+    play: 'game.html',
+    registry: () => import('./acts/nat.js'),
+    grades: {
+      8: {
+        title: 'Nyvik – forskarlaget',
+        blurb: 'Klassen er Nyviks forskarlag. Kommunen vil fylle igjen Myrtjernet – men hva lever der egentlig?',
+        terms: {
+          haust: { status: 'arbeid', note: 'Akt 1 (Myrtjernet) kan spilles som utkast: de tre første oppdragene.' },
+          var:   { status: 'ukjent' },
+        },
+      },
+      9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
+      10: { terms: { haust: { status: 'arbeid', note: 'Plan: jorda og universet, arv og evolusjon.' }, var: { status: 'ukjent' } } },
+    },
+  },
   // Placeholders: shown greyed out as «kommer». Delete a line to hide that subject.
   { id: 'krle', name: 'KRLE',     icon: '🕊️', status: 'kommer' },
   { id: 'nor',  name: 'Norsk',    icon: '📜', status: 'kommer' },
-  { id: 'nat',  name: 'Naturfag', icon: '🌿', status: 'kommer' },
 ];
 
 export const subjectById = id => SUBJECTS.find(s => s.id === id);

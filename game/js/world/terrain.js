@@ -69,7 +69,21 @@ const groundDetail = () => canvasTex(256, (ctx, s) => {
 }, { repeat: 70 });
 
 // ---------------------------------------------------------------- build
-export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
+// Ponds (an act's `ponds`): a bowl with a flat bog around it. Each gets `level`, its water surface.
+function pondHeight(h, x, z, ponds) {
+  for (const p of ponds) {
+    const d = Math.hypot(x - p.x, z - p.z);
+    if (d > p.r + 9) continue;
+    const rim = p.level + 0.18;
+    h = lerp(h, rim, 1 - smooth(p.r, p.r + 9, d));                      // the bog: nearly flat
+    if (d < p.r) h = rim - (p.depth ?? 1.4) * smooth(0, 0.7, 1 - d / p.r); // the bowl
+  }
+  return h;
+}
+
+export function buildTerrain(scene, preset, { era = 'bygd', ponds = [] } = {}) {
+  ponds = ponds.map(p => ({ ...p, level: p.level ?? rawHeight(p.x, p.z) - 0.1 }));
+  const inPond = (x, z, m = 0) => ponds.some(p => Math.hypot(x - p.x, z - p.z) < p.r + m);
   const modern = era === 'by', camp = era === 'leir';   // leir: Act I, before the village – no paths, no field
   const SEG = preset.terrainSeg, CELL = WORLD / SEG;
   const H = new Float32Array((SEG + 1) * (SEG + 1));
@@ -77,7 +91,7 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
   geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), z = pos.getZ(i), y = rawHeight(x, z);
+    const x = pos.getX(i), z = pos.getZ(i), y = ponds.length ? pondHeight(rawHeight(x, z), x, z, ponds) : rawHeight(x, z);
     pos.setY(i, y);
     H[Math.round((z + WORLD / 2) / CELL) * (SEG + 1) + Math.round((x + WORLD / 2) / CELL)] = y;
   }
@@ -88,6 +102,7 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
     dirt: new THREE.Color(0x6e573c), soil: new THREE.Color(0x4e3c2a), rock: new THREE.Color(0x6e6b66),
     asphalt: new THREE.Color(0x48484a), pitch: new THREE.Color(0x3f6e2c),
     sand: new THREE.Color(0xa0907a), mud: new THREE.Color(0x3e3a2e), snow: new THREE.Color(0xe9eef2),
+    bog: new THREE.Color(0x6e6a3a),
   };
   const col = new Float32Array(pos.count * 3), c = new THREE.Color(), nrm = geo.attributes.normal;
   for (let i = 0; i < pos.count; i++) {
@@ -104,6 +119,11 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
       c.lerp(C.dirt, 1 - smooth(0.9, 2.0, distToPaths(x, z)));
       c.lerp(C.dirt, 1 - smooth(4, 7, Math.hypot(x, z)));
       if (inField(x, z, 0.5)) c.lerp(C.soil, 0.8);
+    }
+    for (const p of ponds) {                // bog colours around the pond, mud at its edge
+      const d = Math.hypot(x - p.x, z - p.z);
+      c.lerp(C.bog, (1 - smooth(p.r + 1, p.r + 7, d)) * (0.55 + 0.3 * fbm(x * 0.3, z * 0.3, 2, 5)));
+      c.lerp(C.mud, 1 - smooth(p.r - 0.6, p.r + 0.8, d));
     }
     c.lerp(C.sand, 1 - smooth(WATER_Y + 0.05, WATER_Y + 0.5, y));
     c.lerp(C.mud, 1 - smooth(WATER_Y - 1.5, WATER_Y, y));
@@ -167,5 +187,5 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
   const addClear = (x, z, r) => clear.push({ x, z, r });
   const isClear = (x, z, m = 0) => clear.some(c => Math.hypot(x - c.x, z - c.z) < c.r + m);
   const water = buildWater(scene, { groundAt }, preset);     // the fjord, with foam along the shore
-  return { addClear, isClear, era, heightAt, groundAt, addPlatform, addZone, modern, camp, slopeAt, addCollider, addBoxCollider, blocked, WATER_Y, water };
+  return { addClear, isClear, inPond, ponds, era, heightAt, groundAt, addPlatform, addZone, modern, camp, slopeAt, addCollider, addBoxCollider, blocked, WATER_Y, water };
 }

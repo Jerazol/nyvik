@@ -37,7 +37,7 @@ export function buildGrass(scene, world, preset) {
   for (let i = 0; i < preset.grass * 5 && list.length < preset.grass; i++) {
     const r = Math.sqrt(rand()) * 70, ang = rand() * 6.28;
     const x = Math.cos(ang) * r, z = Math.sin(ang) * r - 4;
-    if (Math.hypot(x, z) < (world.modern ? 9.5 : 5) || (!world.camp && (distToPaths(x, z) < (world.modern ? 2.6 : 1.1) || inField(x, z, 0.5))) || groundAt(x, z) < WATER_Y + 0.5 || slopeAt(x, z) > 0.5) continue;
+    if (Math.hypot(x, z) < (world.modern ? 9.5 : 5) || (!world.camp && (distToPaths(x, z) < (world.modern ? 2.6 : 1.1) || inField(x, z, 0.5))) || groundAt(x, z) < WATER_Y + 0.5 || slopeAt(x, z) > 0.5 || world.inPond(x, z, 0.4)) continue;
     if (blocked(x, z, 0.1) || fbm(x * 0.08, z * 0.08, 2, 61) + rand() * 0.5 < 0) continue;
     list.push([x, z, 0.55 + rand() * 0.5, rand() * 6.28]);
   }
