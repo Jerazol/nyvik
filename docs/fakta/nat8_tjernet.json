@@ -138,5 +138,185 @@
   "status": "åpen",
   "note": "Må faktasjekkes.",
   "fiction": false
+ },
+ {
+  "id": "n8-1-15",
+  "quest": "Pusten",
+  "where": "content/nat8/tjernet/q4_pusten.js",
+  "statement": "Bromtymolblått er blått i nøytral/basisk løsning og blir grønt og så gult når løsningen blir sur; karbondioksid fra utåndingsluft gjør vannet surt (karbonsyre).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-16",
+  "quest": "Pusten",
+  "where": "content/nat8/tjernet/q4_pusten.js",
+  "statement": "Utåndingsluft inneholder rundt 4 % karbondioksid, mot rundt 0,04 % i vanlig luft.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-17",
+  "quest": "Pusten",
+  "where": "content/nat8/tjernet/q4_pusten.js",
+  "statement": "Gjær (encellet sopp) bryter ned sukker og lager karbondioksid; den er mest aktiv rundt 30–40 °C, går sakte i kulde og dør ved høye temperaturer (over rundt 50–60 °C).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes. Tallene i gjærforsøket er laget av en modell, ikke målt.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-18",
+  "quest": "Pusten",
+  "where": "content/nat8/tjernet/q4_pusten.js",
+  "statement": "Celleånding som ordlikning: glukose + oksygen → karbondioksid + vann + energi. Den skjer i alle levende celler, også i planter, hele døgnet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-19",
+  "quest": "Pusten",
+  "where": "content/nat8/tjernet/q4_pusten.js",
+  "statement": "Karbonet går i kretsløp (luft → planter → dyr/døde organismer → luft gjennom celleånding og nedbrytere), mens energien kommer fra sola og til slutt går bort som varme.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-20",
+  "quest": "Kampen om plassen",
+  "where": "content/nat8/tjernet/q5_kampen.js",
+  "statement": "Planter som står tett, skygger for hverandre og strekker seg mot lyset: de blir høye, tynne og lysere grønne. Tallene for karsen (7,5 og 4,8 cm) er laget for spillet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes. Tallene er oppdiktet, men retningen skal stemme.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-21",
+  "quest": "Kampen om plassen",
+  "where": "content/nat8/tjernet/q5_kampen.js",
+  "statement": "Vasspest kommer fra Nord-Amerika og har trolig spredt seg til Norge via akvarier og båter; tette bestander kan skygge ut stedegne vannplanter, og når store mengder plantemateriale brytes ned, brukes mye oksygen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-22",
+  "quest": "Kampen om plassen",
+  "where": "content/nat8/tjernet/q5_kampen.js",
+  "statement": "Lav er et samliv mellom en sopp og en alge (eller cyanobakterie); sopptråder (mykorrhiza) hjelper trær med vann og næring og får sukker tilbake.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-23",
+  "quest": "Mangfoldet",
+  "where": "content/nat8/tjernet/q6_mangfald.js",
+  "statement": "En tett granplantasje har som regel langt færre arter i bunnsjiktet enn en blandingsskog, fordi lite lys når bakken og nålestrøet gjør jorda sur. Tallene i rutene (12 og 3 arter) er laget for spillet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes. Tallene er oppdiktet.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-24",
+  "quest": "Mangfoldet",
+  "where": "content/nat8/tjernet/q6_mangfald.js",
+  "statement": "Biologisk mangfold har tre nivåer: mangfold av økosystemer, av arter og av gener (genetisk mangfold innenfor en art).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-25",
+  "quest": "Mangfoldet",
+  "where": "content/nat8/tjernet/q6_mangfald.js",
+  "statement": "Poteter settes vanligvis som knoller og er da kloner med like gener; en åker med én sort er mer sårbar for tørråte (potetpest) enn en åker med flere sorter som har ulik motstandskraft. Potetsortene i spillet og fargene på blomstene er forenklet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-26",
+  "quest": "Mangfoldet",
+  "where": "content/nat8/tjernet/q6_mangfald.js",
+  "statement": "Parkeringssaken, klassens anbefaling og ordførerens avgjørelse er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n8-1-27",
+  "quest": "Tjernmøtet",
+  "where": "content/nat8/tjernet/q7_tjernmotet.js",
+  "statement": "Når organisk materiale brytes ned, blir karbonet til karbondioksid gjennom nedbryternes celleånding; karbon forsvinner ikke.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-28",
+  "quest": "Tidsglimt: Potetpesten",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Hungersnøden i Irland (fra 1845): tørråte ødela potetavlingene flere år på rad; rundt én million mennesker døde, og rundt én million utvandret. Mange dyrket nesten bare én sort (kalt «Lumper»).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-29",
+  "quest": "Tidsglimt: Potetpesten",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Hungersnøden hadde også politiske årsaker: det ble eksportert mat fra Irland mens folk sultet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-30",
+  "quest": "Tidsglimt: Potetpesten",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Svalbard globale frøhvelv tar vare på frø av matplanter fra hele verden (genbank).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-31",
+  "quest": "Tidsglimt: Snø og beite",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Nordsamisk «guohtun» beskriver beitet og om reinen kommer til det gjennom snøen; «seaŋaš» er grov, løs snø nederst i snødekket som er lett å grave i; islag over beitet (etter mildvær og regn) gjør at reinen ikke når laven.",
+  "url": "",
+  "status": "åpen",
+  "note": "UTKAST. Må gjennomgås av en samisk fagperson (ord, stavemåte og forklaring) før bruk i klassen.",
+  "fiction": false
+ },
+ {
+  "id": "n8-1-32",
+  "quest": "Tidsglimt: Snø og beite",
+  "where": "content/nat8/tjernet/tidsglimt.js",
+  "statement": "Forskere samarbeider med reindriftsutøvere for å forstå hvordan et varmere klima endrer snøforholdene.",
+  "url": "",
+  "status": "åpen",
+  "note": "UTKAST. Må gjennomgås av en samisk fagperson.",
+  "fiction": false
  }
 ]

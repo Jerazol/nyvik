@@ -18,4 +18,49 @@ export default {
     },
     term: 'fotosyntese',
   },
+  potetpest: {
+    year: '1845', place: 'Irland',
+    slides: [
+      ['forteller', 'Steinen lyser. Du står på en potetåker vest i Irland i 1845. Over hele landet dyrker fattige familier nesten bare én potetsort.'],
+      ['forteller', 'Potetene er klonar: de settes som knoller, ikke frø, så alle plantene har de samme genene. Det gir store avlinger – så lenge alt går bra.'],
+      ['forteller', 'Så kommer tørråten, en sykdom som sprer seg med vind og regn. Bladene blir svarte, og potetene råtner i jorda. Ingen av plantene tåler den.'],
+      ['forteller', 'Avlingene slår feil flere år på rad. Rundt en million mennesker dør, og like mange utvandrer, mange av dem til Amerika.'],
+      ['forteller', 'Hungersnøden hadde også politiske årsaker: mat ble eksportert fra Irland mens folk sultet. Men mangelen på genetisk mangfold gjorde åkrene ekstra sårbare.'],
+      ['forteller', 'I dag tar genbanker vare på tusenvis av sorter av poteter, korn og andre matplanter – i Norden blant annet i et frøhvelv på Svalbard.'],
+    ],
+    q: {
+      by: 'forteller', q: 'Hvorfor tok tørråten nesten alle potetene i Irland?',
+      options: [
+        'Nesten alle dyrket den samme sorten, så ingen planter hadde gener som tålte sykdommen',
+        'Det regnet for lite i Irland',
+        'Potetene var plantet for tett',
+        'Irene visste ikke hvordan man dyrker poteter',
+      ],
+      correct: 0,
+      explain: 'Når alle plantene er genetisk like, kan én sykdom ta alle. Genetisk mangfold er en forsikring.',
+    },
+    term: 'genetisk_mangfold',
+  },
+  // UTKAST: skal gjennomgås av en samisk fagperson før bruk i klassen (se docs/fakta/nat8_tjernet.json).
+  sno: {
+    slides: [
+      ['ande', 'Bures! Det betyr «hei» på nordsamisk. Familien min driver med rein. Dere teller arter – vi leser snø.'],
+      ['ande', 'Om vinteren graver reinen gjennom snøen for å komme til laven. Om det går, avhenger av snølagene. Det kaller vi «guohtun» – beitet, og om reinen når fram til det.'],
+      ['ande', 'Løs, grov snø nederst – «seaŋaš» – er lett å grave i. Men kommer det mildvær og regn, og så kulde, blir det et islag over beitet. Da når ikke reinen laven.'],
+      ['ande', 'Nordsamisk har mange ord for snø og is, fordi forskjellene betyr noe for dyrene. Reindriftsfolk har lært dette gjennom generasjoner – ved å se, prøve og fortelle videre.'],
+      ['ande', 'Det ligner på det dere gjør: å observere abiotiske faktorer og se hvordan de påvirker et økosystem. Forskere samarbeider i dag med reindriftsutøvere for å forstå hvordan et varmere klima endrer snøen.'],
+    ],
+    q: {
+      by: 'forteller', q: 'Hvorfor er et islag i snøen et problem for reinen?',
+      options: [
+        'Reinen klarer ikke å grave gjennom isen for å komme til laven',
+        'Isen gjør at reinen fryser på beina',
+        'Laven vokser fortere under isen',
+        'Reinen spiser ikke lav om vinteren',
+      ],
+      correct: 0,
+      explain: 'Snølagene er en abiotisk faktor som bestemmer om reinen får mat. Samisk tradisjonskunnskap har ord for de ulike lagene.',
+    },
+    term: 'abiotisk',
+  },
 };

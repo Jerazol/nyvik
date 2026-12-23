@@ -69,13 +69,17 @@ export function buildInterior(G, name) {
 
   // ---- the whiteboard with today's question, and the teacher's bench with the experiment
   kit.put(box(4.4, 1.3, 0.05), M.board, 0, 1.75, -d / 2 + 0.18);
-  add(picture((ctx, cw, ch) => {
-    ctx.fillStyle = '#f8f8f4'; ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = '#1a3a8a'; ctx.font = 'italic bold 40px Georgia, serif'; ctx.textAlign = 'center';
-    ctx.fillText('Gir meir lys fleire bobler?', cw / 2, ch * 0.35);
-    ctx.fillStyle = '#2a7a3a'; ctx.font = 'italic 28px Georgia, serif';
-    ctx.fillText('Hypotese · variabel · måling · konklusjon', cw / 2, ch * 0.68);
-  }, 4.2, 1.2), 0, 1.75, -d / 2 + 0.21);
+  // the board text is redrawn for each lesson: room.board(question, subtitle)
+  const boardMesh = add(picture(() => {}, 4.2, 1.2), 0, 1.75, -d / 2 + 0.21);
+  room.board = (q, sub = '') => {
+    const tex = boardMesh.material.map, c = tex.image, ctx = c.getContext('2d'), cw = c.width, ch = c.height;
+    ctx.fillStyle = '#f8f8f4'; ctx.fillRect(0, 0, cw, ch); ctx.textAlign = 'center';
+    const fit = (text, font, max, y) => { let n = max; do ctx.font = `${font} ${n--}px Georgia, serif`; while (ctx.measureText(text).width > cw - 40 && n > 10); ctx.fillText(text, cw / 2, y); };
+    ctx.fillStyle = '#1a3a8a'; fit(q, 'italic bold', 40, ch * 0.35);
+    ctx.fillStyle = '#2a7a3a'; fit(sub, 'italic', 28, ch * 0.68);
+    tex.needsUpdate = true;
+  };
+  room.board('Gir meir lys fleire bobler?', 'Hypotese · variabel · måling · konklusjon');
   const tb = { x: 0, z: -3.3 };
   kit.put(box(3.0, 0.9, 0.85), M.bench, tb.x, 0.45, tb.z); kit.put(box(3.1, 0.05, 0.95), M.top, tb.x, 0.92, tb.z);
   boxCol(tb.x, tb.z, 3.1, 1.0);
@@ -96,9 +100,11 @@ export function buildInterior(G, name) {
     boxCol(x, z, 3.3, 1.1);
     for (const sx of [-1, 0, 1]) { kit.put(cyl(0.17, 0.17, 0.05, 10), M.stool, x + sx, 0.62, z + 0.85); kit.put(cyl(0.025, 0.025, 0.6, 5), M.steel, x + sx, 0.3, z + 0.85); }
   }
-  // a cress tray on one bench (for later), pots with plants on the windowsill
-  kit.put(box(0.5, 0.06, 0.32), M.soil, -3.4, 0.95, -0.6);
-  for (let i = 0; i < 24; i++) kit.put(cyl(0.004, 0.004, 0.06, 3), M.weed, -3.62 + (i % 8) * 0.06, 1.01, -0.72 + Math.floor(i / 8) * 0.1);
+  // two cress trays on Kaja's bench (q5: sown densely and sparsely), pots with plants on the windowsill
+  kit.put(box(0.5, 0.06, 0.32), M.soil, -3.7, 0.95, -0.6);
+  for (let i = 0; i < 40; i++) kit.put(cyl(0.003, 0.003, 0.09, 3), M.weed, -3.92 + (i % 10) * 0.045, 1.025, -0.72 + Math.floor(i / 10) * 0.07);
+  kit.put(box(0.5, 0.06, 0.32), M.soil, -3.05, 0.95, -0.6);
+  for (let i = 0; i < 8; i++) kit.put(cyl(0.006, 0.006, 0.06, 3), M.weed, -3.22 + (i % 4) * 0.11, 1.01, -0.68 + Math.floor(i / 4) * 0.15);
   for (const z of [-3.6, -2.4, 0.6, 2.4]) {
     kit.put(cyl(0.11, 0.08, 0.16, 10), M.pot, -w / 2 + 0.35, 1.08, z);
     kit.put(new THREE.IcosahedronGeometry(0.16, 0), M.weed, -w / 2 + 0.35, 1.3, z);

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds docs/fakta-8trinn.html and docs/fakta-10trinn.html from the per-act fact lists in docs/fakta/<actid>.json.
+"""Builds docs/fakta-8trinn.html, docs/fakta-10trinn.html (samfunnsfag) and docs/fakta-naturfag-8trinn.html
+from the per-act fact lists in docs/fakta/<actid>.json.
 
 Each item:
   { "id": "f10-1-07",            stable id, also the anchor on the page and the key in the GitHub issues
@@ -53,6 +54,18 @@ PAGES = {
         'after': None,
         'after_nav': None,
         'notice': '<div class="box fix"><b>Samisk innhold må gjennomgås.</b> Alt som handler om samisk språk, kultur, reindrift og historie (særlig Akt 3 og Akt 4) skal kontrolleres av en samisk fagperson før det tas i bruk i klassen. Se også sjekklista i <code>docs/10trinn-samisk-faktasjekk.md</code>.</div>',
+    },
+    'nat8': {
+        'grade': 8, 'subject': 'naturfag',
+        'file': 'fakta-naturfag-8trinn.html',
+        'acts': [
+            ('nat8_tjernet', 'Akt 1: Myrtjernet', 'Levende natur · uke 36–42'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i naturfag på 8. trinn: faktapåstandene i oppdragene og tidsglimtene, tall som er laget av modeller, og hva som er oppdiktet.',
+        'before': None,
+        'after': None,
+        'after_nav': None,
+        'notice': '<div class="box fix"><b>Samisk innhold må gjennomgås.</b> Tidsglimtet «Snø og beite» (nordsamiske ord om snø og beite) er et utkast og skal kontrolleres av en samisk fagperson før det tas i bruk i klassen.</div>',
     },
 }
 
@@ -142,7 +155,8 @@ def fragment(name):
         return f.read()
 
 
-def build(grade, page):
+def build(key, page):
+    grade, subject = page.get('grade', key), page.get('subject', 'samfunnsfag')
     sections, missing, open_items = [], [], []
     counts = {k: 0 for k, *_ in CATS}
     first_id = None
@@ -176,9 +190,9 @@ def build(grade, page):
     open_list = ''.join(f'<li><a class="id" href="#{e(it["id"])}">{e(it["id"])}</a> <b>{e(t)}</b> – {e(it["statement"])}'
                         + (f' <span class="note" style="display:inline">({e(it["note"])})</span>' if it.get('note') else '') + '</li>' for t, it in open_items)
     issues = f'{REPO}/issues?q=is%3Aissue+label%3Afaktasjekk+label%3A%22{grade}.+trinn%22'
-    out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik {grade}. trinn – fakta, begreper og kilder</title>
+    out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik {subject} {grade}. trinn – fakta, begreper og kilder</title>
 {STYLE}</head><body><main>
-<div class="kick">Nyvik · samfunnsfag · {grade}. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>
+<div class="kick">Nyvik · {subject} · {grade}. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>
 <p class="lead">{e(page["intro"])} Hvert punkt har en ekstern referanse. Lenkene er ment som et utgangspunkt for lærere – ikke som en fullstendig kildeliste.</p>
 <p class="lead">Sist bygd: {today.day}. {MONTHS[today.month - 1]} {today.year}. Hvert punkt har én av fire statuser:</p>
 <dl class="cats">{cats}</dl>

@@ -95,7 +95,6 @@ export default {
   outro: [
     ['ingvild', 'Algane og plantane i Myrtjernet lagar mat av lys, vatn og karbondioksid. Og dei lagar oksygen til alle dei andre.'],
     ['ingvild', 'Det er fotosyntesen som held heile næringsnettet i gang. Utan produsentane – ikkje noko tjern.'],
-    ['forteller', 'Her slutter utkastet til akten foreløpig. Snart kommer Pusten (celleånding), Kampen om plassen, Mangfoldet – og Tjernmøtet, der ordføreren skal bestemme seg.'],
   ],
   exitFade: 'Timen er slutt. Dere tar av brillene og går ut i høstlufta.',
   choiceText: 'På naturfagrommet viste du at mer lys gir flere oksygenbobler fra vasspesten – og du forklarte fotosyntesen med egne ord.',

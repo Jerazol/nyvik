@@ -149,15 +149,22 @@ a forest pond west of the town, for a car park; the class is Nyvik's «forskarla
 lives there first. Registry `js/acts/nat.js` (merged into `js/acts.js`), content in `content/nat8/tjernet/`,
 quests in `js/quests/nat8/tjernet/`, the pond in `js/world/myrtjernet.js` (the bowl and the bog come from
 the act's `ponds`, see `world/terrain.js`). Facts: `docs/fakta/nat8_tjernet.json`. Teacher Ingvild Dale
-(new family `dale`), Vilde, Kaja and Solveig write nynorsk; the player, Sander, Even and the narrator bokmål.
+(new family `dale`), Vilde, Kaja and Solveig write nynorsk; the player, Sander, Even, Ánde and the narrator bokmål.
 
 | # | Quest | What happens |
 |---|---|---|
 | 1 | Feltarbeid | Square analysis in three 1×1 m squares (shore, water, forest edge) with thermometer, pH paper, light meter, dip net and magnifier; the field notebook (`js/ui/nat/feltbok.js`); biotic/abiotic sort. |
 | 2 | Kven et kven? | A food chain, then a food web; the frogs disappear (`js/ui/nat/nett.js`). Producers, consumers, decomposers; the web is a model. |
 | 3 | Bobler i lyset | Into the naturfag room at the school (`js/world/nat_rooms.js`: benches, sink with eye-wash station, fume cupboard, goggles by the door); goggles on, then waterweed under a lamp on the experiment bench (`js/ui/nat/forsok.js`): change one variable, table and graph, conclusion. The word equation from cards (`js/ui/nat/likning.js`) and a short explanation with a concept hint (`js/quests/nat/fritekst.js`). |
+| 4 | Pusten | In the room again: breath through bromothymol blue with room air as the control (`js/ui/nat/blase.js`); yeast balloons in a water bath at different temperatures on the experiment bench (model `gjaer`). Kaja: the word equation for cellular respiration, a sort (photosynthesis / respiration / both). At the rotting log by the pond Vilde has the pupil draw the carbon cycle (`js/ui/nat/kretslop.js`). |
+| 5 | Kampen om plassen | Kaja's cress, sown densely and sparsely, a week in fast motion (`js/ui/nat/karse.js`). At the pond: the waterweed mat, a foreign species that shades out the native plants; a sort of competition, predation and cooperation. |
+| 6 | Mangfoldet | Count species in the forest square and in the spruce plantation's square (`js/ui/nat/arter.js`); the late blight in a field of clones and a field of four varieties (`js/ui/nat/potet.js`). At the car-park sign the pupil picks the class's recommendation and writes it (saved for the teacher). |
+| 7 | Tjernmøtet | Revision before the test: a meeting by the pond with four stations in any order, then the pupil reads the recommendation and the mayor decides. Her decision follows the recommendation; the summary shows both sides. The benches, banner and posters are built in the quest module, so they load only with it. |
 
-Deep dive: Van Helmonts pil. Still to come in this act: Pusten, Kampen om plassen, Mangfoldet, Tjernmøtet.
+The naturfag room is shared by q3–q5 (`js/quests/nat8/tjernet/rom.js`: in and out through the school door, the
+whiteboard text per lesson). Deep dives: Van Helmonts pil; Potetpesten i Irland; Snø og beite with Ánde
+(North Sami words about snow and grazing – **a draft until a Sami consultant has reviewed it**). Facts page:
+`docs/fakta-naturfag-8trinn.html`.
 
 ## Øv til prøven (revision mode)
 

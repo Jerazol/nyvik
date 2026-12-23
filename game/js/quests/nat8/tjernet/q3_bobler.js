@@ -7,31 +7,11 @@
 import C from '../../../../content/nat8/tjernet/q3_bobler.js';
 import { writeWithHint } from '../../nat/fritekst.js';
 
-const INSIDE = ['briller', 'benk', 'kaja'];     // steps that happen in the room
-const isIn = G => G.inside() === 'naturfagrom';
+import { isIn, placeAtSchool, goIn as enterRoom, goOut } from './rom.js';
 
-// Ingvild and Kaja wait by the school door (before and after the lesson)
-function placeAtSchool(G) {
-  const d = G.village.spots.skole; if (!d) return;
-  const a = Math.atan2(-d.x, -d.z), side = [Math.cos(a), -Math.sin(a)];
-  G.cast.get('ingvild').place(d.x + side[0] * 1.6, d.z + side[1] * 1.6, a);
-  G.cast.get('kaja').place(d.x - side[0] * 1.8, d.z - side[1] * 1.8, a);
-}
-// …and in the room: Ingvild behind the teacher's bench, the pupils at their benches facing the board
-function placeInRoom(G) {
-  const room = G.rooms.naturfagrom, at = room.at;
-  room.place('ingvild', ...at.ingvild, 0, 2);
-  for (const id of ['kaja', 'sander', 'even']) room.place(id, ...at[id], at[id][0], -5);
-}
-async function goIn(G, withFade) {
-  const enter = async () => { await G.enterInterior('naturfagrom'); placeInRoom(G); };
-  if (withFade) await G.ui.fade(C.enterFade, enter); else await enter();
-}
-function goOut(G) {
-  const d = G.village.spots.skole;
-  G.exitInterior({ x: d.x, z: d.z, yaw: Math.atan2(d.x, d.z) });
-  placeAtSchool(G);
-}
+const INSIDE = ['briller', 'benk', 'kaja'];     // steps that happen in the room
+const BOARD = ['Gir meir lys fleire bobler?', 'Hypotese · variabel · måling · konklusjon'];
+const goIn = (G, withFade) => enterRoom(G, { fade: withFade && C.enterFade, board: BOARD });
 const target = (G, s) => {
   if (s.step === 'skole' || (INSIDE.includes(s.step) && !isIn(G))) return 'skole';
   return ({ briller: 'briller', benk: 'benk', kaja: 'kaja' })[s.step] ?? null;
@@ -81,12 +61,11 @@ export default {
       ui.unlock('fotosyntese');
       await writeWithHint(G, C.skriv);
       state.choices.bobler = C.choiceText;
-      await ui.lines(C.outro.slice(0, -1));
+      await ui.lines(C.outro);
       await ui.fade(C.exitFade, async () => {
         goOut(G);
         for (const id of ['sander', 'even']) G.cast.get(id).show(false);
       });
-      await ui.say(C.outro[C.outro.length - 1]);
       s.step = 'done';
       G.complete();
       return true;

@@ -64,7 +64,7 @@ export const SUBJECTS = [
         title: 'Nyvik – forskarlaget',
         blurb: 'Klassen er Nyviks forskarlag. Kommunen vil fylle igjen Myrtjernet – men hva lever der egentlig?',
         terms: {
-          haust: { status: 'arbeid', note: 'Akt 1 (Myrtjernet) kan spilles som utkast: de tre første oppdragene.' },
+          haust: { status: 'arbeid', note: 'Akt 1 (Myrtjernet) er ferdig som utkast og må faktasjekkes. Akt 2 (Forskarlaget) kommer.' },
           var:   { status: 'ukjent' },
         },
       },

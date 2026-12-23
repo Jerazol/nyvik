@@ -7,6 +7,9 @@ export const GOALS = [
   'Forklare at et næringsnett er en modell – og hva modellen ikke viser',
   'Gjøre et forsøk der du bare endrer én variabel, og vise resultatet i en tabell og en graf',
   'Forklare fotosyntesen med en ordlikning',
+  'Forklare celleåndingen og hvordan den henger sammen med fotosyntesen i karbonkretsløpet',
+  'Gi eksempler på konkurranse og andre måter organismer påvirker hverandre på, og forklare hva en fremmed art er',
+  'Forklare biologisk og genetisk mangfold, og bruke fakta i en anbefaling om hvordan naturen skal forvaltes',
 ];
 
 export default {
@@ -22,4 +25,10 @@ export default {
   modell:      { term: 'Modell', def: 'En forenklet beskrivelse av noe i virkeligheten, som et kart, en tegning eller et næringsnett. En modell hjelper oss å forstå og forutsi – men den viser aldri alt.' },
   fotosyntese: { term: 'Fotosyntese', def: 'Prosessen der planter og alger bruker lysenergi til å lage sukker (glukose) av karbondioksid og vann. Oksygen blir et avfallsstoff. Ordlikning: karbondioksid + vann + lysenergi → glukose + oksygen.' },
   variabel:    { term: 'Variabel', def: 'Noe som kan endre seg i et forsøk. Den uavhengige variabelen er den du endrer selv. Den avhengige variabelen er den du måler. Alt annet holder du likt (kontrollerte variabler).' },
+  celleanding: { term: 'Celleånding', def: 'Prosessen der cellene bryter ned sukker (glukose) med oksygen og får energi. Karbondioksid og vann blir til overs. Skjer i alle levende celler – også i planter, hele døgnet. Ordlikning: glukose + oksygen → karbondioksid + vann + energi.' },
+  karbonkretslop: { term: 'Karbonkretsløp', def: 'Veien karbonet går i naturen: fra karbondioksid i lufta, inn i plantene gjennom fotosyntesen, videre til dyr som spiser dem, og tilbake til lufta gjennom celleånding og nedbrytere. Karbonet går rundt – energien fra sola gjør det ikke.' },
+  konkurranse: { term: 'Konkurranse', def: 'Når organismer trenger det samme (lys, vann, næring, plass, mat) og det ikke er nok til alle. Det kan skje innenfor en art (karse mot karse) eller mellom arter (vasspest mot norske vannplanter).' },
+  fremmed_art: { term: 'Fremmed art', def: 'En art som mennesker har flyttet – med vilje eller ved et uhell – til et område der den ikke fantes naturlig. Noen fremmede arter sprer seg fort og utkonkurrerer artene som var der fra før.' },
+  biologisk_mangfold: { term: 'Biologisk mangfold', def: 'All variasjon i naturen: mangfoldet av økosystemer, av arter og av gener innenfor artene. En blandingsskog har et større biologisk mangfold enn en granplantasje.' },
+  genetisk_mangfold: { term: 'Genetisk mangfold', def: 'Variasjonen i gener mellom individer av samme art. Stort genetisk mangfold gjør at noen individer tåler en ny sykdom eller et nytt klima, så arten kan overleve.' },
 };
