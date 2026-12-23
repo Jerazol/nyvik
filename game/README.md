@@ -10,6 +10,17 @@ fjord through the ages, from a camp of hunter-gatherers to a modern town. It cov
 | **III Tinget** | The village → today | Dictatorship/democracy, monarchy/republic, separation of powers, the Storting, the government, the courts. |
 | **IV Nettet** | Nyvik today | Source criticism, facts/opinions, freedom of expression, digital traces, privacy and consent. |
 
+## Graphics
+
+The look is «Forfinet», chosen from the five styles in `../prototype5/`:
+- Log houses with corner overhangs and turf roofs with tufts.
+- Textured wood, stone and cloth.
+- People with eyes that blink, brows, a mouth that moves when they talk, and hands.
+- Layered pines and birches.
+- The fjord with foam along the shore.
+
+The shared materials, trees and water are in `js/world/style.js`, and the people in `js/chars/` (`rig.js`, `body.js`, `head.js`). People get more detail on higher quality levels, and their face details are hidden beyond 14 m to save draw calls.
+
 ## Running it
 
 From the repository root:

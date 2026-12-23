@@ -9,8 +9,8 @@ export function buildGrass(scene, world, preset) {
     for (let i = 0; i < 20; i++) {
       const x0 = 10 + Math.random() * (s - 20), lean = (Math.random() - 0.5) * 50, h = s * (0.45 + Math.random() * 0.55), w = 3 + Math.random() * 4;
       const g = ctx.createLinearGradient(0, s, 0, s - h);
-      const hue = 62 + Math.random() * 26, l = 22 + Math.random() * 14;
-      g.addColorStop(0, `hsl(${hue},35%,${l * 0.5}%)`); g.addColorStop(1, `hsl(${hue - 6},38%,${l + 14}%)`);
+      const hue = 70 + Math.random() * 26, l = 22 + Math.random() * 14;
+      g.addColorStop(0, `hsl(${hue},35%,${l * 0.55}%)`); g.addColorStop(1, `hsl(${hue - 6},38%,${l + 14}%)`);
       ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0 - w, s);
       ctx.quadraticCurveTo(x0 + lean * 0.3, s - h * 0.6, x0 + lean, s - h);
       ctx.quadraticCurveTo(x0 + lean * 0.3 + w * 0.5, s - h * 0.6, x0 + w, s); ctx.fill();

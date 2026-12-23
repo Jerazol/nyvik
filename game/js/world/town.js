@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { canvasTex, FIELD } from './terrain.js';
 import { Batcher, Kit, box, cyl, prism } from './kit.js';
+import { MAT } from './style.js';
 
 function signTex(text, bg = '#1e2a3a', fg = '#f4efe2') {
   return canvasTex(64, (ctx, w, h) => {
@@ -31,7 +32,7 @@ export function buildTown(scene, world, preset) {
     white: paint(0xf2efe6), yellow: paint(0xe8c66a), red: paint(0xa8392e), blue: paint(0x8fa6b8), green: paint(0x9cb08a), grey: paint(0xb5b2aa),
     roof: std({ color: 0x2e3034, roughness: 0.7 }), door: std({ color: 0x3a3f4a }),
     window: std({ color: 0x9ab8d0, emissive: 0xffc070, emissiveIntensity: 0.05, roughness: 0.2, metalness: 0.3 }),
-    concrete: std({ color: 0x8e8a84 }), stone: std({ color: 0x6f6a64, flatShading: true }), wood: std({ color: 0x7a5a3a }),
+    concrete: MAT('stone', 0xc8c4bc), stone: MAT('stone'), wood: MAT('plank'),
     metal: std({ color: 0x4a4e55, metalness: 0.6, roughness: 0.4 }), water: std({ color: 0x3a7a8a, roughness: 0.1, metalness: 0.2 }),
     lamp: new THREE.MeshStandardMaterial({ color: 0xfff2c0, emissive: 0xffd080, emissiveIntensity: 0.2 }),
     white2: std({ color: 0xf4f4f4 }), brick: std({ color: 0x9a4a38 }),

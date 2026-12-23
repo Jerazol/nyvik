@@ -2,6 +2,7 @@
 // Also owns height lookup, colliders, paths and the shared canvas-texture helpers.
 import * as THREE from 'three';
 import { ImprovedNoise } from 'three/addons/math/ImprovedNoise.js';
+import { buildWater } from './style.js';
 
 export const WORLD = 240, LIMIT = 112, WATER_Y = -0.6;
 
@@ -83,10 +84,10 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
   geo.computeVertexNormals();
 
   const C = {
-    grassA: new THREE.Color(0x46582a), grassB: new THREE.Color(0x5d6a32), dry: new THREE.Color(0x7a7246),
-    dirt: new THREE.Color(0x6a543a), soil: new THREE.Color(0x4e3c2a), rock: new THREE.Color(0x6e6b66),
+    grassA: new THREE.Color(0x4f6e2a), grassB: new THREE.Color(0x6a8434), dry: new THREE.Color(0x7e7446),
+    dirt: new THREE.Color(0x6e573c), soil: new THREE.Color(0x4e3c2a), rock: new THREE.Color(0x6e6b66),
     asphalt: new THREE.Color(0x48484a), pitch: new THREE.Color(0x3f6e2c),
-    sand: new THREE.Color(0x9c8c6c), mud: new THREE.Color(0x3e3a2e), snow: new THREE.Color(0xe9eef2),
+    sand: new THREE.Color(0xa0907a), mud: new THREE.Color(0x3e3a2e), snow: new THREE.Color(0xe9eef2),
   };
   const col = new Float32Array(pos.count * 3), c = new THREE.Color(), nrm = geo.attributes.normal;
   for (let i = 0; i < pos.count; i++) {
@@ -104,7 +105,7 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
       c.lerp(C.dirt, 1 - smooth(4, 7, Math.hypot(x, z)));
       if (inField(x, z, 0.5)) c.lerp(C.soil, 0.8);
     }
-    c.lerp(C.sand, 1 - smooth(WATER_Y + 0.3, WATER_Y + 1.1, y));
+    c.lerp(C.sand, 1 - smooth(WATER_Y + 0.05, WATER_Y + 0.5, y));
     c.lerp(C.mud, 1 - smooth(WATER_Y - 1.5, WATER_Y, y));
     c.lerp(C.rock, Math.max(smooth(0.22, 0.4, slope), smooth(20, 30, y)));
     c.lerp(C.snow, smooth(36, 44, y) * (1 - smooth(0.4, 0.6, slope)));
@@ -114,11 +115,6 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, map: groundDetail(), roughness: 1 }));
   mesh.receiveShadow = preset.shadows;
   scene.add(mesh);
-
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(WORLD, WORLD * 0.6),
-    new THREE.MeshStandardMaterial({ color: 0x24434c, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.88 }));
-  water.rotation.x = -Math.PI / 2; water.position.set(0, WATER_Y, WORLD * 0.2);
-  scene.add(water);
 
   // Walkable platforms above the terrain (the jetty): { x0, x1, z0, z1, y }
   const platforms = [];
@@ -170,5 +166,6 @@ export function buildTerrain(scene, preset, { era = 'bygd' } = {}) {
   const clear = [];
   const addClear = (x, z, r) => clear.push({ x, z, r });
   const isClear = (x, z, m = 0) => clear.some(c => Math.hypot(x - c.x, z - c.z) < c.r + m);
+  const water = buildWater(scene, { groundAt }, preset);     // the fjord, with foam along the shore
   return { addClear, isClear, era, heightAt, groundAt, addPlatform, addZone, modern, camp, slopeAt, addCollider, addBoxCollider, blocked, WATER_Y, water };
 }

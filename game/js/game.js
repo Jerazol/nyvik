@@ -29,7 +29,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
+  renderer.toneMappingExposure = 0.8;
   renderer.shadowMap.enabled = preset.shadows;
   renderer.shadowMap.type = preset.softShadows ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   const dynres = new DynamicResolution(renderer, preset.pixelRatio);
@@ -234,6 +234,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     for (const r of Object.values(G.rooms)) r.update?.(dt, t);
     updateGlimpses(G, dt);
     grass?.update(t);
+    world.water.userData.update?.(t);
     sky.update(dt, player.pos, village);
     quests.update(dt);
     renderer.render(scene, camera);
