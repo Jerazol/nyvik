@@ -292,6 +292,12 @@ Deep dives: Darwin på Galápagos (1835) og Wallace; Bjørkemåleren og industri
 norske innsjøar (Mari, no portal). Free text is saved for the teacher (`state.texts.modell`); the summary
 shows the runs of the simulation, the stance on the dam and the label.
 
+## KRLE and norsk
+
+The KRLE acts (the podcast «Undringspodden», 8. and 10. trinn) are described in `README-krle.md`, and the norsk
+acts (the writing club at Nyvik bibliotek and Skuleavisa) in `README-norsk.md`. Both files also cover the subject's
+shared pieces: the KRLE rooms, phone tab and teacher lock, and the norsk reading and writing modules.
+
 ## Øv til prøven (revision mode)
 
 Every act card on the start page (and the ☰ menu in the game) has **Øv til prøven**: the act's questions and
