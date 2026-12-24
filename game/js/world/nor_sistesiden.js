@@ -20,7 +20,7 @@ export function build(G) {
   const { village, world, preset } = G;
   buildManus(G);
   const today = G.manus.today;
-  const notice = today.children.find(o => o.geometry?.parameters?.width === 0.9);
+  const notice = today.getObjectByName('stengt');
   if (notice) today.remove(notice);
 
   const h = LIB, rot = Math.atan2(-h.x, -h.z), c = Math.cos(rot), s = Math.sin(rot);

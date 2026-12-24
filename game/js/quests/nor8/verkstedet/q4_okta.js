@@ -32,6 +32,7 @@ export default {
       const r = await run(G, 'viken', 'verksted', { ...C.verksted, standard: std, brief });
       // capital letters checked here, dialogue-aware (the shared check flags «– Kom! ropte hun.»)
       r.checks.capitals = capitalsCheck(r.text).ok; r.allOk = r.allOk && r.checks.capitals;
+      try { localStorage.setItem('nyvik-nor8-fortelling', JSON.stringify({ text: r.text })); } catch {}   // Akt 4 revises it
       if (!r.checks.capitals) await ui.say(C.capsNote);
       const m = await run(G, 'viken', 'merk', { ...C.merk, text: r.text });
       if (m.missing.length) await ui.say(['forteller', C.missingNote]);

@@ -36,7 +36,7 @@ export function build(G) {
     board.position.set(p.x, y + 2.95, p.z); board.rotation.y = rot; today.add(board);
     const q = loc(-h.w * 0.22 - 1.0, h.d / 2 + 0.14);
     const notice = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.62), new THREE.MeshStandardMaterial({ map: sign([['STENGT', 40, 0.24], ['for oppussing', 24, 0.5], ['Opnar før jul!', 22, 0.74], ['Skriveklubben: bakdøra', 16, 0.92]], '#f4d040', '#1a1a1a', 192, 132) }));
-    notice.position.set(q.x, y + 1.55, q.z); notice.rotation.y = rot; today.add(notice);
+    notice.position.set(q.x, y + 1.55, q.z); notice.rotation.y = rot; notice.name = 'stengt'; today.add(notice);
     const door = loc(-h.w * 0.22, h.d / 2 + 1.2);
     village.spots.bibliotek = { id: 'bibliotek', x: door.x, z: door.z, r: 2.6, label: 'Nyvik bibliotek (bakdøra til arkivkjelleren)' };
   }
