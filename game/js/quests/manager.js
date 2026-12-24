@@ -36,13 +36,21 @@ export function createQuestManager(G) {
     const i = state.quest;
     if (i >= QUESTS.length) { loading = false; return finale(); }
     const [id, imp] = QUESTS[i];
-    const mod = (await imp()).default;
+    let mod = null;
+    while (!mod) {
+      try { mod = (await imp()).default; }
+      catch (e) {                        // the network dropped: say so and try again, instead of a game without a quest
+        console.error(e); ui.toast('Får ikke lastet neste oppdrag. Sjekk nettet – prøver igjen …', 'bad');
+        await G.wait(4000);
+      }
+    }
+    while (busy) await G.wait(50);       // a scene is running (e.g. from a quest's update): start() must wait for it, never be skipped
     quest = mod; quest.id = id;
     s = state.q[id] ??= { step: 'start' };
     loading = false;
     await G.run(() => quest.start?.(G, s));
     const next = QUESTS[i + 1];
-    if (next) (window.requestIdleCallback ?? setTimeout)(() => next[1]());   // prefetch
+    if (next) (window.requestIdleCallback ?? setTimeout)(() => next[1]().catch(() => {}));   // prefetch
   }
   async function finale() {
     quest = null;
@@ -83,8 +91,12 @@ export function createQuestManager(G) {
   G.posOf = posOf;
   const glimpseOpen = id => !!GLIMPSES[id]?.open(state);
 
+  // From G.complete() until the next quest has started, nobody can be talked to and no door opened: the finished
+  // quest would still answer (and could, for example, let the pupil back into a room the next quest has no exit from).
+  const between = () => pending || loading;
+
   function focus() {
-    if (busy) return null;
+    if (busy || between()) return null;
     const p = player.pos, fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
     let best = null, bestScore = Infinity;
     const marked = new Set(quest?.markers?.(G, s) ?? []);
@@ -113,7 +125,7 @@ export function createQuestManager(G) {
     if (glimpseOpen(id)) { const { runGlimpse } = await import('./tidsglimt.js'); return runGlimpse(G, id, GLIMPSES[id].key); }
   }
 
-  G.interactWith = id => G.run(async () => {
+  G.interactWith = async id => !between() && G.run(async () => {
     const handled = quest && await quest.interact?.(G, id, s);
     if (!handled) await defaultInteract(id);
   });
