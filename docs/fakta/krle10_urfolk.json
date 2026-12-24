@@ -7,7 +7,8 @@
   "url": "https://www.ilo.org/",
   "status": "åpen",
   "note": "Felles med saf10 (Sápmi). Samisk: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Lærer kontrollerer kortene; tall og stavemåter må sjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Sjekk mot læreboka og religionsvitenskapelig litteratur.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Avklar også om ordet sieidi bør nevnes i oppdrag 3.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Sjekk navn, år og museum.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Også en kristen leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Familien Sara er oppdiktet.",
-  "fiction": true
+  "fiction": true,
+  "issue": 63
  },
  {
   "id": "k10-1-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Skiltene er laget for spillet; kontroller mot urfolks egne kilder.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Alle tre tekstene er oppdiktet. SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
-  "fiction": true
+  "fiction": true,
+  "issue": 63
  },
  {
   "id": "k10-1-11",
@@ -107,7 +117,8 @@
   "url": "https://www.un.org/",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "åpen",
   "note": "Felles med saf10.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  },
  {
   "id": "k10-1-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Personene er oppdiktet.",
-  "fiction": true
+  "fiction": true,
+  "issue": 63
  },
  {
   "id": "k10-1-14",
@@ -137,6 +150,7 @@
   "url": "",
   "status": "åpen",
   "note": "UTKAST. Hele akten skal leses av samisk fagperson før den tas i bruk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 62
  }
 ]

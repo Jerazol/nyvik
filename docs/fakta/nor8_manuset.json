@@ -1,172 +1,189 @@
 [
-  {
-    "id": "n8n-2-01",
-    "quest": "Hele akten",
-    "where": "content/nor8/manuset/folk.js",
-    "statement": "Arkivkjelleren under Nyvik bibliotek, manuset «Lykta», Hanna, faren og båten «Svanen», gamle Mons og alle personene i akten er oppdiktet.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-2-02",
-    "quest": "To tekster om samme storm",
-    "where": "content/nor/tekster/nor8_manuset_avis.js",
-    "statement": "Avisnotisen «Uveir over fjorden» i «Nyvik Tidende» fra 1920 er oppdiktet. Avisen har aldri eksistert, og stormen er diktet opp.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon. 19. oktober 1920 var en tirsdag (kontrollert), så «natt til mandag» og «igaar morges» henger sammen.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-2-03",
-    "quest": "Skjønn eller sak?",
-    "where": "content/nor8/manuset/q1_skjonn.js",
-    "statement": "Alle de ti bøkene på bordet («Ulvesommer», «Fugler i norske hager» osv.) og utdragene fra dem er oppdiktet.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon. Titlene kan likne ekte bøker – sjekk at ingen er en kjent, ekte tittel.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-2-04",
-    "quest": "Skjønn eller sak?",
-    "where": "content/nor8/manuset/q1_skjonn.js + begreper.js",
-    "statement": "Skjønnlitteratur er tekster der handlingen er diktet opp (roman, novelle, eventyr, dikt). Sakprosa er tekster om virkeligheten (nyheter, fagbøker, biografier, oppskrifter).",
-    "url": "",
-    "status": "åpen",
-    "note": "Standard definisjon i norskfaget. Læreren bør sjekke ordlyden mot læreboka.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-05",
-    "quest": "Skjønn eller sak?",
-    "where": "content/nor8/manuset/q1_skjonn.js",
-    "statement": "En dagbok er vanligvis sakprosa, men en roman skrevet i dagbokform er skjønnlitteratur.",
-    "url": "",
-    "status": "åpen",
-    "note": "Dagbøker regnes ofte som sakprosa (personlig sakprosa). Kontroller at dette er formulert slik læreren vil.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-06",
-    "quest": "Skjønn eller sak?",
-    "where": "content/nor8/manuset/q1_skjonn.js",
-    "statement": "Sjangertrekk: Skjønnlitteratur har oppdiktede personer og hendelser, skildringer av følelser og spenning mot et høydepunkt. Sakprosa har fakta som kan sjekkes, kilder, tall og datoer, og overskrifter som gjør det lett å finne fram.",
-    "url": "",
-    "status": "åpen",
-    "note": "Forenklet for 8. trinn. Sakprosa kan også ha spenning og følelser (for eksempel reportasjer); dette nevnes ikke.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-07",
-    "quest": "Sidene i arkivet",
-    "where": "content/nor8/manuset/q2_sidene.js + begreper.js",
-    "statement": "En fortelling bygges ofte opp med innledning, hoveddel med høydepunkt og avslutning. Spenningskurven viser at spenningen stiger mot høydepunktet og faller etterpå.",
-    "url": "",
-    "status": "åpen",
-    "note": "Standard skrivemodell i grunnskolen. Sjekk at begrepene er de samme som klassen bruker.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-08",
-    "quest": "Sidene i arkivet",
-    "where": "content/nor/tekster/nor8_lykta.js (SIDER)",
-    "statement": "I «Lykta» er side 6 (Hanna svinger lykta på odden) høydepunktet. Side 1–2 er innledning, 3–5 hoveddel og 7–8 avslutning. Den siste siden mangler.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon, skrevet for spillet. Akt 3 og 4 bygger på at den siste siden mangler.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-2-09",
-    "quest": "Person, sted og problem",
-    "where": "content/nor8/manuset/q3_personsted.js + begreper.js",
-    "statement": "Nesten alle fortellinger trenger en hovedperson, et sted og et problem som skaper spenning.",
-    "url": "",
-    "status": "åpen",
-    "note": "Spillet bruker de vanlige ordene «person, sted og problem» i stedet for skolens egen forkortelse.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-10",
-    "quest": "Person, sted og problem",
-    "where": "js/world/nor_manuset.js",
-    "statement": "Fortellingsverdenen viser Nyvik rundt 1920 med naust med torvtak, tjærede vegger, fiskehjeller, robåt og en parafinlykt (stormlykt) på en stolpe.",
-    "url": "",
-    "status": "åpen",
-    "note": "Kontroller at naust, hjeller og stormlykt er typiske for en kystbygd rundt 1920. Elektrisk lys fantes i mange byer, men ikke overalt på bygda.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-11",
-    "quest": "To tekster om samme storm",
-    "where": "content/nor8/manuset/q4_tostormer.js",
-    "statement": "En nyhetsnotis forteller det viktigste kort og saklig (hva, hvor, når), mens en fortelling lar leseren leve seg inn i hva personen tenker og føler.",
-    "url": "",
-    "status": "åpen",
-    "note": "Forenklet sammenligning av sakprosa og skjønnlitteratur.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-12",
-    "quest": "To tekster om samme storm",
-    "where": "content/nor/tekster/nor8_manuset_avis.js",
-    "statement": "Avisnotisen er skrevet med rettskriving som likner en avis rundt 1920: små forbokstaver, «aa», «efter», «blev», «gik», «mellem».",
-    "url": "",
-    "status": "åpen",
-    "note": "Kontroller at «mellem», «gik» og «igaar» er troverdige for en avis i 1920.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-13",
-    "quest": "Tidsglimt: Eventyr og sagn",
-    "where": "content/nor8/manuset/tidsglimt.js",
-    "statement": "Eventyr og sagn ble fortalt muntlig i lang tid. På 1800-tallet samlet Peter Christen Asbjørnsen og Jørgen Moe norske folkeeventyr og skrev dem ned.",
-    "url": "",
-    "status": "åpen",
-    "note": "Asbjørnsen og Moe ga ut «Norske Folkeeventyr» fra 1841. Kontroller årstall og ordlyd.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-14",
-    "quest": "Tidsglimt: Rettskrivingen",
-    "where": "content/nor8/manuset/tidsglimt.js",
-    "statement": "I 1907 ble stor forbokstav i alle substantiver avskaffet i riksmålet.",
-    "url": "",
-    "status": "åpen",
-    "note": "Rettskrivingsreformen av 1907. Kontroller.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-15",
-    "quest": "Tidsglimt: Rettskrivingen",
-    "where": "content/nor8/manuset/tidsglimt.js",
-    "statement": "I 1917 ble «aa» erstattet med «å» i offisiell rettskriving, men mange fortsatte med «aa» lenge.",
-    "url": "",
-    "status": "åpen",
-    "note": "Rettskrivingsreformen av 1917. Kontroller.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-16",
-    "quest": "Tidsglimt: Rettskrivingen",
-    "where": "content/nor8/manuset/tidsglimt.js",
-    "statement": "I 1938 ble «hvad» til «hva» og «efter» til «etter» i riksmålet/bokmålet.",
-    "url": "",
-    "status": "åpen",
-    "note": "Rettskrivingsreformen av 1938. Kontroller at begge ordene ble endret nettopp da.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-2-17",
-    "quest": "Tidsglimt: Eventyr og sagn",
-    "where": "content/nor8/manuset/tidsglimt.js",
-    "statement": "Eventyr har faste sjangertrekk: «Det var en gang», tretall, gode og onde personer og en slutt der det gode vinner. Sagn later som de handler om ekte steder og folk.",
-    "url": "",
-    "status": "åpen",
-    "note": "Forenklet for 8. trinn.",
-    "fiction": false
-  }
+ {
+  "id": "n8n-2-01",
+  "quest": "Hele akten",
+  "where": "content/nor8/manuset/folk.js",
+  "statement": "Arkivkjelleren under Nyvik bibliotek, manuset «Lykta», Hanna, faren og båten «Svanen», gamle Mons og alle personene i akten er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true,
+  "issue": 71
+ },
+ {
+  "id": "n8n-2-02",
+  "quest": "To tekster om samme storm",
+  "where": "content/nor/tekster/nor8_manuset_avis.js",
+  "statement": "Avisnotisen «Uveir over fjorden» i «Nyvik Tidende» fra 1920 er oppdiktet. Avisen har aldri eksistert, og stormen er diktet opp.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon. 19. oktober 1920 var en tirsdag (kontrollert), så «natt til mandag» og «igaar morges» henger sammen.",
+  "fiction": true,
+  "issue": 71
+ },
+ {
+  "id": "n8n-2-03",
+  "quest": "Skjønn eller sak?",
+  "where": "content/nor8/manuset/q1_skjonn.js",
+  "statement": "Alle de ti bøkene på bordet («Ulvesommer», «Fugler i norske hager» osv.) og utdragene fra dem er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon. Titlene kan likne ekte bøker – sjekk at ingen er en kjent, ekte tittel.",
+  "fiction": true,
+  "issue": 71
+ },
+ {
+  "id": "n8n-2-04",
+  "quest": "Skjønn eller sak?",
+  "where": "content/nor8/manuset/q1_skjonn.js + begreper.js",
+  "statement": "Skjønnlitteratur er tekster der handlingen er diktet opp (roman, novelle, eventyr, dikt). Sakprosa er tekster om virkeligheten (nyheter, fagbøker, biografier, oppskrifter).",
+  "url": "",
+  "status": "åpen",
+  "note": "Standard definisjon i norskfaget. Læreren bør sjekke ordlyden mot læreboka.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-05",
+  "quest": "Skjønn eller sak?",
+  "where": "content/nor8/manuset/q1_skjonn.js",
+  "statement": "En dagbok er vanligvis sakprosa, men en roman skrevet i dagbokform er skjønnlitteratur.",
+  "url": "",
+  "status": "åpen",
+  "note": "Dagbøker regnes ofte som sakprosa (personlig sakprosa). Kontroller at dette er formulert slik læreren vil.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-06",
+  "quest": "Skjønn eller sak?",
+  "where": "content/nor8/manuset/q1_skjonn.js",
+  "statement": "Sjangertrekk: Skjønnlitteratur har oppdiktede personer og hendelser, skildringer av følelser og spenning mot et høydepunkt. Sakprosa har fakta som kan sjekkes, kilder, tall og datoer, og overskrifter som gjør det lett å finne fram.",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet for 8. trinn. Sakprosa kan også ha spenning og følelser (for eksempel reportasjer); dette nevnes ikke.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-07",
+  "quest": "Sidene i arkivet",
+  "where": "content/nor8/manuset/q2_sidene.js + begreper.js",
+  "statement": "En fortelling bygges ofte opp med innledning, hoveddel med høydepunkt og avslutning. Spenningskurven viser at spenningen stiger mot høydepunktet og faller etterpå.",
+  "url": "",
+  "status": "åpen",
+  "note": "Standard skrivemodell i grunnskolen. Sjekk at begrepene er de samme som klassen bruker.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-08",
+  "quest": "Sidene i arkivet",
+  "where": "content/nor/tekster/nor8_lykta.js (SIDER)",
+  "statement": "I «Lykta» er side 6 (Hanna svinger lykta på odden) høydepunktet. Side 1–2 er innledning, 3–5 hoveddel og 7–8 avslutning. Den siste siden mangler.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon, skrevet for spillet. Akt 3 og 4 bygger på at den siste siden mangler.",
+  "fiction": true,
+  "issue": 71
+ },
+ {
+  "id": "n8n-2-09",
+  "quest": "Person, sted og problem",
+  "where": "content/nor8/manuset/q3_personsted.js + begreper.js",
+  "statement": "Nesten alle fortellinger trenger en hovedperson, et sted og et problem som skaper spenning.",
+  "url": "",
+  "status": "åpen",
+  "note": "Spillet bruker de vanlige ordene «person, sted og problem» i stedet for skolens egen forkortelse.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-10",
+  "quest": "Person, sted og problem",
+  "where": "js/world/nor_manuset.js",
+  "statement": "Fortellingsverdenen viser Nyvik rundt 1920 med naust med torvtak, tjærede vegger, fiskehjeller, robåt og en parafinlykt (stormlykt) på en stolpe.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller at naust, hjeller og stormlykt er typiske for en kystbygd rundt 1920. Elektrisk lys fantes i mange byer, men ikke overalt på bygda.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-11",
+  "quest": "To tekster om samme storm",
+  "where": "content/nor8/manuset/q4_tostormer.js",
+  "statement": "En nyhetsnotis forteller det viktigste kort og saklig (hva, hvor, når), mens en fortelling lar leseren leve seg inn i hva personen tenker og føler.",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet sammenligning av sakprosa og skjønnlitteratur.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-12",
+  "quest": "To tekster om samme storm",
+  "where": "content/nor/tekster/nor8_manuset_avis.js",
+  "statement": "Avisnotisen er skrevet med rettskriving som likner en avis rundt 1920: små forbokstaver, «aa», «efter», «blev», «gik», «mellem».",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller at «mellem», «gik» og «igaar» er troverdige for en avis i 1920.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-13",
+  "quest": "Tidsglimt: Eventyr og sagn",
+  "where": "content/nor8/manuset/tidsglimt.js",
+  "statement": "Eventyr og sagn ble fortalt muntlig i lang tid. På 1800-tallet samlet Peter Christen Asbjørnsen og Jørgen Moe norske folkeeventyr og skrev dem ned.",
+  "url": "",
+  "status": "åpen",
+  "note": "Asbjørnsen og Moe ga ut «Norske Folkeeventyr» fra 1841. Kontroller årstall og ordlyd.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-14",
+  "quest": "Tidsglimt: Rettskrivingen",
+  "where": "content/nor8/manuset/tidsglimt.js",
+  "statement": "I 1907 ble stor forbokstav i alle substantiver avskaffet i riksmålet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Rettskrivingsreformen av 1907. Kontroller.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-15",
+  "quest": "Tidsglimt: Rettskrivingen",
+  "where": "content/nor8/manuset/tidsglimt.js",
+  "statement": "I 1917 ble «aa» erstattet med «å» i offisiell rettskriving, men mange fortsatte med «aa» lenge.",
+  "url": "",
+  "status": "åpen",
+  "note": "Rettskrivingsreformen av 1917. Kontroller.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-16",
+  "quest": "Tidsglimt: Rettskrivingen",
+  "where": "content/nor8/manuset/tidsglimt.js",
+  "statement": "I 1938 ble «hvad» til «hva» og «efter» til «etter» i riksmålet/bokmålet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Rettskrivingsreformen av 1938. Kontroller at begge ordene ble endret nettopp da.",
+  "fiction": false,
+  "issue": 70
+ },
+ {
+  "id": "n8n-2-17",
+  "quest": "Tidsglimt: Eventyr og sagn",
+  "where": "content/nor8/manuset/tidsglimt.js",
+  "statement": "Eventyr har faste sjangertrekk: «Det var en gang», tretall, gode og onde personer og en slutt der det gode vinner. Sagn later som de handler om ekte steder og folk.",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet for 8. trinn.",
+  "fiction": false,
+  "issue": 70
+ }
 ]

@@ -6,7 +6,8 @@
   "statement": "Tema er det en tekst egentlig handler om; motiv er den konkrete situasjonen.",
   "url": "https://snl.no/motiv_-_litteratur",
   "status": "åpen",
-  "note": "Skillet motiv/tema brukes ulikt i lærebøker. Sjekk mot lærebok og lærerens definisjoner."
+  "note": "Skillet motiv/tema brukes ulikt i lærebøker. Sjekk mot lærebok og lærerens definisjoner.",
+  "issue": 76
  },
  {
   "id": "n10n-1-02",
@@ -15,7 +16,8 @@
   "statement": "Budskap er det forfatteren kanskje vil si med teksten; leserne kan tolke ulikt.",
   "url": "https://snl.no/budskap",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 76
  },
  {
   "id": "n10n-1-03",
@@ -24,7 +26,8 @@
   "statement": "«Vis, ikke fortell»: følelser vises gjennom handlinger og detaljer heller enn å bli sagt rett ut.",
   "url": "",
   "status": "åpen",
-  "note": "Skriveregel, ikke en fast definisjon. Sjekk formuleringen."
+  "note": "Skriveregel, ikke en fast definisjon. Sjekk formuleringen.",
+  "issue": 76
  },
  {
   "id": "n10n-1-04",
@@ -33,7 +36,8 @@
   "statement": "Ytre konflikt: mellom en person og noe utenfor. Indre konflikt: inne i en person.",
   "url": "",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 76
  },
  {
   "id": "n10n-1-05",
@@ -42,7 +46,8 @@
   "statement": "Vendepunktet er stedet der noe snur, ofte det mest spennende punktet.",
   "url": "",
   "status": "åpen",
-  "note": "I noen lærebøker skilles klimaks og vendepunkt. Sjekk mot læreboka klassen bruker."
+  "note": "I noen lærebøker skilles klimaks og vendepunkt. Sjekk mot læreboka klassen bruker.",
+  "issue": 76
  },
  {
   "id": "n10n-1-06",
@@ -51,7 +56,8 @@
   "statement": "Direkte personskildring sier rett ut hvordan personen er; indirekte viser det gjennom handling, tale og tanker.",
   "url": "",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 76
  },
  {
   "id": "n10n-1-07",
@@ -60,7 +66,8 @@
   "statement": "Tekstbelegg er et sted i teksten som viser at påstanden stemmer, ofte et sitat.",
   "url": "",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 76
  },
  {
   "id": "n10n-1-08",
@@ -69,7 +76,8 @@
   "statement": "Påstand – sitat – forklaring er en god modell for å bruke tekstbelegg.",
   "url": "",
   "status": "åpen",
-  "note": "Skolens egen modell kan ha et annet navn (se issue om skolens begreper)."
+  "note": "Skolens egen modell kan ha et annet navn (se issue om skolens begreper).",
+  "issue": 76
  },
  {
   "id": "n10n-1-09",
@@ -78,7 +86,8 @@
   "statement": "Kortsvarsoppgaver på eksamen belønner svar med tekstbelegg.",
   "url": "https://www.udir.no/eksamen-og-prover/eksamen/",
   "status": "åpen",
-  "note": "Sjekk mot vurderingsveiledningen for norsk eksamen 10. trinn."
+  "note": "Sjekk mot vurderingsveiledningen for norsk eksamen 10. trinn.",
+  "issue": 76
  },
  {
   "id": "n10n-1-10",
@@ -87,7 +96,8 @@
   "statement": "Edgar Allan Poe skrev i 1842 at en kort fortelling bør kunne leses i én omgang og ha én virkning.",
   "url": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
   "status": "åpen",
-  "note": "Gjelder anmeldelsen av Hawthornes «Twice-Told Tales» (1842). Sjekk år og formulering."
+  "note": "Gjelder anmeldelsen av Hawthornes «Twice-Told Tales» (1842). Sjekk år og formulering.",
+  "issue": 76
  },
  {
   "id": "n10n-1-11",
@@ -96,7 +106,8 @@
   "statement": "Poe arbeidet i Philadelphia i 1842.",
   "url": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
   "status": "åpen",
-  "note": "Han redigerte Graham’s Magazine i Philadelphia 1841–1842. Sjekk."
+  "note": "Han redigerte Graham’s Magazine i Philadelphia 1841–1842. Sjekk.",
+  "issue": 76
  },
  {
   "id": "n10n-1-12",
@@ -105,7 +116,8 @@
   "statement": "Typiske kjennetegn på novella: få personer, kort tid, rett inn i handlingen, vendepunkt, ofte åpen slutt.",
   "url": "https://snl.no/novelle",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 76
  },
  {
   "id": "n10n-1-13",
@@ -114,7 +126,8 @@
   "statement": "Novella kom til Norge på 1800-tallet.",
   "url": "https://snl.no/novelle",
   "status": "åpen",
-  "note": "Forenklet. Sjekk hva SNL sier om novella i norsk litteratur."
+  "note": "Forenklet. Sjekk hva SNL sier om novella i norsk litteratur.",
+  "issue": 76
  },
  {
   "id": "n10n-1-14",
@@ -123,7 +136,8 @@
   "statement": "På 1970-tallet begynte flere forfattere å skrive realistisk ungdomslitteratur i Norge.",
   "url": "https://snl.no/barne-_og_ungdomslitteratur",
   "status": "åpen",
-  "note": "Forenklet tidfesting. Sjekk."
+  "note": "Forenklet tidfesting. Sjekk.",
+  "issue": 76
  },
  {
   "id": "n10n-1-15",
@@ -132,7 +146,8 @@
   "statement": "Ungdomslitteraturen har egne priser i Norge.",
   "url": "https://snl.no/barne-_og_ungdomslitteratur",
   "status": "åpen",
-  "note": "For eksempel Brageprisen for barne- og ungdomsbøker. Sjekk."
+  "note": "For eksempel Brageprisen for barne- og ungdomsbøker. Sjekk.",
+  "issue": 76
  },
  {
   "id": "n10n-1-16",
@@ -142,7 +157,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": true
+  "fiction": true,
+  "issue": 77
  },
  {
   "id": "n10n-1-17",
@@ -152,7 +168,8 @@
   "url": "",
   "status": "åpen",
   "note": "Handler om en video delt i klassechatten. Læreren bør lese den før bruk.",
-  "fiction": true
+  "fiction": true,
+  "issue": 77
  },
  {
   "id": "n10n-1-18",
@@ -162,7 +179,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": true
+  "fiction": true,
+  "issue": 77
  },
  {
   "id": "n10n-1-19",
@@ -172,6 +190,7 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": true
+  "fiction": true,
+  "issue": 77
  }
 ]

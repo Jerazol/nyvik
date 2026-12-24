@@ -7,7 +7,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-06",
@@ -57,7 +62,8 @@
   "url": "https://no.wikipedia.org/wiki/Jean-Paul_Sartre",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-09",
@@ -87,7 +95,8 @@
   "url": "https://human.no",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 56
  },
  {
   "id": "k8-2-14",
@@ -137,7 +150,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Oppdiktet.",
-  "fiction": true
+  "fiction": true,
+  "issue": 57
  },
  {
   "id": "k8-2-15",
@@ -147,6 +161,7 @@
   "url": "",
   "status": "fiksjon",
   "note": "Oppdiktet.",
-  "fiction": true
+  "fiction": true,
+  "issue": 57
  }
 ]

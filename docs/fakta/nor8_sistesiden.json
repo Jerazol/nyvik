@@ -1,122 +1,134 @@
 [
-  {
-    "id": "n8n-4-01",
-    "quest": "Hele akten",
-    "where": "content/nor8/sistesiden/folk.js + world/nor_sistesiden*.js",
-    "statement": "Gjenåpningen av Nyvik bibliotek, skriveklubben, Nyvik-boka og alle personene i akten er oppdiktet.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-4-02",
-    "quest": "Den siste siden",
-    "where": "content/nor8/sistesiden/q2_sistesiden.js + content/nor/tekster/nor8_sistesiden_astrid.js",
-    "statement": "Astrid (født ca. 1896, bestemoren til oldemor Gudrun), dagboka hennes fra november 1920 og at hun skrev «Lykta», er oppdiktet. Regnestykket henger sammen: 24 år i 1920; Gudrun (født 1938) var 12 år da Astrid døde (1950).",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon. Tidsglimtet «Hvem var Astrid?» sier tydelig at hun er oppdiktet.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-4-03",
-    "quest": "Åpen eller lukket",
-    "where": "content/nor/tekster/nor8_sistesiden_bussen.js",
-    "statement": "Novella «Den siste bussen» av Tiril, med slutt A og slutt B, er skrevet for spillet.",
-    "url": "",
-    "status": "kontrollert",
-    "note": "Fiksjon, original tekst.",
-    "fiction": true
-  },
-  {
-    "id": "n8n-4-04",
-    "quest": "Åpen eller lukket",
-    "where": "content/nor8/sistesiden/begreper.js + q1_slutten.js",
-    "statement": "En åpen slutt lar leseren tenke selv om hvordan det går; en lukket slutt løser problemet og forteller hvordan det gikk.",
-    "url": "",
-    "status": "åpen",
-    "note": "Sjekk mot læreverket / lærerens definisjon.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-05",
-    "quest": "Revider",
-    "where": "content/nor8/sistesiden/begreper.js + q3_revider.js",
-    "statement": "Revisjon er å arbeide videre med en tekst etter første utkast: lese på nytt, stryke, flytte og skrive om – mer enn å rette skrivefeil.",
-    "url": "",
-    "status": "åpen",
-    "note": "Sjekk mot lærerens definisjon.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-06",
-    "quest": "Bokpraten",
-    "where": "content/nor8/sistesiden/begreper.js + q4_bokprat.js",
-    "statement": "Et lysbilde er en sammensatt tekst; uttrykksformer er skrift, tale, bilde, lyd, farge og bevegelse; formålet med en bokprat er å få publikum til å ville lese boka.",
-    "url": "",
-    "status": "åpen",
-    "note": "Sjekk begrepene mot LK20 (norsk, kompetansemål etter 10. trinn om sammensatte tekster) og læreverket.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-07",
-    "quest": "Bokpraten",
-    "where": "content/nor8/sistesiden/q4_bokprat.js",
-    "statement": "Råd om lysbilder: lite tekst (tittel, forfatter, noen stikkord), stor og lettlest skrift, bilde og farger som passer stemningen, ikke avslør slutten.",
-    "url": "",
-    "status": "åpen",
-    "note": "Vanlige råd; sjekk at de stemmer med det klassen har lært.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-08",
-    "quest": "Tidsglimt: Hvem var Astrid?",
-    "where": "content/nor8/sistesiden/tidsglimt.js",
-    "statement": "Camilla Collett ga ut romanen «Amtmandens Døttre» uten forfatternavn i 1854–55.",
-    "url": "",
-    "status": "åpen",
-    "note": "Kjent fakta; kilde f.eks. Store norske leksikon (Camilla Collett).",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-09",
-    "quest": "Tidsglimt: Hvem var Astrid?",
-    "where": "content/nor8/sistesiden/tidsglimt.js",
-    "statement": "Det var vanlig at kvinnelige forfattere på 1800-tallet ga ut bøker anonymt eller under et annet navn, blant annet fordi mange mente det ikke passet seg for kvinner å skrive.",
-    "url": "",
-    "status": "åpen",
-    "note": "Generell påstand – sjekk formuleringen.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-10",
-    "quest": "Tidsglimt: Fra manus til bok",
-    "where": "content/nor8/sistesiden/tidsglimt.js",
-    "statement": "Veien fra manus til bok: redaktør leser og gir råd, forfatteren reviderer, språkvask og korrektur, grafisk design av omslag og sider, trykking og distribusjon til bokhandler og bibliotek.",
-    "url": "",
-    "status": "åpen",
-    "note": "Forenklet; sjekk at rekkefølgen er rimelig.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-11",
-    "quest": "Den siste siden",
-    "where": "content/nor/tekster/nor8_sistesiden_astrid.js",
-    "statement": "Rettskrivingen i Astrids dagbok (riksmål ca. 1920): små forbokstaver i substantiver, «aa» for å, «sidste», «sandt», «aften». En privatperson kunne fortsatt skrive «aa» og «sidste» i 1920 selv om offisiell rettskriving var endret i 1917.",
-    "url": "",
-    "status": "åpen",
-    "note": "Sjekk årstallene for når små forbokstaver, å og «siste» kom inn i offisiell rettskriving (1907, 1917, 1938). Kommentaren i tekstfila nevner 1907 for små forbokstaver – kontroller.",
-    "fiction": false
-  },
-  {
-    "id": "n8n-4-12",
-    "quest": "Åpningsfesten",
-    "where": "content/nor8/sistesiden/q5_festen.js",
-    "statement": "Stasjonsspørsmålene: dagbok er sakprosa; skjønnlitteratur vil oftest gi en opplevelse; handling, tanke, replikk og skildring som fortellermåter.",
-    "url": "",
-    "status": "åpen",
-    "note": "Samme begreper som akt 2 og 3 – sjekk at definisjonene er like.",
-    "fiction": false
-  }
+ {
+  "id": "n8n-4-01",
+  "quest": "Hele akten",
+  "where": "content/nor8/sistesiden/folk.js + world/nor_sistesiden*.js",
+  "statement": "Gjenåpningen av Nyvik bibliotek, skriveklubben, Nyvik-boka og alle personene i akten er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true,
+  "issue": 75
+ },
+ {
+  "id": "n8n-4-02",
+  "quest": "Den siste siden",
+  "where": "content/nor8/sistesiden/q2_sistesiden.js + content/nor/tekster/nor8_sistesiden_astrid.js",
+  "statement": "Astrid (født ca. 1896, bestemoren til oldemor Gudrun), dagboka hennes fra november 1920 og at hun skrev «Lykta», er oppdiktet. Regnestykket henger sammen: 24 år i 1920; Gudrun (født 1938) var 12 år da Astrid døde (1950).",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon. Tidsglimtet «Hvem var Astrid?» sier tydelig at hun er oppdiktet.",
+  "fiction": true,
+  "issue": 75
+ },
+ {
+  "id": "n8n-4-03",
+  "quest": "Åpen eller lukket",
+  "where": "content/nor/tekster/nor8_sistesiden_bussen.js",
+  "statement": "Novella «Den siste bussen» av Tiril, med slutt A og slutt B, er skrevet for spillet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon, original tekst.",
+  "fiction": true,
+  "issue": 75
+ },
+ {
+  "id": "n8n-4-04",
+  "quest": "Åpen eller lukket",
+  "where": "content/nor8/sistesiden/begreper.js + q1_slutten.js",
+  "statement": "En åpen slutt lar leseren tenke selv om hvordan det går; en lukket slutt løser problemet og forteller hvordan det gikk.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot læreverket / lærerens definisjon.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-05",
+  "quest": "Revider",
+  "where": "content/nor8/sistesiden/begreper.js + q3_revider.js",
+  "statement": "Revisjon er å arbeide videre med en tekst etter første utkast: lese på nytt, stryke, flytte og skrive om – mer enn å rette skrivefeil.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot lærerens definisjon.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-06",
+  "quest": "Bokpraten",
+  "where": "content/nor8/sistesiden/begreper.js + q4_bokprat.js",
+  "statement": "Et lysbilde er en sammensatt tekst; uttrykksformer er skrift, tale, bilde, lyd, farge og bevegelse; formålet med en bokprat er å få publikum til å ville lese boka.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk begrepene mot LK20 (norsk, kompetansemål etter 10. trinn om sammensatte tekster) og læreverket.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-07",
+  "quest": "Bokpraten",
+  "where": "content/nor8/sistesiden/q4_bokprat.js",
+  "statement": "Råd om lysbilder: lite tekst (tittel, forfatter, noen stikkord), stor og lettlest skrift, bilde og farger som passer stemningen, ikke avslør slutten.",
+  "url": "",
+  "status": "åpen",
+  "note": "Vanlige råd; sjekk at de stemmer med det klassen har lært.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-08",
+  "quest": "Tidsglimt: Hvem var Astrid?",
+  "where": "content/nor8/sistesiden/tidsglimt.js",
+  "statement": "Camilla Collett ga ut romanen «Amtmandens Døttre» uten forfatternavn i 1854–55.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kjent fakta; kilde f.eks. Store norske leksikon (Camilla Collett).",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-09",
+  "quest": "Tidsglimt: Hvem var Astrid?",
+  "where": "content/nor8/sistesiden/tidsglimt.js",
+  "statement": "Det var vanlig at kvinnelige forfattere på 1800-tallet ga ut bøker anonymt eller under et annet navn, blant annet fordi mange mente det ikke passet seg for kvinner å skrive.",
+  "url": "",
+  "status": "åpen",
+  "note": "Generell påstand – sjekk formuleringen.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-10",
+  "quest": "Tidsglimt: Fra manus til bok",
+  "where": "content/nor8/sistesiden/tidsglimt.js",
+  "statement": "Veien fra manus til bok: redaktør leser og gir råd, forfatteren reviderer, språkvask og korrektur, grafisk design av omslag og sider, trykking og distribusjon til bokhandler og bibliotek.",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet; sjekk at rekkefølgen er rimelig.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-11",
+  "quest": "Den siste siden",
+  "where": "content/nor/tekster/nor8_sistesiden_astrid.js",
+  "statement": "Rettskrivingen i Astrids dagbok (riksmål ca. 1920): små forbokstaver i substantiver, «aa» for å, «sidste», «sandt», «aften». En privatperson kunne fortsatt skrive «aa» og «sidste» i 1920 selv om offisiell rettskriving var endret i 1917.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk årstallene for når små forbokstaver, å og «siste» kom inn i offisiell rettskriving (1907, 1917, 1938). Kommentaren i tekstfila nevner 1907 for små forbokstaver – kontroller.",
+  "fiction": false,
+  "issue": 74
+ },
+ {
+  "id": "n8n-4-12",
+  "quest": "Åpningsfesten",
+  "where": "content/nor8/sistesiden/q5_festen.js",
+  "statement": "Stasjonsspørsmålene: dagbok er sakprosa; skjønnlitteratur vil oftest gi en opplevelse; handling, tanke, replikk og skildring som fortellermåter.",
+  "url": "",
+  "status": "åpen",
+  "note": "Samme begreper som akt 2 og 3 – sjekk at definisjonene er like.",
+  "fiction": false,
+  "issue": 74
+ }
 ]

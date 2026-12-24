@@ -7,7 +7,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen (H)",
   "note": "Må faktasjekkes av lærer; formuleringen må være nøytral og ha kilder.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes av lærer.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes, helst av en hinduistisk leser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 64
  },
  {
   "id": "k10-2-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Fiksjon – bør leses av en hinduistisk leser.",
-  "fiction": true
+  "fiction": true,
+  "issue": 65
  },
  {
   "id": "k10-2-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 65
  },
  {
   "id": "k10-2-14",
@@ -137,6 +150,7 @@
   "url": "",
   "status": "fiksjon",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 65
  }
 ]

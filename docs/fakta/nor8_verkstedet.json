@@ -7,7 +7,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 73
  },
  {
   "id": "n8n-3-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Opphavsrett: læreren bør likevel lese tekstene.",
-  "fiction": true
+  "fiction": true,
+  "issue": 73
  },
  {
   "id": "n8n-3-03",
@@ -27,7 +29,8 @@
   "url": "https://ndla.no/",
   "status": "ukontrollert",
   "note": "Sjekk mot læreverket klassen bruker; noen bruker «direkte tale» for replikk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "Spillet sjekker tankereferat ved å se etter slike verb – en forenkling.",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-05",
@@ -47,7 +51,8 @@
   "url": "https://www.sprakradet.no/",
   "status": "ukontrollert",
   "note": "Sjekk Språkrådets regler for tankestrek og anførselstegn.",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "Spillet sjekker skildring med en ordliste over sanseord – en forenkling.",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-07",
@@ -67,7 +73,8 @@
   "url": "https://snl.no/in_medias_res",
   "status": "ukontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "Sjekk ordgrensene mot lærerens krav.",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "ukontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  },
  {
   "id": "n8n-3-12",
@@ -117,6 +128,7 @@
   "url": "https://www.sprakradet.no/",
   "status": "ukontrollert",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 72
  }
 ]

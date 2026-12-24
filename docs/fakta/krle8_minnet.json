@@ -7,7 +7,8 @@
   "url": "https://www.stortinget.no/",
   "status": "åpen",
   "note": "Kontroller ordlyd og rettskrivning mot originalteksten.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Fiksjon, merket. Kontroller at argumentene er representative for debattene.",
-  "fiction": true
+  "fiction": true,
+  "issue": 61
  },
  {
   "id": "k8-4-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Tallene 93–10 og årstallene for de tidligere avstemningene må kontrolleres.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kontroller 1892 og 1999.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kontroller tallene (529/532 på Donau, 772/773 deporterte, 34–38 overlevende).",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Steinene er fiksjon uten navn. Kontroller «rundt tusen».",
-  "fiction": true
+  "fiction": true,
+  "issue": 61
  },
  {
   "id": "k8-4-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kontroller dateringen av protestbrevet og at det ble lest opp i kirkene.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  },
  {
   "id": "k8-4-12",
@@ -117,6 +128,7 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 60
  }
 ]

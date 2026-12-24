@@ -7,7 +7,8 @@
   "url": "",
   "status": "åpen",
   "note": "Sjekk mot akt 2 (krle10_hinduisme) og læreboka, så de to aktene sier det samme.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Gjennomgås av en prest eller kristen fagperson. Torunn og Marit snakker bare for seg selv.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må samsvare med akt III–IV på 8. trinn (familien Stern). Gjennomgås av en jødisk fagperson.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Gjennomgås mot Human-Etisk Forbunds egne beskrivelser.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "UTKAST – samisk innhold, må gjennomgås av samisk fagperson (som akt 1). Navnetradisjonen og «de døde er ikke helt borte» er Ándes families fortelling.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Fiktive setninger.",
-  "fiction": true
+  "fiction": true,
+  "issue": 67
  },
  {
   "id": "k10-3-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må samsvare med akt 2.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Datoene for Hanukka varierer fra år til år; sjekk at bodens tre lys stemmer med fortellingens kveld, eller gjør det tidløst.",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Sjekk årstall (adventens opphav, når adventsstaken kom til Norge).",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "åpen",
   "note": "Sjekk årstall og om borgerlig konfirmasjon fantes før HEF (den gjorde det fra 1951).",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  },
  {
   "id": "k10-3-14",
@@ -137,6 +150,7 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": false
+  "fiction": false,
+  "issue": 66
  }
 ]

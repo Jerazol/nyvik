@@ -6,7 +6,8 @@
   "statement": "Norske dialekter deles ofte i fire hovedgrupper: østnorsk, vestnorsk, trøndersk og nordnorsk (noen regner også midlandsk og sørlandsk for seg).",
   "url": "https://snl.no/norske_dialekter",
   "status": "åpen",
-  "note": "Sjekk inndelingen mot læreboka. Kartet i spillet er en forenklet modell."
+  "note": "Sjekk inndelingen mot læreboka. Kartet i spillet er en forenklet modell.",
+  "issue": 79
  },
  {
   "id": "n10n-3-02",
@@ -15,7 +16,8 @@
   "statement": "Grensene på dialektkartet er tegnet etter enkle breddegrader og lengdegrader og er bare en skisse.",
   "url": "",
   "status": "åpen",
-  "note": "Bør erstattes med et kart som bygger på en faglig kilde (f.eks. Wikimedia Commons) i fase 2."
+  "note": "Bør erstattes med et kart som bygger på en faglig kilde (f.eks. Wikimedia Commons) i fase 2.",
+  "issue": 79
  },
  {
   "id": "n10n-3-03",
@@ -24,7 +26,8 @@
   "statement": "Kåre (Lofoten, nordnorsk): «Æ har fiska her sia æ va tolv år, og æ e ikkje lei ennu.»",
   "url": "",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. Ikke karikatur? Er «ennu» og «sia» naturlig?"
+  "note": "Åpen – trenger dialektleser. Ikke karikatur? Er «ennu» og «sia» naturlig?",
+  "issue": 79
  },
  {
   "id": "n10n-3-04",
@@ -33,7 +36,8 @@
   "statement": "Even (Trondheim, trøndersk): «Æ hadd itj trudd at æ sku sakn Trondheim, men det gjør æ.»",
   "url": "",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. Apokope: «hadd», «sku», «sakn»."
+  "note": "Åpen – trenger dialektleser. Apokope: «hadd», «sku», «sakn».",
+  "issue": 79
  },
  {
   "id": "n10n-3-05",
@@ -42,7 +46,8 @@
   "statement": "Hilde (Bergen, vestnorsk): «Eg har kjørt denne ruten i ti år, og hver gang eg kommer hit, e klokken litt for mye.» Bergensk har to kjønn («ruten», «klokken»).",
   "url": "https://snl.no/bergensk",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. "
+  "note": "Åpen – trenger dialektleser. ",
+  "issue": 79
  },
  {
   "id": "n10n-3-06",
@@ -51,7 +56,8 @@
   "statement": "Leif (Mandal): «Me ska bare kjøbe oss en is før me kjøre videre. Gadene her e så fine!» Bløte konsonanter (b, d, g) og «me» for «vi»; regnes ofte til den vestnorske gruppen.",
   "url": "",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. Sjekk særlig om «me» brukes i Mandal, og om sørlandsk bør regnes til vestnorsk i spillet."
+  "note": "Åpen – trenger dialektleser. Sjekk særlig om «me» brukes i Mandal, og om sørlandsk bør regnes til vestnorsk i spillet.",
+  "issue": 79
  },
  {
   "id": "n10n-3-07",
@@ -60,7 +66,8 @@
   "statement": "Tore (Elverum, østnorsk): «Je har itte vøri her før. Er det langt å gå tel butikken, da?»",
   "url": "",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. "
+  "note": "Åpen – trenger dialektleser. ",
+  "issue": 79
  },
  {
   "id": "n10n-3-08",
@@ -69,7 +76,8 @@
   "statement": "Mina (Oslo, østnorsk): «Jeg har ikke jobba her så lenge, men jeg har lært meg hvor sola går ned!» (a-endinger).",
   "url": "",
   "status": "åpen",
-  "note": "Åpen – trenger dialektleser. "
+  "note": "Åpen – trenger dialektleser. ",
+  "issue": 79
  },
  {
   "id": "n10n-3-09",
@@ -78,7 +86,8 @@
   "statement": "Trøndersk: «itj» for «ikke» og apokope (bortfall av endevokal) er typiske trekk.",
   "url": "https://snl.no/trøndersk",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 79
  },
  {
   "id": "n10n-3-10",
@@ -87,7 +96,8 @@
   "statement": "Språkforskere regner ingen dialekt som mer riktig enn en annen; holdninger til dialekter handler mest om vaner og fordommer.",
   "url": "",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 79
  },
  {
   "id": "n10n-3-11",
@@ -97,7 +107,8 @@
   "url": "https://snl.no/Ivar_Aasen",
   "status": "åpen",
   "note": "Språkhistorie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-12",
@@ -107,7 +118,8 @@
   "url": "https://snl.no/Knud_Knudsen",
   "status": "åpen",
   "note": "Språkhistorie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-13",
@@ -117,7 +129,8 @@
   "url": "https://snl.no/jamstillingsvedtaket",
   "status": "åpen",
   "note": "Språkhistorie. Sjekk ordlyden i sitatet.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-14",
@@ -127,7 +140,8 @@
   "url": "https://snl.no/rettskrivningsreformer",
   "status": "åpen",
   "note": "Språkhistorie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-15",
@@ -137,7 +151,8 @@
   "url": "https://snl.no/bokmål",
   "status": "åpen",
   "note": "Språkhistorie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-16",
@@ -147,7 +162,8 @@
   "url": "https://snl.no/samnorsk",
   "status": "åpen",
   "note": "Språkhistorie. Sjekk hvilke former som var obligatoriske og valgfrie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-17",
@@ -157,7 +173,8 @@
   "url": "https://snl.no/Foreldreaksjonen_mot_samnorsk",
   "status": "åpen",
   "note": "Språkhistorie. Scenen med Gudrun er oppdiktet, men skal være typisk.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-18",
@@ -167,7 +184,8 @@
   "url": "https://snl.no/samnorsk",
   "status": "åpen",
   "note": "Språkhistorie. Sjekk årstall.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-19",
@@ -176,7 +194,8 @@
   "statement": "Sjur er en oppdiktet ordsamler; arbeidet ligner det Aasen gjorde da han reiste og skrev ned bygdemål. Ord-parene eg/jeg, kva/hvad, heim/hjem, ikkje/ikke, kyrkje/kirke.",
   "url": "",
   "status": "åpen",
-  "note": "Fiksjon med faktagrunnlag. Sjekk at «hvad» er riktig dansk-norsk form på 1840-tallet."
+  "note": "Fiksjon med faktagrunnlag. Sjekk at «hvad» er riktig dansk-norsk form på 1840-tallet.",
+  "issue": 79
  },
  {
   "id": "n10n-3-20",
@@ -186,7 +205,8 @@
   "url": "https://lovdata.no/dokument/NL/lov/2021-05-21-42",
   "status": "åpen",
   "note": "Språkhistorie.",
-  "sprakhistorie": true
+  "sprakhistorie": true,
+  "issue": 79
  },
  {
   "id": "n10n-3-21",
@@ -195,7 +215,8 @@
   "statement": "Mange samer ble straffet eller hindret i å snakke samisk på skolen under fornorskingen.",
   "url": "https://snl.no/fornorsking",
   "status": "åpen",
-  "note": "Ánde sier at bestemoren ble straffet. Se docs/10trinn-samisk-faktasjekk.md."
+  "note": "Ánde sier at bestemoren ble straffet. Se docs/10trinn-samisk-faktasjekk.md.",
+  "issue": 79
  },
  {
   "id": "n10n-3-22",
@@ -204,7 +225,8 @@
   "statement": "Om lag tolv prosent av elevene i grunnskolen har nynorsk som hovedmål (Språkrådet).",
   "url": "https://www.sprakradet.no/",
   "status": "åpen",
-  "note": "Sjekk siste tall i Språkrådets «Språkstatus» – tallet synker litt hvert år."
+  "note": "Sjekk siste tall i Språkrådets «Språkstatus» – tallet synker litt hvert år.",
+  "issue": 79
  },
  {
   "id": "n10n-3-23",
@@ -213,7 +235,8 @@
   "statement": "Ifølge språkloven kan en kommune velge nynorsk eller bokmål som administrasjonsmål, eller være nøytral.",
   "url": "https://lovdata.no/dokument/NL/lov/2021-05-21-42",
   "status": "åpen",
-  "note": "Brukes også i Kajas innlegg og på folkemøtet."
+  "note": "Brukes også i Kajas innlegg og på folkemøtet.",
+  "issue": 79
  },
  {
   "id": "n10n-3-24",
@@ -222,7 +245,8 @@
   "statement": "I en nynorskkommune kan innbyggerne fortsatt skrive bokmål til kommunen.",
   "url": "",
   "status": "åpen",
-  "note": "Sjekk mot språkloven: hva har innbyggerne krav på i svar?"
+  "note": "Sjekk mot språkloven: hva har innbyggerne krav på i svar?",
+  "issue": 79
  },
  {
   "id": "n10n-3-25",
@@ -231,7 +255,8 @@
   "statement": "Etos, patos og logos: appell til troverdighet, følelser og fornuft.",
   "url": "https://snl.no/appellformer",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 79
  },
  {
   "id": "n10n-3-26",
@@ -240,7 +265,8 @@
   "statement": "Femavsnittsmodellen: innledning med påstand, tre avsnitt med argumenter (gjerne ett motargument) og avslutning.",
   "url": "",
   "status": "åpen",
-  "note": "Sjekk mot lærerens oppskrift."
+  "note": "Sjekk mot lærerens oppskrift.",
+  "issue": 79
  },
  {
   "id": "n10n-3-27",
@@ -250,7 +276,8 @@
   "url": "",
   "status": "åpen",
   "note": "",
-  "fiction": true
+  "fiction": true,
+  "issue": 80
  },
  {
   "id": "n10n-3-28",
@@ -259,6 +286,7 @@
   "statement": "Sosiolekt og multietnolekt: talemål knyttet til en gruppe mer enn til et sted.",
   "url": "https://snl.no/sosiolekt",
   "status": "åpen",
-  "note": ""
+  "note": "",
+  "issue": 79
  }
 ]

@@ -7,7 +7,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "fiksjon",
   "note": "Fiksjon, merket.",
-  "fiction": true
+  "fiction": true,
+  "issue": 59
  },
  {
   "id": "k8-3-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kontroller «omtrent et år» for en Torah-rull.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Synagogen og rabbineren er fiksjon; Talmud-dateringen og vaktholdet må kontrolleres.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Aldersgrense for bat mitzvah varierer (12 eller 13 år) mellom retninger.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kontroller at gjengivelsen ikke er for nær en opphavsrettslig beskyttet oversettelse.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Tallene er avrundet. Kontroller mot oppdatert statistikk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  },
  {
   "id": "k8-3-12",
@@ -117,6 +128,7 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 58
  }
 ]
