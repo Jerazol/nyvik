@@ -66,14 +66,15 @@ export default {
       ],
       correct: 2,
       wrong: 'Sjå på grafen: kvar er toppen – og kva skjer på dei varmaste målingane?',
-      right: 'Nettopp. Celleåndinga går fortare når det er varmt – men berre til ei grense. Er det for varmt, døyr cellene.',
+      right: 'Nettopp. Gjæret arbeider fortare når det er varmt – men berre til ei grense. Er det for varmt, døyr cellene.',
     },
   },
   ingvildWaiting: ['ingvild', 'Kaja har korta til ei ny ordlikning. Gå bort til henne.'],
   kaja1: [
     ['kaja', 'Eg har skrive opp tala. Men eg skjønar ikkje heilt: Kvifor lagar både gjæret og pusten vår karbondioksid?'],
-    ['ingvild', 'Fordi begge driv med celleånding. Cellene bryt ned sukker med oksygen, og får energi. Karbondioksid og vatn blir til overs.'],
-    ['kaja', 'Då er det jo nesten fotosyntesen baklengs! Her er korta.'],
+    ['ingvild', 'Begge bryt ned sukker for å få energi. Cellene i kroppen bruker oksygen, og då blir karbondioksid og vatn til overs. Det er celleånding.'],
+    ['ingvild', 'Gjær kan òg drive celleånding. Men i flaska er det lite oksygen. Då gjærar det i staden: Sukkeret blir til alkohol og karbondioksid.'],
+    ['kaja', 'Då er jo celleånding nesten fotosyntesen baklengs! Her er korta.'],
   ],
   likning: {
     by: 'kaja',

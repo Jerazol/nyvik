@@ -179,10 +179,10 @@
   "id": "n8-1-17",
   "quest": "Pusten",
   "where": "content/nat8/tjernet/q4_pusten.js",
-  "statement": "Gjær (encellet sopp) bryter ned sukker og lager karbondioksid; den er mest aktiv rundt 30–40 °C, går sakte i kulde og dør ved høye temperaturer (over rundt 50–60 °C).",
-  "url": "",
+  "statement": "Gjær (encellet sopp) bryter ned sukker og lager karbondioksid. Med lite oksygen, som i flaska i forsøket, skjer det ved gjæring (sukker blir alkohol og karbondioksid), ikke ved celleånding. Gjær er mest aktiv rundt 30–40 °C, går sakte i kulde og dør ved høye temperaturer (over rundt 50–60 °C).",
+  "url": "https://snl.no/gj%C3%A6ring",
   "status": "åpen",
-  "note": "Må faktasjekkes. Tallene i gjærforsøket er laget av en modell, ikke målt.",
+  "note": "Rettet: Spillet forklarte gassen i ballongen med celleånding med oksygen. SNL støtter gjæringen (sukker til alkohol og karbondioksid). Temperaturene må fortsatt sjekkes. Tallene i gjærforsøket er laget av en modell, ikke målt.",
   "fiction": false,
   "issue": 25
  },

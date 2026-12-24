@@ -135,10 +135,10 @@
   "id": "n10-3-13",
   "quest": "Seleksjonsspelet",
   "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
-  "statement": "At snøen har kommet senere på Storfjellet de siste høstene, og Vildes viltkamera, er oppdiktet. At snøsesongen blir kortere mange steder i Norge, må faktasjekkes.",
+  "statement": "At snøen har kommet senere på Storfjellet de siste høstene, og Vildes viltkamera, er oppdiktet.",
   "url": "",
   "status": "åpen",
-  "note": "Fiksjon for stedet; den generelle trenden må sjekkes (f.eks. Norsk klimaservicesenter).",
+  "note": "Fiksjon for stedet. Den generelle trenden er skilt ut som n10-3-32.",
   "fiction": true,
   "issue": 35
  },
@@ -337,6 +337,17 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
+  "fiction": false,
+  "issue": 34
+ },
+ {
+  "id": "n10-3-32",
+  "quest": "Seleksjonsspelet",
+  "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
+  "statement": "Snøsesongen blir kortere mange steder i Norge.",
+  "url": "",
+  "status": "åpen",
+  "note": "Lå tidligere skjult i fiksjonspunktet n10-3-13. Må sjekkes (f.eks. Norsk klimaservicesenter).",
   "fiction": false,
   "issue": 34
  }

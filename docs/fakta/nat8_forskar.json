@@ -82,8 +82,8 @@
   "where": "content/nat8/forskar/q2_labben.js",
   "statement": "Piktogrammene i spillet er forenklede tegninger av de offisielle symbolene (flamme, etsende, utropstegn, miljøfare, hodeskalle), ikke de offisielle tegningene.",
   "url": "",
-  "status": "kontrollert",
-  "note": "Bevisst forenkling.",
+  "status": "åpen",
+  "note": "Bevisst forenkling. Sto som «kontrollert» uten kilde. Sammenlign med de offisielle faresymbolene.",
   "fiction": false,
   "issue": 28
  },
@@ -291,8 +291,8 @@
   "where": "content/nat8/forskar/tidsglimt.js",
   "statement": "Forskningsprosessen fremstilt som en sirkel: spørsmål, litteratur, hypotese, data, artikkel, fagfellevurdering, gjentakelse og nye spørsmål.",
   "url": "",
-  "status": "kontrollert",
-  "note": "Forenklet modell.",
+  "status": "åpen",
+  "note": "Forenklet modell. Sto som «kontrollert» uten kilde.",
   "fiction": false,
   "issue": 28
  },
