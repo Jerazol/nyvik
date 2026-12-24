@@ -47,10 +47,10 @@
   "id": "k8-4-05",
   "quest": "Tidslinjen",
   "where": "content/krle8/minnet/q1_paragrafen.js",
-  "statement": "Tidslinjen: 1814 Grunnloven, 1851 opphevelsen, 1892 første jødiske menighet i hovedstaden, 1942 deportasjonen, 1999 Norge ratifiserer rammekonvensjonen om nasjonale minoriteter, 2012 unnskyldningen.",
-  "url": "",
+  "statement": "Tidslinjen: 1814 Grunnloven, 1851 opphevelsen, 1892 første jødiske menighet i hovedstaden, 1942 deportasjonen, 1998 jøder anerkjent som nasjonal minoritet, 2012 unnskyldningen.",
+  "url": "https://snl.no/kvener",
   "status": "åpen",
-  "note": "Kontroller 1892 og 1999.",
+  "note": "Kontroller 1892. 1998 er rettet fra 1999 for å stemme med samfunnsfag 10 (saf10_sapmi) og SNL («Kvener ble i 1998, sammen med skogfinner, rom, romanifolk/tatere og jøder, anerkjent som nasjonal minoritet»). Regjeringen.no sier at Norge ratifiserte rammekonvensjonen i 1999, så spillet sier «anerkjent», ikke «ratifiserte».",
   "fiction": false,
   "issue": 60
  },
