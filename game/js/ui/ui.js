@@ -133,7 +133,7 @@ export function createUI({ input, state, save }) {
   ui.say = (speaker, text) => new Promise(res => {
     if (Array.isArray(speaker)) [speaker, text] = speaker;
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = text;
+    $('text').textContent = String(text).replace(/[⟨⟩]/g, '');      // ⟨…⟩ marks foreign words for the language check (core/lang.js)
     hook('say', { speaker, text });
     action('Fortsett ▸', res);
   });
@@ -142,7 +142,7 @@ export function createUI({ input, state, save }) {
   // A choice without right or wrong answers. Returns the chosen index.
   ui.choose = (speaker, text, options) => new Promise(res => {
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = text;
+    $('text').textContent = String(text).replace(/[⟨⟩]/g, '');
     hook('choose', { speaker, text, options });
     options.forEach((o, i) => { option(i, o).onclick = () => res(i); });
   });

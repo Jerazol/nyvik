@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc8e8"/><stop offset="1" stop-color="#f6ead0"/></linearGradient>
+</defs>
+<style>
+.p{animation:in 1.2s ease-out both}
+.p2{animation-delay:1.4s}.p3{animation-delay:2.8s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ar{stroke-dasharray:60;animation:dr 1s ease-out both}
+.a1{animation-delay:1.1s}.a2{animation-delay:2.5s}
+@keyframes dr{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+.tk{animation:tk 3s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes tk{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+<rect width="640" height="360" fill="url(#sky)"/>
+<!-- a stoa behind -->
+<rect x="0" y="230" width="640" height="130" fill="#e4d6b4"/>
+<rect x="20" y="70" width="600" height="18" fill="#ece4d0"/>
+<path d="M10 70 L320 30 L630 70Z" fill="#d8ccb0"/>
+<g fill="#f2ecdc">
+<rect x="40" y="88" width="16" height="142"/><rect x="120" y="88" width="16" height="142"/><rect x="200" y="88" width="16" height="142"/>
+<rect x="424" y="88" width="16" height="142"/><rect x="504" y="88" width="16" height="142"/><rect x="584" y="88" width="16" height="142"/>
+</g>
+<!-- Sokrates: bald, broad, grey beard -->
+<g class="p">
+<g class="tk"><ellipse cx="140" cy="168" rx="26" ry="28" fill="#c8946c"/><path d="M118 176 C120 214 160 214 162 176 C150 186 130 186 118 176Z" fill="#a8a49a"/><circle cx="131" cy="164" r="2.4" fill="#2a1e18"/><circle cx="149" cy="164" r="2.4" fill="#2a1e18"/></g>
+<path d="M100 300 C100 230 120 206 140 206 C160 206 182 230 182 300Z" fill="#d8ccb0"/>
+<text x="140" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#3a2e22">Sokrates</text>
+<text x="140" y="345" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5a4a3a">ca. 469–399 fvt · spurte</text>
+</g>
+<path class="ar a1" d="M196 250 L262 250" stroke="#8a5a2a" stroke-width="4" fill="none"/>
+<path class="ar a1" d="M254 242 L264 250 L254 258" stroke="#8a5a2a" stroke-width="4" fill="none"/>
+<!-- Platon: dark beard, a scroll -->
+<g class="p p2">
+<g class="tk"><ellipse cx="320" cy="164" rx="23" ry="27" fill="#d8a47c"/><path d="M300 150 C304 128 336 128 340 150 C332 140 308 140 300 150Z" fill="#4a3424"/><path d="M299 172 C302 212 338 212 341 172 C330 184 310 184 299 172Z" fill="#4a3424"/><circle cx="312" cy="160" r="2.4" fill="#2a1e18"/><circle cx="328" cy="160" r="2.4" fill="#2a1e18"/></g>
+<path d="M284 300 C284 230 300 204 320 204 C340 204 356 230 356 300Z" fill="#7a8ab0"/>
+<rect x="340" y="236" width="34" height="12" rx="6" fill="#f0e4c0" stroke="#a89060"/>
+<text x="320" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#3a2e22">Platon</text>
+<text x="320" y="345" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5a4a3a">ca. 427–347 fvt · skrev ned</text>
+</g>
+<path class="ar a2" d="M378 250 L444 250" stroke="#8a5a2a" stroke-width="4" fill="none"/>
+<path class="ar a2" d="M436 242 L446 250 L436 258" stroke="#8a5a2a" stroke-width="4" fill="none"/>
+<!-- Aristoteles: short beard, holds a plant -->
+<g class="p p3">
+<g class="tk"><ellipse cx="500" cy="166" rx="22" ry="26" fill="#d0a07a"/><path d="M480 154 C484 132 516 132 520 154 C512 144 488 144 480 154Z" fill="#6a4a30"/><path d="M482 178 C486 200 514 200 518 178 C508 186 492 186 482 178Z" fill="#6a4a30"/><circle cx="492" cy="162" r="2.4" fill="#2a1e18"/><circle cx="508" cy="162" r="2.4" fill="#2a1e18"/></g>
+<path d="M466 300 C466 232 482 206 500 206 C518 206 534 232 534 300Z" fill="#a86a4a"/>
+<path d="M540 250 L540 222 M540 232 C530 224 528 216 532 212 M540 228 C550 220 554 214 548 210" stroke="#4a7a3a" stroke-width="3" fill="none"/>
+<text x="500" y="326" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#3a2e22">Aristoteles</text>
+<text x="500" y="345" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#5a4a3a">384–322 fvt · undersøkte</text>
+</g>
+</svg>

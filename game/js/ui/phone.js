@@ -1,10 +1,14 @@
 // The phone in Act IV (key M). Four apps: the Nyvik-nytt feed, messages, a map with the
 // location history the phone has logged, and privacy settings. Everything lives in
 // state.phone, so it survives a reload. Quests use post(), message() and the settings.
+// KRLE adds a fifth app, «Opptak» (the class podcast «Undringspodden»), shown only in acts with
+// `podcast: true` in the registry: phone.record(from, text, title?) saves an interview clip,
+// phone.episode(title, text) saves a finished episode (the act's closing text).
 const APPS = [
   { id: 'feed', name: 'Nyvik-nytt', icon: '📰' },
   { id: 'msg', name: 'Meldinger', icon: '💬' },
   { id: 'map', name: 'Kart', icon: '🗺️' },
+  { id: 'opptak', name: 'Opptak', icon: '🎙️', only: G => G.act?.podcast },
   { id: 'settings', name: 'Innstillinger', icon: '⚙️' },
 ];
 export const SETTINGS = {
@@ -49,6 +53,8 @@ export function createPhone(G) {
   const { ui, state } = G;
   const { el } = ui;
   const st = state.phone ??= { feed: [], msgs: [], trail: [], settings: { posisjon: true, offentlig: true, geotagg: true }, unread: 0 };
+  st.clips ??= []; st.episodes ??= [];
+  const apps = APPS.filter(a => !a.only || a.only(G));
   let app = 'feed', isOpen = false, clock = st.clock ?? 14 * 60;
   const listeners = new Set();
 
@@ -64,7 +70,7 @@ export function createPhone(G) {
   const title = el('div', 'phone-title');
   const body = el('div', 'phone-body');
   const nav = el('div', 'phone-nav');
-  for (const a of APPS) { const b = el('button'); b.dataset.app = a.id; b.append(el('span', null, a.icon), el('small', null, a.name)); b.onclick = () => show(a.id); nav.append(b); }
+  for (const a of apps) { const b = el('button'); b.dataset.app = a.id; b.append(el('span', null, a.icon), el('small', null, a.name)); b.onclick = () => show(a.id); nav.append(b); }
   const close = el('button', 'phone-close', '✕'); close.onclick = () => toggle(false);
   box.append(top, close, title, body, nav);
   document.body.append(box);
@@ -77,7 +83,7 @@ export function createPhone(G) {
     badge.textContent = st.unread || ''; badge.hidden = !st.unread;
     if (!isOpen) return;
     for (const b of nav.children) b.classList.toggle('on', b.dataset.app === app);
-    title.textContent = APPS.find(a => a.id === app).name;
+    title.textContent = apps.find(a => a.id === app).name;
     body.replaceChildren();
     if (app === 'feed') {
       if (!st.feed.length) body.append(el('p', 'phone-empty', 'Ingen innlegg ennå.'));
@@ -112,6 +118,19 @@ export function createPhone(G) {
         const del = el('button', 'phone-action', 'Slett posisjonsloggen');
         del.onclick = () => { st.trail = []; G.save(); emit('trail'); render(); };
         body.append(del);
+      }
+    } else if (app === 'opptak') {
+      body.append(el('p', 'phone-hint', 'Undringspodden – Nyvik tenker, tror og tviler'));
+      for (const e of [...st.episodes].reverse()) {
+        const c = el('div', 'post');
+        const h = el('div', 'post-head'); h.append(el('b', null, '🎧 ' + e.title), el('span', null, e.time));
+        c.append(h, el('div', 'post-text', e.text)); body.append(c);
+      }
+      if (!st.clips.length && !st.episodes.length) body.append(el('p', 'phone-empty', 'Ingen opptak ennå.'));
+      for (const m of [...st.clips].reverse()) {
+        const c = el('div', 'msg'); const h = el('div', 'post-head'); const who = el('b'); who.append(avatar(el, m.from), m.from); h.append(who, el('span', null, m.time));
+        if (m.title) c.append(el('small', null, '🎙️ ' + m.title));
+        c.append(h, el('div', null, '«' + m.text + '»')); body.append(c);
       }
     } else if (app === 'settings') {
       body.append(el('p', 'phone-hint', 'Personvern'));
@@ -159,6 +178,9 @@ export function createPhone(G) {
     now,
     post(p) { st.feed.push({ time: now(), likes: 0, shares: 0, ...p }); G.save(); notify(`Nytt innlegg fra ${p.from}`); },
     message(from, text) { st.msgs.push({ from, text, time: now() }); G.save(); notify(`Melding fra ${from}`); },
+    record(from, text, title) { st.clips.push({ from, text, title, time: now() }); G.save(); ui.toast(`🎙️ Opptak lagret: ${from}`); },
+    episode(title, text) { st.episodes.push({ title, text, time: now() }); G.save(); ui.toast(`🎧 Episoden «${title}» er lagret i Opptak`); },
+    get clips() { return st.clips; }, get episodes() { return st.episodes; },
     on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
   window.__phone = { solve() { for (const k of Object.keys(st.settings)) st.settings[k] = false; st.trail = []; G.save(); emit('setting'); toggle(false); } };

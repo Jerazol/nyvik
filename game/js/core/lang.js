@@ -9,8 +9,18 @@ const words = list => new RegExp(`(?<![\\p{L}.])(${list.source})(?!\\p{L})`, 'iu
 const NB_ONLY = words(/jeg|ikke|hva|hvordan|hvem|hvorfor|hvilke|hvilken|hvor|bare|noe|noen|mye|hun|være|kommer|hjem|hjemme|selv|vet|sier|deres|nå|sånn|meg selv|gutter|syns|synes/);
 const NN_ONLY = words(/eg|ikkje|kva|korleis|kven|kvifor|kvar|berre|noko|nokon|mykje|ho|dei|deira|vere|vera|kjem|sjå|heile|eit|ein|meir|dykk|då|òg|saman|veit|seier|sjølv|heim|heime|gutar|no/);
 
+// Foreign words (Hebrew, Tamil, North Sami, Greek …) that happen to look like a word from the other
+// standard can be marked in a text with ⟨…⟩, e.g. «⟨ein⟩». The checker skips what is inside, and the
+// dialogue strips the marks before it shows the line (ui.js: shown()). Acts may also register single
+// words with allowForeign('word', …); use that only for words that never occur in Norwegian.
+const FOREIGN = new Set();
+export const allowForeign = (...w) => { for (const x of w) FOREIGN.add(x.toLowerCase()); };
+export const shown = text => (typeof text === 'string' ? text.replace(/[⟨⟩]/g, '') : text);
+
 export function lintLine(lang, text) {
   if (typeof text !== 'string') return null;
+  text = text.replace(/⟨[^⟩]*⟩/g, ' ');
+  if (FOREIGN.size) text = text.replace(/[\p{L}]+/gu, w => (FOREIGN.has(w.toLowerCase()) ? ' ' : w));
   const m = (lang === 'nn' ? NB_ONLY : NN_ONLY).exec(text);
   return m ? m[0] : null;
 }

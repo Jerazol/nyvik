@@ -1,0 +1,162 @@
+[
+ {
+  "id": "k-0-01",
+  "quest": "Felles",
+  "where": "docs/krle-plan.md",
+  "statement": "LK20 (RLE01-04): KRLE skal være et ikke-forkynnende fag, og kristendomskunnskap skal utgjøre om lag halvparten av undervisningstiden over hele grunnskolen.",
+  "url": "https://www.udir.no/lk20/rle01-04",
+  "status": "åpen",
+  "note": "Kontroller formuleringen mot læreplanen og opplæringsloven.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-01",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Sokrates levde ca. 469–399 fvt i Athen. Han skrev ingenting selv; vi kjenner ham fra Platon, Xenofon og Aristofanes.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-02",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Sokrates sammenlignet seg med en jordmor (maieutikk), og moren hans skal ha vært jordmor (Platon, Theaitetos).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-03",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Uttrykket «jeg vet at jeg ingenting vet» bygger på Platons Forsvarstale (orakelet i Delfi og Sokrates' tolkning). Ordlyden er en senere forenkling.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-04",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Samtalen om mot bygger fritt på Platons dialog Laches; samtalen om vennskap bygger fritt på dialogen Lysis. Replikkene er skrevet for spillet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller at gjengivelsen er rimelig.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-05",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Agoraen i Athen hadde søylehaller (stoaer), Alteret for de tolv gudene, en fontenebygning, domstoler og et statsfengsel; en grensestein med innskriften «Jeg er agoraens grense» er funnet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes (plassering i spillet er forenklet).",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-06",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Tidslinja: Den store pyramiden ca. 2560 fvt; kristendommen kommer til Norge rundt år 1000; vår tidsregning har ikke noe år 0.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-07",
+  "quest": "Rettssaken mot Sokrates",
+  "where": "content/krle8/undring/q4_rettssaken.js",
+  "statement": "Sokrates ble anklaget i 399 fvt for ikke å ære byens guder, for å innføre nye guddommer og for å ødelegge de unge. Juryen hadde rundt 500 medlemmer.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-08",
+  "quest": "Rettssaken mot Sokrates",
+  "where": "content/krle8/undring/q4_rettssaken.js",
+  "statement": "Ifølge Platons Forsvarstale ble Sokrates funnet skyldig med omtrent 280 mot 220 stemmer, og han foreslo først gratis måltider i Prytaneion som «straff».",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-09",
+  "quest": "Rettssaken mot Sokrates",
+  "where": "content/krle8/undring/q4_rettssaken.js",
+  "statement": "Avstemningen i spillet bruker urner. Bronsestemmesteiner med hul eller massiv akse er kjent fra 300-tallet fvt; hva som ble brukt i 399 fvt, er usikkert.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes – derfor sier spillet bare «stemmestein».",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-10",
+  "quest": "Rettssaken mot Sokrates",
+  "where": "content/krle8/undring/q4_rettssaken.js",
+  "statement": "Vannklokker (klepsydra) ble brukt for å måle taletiden i domstolene i Athen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-11",
+  "quest": "Rettssaken mot Sokrates",
+  "where": "content/krle8/undring/q4_rettssaken.js",
+  "statement": "Det gikk omtrent en måned mellom dommen og henrettelsen (det hellige skipet til Delos); Kriton tilbød flukt; Sokrates drakk skarntydebeger (Platons Kriton og Faidon).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-12",
+  "quest": "Tidsglimt: Hulelignelsen",
+  "where": "content/krle8/undring/tidsglimt.js",
+  "statement": "Hulelignelsen står i Platons Staten, bok VII. Platon grunnla Akademiet rundt 387 fvt.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-13",
+  "quest": "Tidsglimt: Tre greske filosofer",
+  "where": "content/krle8/undring/tidsglimt.js",
+  "statement": "Platon levde ca. 427–347 fvt, Aristoteles 384–322 fvt; Aristoteles var lærer for Aleksander den store; tekstene deres ble bevart og kommentert av lærde i den muslimske verden, blant jøder og kristne.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-14",
+  "quest": "Torget i Athen",
+  "where": "content/krle8/undring/q2_torget.js",
+  "statement": "Offergaver som kaker, frukt og olje ved altere var vanlig i gresk religion.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-1-15",
+  "quest": "Hele akten",
+  "where": "content/krle8/undring/folk.js",
+  "statement": "Nyvik, Liv, Hedda Brekke, Undringspodden, Melitta og lovsteinen med spørsmål på baksida er oppdiktet. Lysis og Kriton er personer fra Platons dialoger; replikkene deres er skrevet for spillet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ }
+]

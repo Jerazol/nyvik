@@ -87,7 +87,7 @@ export const SUBJECTS = [
     play: 'game.html',
     registry: () => import('./acts/krle.js'),
     grades: {
-      8:  { title: 'Nyvik – Undringspodden', blurb: 'Klassen lager en podkast: Nyvik tenker, tror og tviler. Hva betyr det for deg?', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+      8:  { title: 'Nyvik – Undringspodden', blurb: 'Klassen lager en podkast: Nyvik tenker, tror og tviler. Hva betyr det for deg?', terms: { haust: { status: 'arbeid', note: 'Akt I (Undringa) er ferdig som utkast og må faktasjekkes. Resten av høsten er under arbeid.' }, var: { status: 'ukjent' } } },
       9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
       10: { title: 'Nyvik – Undringspodden', blurb: 'Undringspodden fortsetter to år etter: urfolk, hinduisme og lysfester i Nyvik.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
     },
