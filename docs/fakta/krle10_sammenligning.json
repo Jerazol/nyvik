@@ -1,0 +1,142 @@
+[
+ {
+  "id": "k10-3-01",
+  "quest": "Velg sammenligning",
+  "where": "content/krle10/sammenligning/q1_velg.js",
+  "statement": "Hinduismekolonnen: Brahman og gudene som sider ved Brahman, atman, Vedaene/Ramayana/Mahabharata/Bhagavad Gita, samskaraer (navnegiving, bryllup rundt ilden, kremasjon), dharma/karma/ahimsa, samsara og moksha.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot akt 2 (krle10_hinduisme) og læreboka, så de to aktene sier det samme.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-02",
+  "quest": "Intervjuet – kristendom",
+  "where": "content/krle10/sammenligning/q2_intervju.js",
+  "statement": "Kristendom: treenigheten, inkarnasjon, Bibelen (GT og NT), kirkeåret begynner første søndag i advent, dåp/konfirmasjon/vigsel/gravferd, nestekjærlighet og den gylne regel, oppstandelsen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Gjennomgås av en prest eller kristen fagperson. Torunn og Marit snakker bare for seg selv.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-03",
+  "quest": "Intervjuet – jødedom",
+  "where": "content/krle10/sammenligning/q2_intervju.js",
+  "statement": "Jødedom: én Gud og pakten, Tanakh/Torah/Talmud, shabbat og høytider (Hanukka, pesach, jom kippur), omskjæring, bar/bat mitzva, tikkun olam, ulike syn på livet etter døden.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må samsvare med akt III–IV på 8. trinn (familien Stern). Gjennomgås av en jødisk fagperson.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-04",
+  "quest": "Intervjuet – livssynshumanisme",
+  "where": "content/krle10/sammenligning/q2_intervju.js",
+  "statement": "Livssynshumanisme: ingen gud eller noe overnaturlig, menneskeverd, fornuft og vitenskap, ingen hellige tekster, humanistisk navnefest, konfirmasjon, vigsel og gravferd, livet slutter ved døden.",
+  "url": "",
+  "status": "åpen",
+  "note": "Gjennomgås mot Human-Etisk Forbunds egne beskrivelser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-05",
+  "quest": "Intervjuet – samisk religion",
+  "where": "content/krle10/sammenligning/q2_intervju.js",
+  "statement": "Samisk religion: naturen som levende, hellige steder, mange makter knyttet til naturen før kristningen, muntlig tradisjon og joik, dåp med navn etter en avdød slektning, samefolkets dag 6. februar, påske i Kautokeino.",
+  "url": "",
+  "status": "åpen",
+  "note": "UTKAST – samisk innhold, må gjennomgås av samisk fagperson (som akt 1). Navnetradisjonen og «de døde er ikke helt borte» er Ándes families fortelling.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-06",
+  "quest": "Intervjuet – lærebokssetninger",
+  "where": "content/krle10/sammenligning/q2_intervju.js",
+  "statement": "De fire «gamle lærebokssetningene» er laget for spillet (fiktive) og gjengir typiske utenfrablikk; de er ikke sitater fra noen bestemt bok.",
+  "url": "",
+  "status": "åpen",
+  "note": "Fiktive setninger.",
+  "fiction": true
+ },
+ {
+  "id": "k10-3-07",
+  "quest": "Lys i mørket",
+  "where": "content/krle10/sammenligning/q3_lys.js",
+  "statement": "Deepavali: oljelamper, kolam, søtsaker; fortellinger om Rama som kommer hjem og Krishna; lyset seirer over mørket. Feires om høsten (oktober/november).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må samsvare med akt 2.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-08",
+  "quest": "Lys i mørket",
+  "where": "content/krle10/sammenligning/q3_lys.js",
+  "statement": "Hanukka: åtte dager, hanukkia med åtte lys og en tjener (shamash), minner om gjeninnvielsen av tempelet i Jerusalem og oljen som varte; sufganiyot stekt i olje. På andre søndag i advent 2026 (6. desember) tennes det tredje lyset.",
+  "url": "",
+  "status": "åpen",
+  "note": "Datoene for Hanukka varierer fra år til år; sjekk at bodens tre lys stemmer med fortellingens kveld, eller gjør det tidløst.",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-09",
+  "quest": "Lys i mørket",
+  "where": "content/krle10/sammenligning/q3_lys.js",
+  "statement": "Advent: fire søndager før jul, adventsstake med ett lys per søndag, fiolett som liturgisk farge i advent; adventsstjerne; luciadagen 13. desember, luciatoget kom fra Sverige.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-10",
+  "quest": "Lys i mørket",
+  "where": "content/krle10/sammenligning/q3_lys.js",
+  "statement": "Vintersolverv rundt 21. desember: lengste natt på den nordlige halvkule; markeres av mange, med og uten religion.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-11",
+  "quest": "Tidsglimt: Advent og kirkeåret",
+  "where": "content/krle10/sammenligning/tidsglimt.js",
+  "statement": "Kirkeåret begynner første søndag i advent; advent er feiret i kirken i over tusen år (fra 500-tallet); adventsstaken med fire lys ble vanlig i Norge på 1900-tallet; fiolett i advent, hvitt i jula.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk årstall (adventens opphav, når adventsstaken kom til Norge).",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-12",
+  "quest": "Tidsglimt: Livssynshumanismen",
+  "where": "content/krle10/sammenligning/tidsglimt.js",
+  "statement": "Human-Etisk Forbund ble stiftet i 1956; borgerlig (humanistisk) konfirmasjon var en av de første sakene; HEF er den største livssynsorganisasjonen utenom Den norske kirke.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk årstall og om borgerlig konfirmasjon fantes før HEF (den gjorde det fra 1951).",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-13",
+  "quest": "Tidsglimt: Lucia",
+  "where": "content/krle10/sammenligning/tidsglimt.js",
+  "statement": "Lucia fra Syracusa, martyr rundt år 304; 13. desember var etter den gamle kalenderen regnet som årets lengste natt; luciatoget ble vanlig i Sverige på 1900-tallet og kom til Norge etter krigen.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "k10-3-14",
+  "quest": "Begrepsboka",
+  "where": "content/krle10/sammenligning/begreper.js",
+  "statement": "Inkarnasjon (kristendom) og avatar (hinduisme): sammenligningen er omdiskutert fordi tankene bak er ulike.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": false
+ }
+]
