@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3a"/><stop offset="1" stop-color="#2a221c"/></linearGradient>
+<radialGradient id="l" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#f4dca0" stop-opacity=".55"/><stop offset="1" stop-color="#f4dca0" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#w)"/>
+<rect x="240" y="0" width="160" height="360" fill="url(#l)"/>
+<rect x="250" y="190" width="140" height="70" fill="#6a4a30"/><rect x="250" y="190" width="140" height="8" fill="#8a6a48"/>
+<g transform="translate(320 150)"><circle r="22" fill="#e8c4a0"/><circle cx="-8" cy="-2" r="7" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><circle cx="8" cy="-2" r="7" fill="none" stroke="#1a1a1a" stroke-width="2.5"/><path d="M-22 -8 Q0 -32 22 -8" fill="#3a3028"/><rect x="-24" y="22" width="48" height="40" rx="8" fill="#2a2a30"/>
+<path d="M30 30 L52 6" stroke="#2a2a30" stroke-width="9" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 30 30;-14 30 30;0 30 30" dur="2.4s" repeatCount="indefinite"/></path></g>
+<g fill="#1a1612">
+<circle cx="70" cy="300" r="22"/><rect x="46" y="318" width="48" height="50" rx="10"/>
+<circle cx="140" cy="310" r="20"/><rect x="118" y="326" width="44" height="40" rx="10"/>
+<circle cx="210" cy="304" r="21"/><rect x="187" y="321" width="46" height="45" rx="10"/>
+<circle cx="430" cy="306" r="21"/><rect x="407" y="323" width="46" height="43" rx="10"/>
+<circle cx="500" cy="300" r="22"/><rect x="476" y="318" width="48" height="50" rx="10"/>
+<circle cx="572" cy="310" r="20"/><rect x="550" y="326" width="44" height="40" rx="10"/></g>
+<text x="320" y="44" fill="#f4e8c8" font-family="Georgia, serif" font-size="22" text-anchor="middle" font-style="italic">«Mennesket er dømt til å være fritt»</text>
+</svg>

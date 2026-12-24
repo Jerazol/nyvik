@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<rect width="640" height="360" fill="#e8f0f4"/>
+<rect y="260" width="640" height="100" fill="#9ac07a"/>
+<g id="t"><circle cx="0" cy="-120" r="30" fill="#e8b890"/><path d="M-30 -128 Q0 -170 30 -128 L30 -110 Q0 -140 -30 -110Z" fill="#8a5a30"/><circle cx="-10" cy="-122" r="3.5" fill="#2a2a2a"/><circle cx="10" cy="-122" r="3.5" fill="#2a2a2a"/><path d="M-10 -105 Q0 -98 10 -105" stroke="#8a3a34" stroke-width="3" fill="none"/><rect x="-28" y="-90" width="56" height="80" rx="12"/><rect x="-24" y="-12" width="18" height="60" fill="#2a3a5a"/><rect x="6" y="-12" width="18" height="60" fill="#2a3a5a"/></g>
+<use href="#t" x="230" y="300" fill="#d05a4a"/>
+<use href="#t" x="410" y="300" fill="#4a7ab0">
+<animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" dur="1.8s" repeatCount="indefinite"/></use>
+<g font-family="system-ui, sans-serif" font-size="17" fill="#1d2433" text-anchor="middle">
+<text x="320" y="44" font-weight="bold">Like gener – ulike liv</text>
+<text x="230" y="352">arv + miljø</text><text x="410" y="352">arv + miljø</text></g>
+<path d="M270 130 Q320 100 370 130" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+</svg>

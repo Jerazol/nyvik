@@ -1,0 +1,152 @@
+[
+ {
+  "id": "k8-2-01",
+  "quest": "Theseus’ skip",
+  "where": "content/krle8/identitet/q2_skip.js",
+  "statement": "Tankeeksperimentet om Theseus’ skip er kjent fra Plutarks biografi om Theseus (ca. år 100 evt.): Athenerne tok vare på skipet og skiftet ut råtne planker, og filosofene diskuterte om det fortsatt var det samme skipet. Varianten med et nytt skip bygd av de gamle plankene kommer fra Thomas Hobbes (1600-tallet).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-02",
+  "quest": "Theseus’ skip",
+  "where": "content/krle8/identitet/begreper.js",
+  "statement": "Begrepsboka sier at filosofer har diskutert identitet over tid «i over to tusen år».",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-03",
+  "quest": "Theseus’ skip",
+  "where": "content/krle8/identitet/q2_skip.js",
+  "statement": "Påstanden om at kroppen skifter ut mange av cellene sine over tid (ulikt for ulike vev; noen celler, som de fleste nerveceller i hjernen, skiftes nesten ikke ut). Sjekk at teksten ikke sier at «alle cellene byttes ut hvert sjuende år» (en myte).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-04",
+  "quest": "Arv og miljø",
+  "where": "content/krle8/identitet/q3_arv.js",
+  "statement": "Sorteringen arv / miljø / begge: øyefarge, blodtype og naturlig hårfarge som (hovedsakelig) arv; dialekt, skriftspråk og musikksmak som miljø; høyde, temperament, fregner og glede over metallarbeid som begge. Fregner påvirkes både av gener og sol; øyefarge er hovedsakelig genetisk, men styrt av flere gener.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-05",
+  "quest": "Arv og miljø",
+  "where": "content/krle8/identitet/tidsglimt.js",
+  "statement": "Tvillingforskning: eneggede tvillinger har (nesten) like gener, toeggede deler i snitt omtrent halvparten av de variable genene. Forskning på tvillinger, også tvillinger som er vokst opp hver for seg, viser at både arv og miljø har betydning for de fleste egenskaper.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-06",
+  "quest": "Tidsglimt: eksistensialismen",
+  "where": "content/krle8/identitet/tidsglimt.js",
+  "statement": "Jean-Paul Sartre holdt foredraget «Eksistensialismen er en humanisme» i Paris i oktober 1945. Uttrykket «mennesket er dømt til å være fritt» og tanken om at «eksistensen kommer før essensen» er fra Sartre.",
+  "url": "https://no.wikipedia.org/wiki/Jean-Paul_Sartre",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-07",
+  "quest": "Tidsglimt: eksistensialismen",
+  "where": "content/krle8/identitet/tidsglimt.js",
+  "statement": "Søren Kierkegaard (1813–1855) regnes som en forløper for eksistensialismen og var selv kristen. Teksten sier «hundre år tidligere».",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-08",
+  "quest": "Fire svar",
+  "where": "content/krle8/identitet/q4_svar.js",
+  "statement": "Torunn (kristen): troen på at Jesus sto opp fra de døde og håpet om oppstandelse er sentralt i kristendommen; dåp og gravferd i kirka; at kristne leser fortellingene ulikt (bokstavelig/billedlig).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-09",
+  "quest": "Fire svar",
+  "where": "content/krle8/identitet/q4_svar.js",
+  "statement": "Karin (livssynshumanist): Human-Etisk Forbund tilbyr humanistisk navnefest, konfirmasjon, vigsel og gravferd med seremoniledere. Ikke alle livssynshumanister er medlemmer. (Karin bruker den nynorske formen «namnefest».)",
+  "url": "https://human.no",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-10",
+  "quest": "Fire svar",
+  "where": "content/krle8/identitet/q4_svar.js",
+  "statement": "Yasmin (muslim): troen på dommens dag og livet etter døden er blant trosartiklene i islam; bønn og faste i ramadan fra soloppgang (daggry) til solnedgang. Sjekk «fra soloppgang» mot «fra daggry», og at teksten sier tydelig at mange muslimske kvinner ikke bruker hijab.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-11",
+  "quest": "Fire svar",
+  "where": "content/krle8/identitet/q4_svar.js",
+  "statement": "Sander: forklaringen på forskjellen mellom ateist (mener at det ikke finnes noen gud) og agnostiker (mener man ikke vet / ikke kan vite).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-12",
+  "quest": "Fire svar",
+  "where": "content/krle8/identitet/q4_svar.js",
+  "statement": "Utenfra-utsagnet: «Mange i Norge sier at de ikke vet om det finnes en gud.» Kontroller mot nyere undersøkelser (f.eks. SSB / Norsk monitor) før eventuelle tall legges til.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-13",
+  "quest": "Episoden",
+  "where": "content/krle8/identitet/q5_episoden.js",
+  "statement": "Stasjonsspørsmålet om at mange hinduer feirer lysfesten divali om høsten (oktober/november).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-2-14",
+  "quest": "Fiksjon",
+  "where": "content/krle8/identitet/folk.js",
+  "statement": "Personene (Hedda, Mari, Tiril, Torunn, Kaja, Karin, Yasmin, Sander, Even), naustet, portrettveggen «Smedslekta i Nyvik», apoteket og hagen er oppdiktet. Hver person snakker bare for seg selv og er ikke en talsperson for sin religion eller sitt livssyn.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Oppdiktet.",
+  "fiction": true
+ },
+ {
+  "id": "k8-2-15",
+  "quest": "Fiksjon",
+  "where": "content/krle8/identitet/q2_skip.js",
+  "statement": "Maris robåt («bygd av bestefar for sytti år siden») og antallet planker (8) er oppdiktet og forenklet.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Oppdiktet.",
+  "fiction": true
+ }
+]

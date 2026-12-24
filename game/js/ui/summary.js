@@ -1,5 +1,5 @@
 // End-of-act summary for the pupil and teacher. Loaded only at the very end.
-export function showSummary({ state, codexDefs, goals, title, onRestart, onNext, onStart }) {
+export function showSummary({ state, codexDefs, goals, title, onRestart, onNext, onStart, onSave }) {
   document.querySelector('.screen.summary')?.remove();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const first = state.results.filter(r => r.firstTry).length;
@@ -20,6 +20,27 @@ export function showSummary({ state, codexDefs, goals, title, onRestart, onNext,
     for (const [k, v] of Object.entries(state.texts)) { card.append(el('div', 'qlabel', k), el('blockquote', null, v)); }
   }
 
+  // Personal texts (state.privateTexts = { key: { text, share } }, used by KRLE): shown only to the pupil and
+  // left out of what is copied or printed, unless the pupil ticks «Vis for læreren».
+  const priv = Object.entries(state.privateTexts ?? {});
+  if (priv.length) {
+    const sec = el('div', 'private-texts');
+    sec.append(el('h2', null, 'Bare for deg'),
+      el('p', null, 'Disse tekstene er personlige. De er lagret bare i denne nettleseren og kommer ikke med når du kopierer eller skriver ut oppsummeringen – med mindre du krysser av for «Vis for læreren».'));
+    for (const [k, v] of priv) {
+      const item = el('div', v.share ? 'ptext' : 'ptext private');
+      const lab = el('label', 'qlabel'), box = el('input');
+      box.type = 'checkbox'; box.checked = !!v.share;
+      box.onchange = () => { v.share = box.checked; item.className = v.share ? 'ptext' : 'ptext private'; (onSave ?? window.__G?.save)?.(); };
+      lab.append(box, ' Vis for læreren – ' + k);
+      item.append(lab, el('blockquote', null, v.text));
+      sec.append(item);
+    }
+    const css = el('style', null, '@media print { .private-texts .ptext.private { display: none; } }');
+    sec.append(css);
+    card.append(sec);
+  }
+
   card.append(el('h2', null, 'Begrepsboka di'));
   const grid = el('div', 'codexgrid');
   for (const t of Object.keys(state.codex)) {
@@ -35,6 +56,7 @@ export function showSummary({ state, codexDefs, goals, title, onRestart, onNext,
     `Poeng: ${state.score}. Riktig på første forsøk: ${first} av ${state.results.length}.`,
     '', 'Valg:', ...Object.values(state.choices).map(c => '- ' + c),
     '', 'Refleksjoner:', ...Object.entries(state.texts).map(([k, v]) => `- ${k}: ${v}`),
+    ...priv.filter(([, v]) => v.share).map(([k, v]) => `- ${k}: ${v.text}`),
     '', 'Begrepsboka:', ...Object.keys(state.codex).map(t => `- ${codexDefs[t]?.term ?? t}: ${state.codex[t].own || '(ikke fylt ut)'}`),
   ].join('\n');
   const btns = el('div', 'btns');
