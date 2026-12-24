@@ -30,7 +30,7 @@ function hareGeo() {
 export function build(G) {
   const { scene, world, preset } = G;
   buildLibrary(G);
-  buildMountain(G);
+  buildMountain(G, { fishFarm: false, windPlans: false });
   const S = G.storfjellet, at = S.at;
   const E = G.evo = { look: 'today' };
   const root = new THREE.Group(); scene.add(root);         // added now, so it hides indoors with the rest

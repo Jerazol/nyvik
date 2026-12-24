@@ -14,8 +14,8 @@ import { build as buildMountain, MX, MZ, HALF } from './storfjellet.js';
 import { Batcher, Kit, box, cyl } from './kit.js';
 import { canvasTex } from './terrain.js';
 
-// (local coordinates; kept clear of Storfjellet's own props: the road stakes from (−40, −40) to (8, −8), the
-// wind mast at (6, −8), the ATV at (−12, 6), the lakes at (−38, −18) and (28, −26))
+// (local coordinates; kept clear of Storfjellet's own props: the ATV at (−12, 6), the lakes at (−38, −18) and
+// (28, −26). The wind mast, the road stakes and the fish farm belong to samfunnsfag and are left out here)
 const STOPS = [[-6, 3], [-14, -4], [-29, -11], [-18, -15], [-24, -20]];
 const VIEW = [-30, -26], PLACE = [-40, -28];
 const HOUSES = {
@@ -39,7 +39,7 @@ const signMat = t => new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff
 
 export function build(G) {
   const { scene, world, village, preset } = G;
-  buildMountain(G);
+  buildMountain(G, { fishFarm: false, windPlans: false });
   const S = G.storfjellet; S.setSeason('sommar');
   const at = (lx, lz) => S.at(lx, lz);
 
