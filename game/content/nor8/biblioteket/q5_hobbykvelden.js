@@ -47,7 +47,7 @@ export default {
   lykta: { prompt: 'Det første arket i esken. Legg merke til skrivemåten – den er over hundre år gammel.' },
   reveal: [
     ['ragna', 'Dette har eg aldri sett før. Ingen namn, og fleire sider manglar …'],
-    ['ragna', 'Sjå: «Sne», «Aar», «hvad». Slik skreiv folk for hundre år sidan.'],
+    ['ragna', 'Sjå: «sne», «aar», «hvad». Slik skreiv folk for hundre år sidan.'],
     ['ragna', 'Kanskje skriveklubben kan finne ut kven som skreiv det – og skrive slutten?'],
   ],
   endFade: 'Ragna låser esken inn i skapet sitt, og dere går ut i kveldslufta …',

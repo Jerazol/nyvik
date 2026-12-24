@@ -1,0 +1,177 @@
+[
+ {
+  "id": "n10n-1-01",
+  "quest": "tema",
+  "where": "content/nor10/overflaten/begreper.js:13",
+  "statement": "Tema er det en tekst egentlig handler om; motiv er den konkrete situasjonen.",
+  "url": "https://snl.no/motiv_-_litteratur",
+  "status": "åpen",
+  "note": "Skillet motiv/tema brukes ulikt i lærebøker. Sjekk mot lærebok og lærerens definisjoner."
+ },
+ {
+  "id": "n10n-1-02",
+  "quest": "tema",
+  "where": "content/nor10/overflaten/begreper.js:15",
+  "statement": "Budskap er det forfatteren kanskje vil si med teksten; leserne kan tolke ulikt.",
+  "url": "https://snl.no/budskap",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-1-03",
+  "quest": "vis",
+  "where": "content/nor10/overflaten/begreper.js:19",
+  "statement": "«Vis, ikke fortell»: følelser vises gjennom handlinger og detaljer heller enn å bli sagt rett ut.",
+  "url": "",
+  "status": "åpen",
+  "note": "Skriveregel, ikke en fast definisjon. Sjekk formuleringen."
+ },
+ {
+  "id": "n10n-1-04",
+  "quest": "konflikt",
+  "where": "content/nor10/overflaten/begreper.js:20",
+  "statement": "Ytre konflikt: mellom en person og noe utenfor. Indre konflikt: inne i en person.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-1-05",
+  "quest": "konflikt",
+  "where": "content/nor10/overflaten/begreper.js:22",
+  "statement": "Vendepunktet er stedet der noe snur, ofte det mest spennende punktet.",
+  "url": "",
+  "status": "åpen",
+  "note": "I noen lærebøker skilles klimaks og vendepunkt. Sjekk mot læreboka klassen bruker."
+ },
+ {
+  "id": "n10n-1-06",
+  "quest": "konflikt",
+  "where": "content/nor10/overflaten/begreper.js:17",
+  "statement": "Direkte personskildring sier rett ut hvordan personen er; indirekte viser det gjennom handling, tale og tanker.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-1-07",
+  "quest": "belegg",
+  "where": "content/nor10/overflaten/begreper.js:23",
+  "statement": "Tekstbelegg er et sted i teksten som viser at påstanden stemmer, ofte et sitat.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-1-08",
+  "quest": "belegg",
+  "where": "content/nor10/overflaten/q4_belegg.js:1",
+  "statement": "Påstand – sitat – forklaring er en god modell for å bruke tekstbelegg.",
+  "url": "",
+  "status": "åpen",
+  "note": "Skolens egen modell kan ha et annet navn (se issue om skolens begreper)."
+ },
+ {
+  "id": "n10n-1-09",
+  "quest": "kortsvar",
+  "where": "content/nor10/overflaten/q5_kortsvar.js:1",
+  "statement": "Kortsvarsoppgaver på eksamen belønner svar med tekstbelegg.",
+  "url": "https://www.udir.no/eksamen-og-prover/eksamen/",
+  "status": "åpen",
+  "note": "Sjekk mot vurderingsveiledningen for norsk eksamen 10. trinn."
+ },
+ {
+  "id": "n10n-1-10",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:7",
+  "statement": "Edgar Allan Poe skrev i 1842 at en kort fortelling bør kunne leses i én omgang og ha én virkning.",
+  "url": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
+  "status": "åpen",
+  "note": "Gjelder anmeldelsen av Hawthornes «Twice-Told Tales» (1842). Sjekk år og formulering."
+ },
+ {
+  "id": "n10n-1-11",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:9",
+  "statement": "Poe arbeidet i Philadelphia i 1842.",
+  "url": "https://en.wikipedia.org/wiki/Edgar_Allan_Poe",
+  "status": "åpen",
+  "note": "Han redigerte Graham’s Magazine i Philadelphia 1841–1842. Sjekk."
+ },
+ {
+  "id": "n10n-1-12",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:10",
+  "statement": "Typiske kjennetegn på novella: få personer, kort tid, rett inn i handlingen, vendepunkt, ofte åpen slutt.",
+  "url": "https://snl.no/novelle",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-1-13",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:11",
+  "statement": "Novella kom til Norge på 1800-tallet.",
+  "url": "https://snl.no/novelle",
+  "status": "åpen",
+  "note": "Forenklet. Sjekk hva SNL sier om novella i norsk litteratur."
+ },
+ {
+  "id": "n10n-1-14",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:20",
+  "statement": "På 1970-tallet begynte flere forfattere å skrive realistisk ungdomslitteratur i Norge.",
+  "url": "https://snl.no/barne-_og_ungdomslitteratur",
+  "status": "åpen",
+  "note": "Forenklet tidfesting. Sjekk."
+ },
+ {
+  "id": "n10n-1-15",
+  "quest": "tidsglimt",
+  "where": "content/nor10/overflaten/tidsglimt.js:21",
+  "statement": "Ungdomslitteraturen har egne priser i Norge.",
+  "url": "https://snl.no/barne-_og_ungdomslitteratur",
+  "status": "åpen",
+  "note": "For eksempel Brageprisen for barne- og ungdomsbøker. Sjekk."
+ },
+ {
+  "id": "n10n-1-16",
+  "quest": "tema",
+  "where": "content/nor/tekster/nor10_overflaten_kassane.js:1",
+  "statement": "«Kassane» er en novelle skrevet for spillet (Tiril er oppdiktet).",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": true
+ },
+ {
+  "id": "n10n-1-17",
+  "quest": "konflikt",
+  "where": "content/nor/tekster/nor10_overflaten_laurdag.js:1",
+  "statement": "«Laurdagskveld» er en novelle skrevet for spillet (Tiril, Jonas og Ida er oppdiktet).",
+  "url": "",
+  "status": "åpen",
+  "note": "Handler om en video delt i klassechatten. Læreren bør lese den før bruk.",
+  "fiction": true
+ },
+ {
+  "id": "n10n-1-18",
+  "quest": "kortsvar",
+  "where": "content/nor/tekster/nor10_overflaten_straffen.js:1",
+  "statement": "«Straffen» er en novelle skrevet for spillet (Sander og Mats er oppdiktet).",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": true
+ },
+ {
+  "id": "n10n-1-19",
+  "quest": "tema",
+  "where": "content/nor10/overflaten/q1_tema.js:1",
+  "statement": "Skuleavisa og redaksjonen er oppdiktet.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": true
+ }
+]
