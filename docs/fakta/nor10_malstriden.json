@@ -1,0 +1,264 @@
+[
+ {
+  "id": "n10n-3-01",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Norske dialekter deles ofte i fire hovedgrupper: østnorsk, vestnorsk, trøndersk og nordnorsk (noen regner også midlandsk og sørlandsk for seg).",
+  "url": "https://snl.no/norske_dialekter",
+  "status": "åpen",
+  "note": "Sjekk inndelingen mot læreboka. Kartet i spillet er en forenklet modell."
+ },
+ {
+  "id": "n10n-3-02",
+  "quest": "dialekter",
+  "where": "js/ui/nor/malstriden_kart.js",
+  "statement": "Grensene på dialektkartet er tegnet etter enkle breddegrader og lengdegrader og er bare en skisse.",
+  "url": "",
+  "status": "åpen",
+  "note": "Bør erstattes med et kart som bygger på en faglig kilde (f.eks. Wikimedia Commons) i fase 2."
+ },
+ {
+  "id": "n10n-3-03",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Kåre (Lofoten, nordnorsk): «Æ har fiska her sia æ va tolv år, og æ e ikkje lei ennu.»",
+  "url": "",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. Ikke karikatur? Er «ennu» og «sia» naturlig?"
+ },
+ {
+  "id": "n10n-3-04",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Even (Trondheim, trøndersk): «Æ hadd itj trudd at æ sku sakn Trondheim, men det gjør æ.»",
+  "url": "",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. Apokope: «hadd», «sku», «sakn»."
+ },
+ {
+  "id": "n10n-3-05",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Hilde (Bergen, vestnorsk): «Eg har kjørt denne ruten i ti år, og hver gang eg kommer hit, e klokken litt for mye.» Bergensk har to kjønn («ruten», «klokken»).",
+  "url": "https://snl.no/bergensk",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. "
+ },
+ {
+  "id": "n10n-3-06",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Leif (Mandal): «Me ska bare kjøbe oss en is før me kjøre videre. Gadene her e så fine!» Bløte konsonanter (b, d, g) og «me» for «vi»; regnes ofte til den vestnorske gruppen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. Sjekk særlig om «me» brukes i Mandal, og om sørlandsk bør regnes til vestnorsk i spillet."
+ },
+ {
+  "id": "n10n-3-07",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Tore (Elverum, østnorsk): «Je har itte vøri her før. Er det langt å gå tel butikken, da?»",
+  "url": "",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. "
+ },
+ {
+  "id": "n10n-3-08",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Mina (Oslo, østnorsk): «Jeg har ikke jobba her så lenge, men jeg har lært meg hvor sola går ned!» (a-endinger).",
+  "url": "",
+  "status": "åpen",
+  "note": "Åpen – trenger dialektleser. "
+ },
+ {
+  "id": "n10n-3-09",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Trøndersk: «itj» for «ikke» og apokope (bortfall av endevokal) er typiske trekk.",
+  "url": "https://snl.no/trøndersk",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-3-10",
+  "quest": "dialekter",
+  "where": "content/nor10/malstriden/q1_dialekter.js",
+  "statement": "Språkforskere regner ingen dialekt som mer riktig enn en annen; holdninger til dialekter handler mest om vaner og fordommer.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-3-11",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/tidsglimt.js",
+  "statement": "Ivar Aasen ga ut «Det norske Folkesprogs Grammatik» i 1848 og «Ordbog over det norske Folkesprog» i 1850.",
+  "url": "https://snl.no/Ivar_Aasen",
+  "status": "åpen",
+  "note": "Språkhistorie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-12",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/tidsglimt.js",
+  "statement": "Knud Knudsen arbeidet for å fornorske dansken gradvis etter «den dannede dagligtale»; linjen førte til riksmål/bokmål.",
+  "url": "https://snl.no/Knud_Knudsen",
+  "status": "åpen",
+  "note": "Språkhistorie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-13",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/tidsglimt.js",
+  "statement": "Jamstillingsvedtaket i Stortinget i 1885 likestilte landsmålet med «det almindelige Skrift- og Bogsprog».",
+  "url": "https://snl.no/jamstillingsvedtaket",
+  "status": "åpen",
+  "note": "Språkhistorie. Sjekk ordlyden i sitatet.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-14",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/tidsglimt.js",
+  "statement": "Det kom rettskrivningsreformer i 1907, 1917 og 1938.",
+  "url": "https://snl.no/rettskrivningsreformer",
+  "status": "åpen",
+  "note": "Språkhistorie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-15",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "I 1929 fikk riksmål og landsmål navnene bokmål og nynorsk.",
+  "url": "https://snl.no/bokmål",
+  "status": "åpen",
+  "note": "Språkhistorie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-16",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "1938-rettskrivningen innførte mange a-endinger i bokmål (boka, sola, brua) for å nærme målformene hverandre.",
+  "url": "https://snl.no/samnorsk",
+  "status": "åpen",
+  "note": "Språkhistorie. Sjekk hvilke former som var obligatoriske og valgfrie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-17",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "Foreldreaksjonen mot samnorsk (1950-åra): foreldre rettet former i barnas lærebøker i protest.",
+  "url": "https://snl.no/Foreldreaksjonen_mot_samnorsk",
+  "status": "åpen",
+  "note": "Språkhistorie. Scenen med Gudrun er oppdiktet, men skal være typisk.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-18",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "Samnorsk ble lagt bort som offisiell politikk (Stortinget 2002).",
+  "url": "https://snl.no/samnorsk",
+  "status": "åpen",
+  "note": "Språkhistorie. Sjekk årstall.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-19",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "Sjur er en oppdiktet ordsamler; arbeidet ligner det Aasen gjorde da han reiste og skrev ned bygdemål. Ord-parene eg/jeg, kva/hvad, heim/hjem, ikkje/ikke, kyrkje/kirke.",
+  "url": "",
+  "status": "åpen",
+  "note": "Fiksjon med faktagrunnlag. Sjekk at «hvad» er riktig dansk-norsk form på 1840-tallet."
+ },
+ {
+  "id": "n10n-3-20",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "Språkloven (2021): norsk og samisk er hovedspråk; norsk tegnspråk er likeverdig med norsk; kvensk, romani og romanes er nasjonale minoritetsspråk.",
+  "url": "https://lovdata.no/dokument/NL/lov/2021-05-21-42",
+  "status": "åpen",
+  "note": "Språkhistorie.",
+  "sprakhistorie": true
+ },
+ {
+  "id": "n10n-3-21",
+  "quest": "historie",
+  "where": "content/nor10/malstriden/q2_historie.js",
+  "statement": "Mange samer ble straffet eller hindret i å snakke samisk på skolen under fornorskingen.",
+  "url": "https://snl.no/fornorsking",
+  "status": "åpen",
+  "note": "Ánde sier at bestemoren ble straffet. Se docs/10trinn-samisk-faktasjekk.md."
+ },
+ {
+  "id": "n10n-3-22",
+  "quest": "argument",
+  "where": "content/nor/tekster/nor10_malstriden_kaja.js",
+  "statement": "Om lag tolv prosent av elevene i grunnskolen har nynorsk som hovedmål (Språkrådet).",
+  "url": "https://www.sprakradet.no/",
+  "status": "åpen",
+  "note": "Sjekk siste tall i Språkrådets «Språkstatus» – tallet synker litt hvert år."
+ },
+ {
+  "id": "n10n-3-23",
+  "quest": "argument",
+  "where": "content/nor/tekster/nor10_malstriden_aasen.js",
+  "statement": "Ifølge språkloven kan en kommune velge nynorsk eller bokmål som administrasjonsmål, eller være nøytral.",
+  "url": "https://lovdata.no/dokument/NL/lov/2021-05-21-42",
+  "status": "åpen",
+  "note": "Brukes også i Kajas innlegg og på folkemøtet."
+ },
+ {
+  "id": "n10n-3-24",
+  "quest": "argument",
+  "where": "content/nor/tekster/nor10_malstriden_kaja.js",
+  "statement": "I en nynorskkommune kan innbyggerne fortsatt skrive bokmål til kommunen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot språkloven: hva har innbyggerne krav på i svar?"
+ },
+ {
+  "id": "n10n-3-25",
+  "quest": "argument",
+  "where": "content/nor10/malstriden/begreper.js",
+  "statement": "Etos, patos og logos: appell til troverdighet, følelser og fornuft.",
+  "url": "https://snl.no/appellformer",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-3-26",
+  "quest": "innlegg",
+  "where": "content/nor10/malstriden/begreper.js",
+  "statement": "Femavsnittsmodellen: innledning med påstand, tre avsnitt med argumenter (gjerne ett motargument) og avslutning.",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot lærerens oppskrift."
+ },
+ {
+  "id": "n10n-3-27",
+  "quest": "folkemote",
+  "where": "content/nor10/malstriden/q5_folkemote.js",
+  "statement": "Folkemøtet, ordfører Solveig Lie, Bjørn Aasen og målformsaken i Nyvik er oppdiktet.",
+  "url": "",
+  "status": "åpen",
+  "note": "",
+  "fiction": true
+ },
+ {
+  "id": "n10n-3-28",
+  "quest": "ungdomsspraak",
+  "where": "content/nor10/malstriden/tidsglimt.js",
+  "statement": "Sosiolekt og multietnolekt: talemål knyttet til en gruppe mer enn til et sted.",
+  "url": "https://snl.no/sosiolekt",
+  "status": "åpen",
+  "note": ""
+ }
+]
