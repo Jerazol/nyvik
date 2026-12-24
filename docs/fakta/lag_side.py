@@ -82,6 +82,57 @@ PAGES = {
         'after_nav': None,
         'notice': '<div class="box fix"><b>Modeller er forenklinger.</b> Ballongmodellen, platesimulatoren, krysningene med kaniner og seleksjonsspillet er modeller. Tallene de gir, er ikke målinger. Se merknadene ved hver påstand.</div>',
     },
+    'krle8': {
+        'grade': 8, 'subject': 'krle', 'subject_name': 'KRLE',
+        'file': 'fakta-krle-8trinn.html',
+        'acts': [
+            ('krle8_undring', 'Akt I: Undringa', 'Filosofi og Sokrates · uke 36–37'),
+            ('krle8_identitet', 'Akt II: Hvem er jeg?', 'Identitet, livssyn og eksistensielle spørsmål · uke 38–44'),
+            ('krle8_jodedom', 'Akt III: Pakta', 'Jødedommen · uke 45–48'),
+            ('krle8_minnet', 'Akt IV: Minnet', 'Antisemittisme og Holocaust · uke 47–51 · låst til læreren åpner den'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i KRLE på 8. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet.',
+        'before': None, 'after': None, 'after_nav': None,
+        'notice': '<div class="box fix"><b>Les før bruk.</b> Akt IV (Minnet) handler om Holocaust og er låst til læreren åpner den. Les gjennom akten først. Det jødiske innholdet bør leses av en jødisk fagperson eller menighet før det tas i bruk.</div>',
+    },
+    'krle10': {
+        'grade': 10, 'subject': 'krle', 'subject_name': 'KRLE',
+        'file': 'fakta-krle-10trinn.html',
+        'acts': [
+            ('krle10_urfolk', 'Akt 1: Det hellige landskapet', 'Urfolksreligioner og samisk religion · uke 34–39'),
+            ('krle10_hinduisme', 'Akt 2: Mange veier', 'Hinduismen · uke 43–46'),
+            ('krle10_sammenligning', 'Akt 3: Lysfestene', 'Sammenligning av religioner og livssyn · uke 47–01'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i KRLE på 10. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet.',
+        'before': None, 'after': None, 'after_nav': None,
+        'notice': '<div class="box fix"><b>Må leses av fagpersoner innenfra.</b> Det samiske innholdet (Akt 1 og Akt 3) skal kontrolleres av en samisk fagperson, og intervjuene og beskrivelsene av hinduisme, kristendom, jødedom og livssynshumanisme bør leses av noen fra hver tradisjon, før det tas i bruk i klassen.</div>',
+    },
+    'nor8': {
+        'grade': 8, 'subject': 'norsk', 'subject_name': 'norsk',
+        'file': 'fakta-norsk-8trinn.html',
+        'acts': [
+            ('nor8_biblioteket', 'Akt 1: Biblioteket', 'Lesing, sjangrer og målformer · uke 36–39'),
+            ('nor8_manuset', 'Akt 2: Manuset', 'Muntlig fortelling og eldre tekster · uke 41–42'),
+            ('nor8_verkstedet', 'Akt 3: Skriveverkstedet', 'Fortellerteknikk og skriving · uke 43–46'),
+            ('nor8_sistesiden', 'Akt 4: Den siste siden', 'Slutter, revisjon og bokprat · uke 47–51'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i norsk på 8. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet. Tekstene i spillet er skrevet for spillet.',
+        'before': None, 'after': None, 'after_nav': None,
+        'notice': '<div class="box fix"><b>Tekstene er nye.</b> Alle fortellinger og sakprosatekster i spillet er skrevet for spillet og bør leses av læreren før bruk. Ordparene bokmål–nynorsk bør gjennomgås av en som skriver nynorsk til daglig.</div>',
+    },
+    'nor10': {
+        'grade': 10, 'subject': 'norsk', 'subject_name': 'norsk',
+        'file': 'fakta-norsk-10trinn.html',
+        'acts': [
+            ('nor10_overflaten', 'Akt 1: Under overflaten', 'Novelleanalyse og skoleavis · uke 34–39'),
+            ('nor10_smia', 'Akt 2: Smia', 'Nynorsk grammatikk · uke 38–42'),
+            ('nor10_malstriden', 'Akt 3: Målstriden', 'Dialekter, språkhistorie og argumentasjon · uke 41–44'),
+            ('nor10_tentamen', 'Akt 4: Tentamen', 'Analyse, sidemål og fagsamtale · uke 44–01'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i norsk på 10. trinn: begrepene i Begrepsboka, faktapåstandene i oppdragene og tidsglimtene, og hva som er oppdiktet. Tekstene i spillet er skrevet for spillet.',
+        'before': None, 'after': None, 'after_nav': None,
+        'notice': '<div class="box fix"><b>Dialekter og samisk må gjennomgås.</b> Dialektreplikkene i Akt 3 bør leses av noen som snakker hver dialekt, og det samiske innholdet i Akt 4 skal kontrolleres av en samisk fagperson før det tas i bruk i klassen.</div>',
+    },
 }
 
 # key, css class, badge text, explanation
@@ -171,7 +222,8 @@ def fragment(name):
 
 
 def build(key, page):
-    grade, subject = page.get('grade', key), page.get('subject', 'samfunnsfag')
+    grade, label = page.get('grade', key), page.get('subject', 'samfunnsfag')
+    subject = page.get('subject_name', label)
     sections, missing, open_items = [], [], []
     counts = {k: 0 for k, *_ in CATS}
     first_id = None
@@ -204,7 +256,7 @@ def build(key, page):
     cats = ''.join(f'<dt><span class="st {cls}">{badge}</span></dt><dd>{e(text[0].upper() + text[1:])}</dd>' for k, cls, badge, text in CATS)
     open_list = ''.join(f'<li><a class="id" href="#{e(it["id"])}">{e(it["id"])}</a> <b>{e(t)}</b> – {e(it["statement"])}'
                         + (f' <span class="note" style="display:inline">({e(it["note"])})</span>' if it.get('note') else '') + '</li>' for t, it in open_items)
-    issues = f'{REPO}/issues?q=is%3Aissue+label%3Afaktasjekk+label%3A%22{grade}.+trinn%22'
+    issues = f'{REPO}/issues?q=is%3Aissue+label%3Afaktasjekk+label%3A{label}+label%3A%22{grade}.+trinn%22'
     out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik {subject} {grade}. trinn – fakta, begreper og kilder</title>
 {STYLE}</head><body><main>
 <div class="kick">Nyvik · {subject} · {grade}. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>

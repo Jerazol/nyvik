@@ -11,7 +11,7 @@ sys.path.insert(0, FAKTA)
 import lag_side as L  # noqa: E402
 
 CREATE = '--create' in sys.argv
-SAMISK = {'saf10_berekraft', 'saf10_sapmi'}
+SAMISK = {'saf10_berekraft', 'saf10_sapmi', 'krle10_urfolk', 'krle10_sammenligning', 'nor10_tentamen'}
 KINDS = {
     'åpen': ('åpne punkter', 'åpen',
              'Disse punktene er **ikke bekreftet**: de er forenklet, omdiskutert eller kilden sa ikke det samme. Finn en god kilde, rett spillet om nødvendig, og sett status til `faktasjekket`.'),
@@ -35,7 +35,7 @@ def main():
     plan = []
     for key, page in L.PAGES.items():
         grade = page.get('grade', key)
-        subject = f"{page['subject']} " if page.get('subject') else ''
+        subject = f"{page.get('subject_name', page.get('subject'))} " if page.get('subject') else ''
         for act_id, title, lead in page['acts']:
             items = L.load(act_id)
             for kind, (what, label, intro) in KINDS.items():
@@ -44,7 +44,7 @@ def main():
                     continue
                 labels = ['faktasjekk', f'{grade}. trinn', label] + (['samisk'] if act_id in SAMISK else []) + [page.get('subject', 'samfunnsfag')]
                 t = f'Faktasjekk {subject}{grade}. trinn, {title}: {what} ({len(its)})'
-                body = (f'**{subject.capitalize()}{grade}. trinn · {title}** ({lead}) · act id `{act_id}` · lista: `docs/fakta/{act_id}.json`\n\n'
+                body = (f'**{subject[:1].upper() + subject[1:]}{grade}. trinn · {title}** ({lead}) · act id `{act_id}` · lista: `docs/fakta/{act_id}.json`\n\n'
                         f'{intro}\n\n'
                         + ('**Samisk innhold:** skal også gjennomgås av en samisk fagperson (se `docs/10trinn-samisk-faktasjekk.md`).\n\n' if act_id in SAMISK else '')
                         + 'Fremgangsmåte: [docs/faktasjekk.md](' + L.REPO + '/blob/main/docs/faktasjekk.md). '
