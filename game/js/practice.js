@@ -6,6 +6,8 @@
 // Answers here never touch the act's score or save.
 import { ACTS } from './acts.js';
 import { createUI } from './ui/ui.js';
+import { pressesFocused } from './core/input.js';
+import { shown } from './core/lang.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -71,7 +73,7 @@ export async function runPractice(actId) {
   // A tiny stand-in for the game's input: the dialogue only needs a key handler.
   const input = { blocked: false, uiHandler: null, block(on) { this.blocked = on; } };
   addEventListener('keydown', e => {
-    if (!input.uiHandler || e.repeat || e.target.closest?.('textarea')) return;
+    if (!input.uiHandler || e.repeat || e.target.closest?.('textarea') || pressesFocused(e)) return;
     if (['Enter', 'NumpadEnter', 'Space'].includes(e.code)) e.preventDefault();
     input.uiHandler(e);
   });
@@ -96,7 +98,7 @@ export async function runPractice(actId) {
     bar.hidden = true;
     const card = el('div', 'card wide');
     card.append(el('div', 'kicker', 'Øv til prøven'), el('h1', null, act.title));
-    card.append(el('p', null, `Her får du alle spørsmålene og sorteringsoppgavene fra ${act.title.replace(/^Akt [IVX]+: /, '')} i tilfeldig rekkefølge. Bommer du, får du forklaringen på begrepet. Poengene teller ikke i spillet.`));
+    card.append(el('p', null, `Her får du alle spørsmålene og sorteringsoppgavene fra ${act.title.replace(/^Akt [IVX\d]+: /, '')} i tilfeldig rekkefølge. Bommer du, får du forklaringen på begrepet. Poengene teller ikke i spillet.`));
     if (goals.length) {
       card.append(el('div', 'qlabel', 'Dette bør du kunne:'));
       const ul = el('ul', 'goals'); goals.forEach(g => ul.append(el('li', null, g))); card.append(ul);
@@ -140,7 +142,7 @@ export async function runPractice(actId) {
       const all = loadStore(), prev = all[actId];
       const better = !prev || right / total > prev.best / prev.bestOf;
       all[actId] = { last: right, lastOf: total, best: better ? right : prev.best, bestOf: better ? total : prev.bestOf };
-      localStorage.setItem(STORE, JSON.stringify(all));
+      try { localStorage.setItem(STORE, JSON.stringify(all)); } catch { /* storage full or blocked */ }
     }
     const card = el('div', 'card wide');
     card.append(el('div', 'kicker', 'Øv til prøven'), el('h1', null, stopped ? 'Avsluttet' : 'Ferdig!'));
@@ -149,7 +151,7 @@ export async function runPractice(actId) {
     missed.forEach(m => conceptsFor(m, defs).forEach(c => learn.set(c.key, c.d)));
     if (learn.size) {
       card.append(el('div', 'qlabel', 'Begreper du bør repetere:'));
-      for (const d of learn.values()) { const c = el('div', 'concept'); c.append(el('h3', null, d.term), el('p', null, d.def)); card.append(c); }
+      for (const d of learn.values()) { const c = el('div', 'concept'); c.append(el('h3', null, shown(d.term)), el('p', null, shown(d.def))); card.append(c); }
     } else if (total && !missed.length) card.append(el('p', null, 'Alt riktig på første forsøk – du er klar for prøven! 🎉'));
     const btns = el('div', 'actbtns ovebtns');
     const b = (label, fn, cls) => { const x = el('button', cls, label); x.onclick = fn; btns.append(x); return x; };

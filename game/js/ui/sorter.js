@@ -1,18 +1,22 @@
 // Sorting task: put cards into categories. Click a card, then a category (or drag it).
 // Wrong cards bounce back to the pool so the pupil can try again.
 // Resolves true if everything was right on the first check.
+import { shown } from '../core/lang.js';
+
 export function runSorter({ task, el, $, action, setPrimary }) {
   return new Promise(res => {
-    $('text').textContent = task.prompt;
+    $('text').textContent = shown(task.prompt);
     const wrap = el('div', 'sorter');
     const pool = el('div', 'pool');
     const cols = task.categories.map((name, ci) => {
       const col = el('div', 'col');
-      col.append(el('div', 'colhead', name));
+      col.append(el('div', 'colhead', shown(name)));
       const drop = el('div', 'drop'); col.append(drop);
       col.onclick = () => { if (selected) { place(selected, ci); } };
+      col.tabIndex = 0; col.setAttribute('role', 'group'); col.setAttribute('aria-label', shown(name));
+      col.onkeydown = e => { if (e.target === col && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopPropagation(); col.onclick(); } };
       col.ondragover = e => e.preventDefault();
-      col.ondrop = e => { e.preventDefault(); const c = cards[+e.dataTransfer.getData('text')]; if (c) place(c, ci); };
+      col.ondrop = e => { e.preventDefault(); const i = e.dataTransfer.getData('text'), c = i === '' ? null : cards[+i]; if (c) place(c, ci); };
       return { col, drop };
     });
     wrap.style.setProperty('--cols', task.categories.length);
@@ -20,7 +24,7 @@ export function runSorter({ task, el, $, action, setPrimary }) {
     const shuffled = task.items.map((it, i) => ({ text: it[0], cat: it[1], i })).sort(() => Math.random() - 0.5);
     const cards = [];
     shuffled.forEach(it => {
-      const c = el('button', 'card', it.text);
+      const c = el('button', 'card', shown(it.text));
       c.draggable = true;
       c.ondragstart = e => e.dataTransfer.setData('text', String(cards.indexOf(c)));
       c.onclick = e => {
@@ -48,17 +52,18 @@ export function runSorter({ task, el, $, action, setPrimary }) {
       for (const c of cards) {
         if (c.classList.contains('locked')) continue;
         if (c.dataset.at === c.dataset.cat) c.classList.add('locked', 'ok');
-        else { wrong++; c.classList.add('bad'); c.dataset.at = ''; setTimeout(() => { pool.append(c); }, 450); }
+        // back to the pool in a moment, unless the pupil has already moved it
+        else { wrong++; c.classList.add('bad'); c.dataset.at = ''; setTimeout(() => { if (c.dataset.at === '') pool.append(c); }, 450); }
       }
       if (wrong) {
         first = false;
         fb.className = 'bad';
-        fb.textContent = `${wrong} kort havnet feil og er lagt tilbake. ${task.hint || 'Prøv igjen!'}`;
+        fb.textContent = `${wrong} kort havnet feil og er lagt tilbake. ${shown(task.hint || 'Prøv igjen!')}`;
         update(); check.disabled = true;
         setTimeout(update, 500);
       } else {
         fb.className = 'good';
-        fb.textContent = (first ? 'Alt riktig! ' : 'Nå stemmer alt! ') + (task.explain || '');
+        fb.textContent = (first ? 'Alt riktig! ' : 'Nå stemmer alt! ') + shown(task.explain || '');
         $('actions').replaceChildren();
         action('Fortsett ▸', () => res(first));
       }
