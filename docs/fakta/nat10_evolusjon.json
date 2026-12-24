@@ -7,7 +7,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Forenklet tegning i ui/nat/evo_bein.js: antall håndrots- og fingerledd er stilisert, ikke anatomisk nøyaktig.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Notebook B, s. 36 (Darwin Online).",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Nyanse: spørsmålet om Linnés syn er forenklet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kortet nevner Franklin, Watson og Crick; Wilkins er utelatt for plassens skyld.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Selve giraffhalsens evolusjon er omdiskutert (også seksuell seleksjon); spillet bruker den som klassisk illustrasjon.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "åpen",
   "note": "Fiksjon for stedet; den generelle trenden må sjekkes (f.eks. Norsk klimaservicesenter).",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-14",
@@ -137,7 +150,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kilde må lenkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-15",
@@ -147,7 +161,8 @@
   "url": "",
   "status": "åpen",
   "note": "Kilde må lenkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-16",
@@ -157,7 +172,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Modell; står på grafen.",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-17",
@@ -167,7 +183,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-18",
@@ -177,7 +194,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-19",
@@ -187,7 +205,8 @@
   "url": "",
   "status": "åpen",
   "note": "Varierer mye fra sted til sted.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-20",
@@ -197,7 +216,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Modell; står i figuren.",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-21",
@@ -207,7 +227,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-22",
@@ -217,7 +238,8 @@
   "url": "",
   "status": "åpen",
   "note": "Anslagene varierer (ca. 5–8 mill. år).",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-23",
@@ -227,7 +249,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-24",
@@ -237,7 +260,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Bevisst uten tall.",
-  "fiction": true
+  "fiction": true,
+  "issue": 35
  },
  {
   "id": "n10-3-25",
@@ -247,7 +271,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-26",
@@ -257,7 +282,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-27",
@@ -267,7 +293,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-28",
@@ -277,7 +304,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-29",
@@ -287,7 +315,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-30",
@@ -297,7 +326,8 @@
   "url": "",
   "status": "åpen",
   "note": "Eksempler: Fjellfrøsvatnet, Skogsfjordvatnet (UiT).",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  },
  {
   "id": "n10-3-31",
@@ -307,6 +337,7 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 34
  }
 ]

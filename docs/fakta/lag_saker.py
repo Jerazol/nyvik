@@ -33,16 +33,18 @@ def line(it, grade, page):
 
 def main():
     plan = []
-    for grade, page in L.PAGES.items():
+    for key, page in L.PAGES.items():
+        grade = page.get('grade', key)
+        subject = f"{page['subject']} " if page.get('subject') else ''
         for act_id, title, lead in page['acts']:
             items = L.load(act_id)
             for kind, (what, label, intro) in KINDS.items():
                 its = [it for it in items if L.category(it) == kind and not it.get('issue')]
                 if not its:
                     continue
-                labels = ['faktasjekk', f'{grade}. trinn', label] + (['samisk'] if act_id in SAMISK else [])
-                t = f'Faktasjekk {grade}. trinn, {title}: {what} ({len(its)})'
-                body = (f'**{grade}. trinn · {title}** ({lead}) · act id `{act_id}` · lista: `docs/fakta/{act_id}.json`\n\n'
+                labels = ['faktasjekk', f'{grade}. trinn', label] + (['samisk'] if act_id in SAMISK else []) + ([page['subject']] if page.get('subject') else [])
+                t = f'Faktasjekk {subject}{grade}. trinn, {title}: {what} ({len(its)})'
+                body = (f'**{subject.capitalize()}{grade}. trinn · {title}** ({lead}) · act id `{act_id}` · lista: `docs/fakta/{act_id}.json`\n\n'
                         f'{intro}\n\n'
                         + ('**Samisk innhold:** skal også gjennomgås av en samisk fagperson (se `docs/10trinn-samisk-faktasjekk.md`).\n\n' if act_id in SAMISK else '')
                         + 'Fremgangsmåte: [docs/faktasjekk.md](' + L.REPO + '/blob/main/docs/faktasjekk.md). '

@@ -7,7 +7,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 26
  },
  {
   "id": "n8-1-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 26
  },
  {
   "id": "n8-1-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-14",
@@ -137,7 +150,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-15",
@@ -147,7 +161,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-16",
@@ -157,7 +172,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-17",
@@ -167,7 +183,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes. Tallene i gjærforsøket er laget av en modell, ikke målt.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-18",
@@ -177,7 +194,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-19",
@@ -187,7 +205,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-20",
@@ -197,7 +216,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes. Tallene er oppdiktet, men retningen skal stemme.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-21",
@@ -207,7 +227,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-22",
@@ -217,7 +238,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-23",
@@ -227,7 +249,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes. Tallene er oppdiktet.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-24",
@@ -237,7 +260,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-25",
@@ -247,7 +271,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-26",
@@ -257,7 +282,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 26
  },
  {
   "id": "n8-1-27",
@@ -267,7 +293,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-28",
@@ -277,7 +304,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-29",
@@ -287,7 +315,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-30",
@@ -297,7 +326,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-31",
@@ -307,7 +337,8 @@
   "url": "",
   "status": "åpen",
   "note": "UTKAST. Må gjennomgås av en samisk fagperson (ord, stavemåte og forklaring) før bruk i klassen.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  },
  {
   "id": "n8-1-32",
@@ -317,6 +348,7 @@
   "url": "",
   "status": "åpen",
   "note": "UTKAST. Må gjennomgås av en samisk fagperson.",
-  "fiction": false
+  "fiction": false,
+  "issue": 25
  }
 ]

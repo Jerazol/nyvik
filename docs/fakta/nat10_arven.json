@@ -7,7 +7,8 @@
   "url": "",
   "status": "kontrollert",
   "note": "Fiksjon.",
-  "fiction": true
+  "fiction": true,
+  "issue": 33
  },
  {
   "id": "n10-2-02",
@@ -17,7 +18,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-03",
@@ -27,7 +29,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-04",
@@ -37,7 +40,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-05",
@@ -47,7 +51,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-06",
@@ -57,7 +62,8 @@
   "url": "",
   "status": "åpen",
   "note": "Forenklet modell, sagt i spillet. Bør sjekkes at «hvit recessiv» ikke er direkte feil som forenkling (albino c-genet er recessivt).",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-07",
@@ -67,7 +73,8 @@
   "url": "",
   "status": "åpen",
   "note": "Typisk kullstørrelse hos tamkanin er omtrent 4–8. Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-08",
@@ -77,7 +84,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-09",
@@ -87,7 +95,8 @@
   "url": "",
   "status": "åpen",
   "note": "Tallene gjelder befolkninger med nordeuropeisk opphav (ca. 8 % av menn, ca. 0,5 % av kvinner). Må faktasjekkes for Norge.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-10",
@@ -97,7 +106,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-11",
@@ -107,7 +117,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-12",
@@ -117,7 +128,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-13",
@@ -127,7 +139,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-14",
@@ -137,7 +150,8 @@
   "url": "",
   "status": "åpen",
   "note": "Eneggede tvillinger kan ha noen få mutasjoner som skiller dem. Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-15",
@@ -147,7 +161,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-16",
@@ -157,7 +172,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-17",
@@ -167,7 +183,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-18",
@@ -177,7 +194,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-19",
@@ -187,7 +205,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-20",
@@ -197,7 +216,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-21",
@@ -207,7 +227,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-22",
@@ -217,7 +238,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-23",
@@ -227,7 +249,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-24",
@@ -237,7 +260,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-25",
@@ -247,7 +271,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-26",
@@ -257,7 +282,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-27",
@@ -267,7 +293,8 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  },
  {
   "id": "n10-2-28",
@@ -277,6 +304,7 @@
   "url": "",
   "status": "åpen",
   "note": "Status i lovarbeidet endrer seg. Må sjekkes rett før bruk.",
-  "fiction": false
+  "fiction": false,
+  "issue": 32
  }
 ]
