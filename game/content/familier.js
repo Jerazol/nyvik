@@ -45,6 +45,11 @@ export const FAMILIES = {
   kyrkja:    { name: 'Sokneprest Marit Aune i Nyvik kyrkje', lang: 'nn' },
   athen:     { name: 'Athen i år 399 f.Kr. (Sokrates, Kriton og Lysis)', lang: 'nb' },
   yoga:      { name: 'Yogalærer Mats', lang: 'nb' },
+  synagoge:  { name: 'Rabbineren i synagogen i byen (oppdiktet)', lang: 'nb' },
+  kovil:     { name: 'Presten i det tamilske templet', lang: 'nb' },
+  museum:    { name: 'Museumsformidlere (oppdiktet; hver akt gir sin egen beskrivelse)', lang: 'nb' },
+  eidsvoll:  { name: 'Riksforsamlingen på Eidsvoll 1814 (navnløse representanter)', lang: 'nb' },
+  storting1851: { name: 'Stortinget i 1851 (navnløse representanter med typiske synspunkter fra debattene)', lang: 'nb' },
   lab:       { name: 'Forsker Nadia Rahimi ved et universitetslaboratorium', lang: 'nb' },
   geo:       { name: 'Geolog Kristian Nes', lang: 'nb' },
 };

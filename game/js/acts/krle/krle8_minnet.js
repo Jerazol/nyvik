@@ -9,7 +9,7 @@
 export const ACTS = {
   krle8_minnet: {
     id: 'krle8_minnet', subject: 'krle', grade: 8, term: 'haust', weeks: [47, 48, 49, 50, 51], draft: true,
-    locked: true, readFirst: true,
+    locked: true, readFirst: true, noScore: true,
     number: 'IV', title: 'Akt IV: Minnet', kicker: '8. trinn · Jøder i Norge',
     desc: 'Les før bruk: Akten handler om antisemittisme og Holocaust. Følg jødeparagrafen fra 1814 til 1851, gå til snublesteinene sammen med Ruth, undersøk kildene i museet – og tenn hanukkalysene med Noa.',
     era: 'by', year: '1814 · 1851 · i dag', place: 'Nyvik, Eidsvoll og byen', podcast: true,

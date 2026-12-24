@@ -1,5 +1,6 @@
 // End-of-act summary for the pupil and teacher. Loaded only at the very end.
-export function showSummary({ state, codexDefs, goals, title, onRestart, onNext, onStart, onSave }) {
+// noScore (act field): no points or first-try count, for acts where a score would be wrong (KRLE «Minnet»).
+export function showSummary({ state, codexDefs, goals, title, noScore = false, onRestart, onNext, onStart, onSave }) {
   document.querySelector('.screen.summary')?.remove();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const first = state.results.filter(r => r.firstTry).length;
@@ -7,7 +8,7 @@ export function showSummary({ state, codexDefs, goals, title, onRestart, onNext,
   const card = el('div', 'card wide');
   screen.append(card);
   card.append(el('div', 'kicker', 'Oppsummering'), el('h1', null, title),
-    el('p', 'big', `⭐ ${state.score} poeng · ${first} av ${state.results.length} oppgaver riktig på første forsøk`));
+    ...(noScore ? [] : [el('p', 'big', `⭐ ${state.score} poeng · ${first} av ${state.results.length} oppgaver riktig på første forsøk`)]));
 
   card.append(el('h2', null, 'Mål du har jobbet med'));
   const ul = el('ul', 'goals'); goals.forEach(g => ul.append(el('li', null, g))); card.append(ul);
@@ -53,7 +54,7 @@ export function showSummary({ state, codexDefs, goals, title, onRestart, onNext,
 
   const text = () => [
     `${title} – oppsummering`,
-    `Poeng: ${state.score}. Riktig på første forsøk: ${first} av ${state.results.length}.`,
+    ...(noScore ? [] : [`Poeng: ${state.score}. Riktig på første forsøk: ${first} av ${state.results.length}.`]),
     '', 'Valg:', ...Object.values(state.choices).map(c => '- ' + c),
     '', 'Refleksjoner:', ...Object.entries(state.texts).map(([k, v]) => `- ${k}: ${v}`),
     ...priv.filter(([, v]) => v.share).map(([k, v]) => `- ${k}: ${v.text}`),

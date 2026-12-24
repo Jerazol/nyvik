@@ -4,6 +4,7 @@
 import { PRESETS, detectQuality, qualitySetting, setQualitySetting } from './core/quality.js';
 import { hasSave, clearSave, loadState, freshState, peekSave } from './core/save.js';
 import { ACTS, ACT_ORDER } from './acts.js';
+import { isLocked, applyUrl } from './core/laas.js';
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -11,7 +12,9 @@ const params = new URLSearchParams(location.search);
 if (params.get('touch') === '1' || matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
 
 // ?ove=akt3 – «Øv til prøven»: the act's questions without the 3D world (js/practice.js)
-const practiceAct = ACTS[params.get('ove')] ? params.get('ove') : null;
+// A locked act (js/core/laas.js) stays locked in practice mode too.
+applyUrl();
+const practiceAct = ACTS[params.get('ove')] && !isLocked(ACTS[params.get('ove')]) ? params.get('ove') : null;
 
 // Start downloading the engine in the background while the menu is open.
 const engine = () => import('./game.js');
