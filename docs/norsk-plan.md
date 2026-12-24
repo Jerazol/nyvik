@@ -251,7 +251,7 @@ Each act needs 2–5 short texts (150–700 words) written for the game, in the 
 |---|---|---|---|---|
 | 1 | **Substantiv** | 11 | Forge nouns in all four forms (hankjønn, hokjønn, inkjekjønn). Then make the shop's price signs. | *ei bok – boka – bøker – …?* · Which gender is *sol*? |
 | 2 | **Adjektiv** | 11 | Agreement and the definite forms: label goods on the shelves (*ein stor kniv, eit stort …, dei store …*). | Which form fits? (×2) |
-| 3 | **Svake verb** | 11 | The four weak verb classes (a-, e-, j- and the short verbs). Sort 16 verbs into four «moulds», then forge the past tense. A few common strong verbs as a bonus. | *Eg kastar – eg … – eg har …?* · Which class is *lesa*? |
+| 3 | **Svake verb** | 11 | The four weak verb classes (a-, e-, j- and the short verbs). Sort 16 verbs into four «moulds», then forge the past tense. A few common strong verbs as a bonus. | *Eg kastar – eg … – eg har …?* · Which class is *kasta*? (Not *lesa*: in nynorsk it is a strong verb, les – las – lese.) |
 | 4 | **Nynorskdetektiven** | 11 | A notice from the shop is full of bokmål forms. Find and fix them with the extended word-pair checker (*ikke → ikkje, hva → kva, selv → sjølv* …). | Find the 3 remaining errors. |
 | 5 | **Omsetjaren** | 10, 11 | Translate the mayor's short bokmål notice into nynorsk for the municipality's web page (it must be in both). Word forms checked automatically; meaning by self-check. | – (writing only) |
 | 6 | **Kortprøva** | 11 | Revision before the short test: stations at the smithy, the bokmål direction for pupils with nynorsk as hovedmål. | 2 per station |
