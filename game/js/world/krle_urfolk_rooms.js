@@ -116,7 +116,7 @@ export function buildInterior(G, name) {
         ctx.fillStyle = '#f4efe2'; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = '#1d2433'; ctx.textAlign = 'center';
         fit(ctx, 'Kristningen av Sápmi', 'bold', 40, cw - 30); ctx.fillText('Kristningen av Sápmi', cw / 2, ch * 0.2);
         ctx.strokeStyle = '#3a3428'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(30, ch * 0.55); ctx.lineTo(cw - 30, ch * 0.55); ctx.stroke();
-        const ev = [['før 1600', 0.08], ['1600-t.', 0.24], ['1692', 0.4], ['1716', 0.55], ['1845', 0.72], ['2023', 0.92]];
+        const ev = [['før 1600', 0.08], ['1600-t.', 0.24], ['1716', 0.4], ['1723', 0.55], ['1845', 0.72], ['2023', 0.92]];
         ctx.font = 'bold 22px system-ui, sans-serif';
         ev.forEach(([t, x], i) => { ctx.fillStyle = '#6a3a8a'; ctx.beginPath(); ctx.arc(x * cw, ch * 0.55, 8, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#1d2433'; ctx.fillText(t, x * cw, ch * (i % 2 ? 0.8 : 0.42)); });
       });
