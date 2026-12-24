@@ -184,13 +184,23 @@ export function runLeser(ctx) {
     info.append(el('div', 'lbl', 'Tips'), el('div', null, forlesing ? 'Se på tittel, overskrifter, bilder og ingress. Hva tror du teksten handler om?' : (T.pages.length > 1 ? 'Bla med ◀ ▶. Les alle sidene før du er ferdig.' : 'Les hele teksten før du er ferdig.')));
     side.append(info);
     fin = el('button', 'b go', task.doneLabel ?? 'Ferdig ▸');
-    side.append(fin);
+    const why = el('small'); why.style.cssText = 'display:block;margin-top:6px;color:#8a6a30;font-size:13px';
+    side.append(fin, why);
     const noteOk = () => {
       if (!task.note) return true;
       const v = noteTa.value.trim();
       return v.length >= (task.note.min ?? 12) && (!task.note.question || v.includes('?'));
     };
-    function upd() { if (fin) fin.disabled = !(marksDone && noteOk() && seen.size === T.pages.length); }
+    // Say what is missing instead of leaving a silently disabled button.
+    function upd() {
+      if (!fin) return;
+      const v = noteTa?.value.trim() ?? '';
+      const miss = seen.size < T.pages.length ? 'Les alle sidene først (bla med ◀ ▶).'
+        : !marksDone ? 'Gjør ferdig merkingen og trykk «Sjekk merkingene».'
+        : !noteOk() ? (v.length < (task.note.min ?? 12) ? 'Skriv litt mer i margnotatet.' : 'Margnotatet skal være et spørsmål – husk spørsmålstegn (?).')
+        : '';
+      fin.disabled = !!miss; why.textContent = miss;
+    }
     fin.onclick = () => {
       if (fin.disabled) return;
       speechSynthesis?.cancel?.(); wide(false);
