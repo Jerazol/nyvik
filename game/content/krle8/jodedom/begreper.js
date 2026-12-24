@@ -32,5 +32,5 @@ export default {
   utenfra:     { term: 'Utenfraperspektiv', def: 'En beskrivelse av en religion utenfra, slik en forsker eller en lærebok gjør det. «Mange jøder feirer shabbat fra fredag kveld.»' },
   gylne_regel: { term: 'Den gylne regel', def: 'En regel om å behandle andre slik man selv vil bli behandlet. Den finnes i mange religioner og livssyn, for eksempel hos rabbineren Hillel og hos Jesus. (Tidsglimt)' },
   hebraisk:    { term: 'Hebraisk og jiddisk', def: 'Hebraisk er språket i Tanakh og i bønnene, og i dag også hovedspråket i Israel. Jiddisk er et språk som mange jøder i Øst-Europa snakket. (Tidsglimt)' },
-  diaspora_v:  { term: 'Jøder i verden', def: 'Det bor rundt 15 millioner jøder i verden i dag. De fleste bor i Israel og i USA. I Norge bor det noen få tusen. (Tidsglimt)' },
+  diaspora_v:  { term: 'Jøder i verden', def: 'Det bor rundt 15 millioner jøder i verden i dag. De fleste bor i Israel og i USA. I Norge bor det rundt 1400. (Tidsglimt)' },
 };

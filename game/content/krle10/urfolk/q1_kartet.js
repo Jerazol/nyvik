@@ -58,7 +58,7 @@ export default {
     done: 'Seks folk, seks historier. Mange har opplevd å miste land og språk – og mange holder på eller tar tilbake språket sitt i dag.',
   },
   ilo: [
-    ['hedda', 'Hva gjør et folk til et urfolk? FN-organisasjonen ILO har laget en avtale som heter ILO 169. Norge var det første landet som skrev under, i 1990.'],
+    ['hedda', 'Hva gjør et folk til et urfolk? FN-organisasjonen ILO har laget en avtale som heter ILO 169. Norge var det første landet som sluttet seg til (ratifiserte) den, i 1990.'],
     ['hedda', 'Kort sagt: et urfolk stammer fra dem som bodde i et område før dagens grenser ble trukket, har beholdt noe av sin egen kultur, sitt språk eller sine institusjoner – og ser på seg selv som et eget folk.'],
     ['ande', 'Det siste er viktig. Det er ikke andre som bestemmer hvem vi er.'],
   ],

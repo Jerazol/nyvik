@@ -21,8 +21,8 @@ export default {
     year: '1956 og i dag', place: 'Oslo og Nyvik',
     slides: [
       ['forteller', 'Steinen lyser. Du står i Oslo i 1956. Noen samles for å starte en forening for folk som vil leve et godt liv uten religion.'],
-      ['forteller', 'Foreningen ble Human-Etisk Forbund. Den største saken de første årene var en borgerlig konfirmasjon for ungdom som ikke ville konfirmeres i kirken.'],
-      ['forteller', 'I dag er Human-Etisk Forbund den største livssynsorganisasjonen utenom kirken i Norge. Mange tusen ungdommer har humanistisk konfirmasjon hvert år.'],
+      ['forteller', 'Foreningen ble Human-Etisk Forbund. Allerede i 1951 hadde noen holdt den første borgerlige konfirmasjonen, for ungdom som ikke ville konfirmeres i kirken. Fra 1957 var det Human-Etisk Forbund som arrangerte den.'],
+      ['forteller', 'I dag er Human-Etisk Forbund en av de største tros- og livssynsorganisasjonene utenom Den norske kirke. Mange tusen ungdommer har humanistisk konfirmasjon hvert år.'],
       ['forteller', 'Livssynshumanister er ikke enige om alt. Noen er opptatt av vitenskap og fornuft, andre mest av seremonier og fellesskap.'],
     ],
     q: {

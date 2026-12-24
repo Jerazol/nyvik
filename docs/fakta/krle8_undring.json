@@ -5,8 +5,8 @@
   "where": "docs/krle-plan.md",
   "statement": "LK20 (RLE01-04): KRLE skal være et ikke-forkynnende fag, og kristendomskunnskap skal utgjøre om lag halvparten av undervisningstiden over hele grunnskolen.",
   "url": "https://www.udir.no/lk20/rle01-04",
-  "status": "åpen",
-  "note": "Kontroller formuleringen mot læreplanen og opplæringsloven.",
+  "status": "kontrollert",
+  "note": "Læreplanteksten (hentet fra Udirs Grep-API): «Om lag halvparten av undervisningstiden i faget skal brukes på kristendomskunnskap», og forbudet mot forkynning og reglene om fritak følger av opplæringsloven.",
   "fiction": false,
   "issue": 54
  },

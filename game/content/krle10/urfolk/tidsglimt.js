@@ -3,17 +3,17 @@
 // UTKAST: «Trommen som kom hjem» og «Læstadius» skal gjennomgås av en samisk fagperson.
 export default {
   tromme: {
-    year: '1692 og 2023', place: 'Snåsa og København',
+    year: '1723 og 2023', place: 'Namdalen, Meiningen og Snåsa',
     slides: [
-      ['forteller', 'Steinen lyser. Du står i en rettssal i Trøndelag i 1692. En sørsamisk mann står anklaget, og trommen hans ligger på bordet.'],
-      ['forteller', 'Myndighetene mente at trommen var et redskap for avgudsdyrkelse. Den ble tatt fra ham og sendt til kongens samlinger i København.'],
-      ['forteller', 'Der ble den liggende i over 300 år. På sørsamisk har den fått navnet ⟨Freavnantjahke gievrie⟩.'],
-      ['forteller', 'Samiske organisasjoner og museer arbeidet lenge for å få den tilbake. I 2023 kom trommen hjem til et sørsamisk museum.'],
+      ['forteller', 'Steinen lyser. Du er i Namdalen i Trøndelag i 1723. To sørsamiske menn møter misjonæren Thomas von Westen og forklarer ham hva tegnene på trommen betyr.'],
+      ['forteller', 'Misjonærene mente at trommene var redskaper for avgudsdyrkelse. Samme år ble trommen tatt fra eierne og sendt til kongens samlinger i København.'],
+      ['forteller', 'Derfra kom den til Tyskland, og fra 1837 var den på et museum i byen Meiningen. På sørsamisk heter trommen ⟨Freavnantjahke gievrie⟩.'],
+      ['forteller', 'Det sørsamiske museet ⟨Saemien Sijte⟩ i Snåsa ba om å få den tilbake. I 2023, 300 år etter, kom trommen hjem.'],
       ['forteller', 'For mange var det mer enn en gjenstand som kom hjem. Det var en del av historien som ble levert tilbake.'],
     ],
     q: {
       by: 'forteller', q: 'Hvorfor var det viktig for mange at trommen kom tilbake?',
-      options: ['Den er en del av samisk historie og religion som ble tatt med makt', 'Den var laget av gull', 'Den var den eneste trommen som noen gang fantes', 'Museet i København trengte plass'],
+      options: ['Den er en del av samisk historie og religion som ble tatt med makt', 'Den var laget av gull', 'Den var den eneste trommen som noen gang fantes', 'Museet i Tyskland trengte plass'],
       correct: 0,
       explain: 'Når gjenstander som ble tatt med makt, blir levert tilbake, får folket selv definisjonsmakt over sin egen historie.',
     },

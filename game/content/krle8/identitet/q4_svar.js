@@ -49,7 +49,7 @@ export default {
       meaning: [['yasmin', 'For meg gir troen på Gud mening. Jeg tror at Gud har skapt alt, og at livet er både en gave og et ansvar. Jobben betyr også mye – jeg hjelper folk hver dag.']],
       follow: [
         { by: 'du', q: 'Hvordan merker du troen din i hverdagen?', open: true,
-          a: [['yasmin', 'Jeg ber flere ganger om dagen, og i ramadan faster jeg fra soloppgang til solnedgang. Men mest handler det om hvordan jeg behandler folk: ærlig og vennlig.']] },
+          a: [['yasmin', 'Jeg ber flere ganger om dagen, og i ramadan faster jeg fra daggry til solnedgang. Men mest handler det om hvordan jeg behandler folk: ærlig og vennlig.']] },
         { by: 'du', q: 'Må du bruke hijab fordi du er muslim?', open: false,
           a: [['yasmin', 'Jeg har valgt det selv, fordi det betyr noe for meg. Mange muslimske kvinner bruker ikke hijab, og det er helt vanlig. Spør heller hva det betyr for meg!']] },
         { by: 'du', q: 'Hva er den vanligste medisinen?', open: false,

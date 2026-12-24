@@ -17,7 +17,7 @@ export default {
   // the five stops on the walk (in order); each ends with a note in the notebook
   stops: [
     { by: 'ande', label: 'Hør på Ánde ved varden', lines: [
-      ['ande', 'Ser du vannet der borte, og haugen bak? Alle har navn. Oldemor Biret lærte meg dem da jeg var liten.'],
+      ['ande', 'Ser du vannet der borte, og haugen bak? Alle har navn. Bestemor Biret lærte meg dem da jeg var liten.'],
       ['ande', 'Navnene forteller hvem som har vært her, og hva som skjedde. Det står ikke i noen bok. Det er fortalt fra én generasjon til den neste.'],
       ['du', 'Så kartet ligger i hodet ditt?'],
       ['ande', 'Noe av det. Resten ligger i hodet til bestemor. Derfor spør jeg henne mye.'],
