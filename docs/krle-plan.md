@@ -90,7 +90,7 @@ The autumn plans are mostly *not* about Christianity, and the game should not hi
 
 - **Where and when.** Today's Nyvik, the same town as samfunnsfag. 8th-grade KRLE runs in the same school year as samfunnsfag Act IV; 10th-grade KRLE two years later, alongside samfunnsfag Acts V–VIII. Every act stands alone: no save from another act or subject is needed. If one exists, small optional callbacks appear (as in samfunnsfag).
 - **Why the pupil is there.** The class makes a podcast series, **«Undringspodden – Nyvik tenker, tror og tviler»**, recorded on the phone (reuses `phone.js`; a new «Opptak» tab). It gives a natural reason to ask people what something means *to them*, and it frames every insider voice as an interview, not a lesson. Each act's closing text is «the episode».
-- **The guide is not a teacher of faith.** **Hedda Brekke**, librarian at Nyvik bibliotek (new family `bibliotek`, nb), runs the podcast workshop. She only asks questions and points to sources; she never answers a question of faith. Her line, used once per act: «Jeg skal ikke fortelle deg hva som er sant. Jeg skal hjelpe deg å spørre godt.»
+- **The guide is not a teacher of faith.** **Hedda Brekke**, school librarian at Nyvik skole (new family `bibliotek`, nb; the town library has its own librarian in the norsk track), runs the podcast workshop. She only asks questions and points to sources; she never answers a question of faith. Her line, used once per act: «Jeg skal ikke fortelle deg hva som er sant. Jeg skal hjelpe deg å spørre godt.»
 - **The law stone.** The back of the stone carries questions instead of laws (the carvings «Hvem er jeg?», «Hva er godt?»). It takes the pupil to Athens (8 I) and to the Storting in 1814 and 1851 (8 IV). In 10th grade it is not used for religious history where a time hop would mean inventing rituals (Sami religion is told through people, a museum and sources instead).
 - **Recurring characters.** Classmates from samfunnsfag (Tiril, Sander, Kaja, Petter, Even; Ánde in 10th) plus two new classmates who are insider voices:
 
@@ -101,7 +101,7 @@ The autumn plans are mostly *not* about Christianity, and the game should not hi
 | `nabo_kari` (existing) | Kaja; **mora Karin** (new person), humanist, officiant at humanist confirmation | nn | Humanist voice (8 II, 10 3). |
 | `sindre` (existing) | Sander | nb | The doubter: «Jeg vet ikke hva jeg tror, og det er greit.» |
 | `sara` (existing) | Ánde, Elle, Biret | nb, North Sami words in italics | Sami voices (10 1). Religious details need the Sami consultant (see section 5). |
-| `bibliotek` (**new**) | Librarian **Hedda Brekke** | nb | Podcast guide, neutral. |
+| `bibliotek` (**new**) | School librarian **Hedda Brekke** | nb | Podcast guide, neutral. |
 | `stern` (**new**) | **Noa Stern** (classmate), mother **Rakel** (Jewish, grew up in Oslo), father **Erik** (not Jewish), grandmother **Ruth** | nb | Jewish voices (8 III–IV; Noa returns in 10 3). A mixed family on purpose: different levels of practice in one home. |
 | `haddad` (**new**) | **Yasmin Haddad**, pharmacist, Muslim | nb | One of the four answers in 8 II; can return in a future Islam act. |
 | `sivakumar` (**new**) | **Abirami «Abi» Sivakumar** (classmate, 10th), father **Kumaran**, **paati** (grandmother) visiting | nb | Tamil Hindu voices (10 2–3). |
@@ -348,3 +348,11 @@ Note: 10 Akt 1 is taught first in 10th grade but is built after Akt 2, because i
 4. **The comparison in 10 Akt 3:** let the pupil choose freely, or make Christianity the suggested default to help the overall balance?
 5. **Personal texts** («Hvem er jeg?», the minority reflection): should they appear in the teacher summary, or stay private to the pupil unless the pupil chooses to share?
 6. **Spring and 9th grade:** when the plans exist, would you like a dedicated Christianity track through Nyvik's own history (the first church, the Reformation, lay preachers, today), and a Buddhism act to follow 10 Akt 3 directly?
+
+**Defaults the game uses until the teacher answers** (each question is a GitHub issue with the label `question`):
+1. No fictional family story tied to 1942. The Stern family speaks about their life today; the history uses only real, documented people and sources.
+2. Akt IV «Minnet» is locked until the teacher unlocks it. The stumbling-stone walk uses a generic memorial without names; the teacher page links to the real register.
+3. Sami religion is shown only through the museum, sources and today's people talking about their own lives. No *sieidi* is shown. Biret's Læstadian background may be mentioned as part of her family's life, marked for the Sami consultant.
+4. The pupil chooses freely; Christianity is listed first.
+5. Personal texts stay private to the pupil unless the pupil ticks «vis for læreren».
+6. Spring and 9th grade are not built until plans exist.

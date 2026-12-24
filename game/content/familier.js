@@ -37,6 +37,14 @@ export const FAMILIES = {
   internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
   // Naturfag (docs/naturfag-plan.md)
   dale:      { name: 'Naturfaglærar Ingvild Dale', lang: 'nn' },
+  // KRLE (docs/krle-plan.md)
+  bibliotek: { name: 'Skolebibliotekar Hedda Brekke, som leier podkastverkstedet', lang: 'nb' },
+  stern:     { name: 'Familien Stern (Noa, mora Rakel, faren Erik og bestemor Ruth)', lang: 'nb' },
+  haddad:    { name: 'Farmasøyt Yasmin Haddad', lang: 'nb' },
+  sivakumar: { name: 'Familien Sivakumar (Abi, faren Kumaran og paati)', lang: 'nb' },
+  kyrkja:    { name: 'Sokneprest Marit Aune i Nyvik kyrkje', lang: 'nn' },
+  athen:     { name: 'Athen i år 399 f.Kr. (Sokrates, Kriton og Lysis)', lang: 'nb' },
+  yoga:      { name: 'Yogalærer Mats', lang: 'nb' },
   lab:       { name: 'Forsker Nadia Rahimi ved et universitetslaboratorium', lang: 'nb' },
   geo:       { name: 'Geolog Kristian Nes', lang: 'nb' },
 };

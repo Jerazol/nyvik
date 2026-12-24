@@ -80,7 +80,18 @@ export const SUBJECTS = [
     },
   },
   // Placeholders: shown greyed out as «kommer». Delete a line to hide that subject.
-  { id: 'krle', name: 'KRLE',     icon: '🕊️', status: 'kommer' },
+  {
+    id: 'krle', name: 'KRLE', icon: '🕊️', status: 'klar',
+    curriculum: 'RLE01-04',
+    world: 'Nyvik',
+    play: 'game.html',
+    registry: () => import('./acts/krle.js'),
+    grades: {
+      8:  { title: 'Nyvik – Undringspodden', blurb: 'Klassen lager en podkast: Nyvik tenker, tror og tviler. Hva betyr det for deg?', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+      9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
+      10: { title: 'Nyvik – Undringspodden', blurb: 'Undringspodden fortsetter to år etter: urfolk, hinduisme og lysfester i Nyvik.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+    },
+  },
   { id: 'nor',  name: 'Norsk',    icon: '📜', status: 'kommer' },
 ];
 

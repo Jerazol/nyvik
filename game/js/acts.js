@@ -2,6 +2,7 @@
 // its people, its concept book, its quests (one module each) and its time glimpses.
 // subject / grade / term place the act in the catalogue (js/catalog.js) used by start.html.
 import { ACTS as NAT, ACT_ORDER as NAT_ORDER } from './acts/nat.js';
+import { ACTS as KRLE, ACT_ORDER as KRLE_ORDER } from './acts/krle.js';
 
 const SAF = {
   akt1: {
@@ -214,5 +215,5 @@ const SAF_ORDER = ['akt1', 'akt2', 'akt3', 'akt4', 'saf10_velferd', 'saf10_retts
 
 // The game's registry: samfunnsfag plus the other subjects' acts (each act names its subject).
 // The start page asks each subject's own registry (see catalog.js); the game looks acts up here.
-export const ACTS = { ...SAF, ...NAT };
-export const ACT_ORDER = [...SAF_ORDER, ...NAT_ORDER];
+export const ACTS = { ...SAF, ...NAT, ...KRLE };
+export const ACT_ORDER = [...SAF_ORDER, ...NAT_ORDER, ...KRLE_ORDER];
