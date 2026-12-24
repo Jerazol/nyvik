@@ -37,12 +37,14 @@ Observations that shape the design:
   - The «role-play» becomes a hearing that the player takes part in.
   - The «presentation of a current case» becomes a news piece that the player produces, reusing the front page from Act IV.
 
-Relevant LK20 competence aims after 10th grade (SAF01-04, paraphrased):
-- Explore and present how the welfare state has developed and discuss its challenges.
-- Explain how power is divided in Norway and discuss rule of law, *rettssikkerhet* and human rights.
-- Explore the Sami's status as an Indigenous people, explain the Norwegianisation policy and its consequences, and discuss what Indigenous rights mean for decisions today.
-- Explain sustainable development and discuss conflicts of interest about natural resources and encroachment on nature.
-- Use sources critically and present a societal issue. Act IV's source-criticism tools can be reused here.
+Relevant LK20 competence aims after 10th grade ([SAF01-05](https://www.udir.no/lk20/saf01-05), 19 aims, paraphrased; the numbers follow the order in the curriculum):
+- **19** – Describe features of the political system and the welfare society in Norway **today** and reflect on central challenges. (The aim does not mention the historical development; the 1945–67 part of Akt 1 is background.)
+- **9** – What human rights and Indigenous rights mean. **16** – Actors with power in society. **18** – Laws, rules and norms, and what breaking them leads to. These are the nearest aims for the rule of law: *maktfordeling*, *rettsstat* and *rettssikkerhet* are **not** named in any aim. They come from the school's period plan.
+- **10** – The Norwegianisation policy towards the Sami **and the national minorities**, and its consequences. (Akt 4 is about the Sami; the national minorities get little room.)
+- **11** – Dimensions of sustainable development and how they affect each other, and measures. (Conflicts of interest about land use are our angle, not the wording of the aim.)
+- **1–2** – Use methods and sources critically in social-science exploration. Act IV's source-criticism tools can be reused here.
+
+Not covered by the 10th-grade autumn acts: 4–8 (among them the aims on Holocaust and terror) and 12.
 
 ---
 
