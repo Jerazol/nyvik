@@ -88,7 +88,7 @@ export const SUBJECTS = [
     play: 'game.html',
     registry: () => import('./acts/nor.js'),
     grades: {
-      8:  { title: 'Nyvik forteller', blurb: 'Biblioteket åpner igjen, og klassen skriver Nyvik-boka. I arkivet ligger et uferdig manus fra 1920.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+      8:  { title: 'Nyvik forteller', blurb: 'Biblioteket åpner igjen, og klassen skriver Nyvik-boka. I arkivet ligger et uferdig manus fra 1920.', terms: { haust: { status: 'arbeid', note: 'Akt 1 (Biblioteket) er ferdig som utkast og må faktasjekkes. Resten av høsten er under arbeid.' }, var: { status: 'ukjent' } } },
       9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
       10: { title: 'Nyvik – Skuleavisa', blurb: 'Klassen lager skoleavisa, Nyvik krangler om målform, og tentamen nærmer seg.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
     },
