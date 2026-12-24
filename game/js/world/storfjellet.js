@@ -35,12 +35,14 @@ function reindeerGeo() {
   return mergeGeometries(parts.map(g => g.toNonIndexed()));
 }
 
-export function build(G) {
+// Other acts borrow the mountain without the samfunnsfag case: { fishFarm: false, windPlans: false } leaves out
+// the fish farm in the fjord, and the wind-measuring mast, the road stakes, the card posts and the wind farm.
+export function build(G, { fishFarm = true, windPlans = true } = {}) {
   const { scene, world, village, preset } = G;
   const S = G.storfjellet = { spots: {} };
 
   // ------------------------------------------------------------------ the fish farm in the fjord
-  {
+  if (fishFarm) {
     const batch = new Batcher(), kit = new Kit(batch);
     const ring = new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 0.6 });
     const net = new THREE.MeshStandardMaterial({ color: 0x3a4a44, roughness: 0.9, transparent: true, opacity: 0.55 });
@@ -116,15 +118,17 @@ export function build(G) {
     const wood = new THREE.MeshStandardMaterial({ color: 0x6a5440, roughness: 0.95 });
     const wire = new THREE.MeshStandardMaterial({ color: 0x8a8a86, roughness: 0.8 });
     const dark = new THREE.MeshStandardMaterial({ color: 0x2a2e34, roughness: 0.7 });
-    const mast = at(6, -8);
-    kit.push(mast.x, mast.y, mast.z);
-    kit.put(cyl(0.12, 0.2, 40, 5), metal, 0, 20, 0);
-    for (const h of [12, 24, 36]) kit.put(box(1.4, 0.05, 0.05), metal, 0, h, 0);
-    kit.pop();
-    world.addCollider(mast.x, mast.z, 0.6);
-    S.spots.mast = { x: mast.x + 1.8, z: mast.z + 1.2 };
-    // the planned road: a line of red-topped stakes
-    for (let i = 0; i < 9; i++) { const p = at(-40 + i * 6, -40 + i * 4); kit.push(p.x, p.y, p.z); kit.put(cyl(0.05, 0.05, 1.3, 5), wood, 0, 0.65, 0); kit.put(box(0.12, 0.2, 0.12), red, 0, 1.35, 0); kit.pop(); }
+    if (windPlans) {
+      const mast = at(6, -8);
+      kit.push(mast.x, mast.y, mast.z);
+      kit.put(cyl(0.12, 0.2, 40, 5), metal, 0, 20, 0);
+      for (const h of [12, 24, 36]) kit.put(box(1.4, 0.05, 0.05), metal, 0, h, 0);
+      kit.pop();
+      world.addCollider(mast.x, mast.z, 0.6);
+      S.spots.mast = { x: mast.x + 1.8, z: mast.z + 1.2 };
+      // the planned road: a line of red-topped stakes
+      for (let i = 0; i < 9; i++) { const p = at(-40 + i * 6, -40 + i * 4); kit.push(p.x, p.y, p.z); kit.put(cyl(0.05, 0.05, 1.3, 5), wood, 0, 0.65, 0); kit.put(box(0.12, 0.2, 0.12), red, 0, 1.35, 0); kit.pop(); }
+    }
     // the reindeer fence along the north side of the calving land
     for (let i = 0; i <= 18; i++) {
       const p = at(-46 + i * 4, 34 + Math.sin(i * 0.7) * 1.5); kit.push(p.x, p.y, p.z);
@@ -142,7 +146,7 @@ export function build(G) {
     const CARD_AT = { kort_jobb: [4, -4], kort_veg: [-22, -26], kort_fugl: [-4, 22], kort_straum: [18, 2], kort_stoy: [20, -12], kort_skatt: [10, -18], kort_beite: [-14, 26] };
     const sign = new THREE.MeshStandardMaterial({ color: 0xf2ead4, roughness: 0.8 });
     const sb = new Batcher(), sk = new Kit(sb);
-    for (const [id, [lx, lz]] of Object.entries(CARD_AT)) {
+    if (windPlans) for (const [id, [lx, lz]] of Object.entries(CARD_AT)) {
       const p = at(lx, lz); sk.push(p.x, p.y, p.z); sk.put(cyl(0.04, 0.04, 1.1, 5), wood, 0, 0.55, 0); sk.put(box(0.5, 0.36, 0.04), sign, 0, 1.15, 0); sk.pop();
       village.spots[id] = { id, x: p.x, z: p.z, r: 2.4, label: 'Konsekvenskort' };
     }
@@ -180,7 +184,7 @@ export function build(G) {
   {
     const white = new THREE.MeshStandardMaterial({ color: 0xeceeee, roughness: 0.5 });
     const batch = new Batcher(), kit = new Kit(batch);
-    for (const [lx, lz] of [[-30, -30], [0, -34], [30, -40], [-36, 2], [34, 8], [-8, 40], [24, 34]]) {
+    if (windPlans) for (const [lx, lz] of [[-30, -30], [0, -34], [30, -40], [-36, 2], [34, 8], [-8, 40], [24, 34]]) {
       const p = at(lx, lz);
       kit.push(p.x, p.y, p.z); kit.put(cyl(0.6, 1.1, 32, 10), white, 0, 16, 0); kit.put(box(1.4, 1.4, 3.6), white, 0, 32.4, -0.6); kit.pop();
       const rot = new THREE.Group(); rot.position.set(p.x, p.y + 32.4, p.z + 1.4);
