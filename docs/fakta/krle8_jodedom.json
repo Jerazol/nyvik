@@ -102,10 +102,10 @@
   "id": "k8-3-10",
   "quest": "Mange måter / Tidsglimt",
   "where": "content/krle8/jodedom/q5_mangemaater.js",
-  "statement": "Rundt 15 millioner jøder i verden; ca. 7 millioner i Israel og ca. 6 millioner i USA; noen få tusen i Norge, med menigheter og synagoger i Oslo og Trondheim.",
-  "url": "",
+  "statement": "Rundt 15 millioner jøder i verden; ca. 7 millioner i Israel og ca. 6 millioner i USA; rundt 1400 i Norge, med menigheter og synagoger i Oslo og Trondheim.",
+  "url": "https://snl.no/j%C3%B8der",
   "status": "åpen",
-  "note": "Tallene er avrundet. Kontroller mot oppdatert statistikk.",
+  "note": "SNL: «I Norge bor det i dag rundt 1400 jøder» og i overkant av 15 millioner i verden. Rettet fra «noen få tusen». Tallene for Israel og USA må fortsatt kontrolleres.",
   "fiction": false,
   "issue": 58
  },

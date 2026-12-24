@@ -102,10 +102,10 @@
   "id": "k8-2-10",
   "quest": "Fire svar",
   "where": "content/krle8/identitet/q4_svar.js",
-  "statement": "Yasmin (muslim): troen på dommens dag og livet etter døden er blant trosartiklene i islam; bønn og faste i ramadan fra soloppgang (daggry) til solnedgang. Sjekk «fra soloppgang» mot «fra daggry», og at teksten sier tydelig at mange muslimske kvinner ikke bruker hijab.",
-  "url": "",
+  "statement": "Yasmin (muslim): troen på dommens dag og livet etter døden er blant trosartiklene i islam; bønn og faste i ramadan fra daggry til solnedgang.",
+  "url": "https://snl.no/ramadan",
   "status": "åpen",
-  "note": "Må faktasjekkes.",
+  "note": "Fastetiden er rettet fra «soloppgang» til «daggry» (SNL: «fra daggry til solnedgang»). Trosartiklene, og at teksten sier tydelig at mange muslimske kvinner ikke bruker hijab, må fortsatt sjekkes.",
   "fiction": false,
   "issue": 56
  },

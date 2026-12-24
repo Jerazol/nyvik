@@ -50,7 +50,7 @@ export default {
   kart: [
     ['hedda', 'Til slutt: Hvor bor jøder i verden i dag? Her er et kart med avrundede tall.'],
     ['forteller', 'Det bor rundt 15 millioner jøder i verden. Omtrent 7 millioner bor i Israel, og omtrent 6 millioner i USA. Resten bor spredt i mange land, blant annet i Frankrike, Canada, Storbritannia og Argentina.'],
-    ['forteller', 'I Norge bor det noen få tusen jøder. Mange av dem bor i Oslo og Trondheim, der det finnes synagoger.'],
+    ['forteller', 'I Norge bor det rundt 1400 jøder. Mange av dem bor i Oslo og Trondheim, der det finnes synagoger.'],
     ['noa', 'Så vi er ikke mange her. Det er derfor det betyr så mye når noen spør i stedet for å gjette.'],
   ],
   q_kart: {

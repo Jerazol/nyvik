@@ -58,10 +58,10 @@
   "id": "k10-1-06",
   "quest": "Trommene / tidsglimt",
   "where": "content/krle10/urfolk/tidsglimt.js",
-  "statement": "Freavnantjahke gievrie: trommen ble tatt fra en sørsamisk mann i en rettssak i 1692, lå i København i over 300 år og kom hjem til et sørsamisk museum (Saemien Sijte) i 2023.",
-  "url": "",
+  "statement": "Freavnantjahke gievrie: eierne Bendix Andersen Frennings Fjeld og Jon Torchelsen Fipling-Skov forklarte trommen for Thomas von Westen i Namdalen i 1723, og den ble tatt samme år. Den var i Kunstkammeret i København i 1730 og på museum i Meiningen i Tyskland fra 1837. I 2023 kom den hjem til det sørsamiske museet Saemien Sijte i Snåsa.",
+  "url": "https://no.wikipedia.org/wiki/Fr%C3%B8yningsfjelltromma",
   "status": "åpen",
-  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Sjekk navn, år og museum.",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Rettet: Spillet sa «rettssak i 1692» og «i København i over 300 år». Det var en sammenblanding med Anders Poulsens tromme (tatt i 1691, rettssak i Vadsø i 1692; se https://snl.no/runebomme_-_samiske_trommer). Året 1723 støttes også av https://munin.uit.no/handle/10037/29732. Sjekk også om «goavddis» (nordsamisk) er riktig ord for en sørsamisk tromme i oppdrag 4, der «gievrie» er det sørsamiske ordet.",
   "fiction": false,
   "issue": 62
  },

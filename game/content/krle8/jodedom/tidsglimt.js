@@ -27,7 +27,7 @@ export default {
       ['forteller', 'Det bor rundt 15 millioner jøder i verden. Det er færre enn det bor mennesker i Nederland.'],
       ['forteller', 'De fleste bor i Israel og i USA. Mange bor også i Frankrike, Canada, Storbritannia, Argentina og Russland.'],
       ['forteller', 'Gjennom historien har jøder flyttet mange ganger, ofte fordi de ble forfulgt. At et folk bor spredt i mange land, kalles diaspora.'],
-      ['forteller', 'I Norge er det noen få tusen jøder. Det finnes to jødiske menigheter, med synagoger i Oslo og Trondheim.'],
+      ['forteller', 'I Norge bor det rundt 1400 jøder. Det finnes to jødiske menigheter, med synagoger i Oslo og Trondheim.'],
     ],
     q: {
       by: 'forteller', q: 'Omtrent hvor mange jøder bor det i verden i dag?',

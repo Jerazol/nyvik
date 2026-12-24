@@ -59,9 +59,9 @@
   "quest": "Snublesteinene / Museet",
   "where": "content/krle8/minnet/q2_snublesteinene.js",
   "statement": "26.10.1942 ble jødiske menn arrestert; 26.11.1942 kvinner og barn. Samme dag gikk Donau fra Oslo med over 500 jøder til Stettin og videre til Auschwitz. Over 770 jøder ble deportert fra Norge; de fleste ble drept, bare noen få overlevde. Norsk politi deltok.",
-  "url": "",
-  "status": "åpen",
-  "note": "Kontroller tallene (529/532 på Donau, 772/773 deporterte, 34–38 overlevende).",
+  "url": "https://snl.no/Holocaust_i_Norge",
+  "status": "kontrollert",
+  "note": "SNL: menn på Østlandet arrestert natt til 26. oktober, kvinner og barn natt til 26. november 1942; 529 på Donau; 772 deportert i 1942–43; norsk politi hentet dem. Dekker «over 500» og «over 770».",
   "fiction": false,
   "issue": 60
  },
@@ -69,10 +69,10 @@
   "id": "k8-4-07",
   "quest": "Snublesteinene",
   "where": "content/krle8/minnet/q2_snublesteinene.js",
-  "statement": "Snublesteinene i spillet er generiske og har ikke navn. De ekte steinene har navn; læreren bruker det virkelige registeret over snublesteiner i Norge. Rundt tusen jøder flyktet til Sverige, ofte med hjelp fra vanlige folk og motstandsgrupper.",
+  "statement": "Snublesteinene i spillet er generiske og har ikke navn. De ekte steinene har navn; læreren bruker det virkelige registeret over snublesteiner i Norge.",
   "url": "",
   "status": "fiksjon",
-  "note": "Steinene er fiksjon uten navn. Kontroller «rundt tusen».",
+  "note": "Steinene er fiksjon uten navn. Tallet på flyktninger er flyttet til k8-4-13.",
   "fiction": true,
   "issue": 61
  },
@@ -128,6 +128,17 @@
   "url": "",
   "status": "åpen",
   "note": "Må faktasjekkes.",
+  "fiction": false,
+  "issue": 60
+ },
+ {
+  "id": "k8-4-13",
+  "quest": "Snublesteinene",
+  "where": "content/krle8/minnet/q2_snublesteinene.js",
+  "statement": "Rundt tusen jøder flyktet til Sverige, ofte med hjelp fra vanlige folk og motstandsgrupper.",
+  "url": "",
+  "status": "åpen",
+  "note": "Lå tidligere skjult i fiksjonspunktet k8-4-07. Tallet er trolig for lavt: Flere framstillinger oppgir rundt 1200 eller mer. Finn tallet hos HL-senteret, og rett det også i oppdrag 3.",
   "fiction": false,
   "issue": 60
  }

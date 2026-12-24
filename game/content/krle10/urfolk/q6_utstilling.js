@@ -38,11 +38,11 @@ export default {
     ] },
     tiril: { label: 'Repeter med Tiril', lines: [['tiril', 'Farmor er i kyrkja kvar søndag. Eg har tenkt mykje på heilage stader etter turen din.']], qs: [
       { by: 'tiril', q: 'Kva har ei kyrkje og ein heilag stad i naturen felles?', options: ['Mange meiner ein bør vise respekt der', 'Begge er bygde av menneske', 'Begge er verna som nasjonalpark', 'Ingenting'], correct: 0, explain: 'Grunnen til at stadene er heilage, er ulik – men respekten er felles.' },
-      { by: 'tiril', q: 'Kva skjedde med tromma som vart teken frå eigaren i 1692?', options: ['Ho kom heim til eit samisk museum i 2023', 'Ho vart brend same året', 'Ho er framleis i ein privat samling', 'Ho vart seld på auksjon'], correct: 0, explain: 'Tromma låg i Danmark i over 300 år før ho kom heim til eit samisk museum.' },
+      { by: 'tiril', q: 'Kva skjedde med tromma som vart teken frå eigarane i 1723?', options: ['Ho kom heim til eit samisk museum i 2023', 'Ho vart brend same året', 'Ho er framleis i ein privat samling', 'Ho vart seld på auksjon'], correct: 0, explain: 'Tromma var først i København og så på eit museum i Tyskland. Etter 300 år kom ho heim til eit samisk museum.' },
     ] },
     sander: { label: 'Repeter med Sander', lines: [['sander', 'Jeg tar de vanskelige ordene. Definisjonsmakt, for eksempel.']], qs: [
       { by: 'sander', q: 'Hva er definisjonsmakt?', options: ['Makt til å bestemme hvordan noe eller noen blir beskrevet og forstått', 'Makt til å skrive ordbøker', 'Makt til å stemme ved valg', 'Makt over naturressurser'], correct: 0, explain: 'Den som skriver kildene, skiltene og brosjyrene, påvirker hvordan andre blir sett.' },
-      { by: 'sander', q: 'Hvilket land var det første som skrev under på ILO 169?', options: ['Norge', 'Sverige', 'Canada', 'Australia'], correct: 0, explain: 'Norge skrev under i 1990.' },
+      { by: 'sander', q: 'Hvilket land var det første som sluttet seg til (ratifiserte) ILO 169?', options: ['Norge', 'Sverige', 'Canada', 'Australia'], correct: 0, explain: 'Norge ratifiserte konvensjonen i 1990.' },
     ] },
     even: { label: 'Repeter med Even', lines: [['even', 'Jeg har lest om Læstadius. Han var visst en ganske spesiell prest.']], qs: [
       { by: 'even', q: 'Hvem startet læstadianismen?', options: ['Presten Lars Levi Læstadius', 'Misjonæren Thomas von Westen', 'Kong Christian IV', 'Sametinget'], correct: 0, explain: 'Læstadius startet vekkelsen rundt 1845. Bevegelsen finnes fortsatt i dag.' },

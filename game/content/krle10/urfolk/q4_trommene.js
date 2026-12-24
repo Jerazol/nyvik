@@ -25,13 +25,13 @@ export default {
     cards: [
       { year: 1550, when: 'Før 1600', short: 'egen religion', text: 'Samisk religion lever i familiene: hellige steder, noaider og trommer.' },
       { year: 1640, when: '1600-tallet', short: 'kristning', text: 'Kongen og kirka vil kristne samene. Prester reiser rundt i Sápmi.' },
-      { year: 1692, when: '1692', short: 'trommen tatt', text: 'En tromme blir tatt fra eieren i en rettssak og sendt til København.' },
       { year: 1716, when: '1716', short: 'misjonen', text: 'Thomas von Westen leder misjonen. Mange trommer blir tatt og brent, og noaider blir forfulgt.' },
+      { year: 1723, when: '1723', short: 'trommen tatt', text: 'En sørsamisk tromme blir tatt fra eierne i Namdalen og sendt til København.' },
       { year: 1844, when: 'Rundt 1845', short: 'læstadianismen', text: 'Presten Lars Levi Læstadius starter en vekkelse som sprer seg i Sápmi.' },
-      { year: 2023, when: '2023', short: 'trommen hjem', text: 'Trommen fra 1692 kommer hjem til et samisk museum.' },
+      { year: 2023, when: '2023', short: 'trommen hjem', text: 'Trommen fra 1723 kommer hjem til et samisk museum.' },
     ],
     wrong: 'Ikke helt. Hva må ha skjedd først?',
-    done: 'Tidslinjen er i orden. Over 300 år mellom trommen ble tatt og den kom hjem.',
+    done: 'Tidslinjen er i orden. Det gikk 300 år fra trommen ble tatt til den kom hjem.',
   },
   q_trommer: {
     by: 'inga', q: 'Hvorfor tok misjonærene trommene?',

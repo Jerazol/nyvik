@@ -26,7 +26,7 @@ export default {
     ],
   },
   afterLine: [
-    ['ruth', 'Den første streken er den rare. Grunnloven fra 1814 regnes som en av de friesteste i sin tid. Likevel stengte den døra for oss.'],
+    ['ruth', 'Den første streken er den rare. Grunnloven fra 1814 regnes som en av de frieste i sin tid. Likevel stengte den døra for oss.'],
     ['ruth', 'Gå til lovsteinen, du. Jeg tror den har noe å vise deg.'],
   ],
   atStone: [
