@@ -106,7 +106,7 @@ The player is, as in samfunnsfag, a member of the host family (`heim`, bokmål).
 | `ande` | Ánde | `sara` | nb (+ North Sami) | 10 | Translates his grandmother's text (A4 q4) |
 | `biret` | Biret | `sara` | nb (+ North Sami) | 10 | Author of a short North Sami text, **needs Sami review** |
 | `solveig` | ordfører Solveig Lie | `sigrid` | nn | 10 | Wants nynorsk as the municipality's målform |
-| `aune` **new** | kommunestyrerepresentant Bjørn Aune | `aune` **new** | nb | 10 | Wants a neutral målform |
+| `aasen` **new** | kommunestyrerepresentant Bjørn Aasen | `aasen` **new** | nb | 10 | Wants a neutral målform |
 | `sjur` **new** | ordsamlaren Sjur (1840s, fiction inspired by real word collectors) | `ordsamlar` **new** | nn | 10 | Writes down the smed family's speech in the time hop |
 | `hauge` **new** | sensor Brit Hauge | `hauge` **new** | nn | 10 | The external examiner in the fagsamtale |
 
@@ -270,13 +270,13 @@ Each act needs 2–5 short texts (150–700 words) written for the game, in the 
 |---|---|---|---|---|
 | 1 | **Dialektjakten** | 16 | Meet 6 people around town who speak different dialects (written as dialect, short lines). Place them on a simple map of the dialect areas, find two features each (*æ/eg/jeg*, *ikkje/ikke/itte*). Then a comment on the phone says some dialects are «ugly»: write a reply. | Which feature is typical of …? · Where do attitudes to dialects come from? |
 | 2 | **Lovsteinen husker** | 15 | Three hops. 1840s: Danish is the written language; ordsamlaren Sjur writes down the smed family's speech (fiction inspired by Ivar Aasen's collecting). 1885: the Storting decides that the «landsmål» and the written language are equal (a deep-dive stone). 1950s: young Gudrun's schoolbooks have forms crossed out by parents (samnorsk). Today: Ánde explains that Sami is an official language too. Build a timeline (Rekkefølge). | Why did Norway end up with two written standards? · Which languages are official in Norway today? |
-| 3 | **Argumentene** | 6, 9 | Read two original letters to the editor (one by Kaja, nn, for nynorsk; one by Aune, nb, for neutral). Highlight claims, arguments and counter-arguments; sort the appeals into *etos, patos, logos*. | Which appeal is this? · Which argument is the strongest, and why? |
+| 3 | **Argumentene** | 6, 9 | Read two original letters to the editor (one by Kaja, nn, for nynorsk; one by Aasen, nb, for neutral). Highlight claims, arguments and counter-arguments; sort the appeals into *etos, patos, logos*. | Which appeal is this? · Which argument is the strongest, and why? |
 | 4 | **Leserinnlegget** | 7, 9, 10, 11 | Write your own debate article (five paragraphs: introduction with claim, 2–3 arguments, a counter-argument you answer, conclusion). Checks: 5 paragraphs, connectives, a counter-argument marker, a source marked with *ifølge*. Publish it in Skuleavisa (front page reused from Act IV). | – (writing only) |
 | 5 | **Folkemøtet** | 9 | The folkemøte before the vote: pick a side, choose 3 of 6 arguments, answer one counter-argument (the hearing argument builder from samfunnsfag). The kommunestyre votes; several outcomes, every side shown in the summary. | Which counter-argument will you answer? · What did the other side get right? |
 
 - **Deep dives:** **Ivar Aasen og Knud Knudsen**; **Jamstillingsvedtaket 1885**; **Snakkar ungdom dårlegare?** (texting, emoji, English loanwords: aim 8 in a small dose); **Samisk, kvensk, romani, romanes og tegnspråk**.
 - **Begrepsboka:** dialekt, sosiolekt, skriftspråk, målform, hovedmål, sidemål, landsmål, riksmål, samnorsk, offisielt språk, minoritetsspråk, påstand, argument, motargument, etos, patos, logos, femavsnittsmodellen.
-- **People:** Solveig (nn), Aune (nb), Kaja (nn), Sander (nb), Even (nb), Ánde (nb), Gudrun (nb), Sjur (nn), dialect speakers (one new family each, set per family as usual; their lines are dialect, whitelisted in the checker).
+- **People:** Solveig (nn), Aasen (nb), Kaja (nn), Sander (nb), Even (nb), Ánde (nb), Gudrun (nb), Sjur (nn), dialect speakers (one new family each, set per family as usual; their lines are dialect, whitelisted in the checker).
 - **Ending:** the published article and the vote result; summary of the language-history timeline.
 
 ### 10. trinn · Akt 4 – Tentamen (model text, mock exam, comparison, fagsamtale) · weeks 44–01
@@ -359,3 +359,11 @@ Ids as in samfunnsfag: `n8-<act>-<nr>` and `n10-<act>-<nr>`, one JSON list per a
 4. **Aims not in the autumn plans** (Swedish/Danish, poetry, digital media, translations from other languages): are they taught in 9th grade or the spring? Should «Nabospråk» be built now as an optional act?
 5. **Native readers:** can the Sami consultant from samfunnsfag also review Biret's short text, and do you know Swedish, Danish and dialect readers?
 6. **The fictional målform debate:** is it a good driving conflict for 10th grade, or too close to real local debates where you teach?
+
+**Defaults the game uses until the teacher answers** (each question is a GitHub issue with the label `question`):
+1. Bokmål is the hovedmål and all sidemål practice goes towards nynorsk. The hovedmål choice is stored (`nyvik-nor-hovedmal`) but only bokmål is offered for now.
+2. «Skrivemappa» is an HTML file the pupil saves and hands in on the learning platform.
+3. The game uses plain, general terms, not the school's own short names.
+4. Swedish/Danish, poetry, digital media and translations wait for the spring and 9th-grade plans; «Nabospråk» is not built now.
+5. Biret's North Sami text is an optional draft, marked for the Sami consultant.
+6. The fictional målform debate is kept, clearly fictional and balanced, and its outcome depends on the pupil's arguments.

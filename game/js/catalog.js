@@ -81,7 +81,18 @@ export const SUBJECTS = [
   },
   // Placeholders: shown greyed out as «kommer». Delete a line to hide that subject.
   { id: 'krle', name: 'KRLE',     icon: '🕊️', status: 'kommer' },
-  { id: 'nor',  name: 'Norsk',    icon: '📜', status: 'kommer' },
+  {
+    id: 'nor', name: 'Norsk', icon: '📜', status: 'klar',
+    curriculum: 'NOR01-08',
+    world: 'Nyvik',
+    play: 'game.html',
+    registry: () => import('./acts/nor.js'),
+    grades: {
+      8:  { title: 'Nyvik forteller', blurb: 'Biblioteket åpner igjen, og klassen skriver Nyvik-boka. I arkivet ligger et uferdig manus fra 1920.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+      9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
+      10: { title: 'Nyvik – Skuleavisa', blurb: 'Klassen lager skoleavisa, Nyvik krangler om målform, og tentamen nærmer seg.', terms: { haust: { status: 'arbeid', note: 'Under arbeid.' }, var: { status: 'ukjent' } } },
+    },
+  },
 ];
 
 export const subjectById = id => SUBJECTS.find(s => s.id === id);

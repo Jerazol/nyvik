@@ -37,6 +37,11 @@ export const FAMILIES = {
   internat:  { name: 'Lærerinne Dahl ved internatskolen (1936)', lang: 'nb' },
   // Naturfag (docs/naturfag-plan.md)
   dale:      { name: 'Naturfaglærar Ingvild Dale', lang: 'nn' },
+  // Norsk (docs/norsk-plan.md)
+  lunde:     { name: 'Bibliotekar Ragna Lunde ved Nyvik bibliotek', lang: 'nn' },
+  aasen:     { name: 'Kommunestyrerepresentant Bjørn Aasen', lang: 'nb' },
+  ordsamlar: { name: 'Ordsamlaren Sjur (1840-åra, oppdikta)', lang: 'nn' },
+  hauge:     { name: 'Sensor Brit Hauge', lang: 'nn' },
   lab:       { name: 'Forsker Nadia Rahimi ved et universitetslaboratorium', lang: 'nb' },
   geo:       { name: 'Geolog Kristian Nes', lang: 'nb' },
 };
