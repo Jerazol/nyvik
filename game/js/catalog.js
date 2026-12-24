@@ -92,7 +92,18 @@ export const SUBJECTS = [
       10: { title: 'Nyvik – Undringspodden', blurb: 'Undringspodden fortsetter to år etter: urfolk, hinduisme og lysfester i Nyvik.', terms: { haust: { status: 'arbeid', note: 'Akt 1–3 er ferdige som utkast og må faktasjekkes. Akt 1 venter på samisk gjennomgang.' }, var: { status: 'ukjent' } } },
     },
   },
-  { id: 'nor',  name: 'Norsk',    icon: '📜', status: 'kommer' },
+  {
+    id: 'nor', name: 'Norsk', icon: '📜', status: 'klar',
+    curriculum: 'NOR01-08',
+    world: 'Nyvik',
+    play: 'game.html',
+    registry: () => import('./acts/nor.js'),
+    grades: {
+      8:  { title: 'Nyvik forteller', blurb: 'Biblioteket åpner igjen, og klassen skriver Nyvik-boka. I arkivet ligger et uferdig manus fra 1920.', terms: { haust: { status: 'arbeid', note: 'Akt 1–4 er ferdige som utkast og må faktasjekkes. Tekstene er skrevet for spillet og bør leses av læreren før bruk.' }, var: { status: 'ukjent' } } },
+      9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
+      10: { title: 'Nyvik – Skuleavisa', blurb: 'Klassen lager skoleavisa, Nyvik krangler om målform, og tentamen nærmer seg.', terms: { haust: { status: 'arbeid', note: 'Akt 1–4 er ferdige som utkast og må faktasjekkes. Tekstene er skrevet for spillet og bør leses av læreren før bruk.' }, var: { status: 'ukjent' } } },
+    },
+  },
 ];
 
 export const subjectById = id => SUBJECTS.find(s => s.id === id);

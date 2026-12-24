@@ -30,7 +30,7 @@ export async function runGlimpse(G, id, key) {
   if (g.year) await ui.portal(act.year ?? '', 'Tilbake i ' + (act.place ?? 'Nyvik'));
   if (first) {
     G.state.glimpses.push(id);
-    G.ui.unlock(g.term);
+    if (g.term) G.ui.unlock(g.term);
     G.bonus(15, 'Tidsglimt fullført');
   }
 }

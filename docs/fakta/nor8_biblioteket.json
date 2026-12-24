@@ -1,0 +1,192 @@
+[
+  {
+    "id": "n8n-1-01",
+    "quest": "Hele akten",
+    "where": "content/nor8/biblioteket/folk.js",
+    "statement": "Nyvik, Nyvik bibliotek, skriveklubben, bokbussen i Nyvik, manuset «Lykta» og alle personene i akten er oppdiktet.",
+    "url": "",
+    "status": "kontrollert",
+    "note": "Fiksjon.",
+    "fiction": true
+  },
+  {
+    "id": "n8n-1-02",
+    "quest": "Hele akten",
+    "where": "content/nor/tekster/README.md",
+    "statement": "Alle tekstene i akten (Ragnas artikkel, Vikens artikkel, rutetabellen, oppskriften, novelleutdraget, læreboksiden og «Lykta») er skrevet for spillet og er ikke hentet fra publiserte verk.",
+    "url": "",
+    "status": "kontrollert",
+    "note": "Opphavsrett: læreren bør likevel lese tekstene.",
+    "fiction": true
+  },
+  {
+    "id": "n8n-1-03",
+    "quest": "Første blikk",
+    "where": "content/nor/tekster/nor8_hundrear.js",
+    "statement": "Årstallene i «Hundre år med bøker i Nyvik» (første bibliotek for hundre år siden, bokbuss i 1960-åra) gjelder det oppdiktede Nyvik.",
+    "url": "",
+    "status": "kontrollert",
+    "note": "Fiksjon, men skal virke troverdig for en norsk kystkommune.",
+    "fiction": true
+  },
+  {
+    "id": "n8n-1-04",
+    "quest": "Første blikk",
+    "where": "content/nor/tekster/nor8_hundrear.js",
+    "statement": "Folkebibliotek i Norge er gratis å bruke, og mange låner ut mer enn bøker (lydbøker, filmer, spill, noen steder verktøy).",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mot folkebibliotekloven og eksempler fra norske bibliotek.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-05",
+    "quest": "Første blikk",
+    "where": "content/nor8/biblioteket/begreper.js",
+    "statement": "Lesing deles ofte i førlesefase, lesefase og etterlesefase, med ulike lesestrategier i hver fase.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mot læreplanen (LK20, norsk) og vanlige læreverk.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-06",
+    "quest": "Midt i teksten",
+    "where": "content/nor/tekster/nor8_glemmer.js",
+    "statement": "For over hundre år siden målte forskere hvor fort vi glemmer nye ord (glemselskurven), og mye forsvinner de første dagene hvis det ikke brukes.",
+    "url": "",
+    "status": "åpen",
+    "note": "Ebbinghaus (1885). Sjekk formuleringen.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-07",
+    "quest": "Midt i teksten",
+    "where": "content/nor/tekster/nor8_glemmer.js",
+    "statement": "Gjenkalling (å prøve å huske uten å se i boka) gir bedre læring enn å lese den samme teksten flere ganger.",
+    "url": "",
+    "status": "åpen",
+    "note": "Forskning på «retrieval practice» / testeffekten.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-08",
+    "quest": "Midt i teksten",
+    "where": "content/nor/tekster/nor8_glemmer.js",
+    "statement": "Å fordele repetisjon over flere dager virker bedre enn å lese alt på én gang.",
+    "url": "",
+    "status": "åpen",
+    "note": "Forskning på spredt repetisjon («spacing»).",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-09",
+    "quest": "Midt i teksten",
+    "where": "content/nor/tekster/nor8_glemmer.js",
+    "statement": "Søvn hjelper hjernen å ta vare på det vi har lært.",
+    "url": "",
+    "status": "åpen",
+    "note": "Forskning på søvn og hukommelse.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-10",
+    "quest": "Midt i teksten",
+    "where": "content/nor8/biblioteket/begreper.js",
+    "statement": "Et VØL-skjema har kolonnene Vet, Ønsker å vite og Lært.",
+    "url": "",
+    "status": "åpen",
+    "note": "",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-11",
+    "quest": "Riktig verktøy",
+    "where": "content/nor8/biblioteket/begreper.js",
+    "statement": "Definisjonene av skumlesing, letelesing og nærlesing.",
+    "url": "",
+    "status": "åpen",
+    "note": "Begrepet «letelesing» brukes i noen læreverk; andre sier «søkelesing» eller «skanning». Læreren velger ord.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-12",
+    "quest": "Riktig verktøy",
+    "where": "content/nor/tekster/nor8_kassa.js",
+    "statement": "Læreboksiden om fotosyntesen: klorofyll fanger lysenergi; planten bruker vann og karbondioksid og lager sukker; oksygen slippes ut.",
+    "url": "",
+    "status": "åpen",
+    "note": "Forenklet for 8. trinn.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-13",
+    "quest": "Riktig verktøy",
+    "where": "content/nor/tekster/nor8_kassa.js",
+    "statement": "Vaffeloppskriften (4 egg, 1 dl sukker, 5 dl mel, 5 dl melk, 100 g smør) gir omtrent ti plater.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mengdene.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-14",
+    "quest": "Hobbykvelden",
+    "where": "content/nor8/biblioteket/q5_hobbykvelden.js",
+    "statement": "Rådene om muntlig presentasjon: tilpass språket til mottakeren, en åpning som fanger, en tydelig avslutning, virkemidler som gjenstander, bilder og pauser.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mot læreplanen (muntlige ferdigheter).",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-15",
+    "quest": "Hobbykvelden",
+    "where": "content/nor/tekster/nor8_lykta.js",
+    "statement": "«Lykta» er skrevet med en rettskriving som ligner riksmål rundt 1920: små forbokstaver i substantiver, men fortsatt «aa», «hvad», «efter», «sne», «blev», «noget» og «nu».",
+    "url": "",
+    "status": "åpen",
+    "note": "Avgjort i akt 2: Store forbokstaver i substantiver ble avskaffet i riksmålet i 1907, så manuset har små forbokstaver. «aa» er beholdt: «å» ble offisielt i 1917, men mange privatpersoner fortsatte med «aa». «hvad» og «efter» var riktig fram til 1938. Kontroller årstallene (se også n8n-2-14 og n8n-2-15). Akt 1 oppdrag 5 siterer fortsatt «Sne» og «Aar» med stor forbokstav og må rettes (felles endring).",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-16",
+    "quest": "Tidsglimt: Runene",
+    "where": "content/nor8/biblioteket/tidsglimt.js",
+    "statement": "Runer er den eldste skriften vi kjenner fra Norge; den eldre runerekka hadde 24 tegn; runer ble brukt til korte tekster i stein, bein og tre.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk med Store norske leksikon. Årstallet «ca. 400» og «Østlandet» er et eksempel (jf. Tunesteinen).",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-17",
+    "quest": "Tidsglimt: Bokbussen",
+    "where": "content/nor8/biblioteket/tidsglimt.js",
+    "statement": "Bokbusser og bokbåter kjører fortsatt i mange norske kommuner.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk dagens tall.",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-18",
+    "quest": "Tidsglimt: Hjernen",
+    "where": "content/nor8/biblioteket/tidsglimt.js",
+    "statement": "Hjernen har ikke et medfødt lesesenter; lesing bruker områder for syn og språk. Øynene beveger seg i rykk (sakkader) og stopper kort på ordene.",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mot leseforskning (f.eks. Dehaene).",
+    "fiction": false
+  },
+  {
+    "id": "n8n-1-19",
+    "quest": "Hele akten",
+    "where": "content/nor/ordpar.js",
+    "statement": "Ordparene bokmål–nynorsk som målformsjekken bruker (126 par).",
+    "url": "",
+    "status": "åpen",
+    "note": "Sjekk mot Bokmålsordboka og Nynorskordboka.",
+    "fiction": false
+  }
+]

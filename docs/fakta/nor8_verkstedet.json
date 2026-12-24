@@ -1,0 +1,122 @@
+[
+ {
+  "id": "n8n-3-01",
+  "quest": "Hele akten",
+  "where": "content/nor8/verkstedet/folk.js",
+  "statement": "Skriveverkstedet, Nyvik-boka, jenta med lykta og alle personene i akten er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n8n-3-02",
+  "quest": "Hele akten",
+  "where": "content/nor/tekster/nor8_verkstedet_*.js",
+  "statement": "De tre åpningene av «Lykta», Petters fortelling, Tirils fortelling, modellfortellingen og alle eksempelsetningene er skrevet for spillet og er ikke hentet fra publiserte verk.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Opphavsrett: læreren bør likevel lese tekstene.",
+  "fiction": true
+ },
+ {
+  "id": "n8n-3-03",
+  "quest": "Fire linser",
+  "where": "content/nor8/verkstedet/begreper.js",
+  "statement": "De fire fortellermåtene i norskfaget på ungdomstrinnet er handlingsreferat, tankereferat, replikk og skildring.",
+  "url": "https://ndla.no/",
+  "status": "ukontrollert",
+  "note": "Sjekk mot læreverket klassen bruker; noen bruker «direkte tale» for replikk.",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-04",
+  "quest": "Fire linser",
+  "where": "content/nor8/verkstedet/begreper.js",
+  "statement": "Et tankereferat har ofte et tenkeverb (tenkte, lurte, håpet).",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "Spillet sjekker tankereferat ved å se etter slike verb – en forenkling.",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-05",
+  "quest": "Samme scene, fire måter",
+  "where": "js/ui/nor/verkstedet_ui.js",
+  "statement": "Replikker skrives med tankestrek foran eller i anførselstegn, og hver ny person som snakker får ny linje.",
+  "url": "https://www.sprakradet.no/",
+  "status": "ukontrollert",
+  "note": "Sjekk Språkrådets regler for tankestrek og anførselstegn.",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-06",
+  "quest": "Samme scene, fire måter",
+  "where": "js/ui/nor/verkstedet_ui.js",
+  "statement": "Skildringer bruker sanseinntrykk (syn, hørsel, lukt, smak, følelse).",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "Spillet sjekker skildring med en ordliste over sanseord – en forenkling.",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-07",
+  "quest": "Tre måter å begynne på",
+  "where": "content/nor8/verkstedet/begreper.js",
+  "statement": "«In medias res» er latin for «midt i tingene»; uttrykket kommer fra Horats' Ars poetica.",
+  "url": "https://snl.no/in_medias_res",
+  "status": "ukontrollert",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-08",
+  "quest": "Tre måter å begynne på",
+  "where": "content/nor8/verkstedet/begreper.js",
+  "statement": "En retrospektiv åpning begynner med slutten eller noe som har skjedd, og ser tilbake.",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-09",
+  "quest": "Skriveøkta",
+  "where": "content/nor8/verkstedet/q4_okta.js",
+  "statement": "Krav til fortellingen: 250–500 ord, minst tre avsnitt, alle fire fortellermåtene, en åpningstype, riktige replikktegn og et høydepunkt.",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "Sjekk ordgrensene mot lærerens krav.",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-10",
+  "quest": "Les andres",
+  "where": "content/nor8/verkstedet/q5_andre.js",
+  "statement": "«To stjerner og et ønske» er en vanlig responsmetode i norsk skole.",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-11",
+  "quest": "Tidsglimt: Vis, ikke fortell",
+  "where": "content/nor8/verkstedet/tidsglimt.js",
+  "statement": "«Vis, ikke fortell» (show, don't tell) er et vanlig skriveråd: leseren får tegnene og forstår følelsen selv.",
+  "url": "",
+  "status": "ukontrollert",
+  "note": "",
+  "fiction": false
+ },
+ {
+  "id": "n8n-3-12",
+  "quest": "Tidsglimt: Hvorfor tankestrek?",
+  "where": "content/nor8/verkstedet/tidsglimt.js",
+  "statement": "I norske bøker er tankestrek foran replikker vanlig, mens mange andre språk bruker anførselstegn; begge er riktige på norsk så lenge man er konsekvent.",
+  "url": "https://www.sprakradet.no/",
+  "status": "ukontrollert",
+  "note": "",
+  "fiction": false
+ }
+]

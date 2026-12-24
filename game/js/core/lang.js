@@ -26,7 +26,9 @@ export function lintLine(lang, text) {
 }
 
 // Walks a content object and checks every line against its speaker's language.
-// Lines are [speakerId, text] pairs; questions/sorts are objects with `by`.
+// Lines are [speakerId, text] pairs; questions/sorts/texts are objects with `by` (a text written by a
+// character is checked in that character's standard). An object with `nolint: true`, or with a `lang`
+// other than nb/nn (e.g. 'gammel' for old riksmål spelling, 'dialekt', 'se' for North Sami), is skipped.
 export function lintContent(content, langOf, where = '') {
   const problems = [];
   const check = (speaker, text, path) => {
@@ -42,6 +44,7 @@ export function lintContent(content, langOf, where = '') {
       }
       node.forEach((n, i) => walk(n, `${path}[${i}]`, speaker));
     } else if (node && typeof node === 'object') {
+      if (node.nolint || (node.lang && !['nb', 'nn'].includes(node.lang))) return;
       const sp = node.by ?? speaker;
       for (const [k, v] of Object.entries(node)) {
         if (k === 'by' || k === 'id') continue;

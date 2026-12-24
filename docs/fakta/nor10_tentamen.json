@@ -1,0 +1,146 @@
+[
+ {
+  "id": "n10n-4-01",
+  "quest": "modell",
+  "where": "content/nor10/tentamen/begreper.js",
+  "statement": "En analyse består av innledning, påstand, belegg (sitat), forklaring og avslutning.",
+  "url": "",
+  "status": "åpen",
+  "note": "Oppbygningen er en vanlig skolemodell, ikke en fast regel. Sjekk mot lærebok og lærerens mal."
+ },
+ {
+  "id": "n10n-4-02",
+  "quest": "modell",
+  "where": "content/nor10/tentamen/begreper.js",
+  "statement": "Avslutningen i en analyse samler trådene og kommer ikke med helt nye opplysninger.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-03",
+  "quest": "talen",
+  "where": "content/nor10/tentamen/begreper.js",
+  "statement": "Retorisk spørsmål: et spørsmål som stilles for å få tilhørerne til å tenke, ikke for å få svar.",
+  "url": "https://snl.no/retorisk_spørsmål",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-04",
+  "quest": "talen",
+  "where": "content/nor10/tentamen/begreper.js",
+  "statement": "Gjentakelse (anafor) brukes for å lage rytme og understreke et poeng.",
+  "url": "https://snl.no/anafor",
+  "status": "åpen",
+  "note": "Spillet bruker «gjentakelse», ikke «anafor». Sjekk hvilket ord læreren bruker."
+ },
+ {
+  "id": "n10n-4-05",
+  "quest": "talen",
+  "where": "content/nor10/tentamen/q2_tale.js",
+  "statement": "Evens artikkel bruker mest patos: personlige opplevelser som vekker følelser.",
+  "url": "https://snl.no/patos",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-06",
+  "quest": "talen",
+  "where": "content/nor/tekster/nor10_tentamen_tale.js",
+  "statement": "Norge fikk sin egen grunnlov i 1814, og 17. mai feirer grunnlovsdagen.",
+  "url": "https://snl.no/Grunnloven",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-07",
+  "quest": "provedag",
+  "where": "content/nor10/tentamen/tidsglimt.js",
+  "statement": "Til skriftlig eksamen vurderes tekstene av eksterne sensorer etter felles kjennetegn på måloppnåelse.",
+  "url": "https://www.udir.no/eksamen-og-prover/eksamen/",
+  "status": "åpen",
+  "note": "Sjekk at beskrivelsen av sensur og kjennetegn er riktig for gjeldende år."
+ },
+ {
+  "id": "n10n-4-08",
+  "quest": "provedag",
+  "where": "content/nor10/tentamen/tidsglimt.js",
+  "statement": "Muntlig eksamen i norsk er en fagsamtale der sensor stiller spørsmål.",
+  "url": "https://www.udir.no/eksamen-og-prover/eksamen/",
+  "status": "åpen",
+  "note": "Formen på muntlig eksamen varierer mellom skoler og år. Sjekk."
+ },
+ {
+  "id": "n10n-4-09",
+  "quest": "provedag",
+  "where": "content/nor10/tentamen/q3_provedag.js",
+  "statement": "Eleven skriver en analyse på hovedmål og en kortere tekst på sidemål på tentamen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Tentamensformen bestemmes lokalt. Tilpass til skolens tentamen."
+ },
+ {
+  "id": "n10n-4-10",
+  "quest": "provedag",
+  "where": "content/nor10/tentamen/q3_provedag.js",
+  "statement": "Nynorsk: presens av a-verb ender på -ar («snakkar»), og «ikkje», «eg», «kva», «korleis».",
+  "url": "https://sprakradet.no/nynorsk/",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-11",
+  "quest": "sammenlign",
+  "where": "content/nor10/tentamen/q4_sammenlign.js",
+  "statement": "Biret (ca. 98 år) begynte på skolen for over 90 år siden, og da skulle samiske barn lære norsk; samisk ble ikke brukt i undervisningen (fornorskingspolitikken).",
+  "url": "https://snl.no/fornorsking",
+  "status": "åpen",
+  "note": "Må gjennomgås av samisk fagperson (standard 5). Sjekk årstall mot Birets alder i samfunnsfag-aktene."
+ },
+ {
+  "id": "n10n-4-12",
+  "quest": "sammenlign",
+  "where": "content/nor/tekster/nor10_tentamen_biret.js",
+  "statement": "Birets minne er skrevet på nordsamisk og oversatt av Ánde. Spillet viser bare oversettelsen.",
+  "url": "",
+  "status": "åpen",
+  "note": "UTKAST: Hele teksten og fremstillingen av en samisk skolestart skal leses av en samisk fagperson før bruk. Ingen nordsamiske setninger er laget."
+ },
+ {
+  "id": "n10n-4-13",
+  "quest": "sammenlign",
+  "where": "content/nor10/tentamen/q4_sammenlign.js",
+  "statement": "Det finnes et nordsamisk ord som betyr både «å høre til» og «å være hjemme».",
+  "url": "",
+  "status": "åpen",
+  "note": "Påstand i Ándes replikk, ikke sjekket. Må bekreftes eller skrives om av samisk fagperson."
+ },
+ {
+  "id": "n10n-4-14",
+  "quest": "sammenlign",
+  "where": "content/nor10/tentamen/tidsglimt.js",
+  "statement": "En oversettelse er alltid også en tolkning; oversetteren må velge der ord ikke har en direkte motsvarighet.",
+  "url": "https://snl.no/oversettelse",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-15",
+  "quest": "fagsamtale",
+  "where": "content/nor10/tentamen/begreper.js",
+  "statement": "En fagsamtale er en muntlig samtale der eleven viser kompetanse og bruker fagbegreper.",
+  "url": "",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-4-16",
+  "quest": "fagsamtale",
+  "where": "content/nor10/tentamen/tidsglimt.js",
+  "statement": "Fortellermåter: handling, beskrivelse, replikker og tanker.",
+  "url": "",
+  "status": "åpen",
+  "note": "Begrepet «fortellermåter» brukes ulikt i lærebøker. Sjekk."
+ }
+]

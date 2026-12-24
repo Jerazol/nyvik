@@ -50,6 +50,11 @@ export const FAMILIES = {
   museum:    { name: 'Museumsformidlere (oppdiktet; hver akt gir sin egen beskrivelse)', lang: 'nb' },
   eidsvoll:  { name: 'Riksforsamlingen på Eidsvoll 1814 (navnløse representanter)', lang: 'nb' },
   storting1851: { name: 'Stortinget i 1851 (navnløse representanter med typiske synspunkter fra debattene)', lang: 'nb' },
+  // Norsk (docs/norsk-plan.md)
+  lunde:     { name: 'Bibliotekar Ragna Lunde ved Nyvik bibliotek', lang: 'nn' },
+  aasen:     { name: 'Kommunestyrerepresentant Bjørn Aasen', lang: 'nb' },
+  ordsamlar: { name: 'Ordsamlaren Sjur (1840-åra, oppdikta)', lang: 'nn' },
+  hauge:     { name: 'Sensor Brit Hauge', lang: 'nn' },
   lab:       { name: 'Forsker Nadia Rahimi ved et universitetslaboratorium', lang: 'nb' },
   geo:       { name: 'Geolog Kristian Nes', lang: 'nb' },
 };
