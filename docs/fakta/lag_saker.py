@@ -42,7 +42,7 @@ def main():
                 its = [it for it in items if L.category(it) == kind and not it.get('issue')]
                 if not its:
                     continue
-                labels = ['faktasjekk', f'{grade}. trinn', label] + (['samisk'] if act_id in SAMISK else []) + ([page['subject']] if page.get('subject') else [])
+                labels = ['faktasjekk', f'{grade}. trinn', label] + (['samisk'] if act_id in SAMISK else []) + [page.get('subject', 'samfunnsfag')]
                 t = f'Faktasjekk {subject}{grade}. trinn, {title}: {what} ({len(its)})'
                 body = (f'**{subject.capitalize()}{grade}. trinn · {title}** ({lead}) · act id `{act_id}` · lista: `docs/fakta/{act_id}.json`\n\n'
                         f'{intro}\n\n'
