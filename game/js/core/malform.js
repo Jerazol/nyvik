@@ -3,7 +3,9 @@
 //   checkStandard(text, 'nb' | 'nn') → [{ word, hint }]  (unique; empty = nothing to check)
 // The game says «Sjekk dette», never «Feil»: many alternative forms are allowed, and the list only
 // holds forms that are not allowed in the other standard.
-import { PAIRS } from '../../content/nor/ordpar.js';
+import { PAIRS as BASE } from '../../content/nor/ordpar.js';
+import { PAIRS as SMIA } from '../../content/nor/ordpar_smia.js';   // the pairs added by 10. trinn «Smia»
+const PAIRS = [...BASE, ...SMIA];
 
 const split = s => (s ? s.split('|') : []);
 const NB = new Map(), NN = new Map();

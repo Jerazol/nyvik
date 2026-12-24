@@ -93,7 +93,10 @@ export function runChecks(task, text) {
     out.dialogue = { ok, note: ok ? 'Du har replikker' : 'Start en replikk med tankestrek (–) eller sett den i «»' };
   }
   if (task.capitals) {
-    const bad = (text.trim()[0] && text.trim()[0] !== text.trim()[0].toUpperCase()) || /[.!?]\s+[a-zæøå]/.test(text);
+    // after «!» or «?» a small letter is right in dialogue («– Kom! ropte hun.», «Kom!» ropte hun), so on
+    // dialogue lines and inside «» only a full stop needs a capital after it
+    const lineBad = l => /^\s*[–-]/.test(l) ? /\.\s+[a-zæøå]/.test(l) : /[.!?]\s+[a-zæøå]/.test(l.replace(/«[^»]*»\s*[a-zæøå]?/g, '«»'));
+    const bad = (text.trim()[0] && text.trim()[0] !== text.trim()[0].toUpperCase() && !/^[«–-]/.test(text.trim())) || text.split('\n').some(lineBad);
     out.capitals = { ok: !bad, note: bad ? 'Sjekk dette: stor bokstav først i setningen' : 'Stor bokstav etter punktum' };
   }
   if (task.connectives) {
@@ -111,7 +114,8 @@ export function runChecks(task, text) {
     const ok = COUNTER.some(c => plain.includes(c));
     out.counter = { ok, note: ok ? 'Du tar med et motargument' : 'Ta med et motargument («Noen vil kanskje si …»)' };
   }
-  const hits = checkStandard(text, task.standard ?? 'nb');
+  // quotes from a text in the other written standard are not the pupil's own forms
+  const hits = checkStandard(task.quote ? text.replace(/«[^»]*»/g, ' ') : text, task.standard ?? 'nb');
   out.standard = { ok: !hits.length, note: hits.length ? `Sjekk dette: ${hits.slice(0, 3).map(h => `«${h.word}» – ${h.hint}`).join('; ')}` : (task.standard === 'nn' ? 'Nynorskformer' : 'Bokmålsformer') };
   return out;
 }
@@ -124,7 +128,7 @@ export function runVerksted(ctx) {
   return new Promise(res => {
     const wrap = el('div', 'nr verk'), left = el('div', 'col'), side = el('div', 'col');
     wrap.append(left, side); $('options').append(wrap);
-    if (task.brief) left.append(el('div', 'card', task.brief));
+    if (task.brief) { const b = el('div', 'card', task.brief); b.style.whiteSpace = 'pre-line'; left.append(b); }
     const ta = el('textarea'); ta.placeholder = 'Skriv her …'; ta.spellcheck = true; ta.lang = task.standard === 'nn' ? 'nn' : 'nb';
     left.append(ta);
     const listBox = el('div', 'card'), list = el('div', 'list');
