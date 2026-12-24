@@ -44,7 +44,7 @@ two tests in the plans suggest one cross-cutting feature: a revision mode.
 | **Your own** digital traces | Act IV q3 uses the in-game location log — a clever stand-in, but there is no step where pupils think about their *real* traces | Partly |
 | **Getting traces deleted** | Only the optional glimpse «Retten til å bli glemt» (Datatilsynet, Slettmeg.no); q3's question says traces are «hard to remove» | **Partly — optional only**, although it is a plan goal |
 | Privacy, own and others' | Act IV q4 (Petter's photo, Even and the age limit) | Covered well |
-| (Not in the plans) Ytringsfrihet | Act IV q2 | Extra, but in LK20 — keep |
+| (Not in the plans) Ytringsfrihet | Act IV q2 | Extra. Not named in SAF01-05; LK20 has it in KRLE after 7th grade (RLE01-04) — keep |
 
 **Order:** the plans run Act I (wk 36–37) → Act II (38–44) → Act III (45–48) → Act IV (49–51), exactly the
 game's order. The only difference is inside Act II: the plan introduces *kjønnsroller* right after roles
@@ -92,7 +92,7 @@ Act II gets the most school time (about six weeks), which fits it having the mos
 
 - Reordering Act II to put gender roles second: little gain, breaks q3's link to norms.
 - More country examples in Act III: already covered by the four-group sort.
-- Removing ytringsfrihet from Act IV because it is not in the plan: it is in LK20 and fits the story.
+- Removing ytringsfrihet from Act IV because it is not in the plan: it is not named in the samfunnsfag aims (SAF01-05), but LK20 has it in KRLE after 7th grade, and it fits the story.
 
 ## 4. What the plans do not tell us
 

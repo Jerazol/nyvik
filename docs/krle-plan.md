@@ -1,6 +1,6 @@
 # Nyvik for KRLE – preliminary game plan (8. and 10. trinn, autumn)
 
-Status: **draft for the teacher's review.** Nothing is built yet. Based on the school's autumn work plans for KRLE (8th grade weeks 36–51, 10th grade weeks 34–01, paraphrased) and LK20 «Læreplan i kristendom, religion, livssyn og etikk» (RLE01-04), competence aims after 10th grade. The spring terms and 9th grade have no plans yet; they are shown as «ikke planlagt ennå» and nothing is invented for them.
+Status: **draft for the teacher's review.** All seven acts are built (see `game/README-krle.md`); the content is not yet fact-checked by a person. Based on the school's autumn work plans for KRLE (8th grade weeks 36–51, 10th grade weeks 34–01, paraphrased) and LK20 «Læreplan i kristendom, religion, livssyn og etikk» (RLE01-04), competence aims after 10th grade. The spring terms and 9th grade have no plans yet; they are shown as «ikke planlagt ennå» and nothing is invented for them.
 
 The same rules apply as for samfunnsfag:
 - At most 2–3 questions per interaction.
@@ -206,7 +206,7 @@ Seven acts: four in 8th grade, three in 10th grade. Numbering on the start page:
 | 5 | **Hvem fortalte?** | Sources and the power to define (7) | Three texts about Sami religion in **Kildelupen**: a missionary report (1700s), a modern Sami researcher, a tourist brochure selling «shaman drums». Then the same for another people: an old museum label calling a Māori object «primitive» vs a museum's new label written with the community. | Who wrote most of the old sources, and why does it matter? · What is wrong with the tourist brochure? |
 | 6 | **Utstillinga** (revision, culture week) | Revision before the test (all) | The class exhibition in the library: choose 4 exhibits (pictures and texts, no sacred objects), write a label for each with a concept, and place them in a mind-map wall (reuses `venn.js` layout as a concept map). Then four revision stations. | (station questions, max 2 each) |
 
-- **Deep dives:** **Freavnantjahke gievrie** (the drum from the 1692 court case and its return; real, presented as such); **Lars Levi Læstadius**; **Drømmetida** (Aboriginal Australian traditions, text only and sourced); **Urfolksdagen 9. august**.
+- **Deep dives:** **Freavnantjahke gievrie** (the South Sami drum collected in Namdalen in 1723 and its return in 2023; real, presented as such); **Lars Levi Læstadius**; **Drømmetida** (Aboriginal Australian traditions, text only and sourced); **Urfolksdagen 9. august**.
 - **Places/props:** Storfjellet (reused), a fictional sieidi rock (unreachable, behind a path border), Sami museum room with a glass case, library exhibition walls; no lávvu interior scenes with rituals.
 - **People:** Ánde, Elle, Biret (`sara`, nb, North Sami words in italics); Hedda (nb); a museum host (new, nb, Sami, `sara` family is not reused for this).
 - **Begrepsboka:** urfolk, urfolksreligion/naturreligion, besjelet natur, animisme (with a note on the word's history), sieidi, noaidi, goavddis (drum, described only), misjon, kristning, læstadianisme, muntlig tradisjon, definisjonsmakt.
@@ -288,7 +288,7 @@ All items go into `docs/fakta/<act-id>.json` with stable ids (`k8-1-01` …, `k1
 | k10-1-03 | Typical features of Indigenous/nature religions, and the debate about the term. | Åpen | teacher |
 | k10-1-04 | Sieidi, noaidi, goavddis: meanings and spelling in North Sami; whether a (fictional) sieidi may be shown at all. | Åpen (H, S) | **Sami consultant** |
 | k10-1-05 | The mission in Sápmi 1600–1700s (e.g. Thomas von Westen), drum confiscations and burnings, persecution of noaidi. | Åpen (H) | **Sami consultant** |
-| k10-1-06 | Freavnantjahke gievrie: the drum taken at the 1692 court case, held in Denmark, returned to a Sami museum in 2023. | Åpen | **Sami consultant** |
+| k10-1-06 | Freavnantjahke gievrie: the drum handed over to Thomas von Westen in Namdalen in 1723, sent to Copenhagen, in Meiningen (Germany) from 1837, returned to Saemien Sijte in 2023. (Not to be confused with Anders Poulsen's drum: taken in 1691, court case in Vadsø in 1692.) | Åpen | **Sami consultant** |
 | k10-1-07 | Læstadianism: Lars Levi Læstadius, revival from the 1840s, spread in Sápmi and Northern Norway; still present today. | Åpen | **Sami consultant** + Christian reader |
 | k10-1-08 | Biret's Læstadian upbringing and the family's mixed views are plausible and not a cliché. | Fiksjon + Åpen (S) | **Sami consultant** |
 | k10-1-09 | The Māori museum-label example and Aboriginal «Dreaming» text are accurate and sourced. | Åpen | teacher (Indigenous source material) |
