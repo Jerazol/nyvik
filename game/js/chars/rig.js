@@ -6,6 +6,7 @@
 //         apron, vest, scarf, cap, hat, beard, scale, width, headScale, belt, hood, tie, glasses, rolledSleeves,
 //         body: 'm'|'f' (guessed when missing), child (guessed from scale when missing) }
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { makeBodyKit } from './body.js';
 import { chunkyHead } from './head.js';
 import { cloth } from '../world/style.js';
@@ -122,12 +123,63 @@ export function buildPerson(input) {
 
   root.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(root);
+  // Draw calls: a person is built from ~70 small meshes (every finger, every hair tuft). Everything that does
+  // not move on its own is merged into one mesh per material on the joint it hangs from, which brings a
+  // person down to ~25 draw calls. The joints (and the eyes, brows and mouth, which the head animates) stay.
+  const joints = new Set([rig, hips, torso, ...legs, ...legs.map(l => l.userData.knee), ...arms, ...arms.map(a => a.userData.elbow),
+    ...arms.map(a => a.userData.hand), head, H.group, ...(H.keep ?? [])]);
+  const fineSet = new Set(fine);
+  fine.length = 0;
+  collapse(rig, joints, fineSet, fine);
   return {
     root, rig, hips, torso, legs, arms, head, H, fine, fineOn: true,
     knees: legs.map(l => l.userData.knee), elbows: arms.map(a => a.userData.elbow), hands: arms.map(a => a.userData.hand),
     height: bb.max.y, radius: 0.4 * (look.scale ?? 1) * Math.max(1, input.width ?? 1),
     phase: Math.random() * 10, mb: 0, seed: Math.random() * 100,
   };
+}
+
+// Merge the static meshes under each joint: one mesh per (material, shadow, fine) bucket.
+function collapse(top, joints, fineSet, fine) {
+  // a group that holds a joint somewhere below it must stay a group (its transform matters)
+  const holdsJoint = o => joints.has(o) || o.children.some(holdsJoint);
+  const containers = [];
+  top.traverse(o => { if (joints.has(o) || (o === top)) containers.push(o); });
+  const inv = new THREE.Matrix4();
+  for (const c of containers) {
+    const buckets = new Map(), victims = [];
+    c.updateMatrixWorld(true); inv.copy(c.matrixWorld).invert();
+    const visit = o => {
+      for (const ch of [...o.children]) {
+        if (joints.has(ch)) continue;
+        if (!ch.isMesh && holdsJoint(ch)) { joints.add(ch); containers.push(ch); continue; }   // handled as its own container
+        if (ch.isMesh) {
+          const g = ch.geometry, sig = Object.keys(g.attributes).sort().join() + (g.index ? '|i' : '');
+          const key = [ch.material.uuid, ch.castShadow, fineSet.has(ch), sig].join('/');
+          if (!buckets.has(key)) buckets.set(key, { mat: ch.material, cast: ch.castShadow, fine: fineSet.has(ch), list: [] });
+          buckets.get(key).list.push(ch);
+        }
+        if (ch.children.length) visit(ch);
+        victims.push(ch);
+      }
+    };
+    visit(c);
+    if (!victims.length) continue;
+    let ok = true;
+    const made = [];
+    for (const b of buckets.values()) {
+      const geos = b.list.map(m => m.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)));
+      const geo = geos.length === 1 ? geos[0] : mergeGeometries(geos);
+      if (!geo) { ok = false; break; }
+      const m = new THREE.Mesh(geo, b.mat); m.castShadow = b.cast; m.userData.fine = b.fine;
+      made.push(m);
+    }
+    if (!ok) { for (const m of made) m.geometry.dispose(); for (const v of victims) if (v.isMesh && fineSet.has(v)) fine.push(v); continue; }
+    for (const v of victims) if (v.parent && !joints.has(v)) v.parent.remove(v);
+    for (const m of made) { c.add(m); if (m.userData.fine) fine.push(m); }
+  }
+  // fine meshes that are joints themselves (brows, mouth) or sit inside kept groups
+  for (const m of fineSet) if (m.parent && !fine.includes(m) && joints.has(m)) fine.push(m);
 }
 
 const damp = (c, t, k, dt) => c + (t - c) * Math.min(1, k * dt);

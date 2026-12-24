@@ -177,13 +177,16 @@ export function build(G) {
     floor.receiveShadow = preset.shadows; scene.add(floor);
     SQUARES.ruta_gran = { x: plant.x, z: plant.z, label: 'Ruta i granplantasjen' }; }
 
-  // the kommune's sign: the car park that may come
+  // the kommune's sign: the car park that may come. In later acts the case is over, and the board is a
+  // plain sign for the walking area.
   const sy = ground(signAt.x, signAt.z), srot = Math.atan2(-signAt.x, -signAt.z);   // faces the town
   kit.push(signAt.x, sy, signAt.z, srot);
   for (const lx of [-0.95, 0.95]) kit.put(cyl(0.05, 0.05, 2.2, 6), dark, lx, 1.1, -0.08);
   kit.put(box(2.38, 1.22, 0.05), grey, 0, 1.6, -0.035);          // the board itself; the text is on the front
   kit.pop();
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.15), new THREE.MeshStandardMaterial({ map: signTex([['PLANLAGT', true, 130, 0.26], ['PARKERING', true, 130, 0.55], ['Nyvik kommune · Idrettshallen', false, 50, 0.82]]) }));
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.15), new THREE.MeshStandardMaterial({ map: signTex(G.act.id === 'nat8_tjernet'
+    ? [['PLANLAGT', true, 130, 0.26], ['PARKERING', true, 130, 0.55], ['Nyvik kommune · Idrettshallen', false, 50, 0.82]]
+    : [['MYRTJERNET', true, 110, 0.3], ['Turområde', false, 80, 0.58], ['Nyvik kommune · Ta med søpla heim', false, 46, 0.83]]) }));
   board.position.set(signAt.x, sy + 1.6, signAt.z); board.rotation.y = srot; scene.add(board);
   world.addCollider(signAt.x, signAt.z, 0.5);
 

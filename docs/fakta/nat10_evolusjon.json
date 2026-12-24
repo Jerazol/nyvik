@@ -1,0 +1,312 @@
+[
+ {
+  "id": "n10-3-01",
+  "quest": "Like bein",
+  "where": "content/nat10/evolusjon/q1_like_bein.js",
+  "statement": "Biblioteket i Nyvik, utstillingen «Nyvik gjennom 4,6 milliardar år», Ingvild Dale, Vilde Myren, Mari, Even, Petter og de andre personene er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-02",
+  "quest": "Like bein",
+  "where": "content/nat10/evolusjon/q1_like_bein.js",
+  "statement": "Forbeina til menneske, flaggermus, hval og fugl har de samme hoveddelene: én overarmsknokkel, to underarmsknokler (hos fugl og flaggermus delvis redusert/sammenvokst), håndrotsknokler, mellomhånd og fingre.",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet tegning i ui/nat/evo_bein.js: antall håndrots- og fingerledd er stilisert, ikke anatomisk nøyaktig.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-03",
+  "quest": "Like bein",
+  "where": "content/nat10/evolusjon/q1_like_bein.js",
+  "statement": "Homologe organer er organer med samme opphav fra en felles stamform, selv om de brukes ulikt.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-04",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Darwin tegnet et forgreinet tre med ordene «I think» over i notatbok B i 1837.",
+  "url": "",
+  "status": "åpen",
+  "note": "Notebook B, s. 36 (Darwin Online).",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-05",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Linné ga ut Systema Naturae i 1735 og regnet artene som skapt og uforanderlige (han åpnet senere for noe endring gjennom krysning).",
+  "url": "",
+  "status": "åpen",
+  "note": "Nyanse: spørsmålet om Linnés syn er forenklet.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-06",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Lamarck ga ut Philosophie zoologique i 1809 med tanken om at egenskaper et individ får i løpet av livet, går i arv.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-07",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Lyell ga ut første bind av Principles of Geology i 1830: jorda er formet av langsomme prosesser over svært lang tid.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-08",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Darwin og Wallace la fram naturlig utvalg sammen i Linnean Society i London i 1858; Artenes opprinnelse kom i 1859.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-09",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Mendel publiserte forsøkene med erteplanter i 1866 (lagt fram 1865).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-10",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "DNA-strukturen ble beskrevet i 1953 (Watson og Crick, bygget på blant annet Rosalind Franklins røntgenbilder).",
+  "url": "",
+  "status": "åpen",
+  "note": "Kortet nevner Franklin, Watson og Crick; Wilkins er utelatt for plassens skyld.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-11",
+  "quest": "Notatboka",
+  "where": "content/nat10/evolusjon/q2_notatboka.js",
+  "statement": "Lamarcks giraff (strekker halsen, ervervet egenskap arves) mot Darwins (variasjon fra fødselen, utvalg over generasjoner) – standard skoleeksempel.",
+  "url": "",
+  "status": "åpen",
+  "note": "Selve giraffhalsens evolusjon er omdiskutert (også seksuell seleksjon); spillet bruker den som klassisk illustrasjon.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-12",
+  "quest": "Seleksjonsspelet",
+  "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
+  "statement": "Fjellharen skifter til hvit vinterpels om høsten, og tidspunktet styres hovedsakelig av daglengden, ikke av snøen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-13",
+  "quest": "Seleksjonsspelet",
+  "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
+  "statement": "At snøen har kommet senere på Storfjellet de siste høstene, og Vildes viltkamera, er oppdiktet. At snøsesongen blir kortere mange steder i Norge, må faktasjekkes.",
+  "url": "",
+  "status": "åpen",
+  "note": "Fiksjon for stedet; den generelle trenden må sjekkes (f.eks. Norsk klimaservicesenter).",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-14",
+  "quest": "Seleksjonsspelet",
+  "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
+  "statement": "Forskere i Montana (USA) fulgte snøskoharer med radiohalsbånd; harer med feil farge mot bakken hadde høyere dødelighet (Zimova, Mills og Nowak 2016, Ecology Letters).",
+  "url": "",
+  "status": "åpen",
+  "note": "Kilde må lenkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-15",
+  "quest": "Seleksjonsspelet",
+  "where": "content/nat10/evolusjon/q3_seleksjonsspillet.js",
+  "statement": "Noen steder finnes harer som holder seg brune om vinteren; slike områder med fargevariasjon kan gi arten bedre muligheter til å tilpasse seg (Mills m.fl. 2018, Science).",
+  "url": "",
+  "status": "åpen",
+  "note": "Kilde må lenkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-16",
+  "quest": "Seleksjonsspelet",
+  "where": "js/ui/nat/kode.js",
+  "statement": "Simuleringen i ui/nat/kode.js er en forenklet modell: én egenskap (dagen haren blir hvit), konstant bestandsstørrelse, snøen én dag senere per generasjon, overlevelse avhenger av avvik og rovdyrsyn. Tallene er ikke virkelige.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Modell; står på grafen.",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-17",
+  "quest": "Isolert",
+  "where": "content/nat10/evolusjon/q4_isolert.js",
+  "statement": "Røyeformene i Djupvatnet og Grunnvatnet på Storfjellet, demningen og småkraftverket er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-18",
+  "quest": "Isolert",
+  "where": "content/nat10/evolusjon/q4_isolert.js",
+  "statement": "Røya vandret inn i norske innsjøer fra havet etter siste istid, da havet sto høyere enn i dag.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-19",
+  "quest": "Isolert",
+  "where": "content/nat10/evolusjon/q4_isolert.js",
+  "statement": "Isen trakk seg tilbake fra store deler av Norge for omkring 10 000–11 000 år siden.",
+  "url": "",
+  "status": "åpen",
+  "note": "Varierer mye fra sted til sted.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-20",
+  "quest": "Isolert",
+  "where": "content/nat10/evolusjon/q4_isolert.js",
+  "statement": "Innsjømodellen i ui/nat/evo_innsjo.js er forenklet: kroppsstørrelse som eneste egenskap, ett optimum per vann, «1000 generasjoner» er bare en etikett.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Modell; står i figuren.",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-21",
+  "quest": "Isolert",
+  "where": "content/nat10/evolusjon/q4_isolert.js",
+  "statement": "Regulering av vannstand kan tørrlegge grunne gyteplasser for røye.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-22",
+  "quest": "Livets tre",
+  "where": "content/nat10/evolusjon/q5_livets_tre.js",
+  "statement": "Mennesket og sjimpansen har en felles stamform som levde for om lag 6–7 millioner år siden.",
+  "url": "",
+  "status": "åpen",
+  "note": "Anslagene varierer (ca. 5–8 mill. år).",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-23",
+  "quest": "Livets tre",
+  "where": "content/nat10/evolusjon/q5_livets_tre.js",
+  "statement": "Rekkefølgen i slektstreet: røye (fisk) skilte lag først, så frosk (amfibier), så hare (pattedyr), og til slutt sjimpanse og menneske.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-24",
+  "quest": "Livets tre",
+  "where": "content/nat10/evolusjon/q5_livets_tre.js",
+  "statement": "DNA-stolpene i ui/nat/evo_tre.js viser bare rekkefølgen i likhet med mennesket, ikke prosenter.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Bevisst uten tall.",
+  "fiction": true
+ },
+ {
+  "id": "n10-3-25",
+  "quest": "Livets tre",
+  "where": "content/nat10/evolusjon/q5_livets_tre.js",
+  "statement": "Hest og esel kan få muldyr, som nesten alltid er sterile.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-26",
+  "quest": "Tidsglimt",
+  "where": "content/nat10/evolusjon/tidsglimt.js",
+  "statement": "Darwin var på Galápagos i september–oktober 1835 med HMS Beagle; han var 26 år.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-27",
+  "quest": "Tidsglimt",
+  "where": "content/nat10/evolusjon/tidsglimt.js",
+  "statement": "John Gould identifiserte finkene Darwin tok med som beslektede arter; spottefuglene og skilpaddeskallene varierte mellom øyene.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-28",
+  "quest": "Tidsglimt",
+  "where": "content/nat10/evolusjon/tidsglimt.js",
+  "statement": "Wallace sendte Darwin brevet (Ternate-essayet) i 1858.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-29",
+  "quest": "Tidsglimt",
+  "where": "content/nat10/evolusjon/tidsglimt.js",
+  "statement": "Bjørkemåleren: den første mørke formen ble registrert ved Manchester i 1848; mot slutten av 1800-tallet var nesten alle mørke der; den mørke formen skyldes en mutasjon i ett gen (cortex); etter lover mot luftforurensning fra 1950-tallet ble den lyse formen vanlig igjen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-30",
+  "quest": "Tidsglimt",
+  "where": "content/nat10/evolusjon/tidsglimt.js",
+  "statement": "I flere norske innsjøer lever flere former av røye side om side (plankton-, bunn- og fiskespisende), og forskere er uenige om de er egne arter.",
+  "url": "",
+  "status": "åpen",
+  "note": "Eksempler: Fjellfrøsvatnet, Skogsfjordvatnet (UiT).",
+  "fiction": false
+ },
+ {
+  "id": "n10-3-31",
+  "quest": "Begrepsboka",
+  "where": "content/nat10/evolusjon/begreper.js",
+  "statement": "Definisjonene i begrepsboka (evolusjon, art, artsdannelse osv.) er forenklet for 10. trinn.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ }
+]

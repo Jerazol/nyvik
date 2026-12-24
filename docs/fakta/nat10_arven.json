@@ -1,0 +1,282 @@
+[
+ {
+  "id": "n10-2-01",
+  "quest": "Hele akten",
+  "where": "content/nat10/arven/folk.js",
+  "statement": "Ingvild Dale, oldemor Gudrun, Tiril, Kaja, Sander, forskeren Nadia Rahimi, kaninene Mokka, Pepper, Snø og kaninslekta, GenTalent-reklamen og utstillingen på biblioteket er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-2-02",
+  "quest": "Oppskrifta",
+  "where": "content/nat10/arven/q1_oppskrifta.js",
+  "statement": "Planteceller har cellevegg, cellemembran, cellekjerne og grønnkorn; dyreceller har cellemembran og cellekjerne, men ikke cellevegg eller grønnkorn; bakterier har cellevegg og cellemembran, men ingen cellekjerne (DNA-et ligger fritt, ofte som en ring).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-03",
+  "quest": "Oppskrifta",
+  "where": "content/nat10/arven/q1_oppskrifta.js",
+  "statement": "I DNA passer A med T og C med G (komplementære basepar).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-04",
+  "quest": "Oppskrifta",
+  "where": "content/nat10/arven/begreper.js",
+  "statement": "Mennesker har 46 kromosomer i vanlige kroppsceller, i 23 par.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-05",
+  "quest": "Erteforsøket",
+  "where": "content/nat10/arven/q2_erter.js",
+  "statement": "Gul frøfarge hos erter er dominant over grønn. Krysning GG × gg gir bare gule (Gg); Gg × Gg gir omtrent 3 gule : 1 grønn.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-06",
+  "quest": "Erteforsøket",
+  "where": "content/nat10/arven/q2_erter.js",
+  "statement": "Pelsfarge hos kaniner styres av flere gener. Modellen med ett gen for brun (B) og hvit (b) er en forenkling (og det sies i spillet).",
+  "url": "",
+  "status": "åpen",
+  "note": "Forenklet modell, sagt i spillet. Bør sjekkes at «hvit recessiv» ikke er direkte feil som forenkling (albino c-genet er recessivt).",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-07",
+  "quest": "Erteforsøket",
+  "where": "content/nat10/arven/q2_erter.js",
+  "statement": "Kaniner kan få rundt 6–7 unger i ett kull (Tirils replikk).",
+  "url": "",
+  "status": "åpen",
+  "note": "Typisk kullstørrelse hos tamkanin er omtrent 4–8. Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-08",
+  "quest": "Tre generasjoner",
+  "where": "content/nat10/arven/q3_generasjonar.js",
+  "statement": "Rød-grønn fargeblindhet arves kjønnsbundet og recessivt via X-kromosomet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-09",
+  "quest": "Tre generasjoner",
+  "where": "content/nat10/arven/q3_generasjonar.js",
+  "statement": "Omtrent 8 av 100 gutter og under 1 av 100 jenter i Norge har rød-grønn fargeblindhet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Tallene gjelder befolkninger med nordeuropeisk opphav (ca. 8 % av menn, ca. 0,5 % av kvinner). Må faktasjekkes for Norge.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-10",
+  "quest": "Tre generasjoner",
+  "where": "content/nat10/arven/q3_generasjonar.js",
+  "statement": "Løvemunn (Antirrhinum): rød × hvit gir rosa avkom (intermediær arv / ufullstendig dominans); rosa × rosa gir omtrent 1 rød : 2 rosa : 1 hvit.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-11",
+  "quest": "Arv og miljø",
+  "where": "content/nat10/arven/q4_miljo.js",
+  "statement": "De fleste mutasjoner har liten eller ingen betydning; noen er skadelige og noen få er nyttige.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-12",
+  "quest": "Arv og miljø",
+  "where": "content/nat10/arven/q4_miljo.js",
+  "statement": "Mutasjoner kan gjøre bakterier motstandsdyktige mot antibiotika.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-13",
+  "quest": "Arv og miljø",
+  "where": "content/nat10/arven/q4_miljo.js",
+  "statement": "En mutasjon gjør at noen mennesker kan fordøye melkesukker (laktose) som voksne (laktasepersistens).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-14",
+  "quest": "Arv og miljø",
+  "where": "content/nat10/arven/q4_miljo.js",
+  "statement": "Eneggede tvillinger har (nesten) det samme DNA-et; tvillingstudier av tvillinger som har vokst opp hver for seg, viser at de ligner i mye (for eksempel høyde), men ikke er helt like.",
+  "url": "",
+  "status": "åpen",
+  "note": "Eneggede tvillinger kan ha noen få mutasjoner som skiller dem. Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-15",
+  "quest": "Arv og miljø",
+  "where": "content/nat10/arven/q4_miljo.js",
+  "statement": "Epigenetikk: miljøet kan påvirke hvilke gener som er slått av og på, uten at DNA-sekvensen endres. Et ungt fagfelt der mye er uavklart, særlig om arv mellom generasjoner hos mennesker.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-16",
+  "quest": "Genlaben",
+  "where": "content/nat10/arven/q5_genlaben.js",
+  "statement": "CRISPR kan klippe DNA på et bestemt sted, men kan også klippe på feil sted («off-target»-effekter).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-17",
+  "quest": "Genlaben",
+  "where": "content/nat10/arven/q5_genlaben.js",
+  "statement": "Gener fra genmodifiserte planter kan spre seg til ville slektninger (genflyt).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-18",
+  "quest": "Genlaben",
+  "where": "content/nat10/arven/q5_genlaben.js",
+  "statement": "Talent styres av mange gener og miljø (trening); det finnes ikke ett «fotballgen». Gentester rettet mot forbrukere reiser spørsmål om personvern.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-19",
+  "quest": "Mendel og ertene",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Gregor Mendel krysset erter i klosterhagen i Brno (ca. 1856–1863), dyrket nesten 30 000 erteplanter, la fram arbeidet i 1865 og publiserte i 1866. I andre generasjon fikk han 6022 gule og 2001 grønne erter.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-20",
+  "quest": "Mendel og ertene",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Mendels arbeid ble gjenoppdaget i 1900 av tre forskere (de Vries, Correns og Tschermak), 16 år etter at han døde (1884).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-21",
+  "quest": "Mendel og ertene",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Tungerulling og løse/faste øreflipper arves ikke som enkle mendelske egenskaper; eneggede tvillinger kan være ulike.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-22",
+  "quest": "Rosalind Franklin og foto 51",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Foto 51 ble tatt i 1952 ved King’s College London av Rosalind Franklins gruppe (med doktorgradsstudenten Raymond Gosling).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-23",
+  "quest": "Rosalind Franklin og foto 51",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "James Watson fikk se foto 51 i januar 1953 uten at Franklin visste det; Watson og Crick publiserte dobbelheliksmodellen i april 1953. Watson, Crick og Wilkins fikk nobelprisen i 1962; Franklin døde i 1958, 37 år gammel.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-24",
+  "quest": "Dolly",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Dolly ble født i juli 1996 ved Roslin-instituttet utenfor Edinburgh, klonet fra en jurcelle fra en voksen sau. Det krevdes 277 forsøk. Nyheten kom i februar 1997.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-25",
+  "quest": "Dolly",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Dolly fikk seks lam, døde i februar 2003 av en lungesykdom og står utstoppet på National Museum of Scotland i Edinburgh.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-26",
+  "quest": "Dolly",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Det er forbudt å klone mennesker i Norge (bioteknologiloven).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-27",
+  "quest": "Genteknologiloven",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Genteknologiloven kom i 1993. Ved godkjenning av GMO skal det, i tillegg til helse og miljø, legges vekt på samfunnsnytte, bærekraftig utvikling og etikk.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-2-28",
+  "quest": "Genteknologiloven",
+  "where": "content/nat10/arven/tidsglimt.js",
+  "statement": "Bioteknologirådet gir råd til myndighetene; det pågår en diskusjon om nye genredigeringsmetoder (som CRISPR) skal reguleres som eldre genmodifisering.",
+  "url": "",
+  "status": "åpen",
+  "note": "Status i lovarbeidet endrer seg. Må sjekkes rett før bruk.",
+  "fiction": false
+ }
+]

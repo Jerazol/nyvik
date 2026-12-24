@@ -60,12 +60,27 @@ PAGES = {
         'file': 'fakta-naturfag-8trinn.html',
         'acts': [
             ('nat8_tjernet', 'Akt 1: Myrtjernet', 'Levende natur · uke 36–42'),
+            ('nat8_forskar', 'Akt 2: Forskarlaget', 'Forskning, forsøk og sikkerhet · uke 43–51'),
         ],
         'intro': 'Oversikt over det spillet lærer bort i naturfag på 8. trinn: faktapåstandene i oppdragene og tidsglimtene, tall som er laget av modeller, og hva som er oppdiktet.',
         'before': None,
         'after': None,
         'after_nav': None,
         'notice': '<div class="box fix"><b>Samisk innhold må gjennomgås.</b> Tidsglimtet «Snø og beite» (nordsamiske ord om snø og beite) er et utkast og skal kontrolleres av en samisk fagperson før det tas i bruk i klassen.</div>',
+    },
+    'nat10': {
+        'grade': 10, 'subject': 'naturfag',
+        'file': 'fakta-naturfag-10trinn.html',
+        'acts': [
+            ('nat10_jorda', 'Akt 1: Jorda', 'Universet og platetektonikk · uke 34–39'),
+            ('nat10_arven', 'Akt 2: Arven', 'Genetikk · uke 41–46'),
+            ('nat10_evolusjon', 'Akt 3: Slektstreet', 'Evolusjon · uke 47–50'),
+        ],
+        'intro': 'Oversikt over det spillet lærer bort i naturfag på 10. trinn: faktapåstandene i oppdragene og tidsglimtene, tall som er laget av modeller, og hva som er oppdiktet.',
+        'before': None,
+        'after': None,
+        'after_nav': None,
+        'notice': '<div class="box fix"><b>Modeller er forenklinger.</b> Ballongmodellen, platesimulatoren, krysningene med kaniner og seleksjonsspillet er modeller. Tallene de gir, er ikke målinger. Se merknadene ved hver påstand.</div>',
     },
 }
 

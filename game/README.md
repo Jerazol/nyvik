@@ -166,6 +166,132 @@ whiteboard text per lesson). Deep dives: Van Helmonts pil; Potetpesten i Irland;
 (North Sami words about snow and grazing – **a draft until a Sami consultant has reviewed it**). Facts page:
 `docs/fakta-naturfag-8trinn.html`.
 
+### Shared pieces for the naturfag acts
+
+Each act after Myrtjernet has its own registry file in `js/acts/nat/` (merged by `js/acts/nat.js`). The three
+10th-grade acts fill one exhibition, «Nyvik gjennom 4,6 milliardar år», in the library (`js/world/bibliotek.js`
+for the sign and the door, `js/world/nat10_rooms.js` for the room: three sections with a case, a label board
+and `room.label()`, `room.showCase()`, `room.caseGroup`). New families: `lab` (Nadia Rahimi, nb) and `geo`
+(Kristian Nes, nb). The experiment bench (`js/ui/nat/forsok.js`) takes an act's own models and drawings
+(`runForsok({ …, models, scenes })`). Addons can react when a room is entered with `G.roomHooks.push(fn)`.
+Characters merge their non-moving parts into one mesh per material (`js/chars/rig.js`), about 28 draw calls
+per person instead of ~70.
+
+## Naturfag, 8. trinn, Akt 2 – Forskarlaget (becoming a researcher, weeks 43–51) · draft
+
+Plan: `docs/naturfag-plan.md`. Today's Nyvik, late autumn in 8th grade. A rumour on the class chat says the
+water in Myrtjernet makes you sick (and that the full moon makes everyone restless). Ingvild: «Korleis kan vi
+vite det?» The class learns to turn claims into hypotheses, to be safe in the lab, to measure, to write a lab
+report – and tests the rumour with real samples. The act stands alone: everyone is introduced again.
+Registry `js/acts/nat/nat8_forskar.js` (merged by `js/acts/nat.js`), content in `content/nat8/forskar/`, quests in
+`js/quests/nat8/forskar/`, the gym and the school hall in `js/world/forskar_rooms.js`. Facts:
+`docs/fakta/nat8_forskar.json`. Ingvild, Kaja and Tiril write nynorsk; the player, Petter, Sander, Even and the
+narrator bokmål.
+
+| # | Quest | What happens |
+|---|---|---|
+| 1 | Korleis kan vi vite? | Two posts on the phone's class chat. At the school door: sort claims into *can be tested / cannot be tested / already known*; with Even, turn both rumours into testable questions and build «Hvis …, så …» hypotheses (`js/ui/nat/forskar_hypo.js`); with Petter, check the post with the source magnifier (`js/ui/kildelupen.js`). |
+| 2 | Labben | In the naturfag room Ingvild has hidden six hazards (unlabelled bottle, loose hair over a burner, blocked eye-wash station, a bag in the walkway, a packed lunch on the bench, broken glass); she gives a hint and markers if asked. Match hazard pictograms to bottles by reading the hazard text, choose protective equipment (`js/ui/nat/forskar_lab.js`), and fill in the risk form with a risk matrix (`js/ui/nat/risiko.js`). |
+| 3 | Pulsen | In the gym: a hypothesis, the variables (sort), the 3-click risk check (`risiko.js`, quick mode), then Petter's pulse counted by tapping for 15 seconds × 4, at rest and after jumping jacks; Kaja and Even measure four more. Table with averages and a bar chart (`js/ui/nat/forskar_puls.js`). |
+| 4 | Rapporten | In the naturfag room: build the lab report from the pulse experiment, with the pupil's own hypothesis and averages (`js/ui/nat/rapport.js`); then find four mistakes in Sander's report (no control, a missing unit, opinions among the results, a conclusion the data do not support). The report is saved for the teacher. |
+| 5 | Mitt eget forsøk | Pick one of four kits (paper towels, salt and ice, music and reaction time, a plant and the light), plan it, take the risk check and run each group three times with realistic noise; judge whether the data support the hypothesis – the music experiment shows no clear difference on purpose (`js/ui/nat/forskar_eget.js`). Write the conclusion. Then at Myrtjernet: water samples from three places plus tap water as the control, a day in the incubator, a colony count against the bathing-water limit (`js/ui/nat/forskar_bakterie.js`): no basis for the rumour – and pond water is still not drinking water. Petter posts the result. |
+| 6 | Forskarmessa | In the school hall: build a poster from your own experiment (`js/ui/nat/forskar_plakat.js`; it is then drawn on your stand), answer two questions from the audience, give Tiril «two stars and a wish» on her full-moon poster, and hear why researchers check and repeat each other's work. The summary shows the report, the plan, the conclusion, the poster and the feedback. |
+
+The quests add their own props to the shared naturfag room at runtime (`js/quests/nat8/forskar/rom.js`: the six
+hazards, the four kits), so `world/nat_rooms.js` is unchanged. The mini-games share `js/ui/nat/forskar_ui.js`
+(choice steps, a bar chart, the test hook). Deep dives: Semmelweis og håndvasken (1847, Wien); Hvordan blir
+forskning til? (the research cycle and peer review); Fullmånen (what studies say – **open until fact-checked**).
+
+## Naturfag, 10. trinn, Akt 1 – Jorda (the universe and plate tectonics, weeks 34–39) · draft
+
+Plan: `docs/naturfag-plan.md`. Today's Nyvik, the autumn of 10th grade. The class builds the first room of an
+exhibition in the library, «Kvar kjem Nyvik frå?»: from the stars to the rocks under the town. The act stands
+alone: a short recap at the start, and everyone is introduced again. Registry `js/acts/nat/nat10_jorda.js`
+(merged by `js/acts/nat.js`), content in `content/nat10/jorda/`, quests in `js/quests/nat10/jorda/`, the world
+in `js/world/jorda_nyvik.js`. Facts: `docs/fakta/nat10_jorda.json` (n10-1-01…43). Ingvild Dale, Tiril and Kaja
+write nynorsk; the player, Kristian Nes (geologist, family `geo`), great-grandmother Gudrun, Even and the narrator write bokmål.
+
+| # | Quest | What happens |
+|---|---|---|
+| 1 | Stjernekvelden | Ingvild presents the exhibition outside the library. In the evening the bus takes the class up to Storfjellet: a night sky with stars, Kristian's telescope (the Andromeda galaxy, redshift). Kaja's balloon universe on the experiment bench (`js/ui/nat/forsok.js` with the model and drawing from `js/ui/nat/jorda_ballong.js`): dots farther away move farther (Hubble). Big Bang, and a sort: what the model gets right and wrong. |
+| 2 | Stjernestøv | Still on the mountain: Kaja has found the Ring Nebula. Build a star from a gas cloud, see it make heavier elements, explode as a supernova and gather the dust into a new Earth (`js/ui/nat/jorda_stov.js`). Element cards (C, O, Fe), a sort (made in Big Bang or in stars), why the Earth is special. |
+| 3 | Årstidene | Even thinks summer is when the Earth is closest to the sun. In the naturfag room (`js/world/nat_rooms.js`, shared with 8th grade; a globe and a lamp are put on the teacher's bench): the globe-and-lamp model (`js/ui/nat/jorda_arstid.js`) with the sun's height, day length and distance for June and December in Nyvik, no tilt, and Tromsø in December. Then the homework: explain it to great-grandmother Gudrun by the fountain (free text with a concept hint). |
+| 4 | Jordskjelvet | A small, harmless earthquake (the camera shakes). At the jetty Kristian and the pupil read three seismograms (P and S) and find the epicentre with three circles; then build the Earth's layers and send waves through: S-waves stop at the liquid outer core (`js/ui/nat/seismo.js`). |
+| 5 | Puslespillet | In the library's exhibition room (`js/world/nat10_rooms.js`): fit South America to Africa and find the same rocks, Glossopteris, Mesosaurus and glacial scratches on both sides; a timeline of the discoveries from Wegener to GPS (`js/ui/nat/jorda_pusle.js`). Why the theory was accepted only after 1960. |
+| 6 | Platene | Kristian's plate-boundary simulator at the café (`js/ui/nat/plater.js`): apart, ocean against continent, continent against continent, past each other; then place Iceland, the Himalaya, the Andes and the San Andreas Fault on a world map. |
+| 7 | Steinen fortel | Through the law stone to Nyvik 400 million years ago (continents collide, the Caledonian mountains rise) and 20 000 years ago (the ice sheet). Back today: glacial striations on the rock slab by the law stone and the folded layers of the shore cliff; a sort. In the exhibition room: three revision stations, then labels for the three objects in the «Jorda» case (meteorite, seismogram, folded rock; free text with concept hints). The first room opens; the summary shows the labels. |
+
+Storfjellet is a small low-poly plateau of its own, built far outside the town (x = 900) in
+`js/world/jorda_nyvik.js`. The same ground mesh has three vertex-colour palettes and three small prop groups:
+`natt` (stars, telescope, the balloon table, the bus, a seismometer), `kollisjon` (bare rock, a narrowing sea,
+mountains that rise while you watch) and `is` (white ice with a few peaks sticking up). The time hops are these
+palettes and props, not a second terrain. The sky module has no night, so `G.jorda.look(name)` lays the look
+over the sky every frame and puts the earlier values back afterwards. The world file also adds the library
+sign and door (`js/world/bibliotek.js`), a seismometer by the jetty, a laptop at the café, the shore cliff
+with folded layers and the rock slab with striations. The exhibition room is shared by the three 10th-grade
+acts; this act fills the west wall's case (`js/world/jorda_montre.js`), and the case is filled again when the
+room is entered after a reload. Deep dives: Lemaître og Hubble; Wegener på Grønlandsisen; Marie Tharp og
+havbunnskartet; Den kaledonske fjellkjeden.
+
+## Naturfag, 10. trinn, Akt 2 – Arven (heredity and genes, weeks 41–46) · draft
+
+Plan: `docs/naturfag-plan.md` («10. trinn · Akt 2» and the genetics rules in 5.5). Today's Nyvik, the autumn
+of 10th grade. The library is putting up an exhibition, and the class is responsible for the case about heredity:
+«Why do we look like our parents – but not exactly?». The act stands alone: everyone is introduced again.
+Registry `js/acts/nat/nat10_arven.js` (merged by `js/acts/nat.js`), content in `content/nat10/arven/`, quests
+in `js/quests/nat10/arven/`. Additions to the town are in `js/world/arven_by.js`: oldemor Gudrun's greenhouse west
+of her house, Tiril's rabbit hutch by the bicycle workshop, and the library sign and banner (`world/bibliotek.js`).
+Gudrun's greenhouse inside is `js/world/arven_rooms.js`. Facts: `docs/fakta/nat10_arven.json`. Ingvild, Tiril and
+Kaja write nynorsk; the player, oldemor Gudrun, Sander, the researcher Nadia Rahimi (family `lab`) and the narrator write bokmål.
+
+Genetics without stigma: the act uses peas, rabbits, snapdragons and made-up traits. The only real human example
+is red-green colour blindness, shown with an unnamed family. No named person has a hereditary disease, and the
+pupil never draws a pedigree of their own family. The rabbit model (one gene, brown or white) is called a
+simplification in the game. The Mendel deep dive also says that tongue rolling and earlobes are not simple
+Mendelian traits.
+
+| # | Quest | What happens |
+|---|---|---|
+| 1 | Oppskrifta | In the naturfag room (`world/nat_rooms.js`), use the microscope to zoom from organism to cell for a pea plant, a rabbit and a bacterium. Tick the parts of each cell (cell wall, membrane, nucleus, chloroplasts) and a comparison table fills in. Then zoom on: chromosome → gene → DNA. Build the other side of a DNA ladder, A–T and C–G (`js/ui/nat/arven_zoom.js`). |
+| 2 | Erteforsøket | In Gudrun's greenhouse: yellow × green peas, then the offspring with each other. Fill in each Punnett square from genotype chips, predict the result, and open the pods to count about 3 : 1 (`js/ui/nat/krysning.js`). Kaja asks about genotype and phenotype. At Tiril's hutch: predict Mokka × Pepper. A week later the litter arrives (five brown, one white), so Pepper must be a carrier. |
+| 3 | Tre generasjonar | A three-generation pedigree of Tiril's rabbits (`js/ui/nat/arven_skjema.js`). Some genotypes are certain; for others the answer is «BB or Bb», because the phenotype hides the genotype. Then red-green colour blindness as X-linked inheritance (the same Punnett square UI with X^R/X^r/Y). Back in the greenhouse: pink × pink snapdragons, 1 : 2 : 1 (intermediate inheritance). |
+| 4 | Arv og miljø | By the fountain: mutations as typos (a sort: no effect / harmful / useful), identical twins raised apart (natural clones, yet not alike), and a careful introduction to epigenetics as a young field. The pupil explains heredity and environment with a concept hint (saved for the teacher). |
+| 5 | Genlaben | A video call in the naturfag room. A laptop on the bench shows the researcher Nadia Rahimi in her lab (a 2D picture, `js/ui/nat/arven_video.js`; there is no 3D lab). The pupil fills a dilemma grid of benefits and risks for CRISPR, GM plants, cloning and gene tests (`js/ui/nat/arven_dilemma.js`), then checks a gene-test advert in Kildelupen (`js/ui/kildelupen.js`). |
+| 6 | Arverommet | Revision before the test in the library's exhibition room (`world/nat10_rooms.js`, section `arven`). Three stations in any order: Kaja has a test cross, Tiril the pedigree, Sander genotype or phenotype. Then the pupil picks a title and writes the label (at least three concepts). The label goes on the board, the act's exhibits go into the case (a bowl of peas, a DNA model, a rabbit and a pink snapdragon), and the case lights up. The summary shows the pedigree and the label. |
+
+The rooms are shared through `js/quests/nat10/arven/rom.js`, which handles going in and out of the naturfag room, the greenhouse and the library. Deep dives:
+- Mendel og ertene (1865, rediscovered 1900; with the note about tongue rolling)
+- Rosalind Franklin og «foto 51» (1952)
+- Dolly (1996)
+- Genteknologiloven (1993; no portal, told by the narrator)
+
+## Naturfag, 10. trinn, Akt 3 – Slektstreet (evolution, weeks 47–50) · draft
+
+Plan: `docs/naturfag-plan.md`. Today's Nyvik, late autumn in 10th grade. The library is building the
+exhibition «Nyvik gjennom 4,6 milliardar år», and the class makes the last case: «Alt levande er i slekt».
+Registry `js/acts/nat/nat10_evolusjon.js` (merged into `js/acts/nat.js`), content in `content/nat10/evolusjon/`,
+quests in `js/quests/nat10/evolusjon/`. The addon `js/world/evo_world.js` builds the library sign and door
+(`world/bibliotek.js`), the mountain area from `world/storfjellet.js` and three looks of its own: early winter
+(snow on the ridges and in patches, brown heath, white mountain hares as one InstancedMesh, Vilde's wildlife
+camera), after the ice (bare rock, boulders, the last of the glacier, a meltwater river between the two lakes;
+palette and props only, the same terrain) and a planned dam at the shallow lake. The shared exhibition room
+(`world/nat10_rooms.js`, section `slekt`) gets the act's props on first entry (`felles.js`: a table with four
+forelimb skeletons, Darwin's notebook on a lectern, and exhibits that fill the case as the act goes on).
+Facts: `docs/fakta/nat10_evolusjon.json`. Ingvild, Vilde and Mari write nynorsk; the player, Even, Petter and
+the narrator bokmål.
+
+| # | Quest | What happens |
+|---|---|---|
+| 1 | Like bein | In the exhibition room: colour the matching bones of a human arm, a bat wing, a whale flipper and a bird wing (`js/ui/nat/evo_bein.js`); the table's 3D bones take the colours afterwards. Homologous organs and a common ancestor. |
+| 2 | Notatboka | Even finds a copy of Darwin's notebook. Put Linné, Lamarck, Lyell, Darwin and Wallace, Mendel and DNA on a timeline (`js/ui/nat/evo_tidslinje.js`), then sort Lamarck's giraffe from Darwin's. |
+| 3 | Seleksjonsspelet | **Programming (aim 7).** On Storfjellet in early winter the hares are already white. A home-made block editor (`js/ui/nat/kode.js`, 12 KB, no libraries): eight lines with dropdowns (`sett … til`, `gjenta`, `hvis`), a ▶ button, a graph, and «Vis som kode» shows the same program as text. The pupil picks the rule in the `hvis` block and may change only one setting per run; done when raising the mutation rate alone makes the hares keep up better with the snow. Then: one thing the model leaves out (free text with a concept hint) and real research on hares with the wrong colour. The simulation says on the graph that it is a model. |
+| 4 | Isolert | Mari's two chars from the deep and the shallow lake. Through the law stone to Storfjellet about 10 000 years ago; the lake model (`js/ui/nat/evo_innsjo.js`): one population while the river runs, two once it dries up. Back today a dam threatens the shallow lake: loss of a population as loss of diversity, and the pupil's stance (no right or wrong). |
+| 5 | Livets tre | Build the tree of life from a table of shared traits and DNA similarity (`js/ui/nat/evo_tre.js`); four revision stations (Even, Petter, Vilde, Mari); pick the title and three lines for the case's label, which is written on the label board; the opening night. If the Jorda or Arven act is finished on this computer, their cases light up too (and show `choices.utstilling` from those saves if present); nothing needs them. |
+
+Deep dives: Darwin på Galápagos (1835) og Wallace; Bjørkemåleren og industrien (1850s, Manchester); Røya i
+norske innsjøar (Mari, no portal). Free text is saved for the teacher (`state.texts.modell`); the summary
+shows the runs of the simulation, the stance on the dam and the label.
+
 ## Øv til prøven (revision mode)
 
 Every act card on the start page (and the ☰ menu in the game) has **Øv til prøven**: the act's questions and

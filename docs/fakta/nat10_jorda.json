@@ -1,0 +1,432 @@
+[
+ {
+  "id": "n10-1-01",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Nyvik, Storfjellet, Fjordneset, Ingvild Dale, Kristian Nes og de andre personene, utstillingen på biblioteket, jordskjelvet og seismometrene er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-1-02",
+  "quest": "Årstidene",
+  "where": "content/nat10/jorda/q3_arstidene.js",
+  "statement": "Nyvik er i spillet lagt til omtrent 63° nord (sør for polarsirkelen) i globusmodellen. Plasseringen er oppdiktet.",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-1-03",
+  "quest": "Steinen fortel",
+  "where": "content/nat10/jorda/q7_steinen.js",
+  "statement": "At lovsteinen har stått i over tusen år, og svaberget med skuringsstriper og strandberget med folder i Nyvik, er oppdiktet (men typisk for norsk landskap).",
+  "url": "",
+  "status": "kontrollert",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "n10-1-04",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Andromedagalaksen er rundt 2,5 millioner lysår unna og har hundrevis av milliarder stjerner; den kan sees fra Norge på høstkvelder.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-05",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Andromedagalaksen nærmer seg Melkeveien (blåforskyvning), mens nesten alle andre galakser fjerner seg fra oss.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-06",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Edwin Hubble viste i 1929 at jo lenger unna en galakse er, desto fortere fjerner den seg (rødforskyvning).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-07",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Big Bang skjedde for rundt 13,8 milliarder år siden; den kosmiske bakgrunnsstrålingen er et annet viktig bevis i tillegg til rødforskyvningen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-08",
+  "quest": "Stjernekvelden",
+  "where": "content/nat10/jorda/q1_stjernekvelden.js",
+  "statement": "Big Bang var ikke en eksplosjon i rommet, men en utvidelse av selve rommet; ballongmodellen viser at alle punkter fjerner seg fra hverandre, men universet har ingen «utside», og galakser vokser ikke selv.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-09",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Ringtåken (M57) i stjernebildet Lyren ligger nær Vega og er restene av en stjerne omtrent som sola (en planetarisk tåke); den kan sees på sensommer- og høstkvelder.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-10",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Sola vil om rundt fem milliarder år blåse av seg de ytre lagene og ende som en hvit dverg omgitt av en planetarisk tåke – ikke som en supernova.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-11",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Fusjon av hydrogen til helium starter når kjernen i en ny stjerne blir rundt 10 millioner grader varm (solas kjerne er rundt 15 millioner grader).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-12",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Store stjerner (over rundt 8 solmasser) lager tyngre grunnstoffer i lag innover, til det er jern i kjernen; jern gir ikke energi ved fusjon, kjernen faller sammen og stjernen eksploderer som supernova.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-13",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Nesten alt hydrogen ble laget i Big Bang; karbon, oksygen, kalsium og jern er laget i stjerner og spredt da stjernene døde, mye av det (særlig jern og oksygen) i supernovaer.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-14",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Sola og jorda ble til for rundt 4,6 milliarder år siden av en sky av gass og støv; planetene vokste ved at klumper kolliderte (akkresjon).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-15",
+  "quest": "Stjernestøv",
+  "where": "content/nat10/jorda/q2_stjernestov.js",
+  "statement": "Jorda er spesiell fordi den har passe avstand til sola for flytende vann, og en atmosfære og et magnetfelt som skjermer livet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-16",
+  "quest": "Årstidene",
+  "where": "content/nat10/jorda/q3_arstidene.js",
+  "statement": "Jordaksen heller omtrent 23,4° og peker samme vei i rommet hele året; årstidene skyldes helningen, ikke avstanden til sola.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-17",
+  "quest": "Årstidene",
+  "where": "content/nat10/jorda/q3_arstidene.js",
+  "statement": "Jorda er nærmest sola i begynnelsen av januar (ca. 147,1 mill. km) og lengst unna i begynnelsen av juli (ca. 152,1 mill. km). Spillet bruker ca. 152,0 / 150,2 / 147,1 / 148,9 mill. km rundt 21. juni / september / desember / mars.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-18",
+  "quest": "Årstidene",
+  "where": "content/nat10/jorda/q3_arstidene.js",
+  "statement": "Solhøyden midt på dagen er 90° – breddegrad + solas deklinasjon (±23,4° ved solvervene); daglengden er regnet med cos H = –tan φ · tan δ, uten lysbrytning i atmosfæren (virkelig daglengde er litt lengre).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-19",
+  "quest": "Årstidene",
+  "where": "content/nat10/jorda/q3_arstidene.js",
+  "statement": "Polarsirkelen ligger på omtrent 66,6° nord; Tromsø (ca. 69,6° N) har mørketid midt på vinteren og midnattssol midt på sommeren.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-20",
+  "quest": "Jordskjelvet",
+  "where": "content/nat10/jorda/q4_jordskjelvet.js",
+  "statement": "Det skjer små jordskjelv i Norge flere ganger i året, og de er nesten alltid ufarlige.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-21",
+  "quest": "Jordskjelvet",
+  "where": "content/nat10/jorda/q4_jordskjelvet.js",
+  "statement": "P-bølger er raskere enn S-bølger; som tommelfingerregel tilsvarer hvert sekund mellom P og S omtrent 8 km avstand (spillet bruker 6,5 km/s for P-bølgen).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-22",
+  "quest": "Jordskjelvet",
+  "where": "content/nat10/jorda/q4_jordskjelvet.js",
+  "statement": "Det dypeste hullet som er boret, er rundt 12 km (Kola-boringen); avstanden til jordas sentrum er rundt 6370 km.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-23",
+  "quest": "Jordskjelvet",
+  "where": "content/nat10/jorda/q4_jordskjelvet.js",
+  "statement": "Jordskorpa er 5–10 km tykk under havene og 30–70 km under kontinentene; mantelen går ned til ca. 2900 km; ytterkjernen (ca. 2900–5150 km) er flytende jern og nikkel og gir magnetfeltet; innerkjernen (ca. 5150–6370 km) er fast på grunn av trykket.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-24",
+  "quest": "Jordskjelvet",
+  "where": "content/nat10/jorda/q4_jordskjelvet.js",
+  "statement": "S-bølger kan ikke gå gjennom væske; derfor er det en skyggesone uten direkte S-bølger på motsatt side av jorda (mer enn rundt 104° fra skjelvet), og det viser at ytterkjernen er flytende.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-25",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Alfred Wegener la fram ideen om kontinentaldrift i 1912; han mente kontinentene pløyde gjennom havbunnen, og den forklaringen ble avvist.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-26",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Mesosaurus var et lite krypdyr som levde i ferskvann og grunne innsjøer for rundt 280 millioner år siden; fossilene finnes i Sør-Amerika og det sørlige Afrika.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-27",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Fossiler av frøbregnen Glossopteris finnes i Sør-Amerika, Afrika, India, Antarktis og Australia.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-28",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Isskuring fra en istid for rundt 300 millioner år siden finnes på kontinenter som i dag ligger i varme strøk, og retningen peker ut mot havet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-29",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Om lag to milliarder år gamle bergarter i Brasil og Vest-Afrika er av samme slag og alder.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-30",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Tidslinje: 1912 Wegener; 1930 Wegener dør på Grønlandsisen; 1950-tallet Marie Tharp finner kløfta i Den midtatlantiske ryggen; 1960-tallet magnetiske striper på havbunnen (havbunnsspredning); slutten av 1960-tallet godtas platetektonikken; i dag måler GPS at platene flytter seg noen cm i året.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-31",
+  "quest": "Puslespillet",
+  "where": "content/nat10/jorda/q5_puslespillet.js",
+  "statement": "Pangea var et superkontinent for rundt 300–200 millioner år siden; Atlanterhavet utvider seg med noen centimeter i året, omtrent like fort som negler vokser.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-32",
+  "quest": "Platene",
+  "where": "content/nat10/jorda/q6_platene.js",
+  "statement": "Jordas ytre lag (litosfæren) er delt i sju store plater og mange mindre, som flytter seg noen centimeter i året på mantelen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-33",
+  "quest": "Platene",
+  "where": "content/nat10/jorda/q6_platene.js",
+  "statement": "Island ligger på Den midtatlantiske ryggen og over en varm flekk (hotspot); Himalaya ble til da India kolliderte med Asia og vokser fortsatt litt hvert år; Andes ligger der en havbunnsplate synker ned under Sør-Amerika; San Andreas-forkastningen er en grense der to plater glir forbi hverandre.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-34",
+  "quest": "Platene",
+  "where": "content/nat10/jorda/q6_platene.js",
+  "statement": "Norge ligger inne på en plate, og jordskjelvene her er derfor små.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-35",
+  "quest": "Steinen fortel",
+  "where": "content/nat10/jorda/q7_steinen.js",
+  "statement": "For rundt 430–400 millioner år siden kolliderte Baltika og Laurentia, Iapetushavet ble lukket og den kaledonske fjellkjeden ble til; den kan ha vært omtrent like høy som Himalaya i dag.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-36",
+  "quest": "Steinen fortel",
+  "where": "content/nat10/jorda/q7_steinen.js",
+  "statement": "For rundt 400 millioner år siden fantes det nesten ingen planter på land, bare noen få små og enkle planter.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-37",
+  "quest": "Steinen fortel",
+  "where": "content/nat10/jorda/q7_steinen.js",
+  "statement": "For rundt 20 000 år siden dekket en isbre hele Skandinavia, og isen var trolig over en kilometer tykk over det som er kysten i dag; fjordene er gravd ut av isen gjennom mange istider; skuringsstriper viser hvilken vei isen gikk, og flyttblokker er steiner isen har fraktet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-38",
+  "quest": "Steinen fortel",
+  "where": "content/nat10/jorda/q7_steinen.js",
+  "statement": "Folder i berget viser at flate lag av sand og leire ble presset sammen og omdannet (varme og trykk) under fjellkjededannelsen; fjellene i Norge består av røttene til den kaledonske fjellkjeden (dagens høyde skyldes også senere landheving).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-39",
+  "quest": "Begrepsboka",
+  "where": "content/nat10/jorda/begreper.js",
+  "statement": "Begrepsboka: definisjonene av alle 22 begrepene (Big Bang, rødforskyvning, galakse, stjerne, supernova, grunnstoff, jordakse, årstid, skorpe, mantel, ytterkjerne, innerkjerne, jordskjelv, episenter, vulkan, kontinentalplate, havbunnsplate, Pangea, kontinentaldrift, platetektonikk, midthavsrygg, fjellkjede).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-40",
+  "quest": "Tidsglimt: Lemaître og Hubble",
+  "where": "content/nat10/jorda/tidsglimt.js",
+  "statement": "Georges Lemaître (prest og fysiker) kom i 1927 fram til et univers som utvider seg og kalte begynnelsen «uratomet»; Hubble brukte Henrietta Leavitts metode med pulserende stjerner (cepheider) og Vesto Sliphers målinger av rødforskyvning; Fred Hoyle brukte navnet «Big Bang» i 1949; IAU anbefalte i 2018 navnet Hubble–Lemaître-loven.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-41",
+  "quest": "Tidsglimt: Wegener",
+  "where": "content/nat10/jorda/tidsglimt.js",
+  "statement": "Wegener var meteorolog og polarforsker, brukte navnet Pangea i senere utgaver av boka si, og døde på innlandsisen på Grønland i november 1930, 50 år gammel.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-42",
+  "quest": "Tidsglimt: Marie Tharp",
+  "where": "content/nat10/jorda/tidsglimt.js",
+  "statement": "Marie Tharp fikk tidlig på 1950-tallet ikke være med på forskningsskipene; hun fant kløfta midt i Den midtatlantiske ryggen ut fra ekkoloddmålinger; Bruce Heezen var først skeptisk, men jordskjelvene lå langs kløfta; kartene deres ble et viktig bevis for platetektonikken.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "n10-1-43",
+  "quest": "Tidsglimt: Den kaledonske fjellkjeden",
+  "where": "content/nat10/jorda/tidsglimt.js",
+  "statement": "Under den kaledonske fjellkjededannelsen ble store flak av stein (skyvedekker) skjøvet inn over Baltika; fjellkjeden gikk gjennom det som i dag er Norge, Skottland og Øst-Grønland; navnet kommer fra Caledonia (Skottland); Atlanterhavet åpnet seg senere omtrent der det gamle havet lå, så de samme bergartene finnes i Norge og på Øst-Grønland.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ }
+]

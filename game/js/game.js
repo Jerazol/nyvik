@@ -47,6 +47,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   else if (act.era === 'leir') { const { buildCamp } = await import('./world/camp.js'); G.village = buildCamp(scene, world, preset); }
   else { const { buildVillage } = await import('./world/village.js'); G.village = buildVillage(scene, world, preset); }
   const village = G.village;
+  G.roomHooks = [];      // addons and quests can react when a room is entered (e.g. refill a display case after a reload)
   if (act.addon) { await step(0.42, 'Reiser nye bygninger …'); (await act.addon()).build(G); }
   for (const [id, g] of Object.entries(act.glimpses)) if (!g.interior) addGlimpseStone(G, id, g.x, g.z);
   await step(0.5, 'Planter skogen …');
@@ -164,6 +165,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     state.interior = name;
     const p = at ?? room.spawn; player.place(p.x, p.z, p.yaw ?? 0); player.pitch = 0;
     player.ceiling = room.height ?? 3.4;
+    for (const h of G.roomHooks) await h(name, room);
     G.save();
     return room;
   };

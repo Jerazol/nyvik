@@ -139,7 +139,7 @@ export function chunkyHead(look, P, { skin }, K, opts = {}) {
 
   let blinkT = 2 + Math.random() * 3, talk = 0;
   return {
-    group: g,
+    group: g, keep: [eyes, mouth, ...brows],       // animated parts, kept apart when the rig merges the rest
     update(dt, t, talking) {
       blinkT -= dt;
       const closed = blinkT < 0.12;

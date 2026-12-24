@@ -1,0 +1,175 @@
+// Oppdrag 5: Mitt eget forsøk (uke 47–48). Vel eitt av fire forsøk, vel variablane og ein hypotese, ta
+// risikosjekken og gjer forsøket (med tilfeldig variasjon, slik ekte målingar har). Vurder om dataa støttar
+// hypotesen. Så testar klassen ryktet frå oppdrag 1: vassprøver frå Myrtjernet.
+// Replikker er [hvem, tekst]. Ingvild og Kaja skriv nynorsk; Petter, Even, du og fortelleren skriv bokmål.
+export default {
+  title: 'Mitt eget forsøk',
+  call: [
+    ['forteller', 'Uke 47. Det er grått og kaldt, og det lukter vinter. Ingvild og Kaja venter ved skoledøra.'],
+    ['ingvild', 'I dag er det dykkar tur. Kvar av dykk skal planleggje og gjere sitt eige forsøk. Kom inn!'],
+  ],
+  enterFade: 'Dere går inn på naturfagrommet …',
+  intro: [
+    ['forteller', 'På benken ved vinduet står fire forsøkskasser, hver med en lapp.'],
+    ['ingvild', 'Vel ei kasse. Så planlegg du: kva endrar du, kva måler du, kva held du likt – og kva trur du skjer?'],
+    ['kaja', 'Eg har allereie valt. Eg tek tørkepapiret. Eg har målt tørkepapir heime i heile haust.'],
+  ],
+  kitsWaiting: ['ingvild', 'Forsøkskassene står på benken ved vindauget.'],
+  pickText: 'Hvilket forsøk vil du gjøre?',
+  experiments: {
+    papir: {
+      name: 'Tørkepapir', pick: '🧻 Hvilket tørkepapir suger opp mest vann?',
+      question: 'Hvilket tørkepapir suger opp mest vann?',
+      plan: {
+        by: 'forteller',
+        indep: { prompt: 'Hva skal du endre (uavhengig variabel)?', options: ['Typen tørkepapir', 'Mengden vann i karet', 'Hvor lenge papiret ligger i vannet'], right: 0 },
+        dep: { prompt: 'Hva skal du måle (avhengig variabel)?', options: ['Hvor mye vann papiret suger opp (ml)', 'Fargen på papiret', 'Hva papiret koster'], right: 0 },
+        ctrl: { prompt: 'Hva skal du holde likt (kontrollerte variabler)? Velg alle som passer.', options: ['Like store papirbiter', 'Like lenge i vannet', 'Samme vann og samme kar', 'Typen tørkepapir', 'Hvem som er raskest'], right: [0, 1, 2] },
+        hypos: ['Hvis vi bruker det tykkeste papiret (B), så suger det opp mest vann.', 'Hvis vi bruker det tynneste papiret (A), så suger det opp mest vann.', 'Hvis papirbitene er like store, så suger alle opp like mye vann.'],
+      },
+      run: { scene: 'papir', unit: 'ml', y: 'Vann sugd opp (ml)', conds: [['Papir A (tynt)', 38, 3], ['Papir B (tykt)', 52, 3], ['Papir C (middels)', 45, 3]], trials: 3, action: 'Dypp papiret i 10 sekunder' },
+      support: [[0], [1], [1]],
+    },
+    salt: {
+      name: 'Salt og is', pick: '🧂 Smelter is fortere med salt?',
+      question: 'Smelter is fortere når vi strør salt på den?',
+      plan: {
+        by: 'forteller',
+        indep: { prompt: 'Hva skal du endre (uavhengig variabel)?', options: ['Salt eller ikke salt på isbiten', 'Størrelsen på isbiten', 'Temperaturen i rommet'], right: 0 },
+        dep: { prompt: 'Hva skal du måle (avhengig variabel)?', options: ['Tiden til isbiten har smeltet (minutter)', 'Hvor mye salt vi har', 'Fargen på isen'], right: 0 },
+        ctrl: { prompt: 'Hva skal du holde likt (kontrollerte variabler)? Velg alle som passer.', options: ['Like store isbiter', 'Samme romtemperatur', 'Samme type tallerken', 'Salt eller ikke salt', 'Hvem som ser på'], right: [0, 1, 2] },
+        hypos: ['Hvis vi strør salt på isen, så smelter den fortere.', 'Hvis vi strør salt på isen, så smelter den saktere.', 'Hvis vi strør salt på isen, så smelter den like fort som uten salt.'],
+      },
+      run: { scene: 'salt', unit: 'min', y: 'Tid til smeltet (min)', conds: [['Med salt', 14, 1.5], ['Uten salt', 22, 1.5]], trials: 3, action: 'Start klokka' },
+      support: [[0], [1], [1]],
+    },
+    musikk: {
+      name: 'Musikk og reaksjonstid', pick: '🎧 Endrer musikk reaksjonstiden?',
+      question: 'Endrer musikk hvor raskt vi reagerer?',
+      plan: {
+        by: 'forteller',
+        indep: { prompt: 'Hva skal du endre (uavhengig variabel)?', options: ['Musikken: stille, rolig eller høy og rask', 'Hvem som slipper linjalen', 'Lengden på linjalen'], right: 0 },
+        dep: { prompt: 'Hva skal du måle (avhengig variabel)?', options: ['Hvor langt linjalen faller før du tar den (cm)', 'Hvor høyt musikken spiller', 'Hvor glad du blir'], right: 0 },
+        ctrl: { prompt: 'Hva skal du holde likt (kontrollerte variabler)? Velg alle som passer.', options: ['Samme linjal', 'Samme person som tar imot', 'Like mange forsøk med hver musikk', 'Musikken', 'Hvilken sang du liker best'], right: [0, 1, 2] },
+        hypos: ['Hvis vi hører høy, rask musikk, så reagerer vi tregere.', 'Hvis vi hører musikk, så reagerer vi raskere.', 'Hvis vi hører musikk, så endrer ikke reaksjonstiden seg.'],
+      },
+      run: { scene: 'musikk', unit: 'cm', y: 'Linjalen falt (cm)', conds: [['Stille', 16.5, 2.5], ['Rolig musikk', 16.8, 2.5], ['Høy, rask musikk', 17.0, 2.5]], trials: 3, action: 'Slipp linjalen' },
+      support: [[1, 2], [1, 2], [0, 2]],
+    },
+    plante: {
+      name: 'Planten og lyset', pick: '🌱 Vokser planten mot lyset?',
+      question: 'Vokser en plante mot lyset?',
+      plan: {
+        by: 'forteller',
+        indep: { prompt: 'Hva skal du endre (uavhengig variabel)?', options: ['Hvor lyset kommer fra', 'Hvor mye vann planten får', 'Typen plante'], right: 0 },
+        dep: { prompt: 'Hva skal du måle (avhengig variabel)?', options: ['Hvor mye planten bøyer seg (grader)', 'Hvor mange blader den har', 'Fargen på potten'], right: 0 },
+        ctrl: { prompt: 'Hva skal du holde likt (kontrollerte variabler)? Velg alle som passer.', options: ['Samme type plante', 'Like mye vann', 'Like mange dager', 'Hvor lyset kommer fra', 'Hvilken plante som er finest'], right: [0, 1, 2] },
+        hypos: ['Hvis lyset kommer fra én side, så bøyer planten seg mot lyset.', 'Hvis lyset kommer fra én side, så bøyer planten seg bort fra lyset.', 'Hvis lyset kommer fra én side, så vokser planten rett opp likevel.'],
+      },
+      run: { scene: 'plante', unit: 'grader', y: 'Bøyning etter 5 dager (grader)', conds: [['Lys fra én side', 38, 4], ['Lys ovenfra', 4, 3]], trials: 3, action: 'Vent fem dager' },
+      support: [[0], [1], [1]],
+    },
+  },
+  risk: {
+    papir: { by: 'forteller', quick: true, prompt: 'Risikosjekk før forsøket: velg riktig tiltak for hver risiko.', rows: [
+      { risk: 'Vann kan søles på gulvet.', options: ['Tørk opp med en gang', 'La det ligge'], right: 0 },
+      { risk: 'Vann og strøm hører ikke sammen.', options: ['Hold karet langt fra stikkontakter', 'Sett karet ved stikkontakten'], right: 0 },
+      { risk: 'Glass kan knuse.', options: ['Bruk plastbeger', 'Bruk de tynneste glassene'], right: 0 },
+    ] },
+    salt: { by: 'forteller', quick: true, prompt: 'Risikosjekk før forsøket: velg riktig tiltak for hver risiko.', rows: [
+      { risk: 'Saltvann svir i øynene.', options: ['Vernebriller på', 'Gni deg i øynene'], right: 0 },
+      { risk: 'Smeltevann kan renne på gulvet.', options: ['Sett tallerkenen på et brett', 'Sett den helt ytterst på benken'], right: 0 },
+      { risk: 'Noen kan bli fristet til å smake.', options: ['Ingenting i munnen på labben', 'Smak for å sjekke'], right: 0 },
+    ] },
+    musikk: { by: 'forteller', quick: true, prompt: 'Risikosjekk før forsøket: velg riktig tiltak for hver risiko.', rows: [
+      { risk: 'Høy musikk kan skade hørselen.', options: ['Ha moderat lydstyrke', 'Skru opp så høyt det går'], right: 0 },
+      { risk: 'Linjalen kan treffe noen.', options: ['Slipp den rett ned', 'Kast den til hverandre'], right: 0 },
+      { risk: 'Noen kan snuble i ledningen til høyttaleren.', options: ['Legg ledningen langs veggen', 'La den ligge i gangen'], right: 0 },
+    ] },
+    plante: { by: 'forteller', quick: true, prompt: 'Risikosjekk før forsøket: velg riktig tiltak for hver risiko.', rows: [
+      { risk: 'Jord kan inneholde bakterier.', options: ['Vask hendene etterpå', 'Spis matpakken mens du jobber'], right: 0 },
+      { risk: 'Lampa blir varm.', options: ['Ikke ta på lyspæra', 'Flytt lampa i pæra'], right: 0 },
+      { risk: 'Vann og strøm hører ikke sammen.', options: ['Skru av lampa når du vanner', 'Vann rett over lampa'], right: 0 },
+    ] },
+  },
+  judge: {
+    prompt: 'Se på gjennomsnittene. Støtter dataene hypotesen din?',
+    options: ['Ja, dataene støtter hypotesen', 'Nei, dataene støtter ikke hypotesen', 'Vi kan ikke si det sikkert – forskjellen er ikke større enn variasjonen mellom forsøkene'],
+    right: 'Godt vurdert. Det er dataene som bestemmer – ikke hva vi håpet.',
+    wrong: 'Se en gang til: Hvor store er forskjellene mellom gjennomsnittene – og hvor mye varierer målingene innenfor hver gruppe?',
+  },
+  q_likt: {
+    papir: { by: 'ingvild', q: 'Kva heldt du likt i forsøket ditt med tørkepapiret?', options: ['Storleiken på papirbitane, tida i vatnet og vatnet', 'Typen tørkepapir', 'Ingenting – det er ikkje nødvendig', 'Berre fargen på karet'], correct: 0, explain: 'Når alt anna er likt, veit vi at skilnaden kjem av papiret.' },
+    salt: { by: 'ingvild', q: 'Kva heldt du likt i forsøket ditt med salt og is?', options: ['Storleiken på isbitane, romtemperaturen og tallerkenane', 'Om det var salt eller ikkje', 'Ingenting – det er ikkje nødvendig', 'Berre klokka'], correct: 0, explain: 'Når alt anna er likt, veit vi at skilnaden kjem av saltet.', ove: false },
+    musikk: { by: 'ingvild', q: 'Kva heldt du likt i forsøket ditt med musikk?', options: ['Same linjal, same person og like mange forsøk med kvar musikk', 'Musikken', 'Ingenting – det er ikkje nødvendig', 'Berre sangen'], correct: 0, explain: 'Når alt anna er likt, veit vi at ein eventuell skilnad kjem av musikken.', ove: false },
+    plante: { by: 'ingvild', q: 'Kva heldt du likt i forsøket ditt med planta?', options: ['Same type plante, like mykje vatn og like mange dagar', 'Kvar lyset kom frå', 'Ingenting – det er ikkje nødvendig', 'Berre potta'], correct: 0, explain: 'Når alt anna er likt, veit vi at skilnaden kjem av lyset.', ove: false },
+  },
+  q_neste: {
+    by: 'ingvild', q: 'Kva ville vore lurt å gjere annleis neste gong?',
+    options: ['Gjere fleire gjentak, så gjennomsnittet blir sikrare', 'Endre fleire ting samtidig, så går det fortare', 'Slutte å skrive ned målingane', 'Berre måle éin gong'],
+    correct: 0,
+    explain: 'Fleire gjentak gjer resultatet sikrare. Og ein god forskar skriv alltid ned kva som kunne vore betre.',
+  },
+  skriv: {
+    by: 'ingvild',
+    prompt: 'Skriv konklusjonen på forsøket ditt: Kva fann du ut, og støttar dataa hypotesen din? (2–3 setningar)',
+    min: 40, key: 'Konklusjonen på mitt eget forsøk', need: 2,
+    concepts: [
+      { label: 'hypotese', stems: ['hypotese'] },
+      { label: 'gjennomsnitt', stems: ['gjennomsnitt', 'snitt'] },
+      { label: 'variabel', stems: ['variabel', 'variabl'] },
+      { label: 'feilkjelde', stems: ['feilkild', 'feilkjeld'] },
+      { label: 'måling', stems: ['måling', 'målte', 'målt'] },
+    ],
+    hint: 'Godt i gang! Kan du òg få med {missing}? Du kan endre teksten og sende han på nytt.',
+    praise: 'Flott – du brukte {n} fagord. Konklusjonen kjem på plakaten din til forskarmessa.',
+    thanks: 'Takk! Konklusjonen er lagra, og han kjem på plakaten din.',
+  },
+  toPond: [
+    ['ingvild', 'Og no: ryktet. Vi har ein hypotese om vatnet i Myrtjernet. Even og Petter, vi går ned til tjernet og tek vassprøver.'],
+    ['even', 'Endelig! Jeg vil vite om det var vannet.'],
+  ],
+  pondFade: 'Dere går ned til Myrtjernet med prøveglass og en kjølebag …',
+  pond: [
+    ['forteller', 'Myrtjernet ligger stille og grått i novemberlufta. Ingvild setter fra seg en kasse med sterile prøveflasker på brygga.'],
+    ['ingvild', 'Vi tek prøver frå fleire stader i tjernet. Og éi prøve av springvatn frå skulen – ho er kontrollen vår.'],
+    ['petter', 'Hvorfor trenger vi springvann? Det er jo ikke i tjernet.'],
+    ['ingvild', 'Fordi vi må vite kva testen viser når vatnet er reint. Elles veit vi ikkje kva tala betyr.'],
+  ],
+  pondWaiting: ['ingvild', 'Prøveflaskene står ute på brygga.'],
+  bakterie: {
+    by: 'forteller',
+    prompt: 'Ta vannprøver fra tre steder i tjernet. Kontrollprøven med springvann er allerede tatt.',
+    spots: [['Ved brygga', 14, 'Brygga'], ['Ved bekken som renner inn', 31, 'Bekken'], ['Ved sivet i nord', 9, 'Sivet']],
+    control: ['Springvann (kontroll)', 0, 'Kontroll'],
+    method: 'På skolen filtreres 100 ml av hver prøve. Filteret legges på en skål med næring og står i et varmeskap på 37 °C i ett døgn. Hver koloni er én bakterie som har formert seg.',
+    count: 'Tell koloniene av tarmbakterier (E. coli) på hver skål.',
+    limit: 'Badevann regnes som godt når det er færre enn 100 E. coli per 100 ml.',
+    conclude: {
+      prompt: 'Hva viser prøvene?',
+      options: ['Ikke grunnlag for ryktet: alle prøvene viser lite tarmbakterier', 'Ryktet stemmer: vannet er fullt av farlige bakterier', 'Vannet er så rent at det er trygt å drikke'],
+      correct: 0,
+      wrong: 'Sammenlign tallene med grensen for godt badevann – og husk at badevann ikke er det samme som drikkevann.',
+      right: 'Riktig. Ingen av prøvene er i nærheten av grensen. Men badevann er ikke drikkevann: vann fra et tjern skal kokes før det drikkes.',
+    },
+  },
+  after: [
+    ['even', 'Så det var ikke vannet. Lillebroren min hadde omgangssyke samme uke … det var nok der jeg fikk det.'],
+    ['ingvild', 'Kanskje. Det kan vi ikkje vite sikkert. Men ryktet har ikkje grunnlag i prøvene våre.'],
+    ['ingvild', 'Og legg merke til: éin dag, tre prøver. Kommunen tek prøver fleire gonger kvar sommar. Éi undersøking er aldri heile sanninga.'],
+    ['petter', 'Jeg legger ut resultatet i klassechatten. Med tall. Og med hvem som har tatt prøvene.'],
+  ],
+  petterPost: { from: 'Petter', text: 'Vi testa vannet i Myrtjernet i naturfag i dag 🧪 Tre prøver: 14, 31 og 9 E. coli per 100 ml (godt badevann er under 100). Ikke grunnlag for ryktet! (Men ikke drikk vann fra tjern uten å koke det.)', likes: 58, shares: 12 },
+  outro: [
+    ['ingvild', 'Neste og siste veke før jul: forskarmessa i aulaen. Lag plakaten din frå rapporten og forsøket ditt.'],
+  ],
+  choiceText: 'Mitt eget forsøk: {exp} Hypotese: «{hypo}». Gjennomsnitt: {avgs}. Din vurdering: {judge}.',
+  pondChoice: 'Vannprøvene fra Myrtjernet: 14, 31 og 9 E. coli per 100 ml, kontrollen 0 – ikke grunnlag for ryktet.',
+  obj: {
+    step_skole: 'Gå til skoledøra og inn på naturfagrommet',
+    step_ute: 'Gå inn på naturfagrommet (skoledøra)',
+    step_velg: 'Velg et forsøk ved forsøkskassene',
+    step_tjern: 'Snakk med Ingvild om ryktet',
+    step_prove: 'Ta vannprøver fra brygga i Myrtjernet',
+  },
+};

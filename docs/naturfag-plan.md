@@ -1,6 +1,6 @@
 # Nyvik – naturfag (8. and 10. trinn) – preliminary plan
 
-Status: **draft for the teacher's review.** Built so far: 8th grade Akt 1 «Myrtjernet» (all seven quests and the three deep dives, as a draft that needs fact-checking; see `game/README.md`). Based on the LK20 curriculum NAT01-05 (core elements and the 22 competence aims after 10th grade) and on the school's weekly plans for the autumn term (8th grade weeks 36–51, 10th grade weeks 34–01). The spring terms and 9th grade have no plans; the catalogue shows them as «ikke planlagt ennå», and this plan only sketches where the remaining aims could go.
+Status: **draft for the teacher's review.** Built so far, all as drafts that need fact-checking (see `game/README.md`): 8th grade Akt 1 «Myrtjernet» and Akt 2 «Forskarlaget»; 10th grade Akt 1 «Jorda», Akt 2 «Arven» and Akt 3 «Slektstreet». Based on the LK20 curriculum NAT01-05 (core elements and the 22 competence aims after 10th grade) and on the school's weekly plans for the autumn term (8th grade weeks 36–51, 10th grade weeks 34–01). The spring terms and 9th grade have no plans; the catalogue shows them as «ikke planlagt ennå», and this plan only sketches where the remaining aims could go.
 
 The same rules apply as for samfunnsfag:
 - At most 2–3 questions per interaction.

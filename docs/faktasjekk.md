@@ -6,6 +6,7 @@ Sidene for lærere bygges fra listene:
 - [Fakta, begreper og kilder – 8. trinn](https://nyvik.no/docs/fakta-8trinn.html) (`docs/fakta-8trinn.html`)
 - [Fakta, begreper og kilder – 10. trinn](https://nyvik.no/docs/fakta-10trinn.html) (`docs/fakta-10trinn.html`)
 - [Fakta og kilder – naturfag 8. trinn](https://nyvik.no/docs/fakta-naturfag-8trinn.html) (`docs/fakta-naturfag-8trinn.html`)
+- [Fakta og kilder – naturfag 10. trinn](https://nyvik.no/docs/fakta-naturfag-10trinn.html) (`docs/fakta-naturfag-10trinn.html`)
 
 ## De fire statusene
 

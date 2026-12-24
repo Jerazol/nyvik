@@ -38,7 +38,7 @@ export const ACTS = {
     },
     start: { x: -29.5, z: 7.5, face: [-46, 6] },
     contentFiles: ['folk', 'q1_feltarbeid', 'q2_naeringsnett', 'q3_bobler', 'q4_pusten', 'q5_kampen', 'q6_mangfald', 'q7_tjernmotet', 'tidsglimt'],
-    next: null,
+    next: 'nat8_forskar',
   },
 };
 Object.assign(ACTS, ...PARTS.map(p => p.ACTS));

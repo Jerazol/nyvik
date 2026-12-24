@@ -64,12 +64,19 @@ export const SUBJECTS = [
         title: 'Nyvik – forskarlaget',
         blurb: 'Klassen er Nyviks forskarlag. Kommunen vil fylle igjen Myrtjernet – men hva lever der egentlig?',
         terms: {
-          haust: { status: 'arbeid', note: 'Akt 1 (Myrtjernet) er ferdig som utkast og må faktasjekkes. Akt 2 (Forskarlaget) kommer.' },
+          haust: { status: 'arbeid', note: 'Akt 1 (Myrtjernet) og Akt 2 (Forskarlaget) er ferdige som utkast og må faktasjekkes.' },
           var:   { status: 'ukjent' },
         },
       },
       9:  { terms: { haust: { status: 'ukjent' }, var: { status: 'ukjent' } } },
-      10: { terms: { haust: { status: 'arbeid', note: 'Plan: jorda og universet, arv og evolusjon.' }, var: { status: 'ukjent' } } },
+      10: {
+        title: 'Nyvik – utstillinga',
+        blurb: 'Klassen lager ei utstilling på biblioteket: kvar kjem Nyvik frå, kvifor liknar vi kvarandre, og korleis heng alt levande saman?',
+        terms: {
+          haust: { status: 'arbeid', note: 'Akt 1 (Jorda), Akt 2 (Arven) og Akt 3 (Slektstreet) er ferdige som utkast og må faktasjekkes.' },
+          var:   { status: 'ukjent' },
+        },
+      },
     },
   },
   // Placeholders: shown greyed out as «kommer». Delete a line to hide that subject.
