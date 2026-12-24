@@ -308,11 +308,11 @@ Ids as in samfunnsfag: `n8-<act>-<nr>` and `n10-<act>-<nr>`, one JSON list per a
 | P+P+P means *person, plass, problem* as the school uses it. | Åpen – må faktasjekkes (teacher) |
 | Definitions of the four narrative modes, the three opening types, open/closed endings, tema/motiv/budskap. | Åpen – må faktasjekkes (teacher) |
 | The oldest runic inscriptions in Norway are from around AD 200–400 (Tune stone etc.). | Åpen – må faktasjekkes |
-| Spelling around 1920 (*hvad*, *efter*, capital nouns before 1907?); which reform changed what (1907, 1917, 1938). | Åpen – må faktasjekkes |
+| Spelling around 1920 (*hvad*, *efter*, small initial letters in nouns since 1887); which reform changed what (1907, 1917, 1938). | Åpen – må faktasjekkes |
 | Ivar Aasen (1813–1896) collected dialects; grammar 1848, dictionary 1850. Knud Knudsen and the gradual Norwegianisation of Danish. | Åpen – må faktasjekkes |
 | The Storting's jamstillingsvedtak of 1885; the names landsmål/riksmål became nynorsk/bokmål in 1929. | Åpen – må faktasjekkes |
 | The samnorsk policy and the parents' action against samnorsk in the 1950s (crossing out forms in schoolbooks). | Åpen – må faktasjekkes |
-| Språklova (2021, in force 2022): Norwegian and Sami as main languages, Norwegian Sign Language, Kven, Romani and Romanes as national minority languages; bokmål and nynorsk equal. | Åpen – må faktasjekkes |
+| Språklova (2021, in force 2022): Norwegian is the national main language, Sami languages are Indigenous languages equal to Norwegian; Norwegian Sign Language; Kven, Romani and Romanes as national minority languages; bokmål and nynorsk equal. | Åpen – må faktasjekkes |
 | Municipalities choose a målform (nynorsk, bokmål or neutral); how a school's main standard is decided. | Åpen – må faktasjekkes |
 | Share of pupils with nynorsk as hovedmål (roughly one in nine?). | Åpen – må faktasjekkes |
 | Dialect areas (north, Trøndelag, west, east) and the features used (pronouns, negation, skarre-r, palatalisation, e/a endings). | Åpen – må faktasjekkes |

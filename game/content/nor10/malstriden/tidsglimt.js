@@ -39,11 +39,11 @@ export default {
     year: 'I dag', place: 'Norge',
     slides: [
       ['forteller', 'Steinen lyser, og du ser et kart over Norge med mange små skilt: noen på norsk, noen på samisk, noen på kvensk.'],
-      ['forteller', 'Språkloven fra 2021 sier at norsk og samisk er hovedspråk i Norge. Norsk tegnspråk er likeverdig med norsk.'],
+      ['forteller', 'Språkloven fra 2021 sier at norsk er det nasjonale hovedspråket i Norge. Samiske språk er urfolksspråk, og de er likeverdige med norsk. Norsk tegnspråk er også likeverdig med norsk.'],
       ['forteller', 'Kvensk, romani og romanes er nasjonale minoritetsspråk. De har vært i Norge i hundrevis av år, men i lange perioder prøvde myndighetene å få folk til å slutte å bruke dem.'],
       ['forteller', 'I dag har staten et ansvar for å verne og fremme disse språkene. Mange arbeider for at barn skal få lære dem igjen.'],
     ],
     q: { by: 'forteller', q: 'Hvilke språk er nasjonale minoritetsspråk i Norge?', options: ['Kvensk, romani og romanes', 'Engelsk, tysk og fransk', 'Bokmål og nynorsk', 'Bare samisk'], correct: 0,
-      explain: 'Kvensk, romani og romanes er nasjonale minoritetsspråk. Samisk er hovedspråk sammen med norsk, og norsk tegnspråk er likeverdig med norsk.' },
+      explain: 'Kvensk, romani og romanes er nasjonale minoritetsspråk. Samiske språk er urfolksspråk. Både de og norsk tegnspråk er likeverdige med norsk.' },
   },
 };

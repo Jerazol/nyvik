@@ -15,11 +15,11 @@ export default {
     term: 'sjangertrekk',
   },
   rettskriving: {
-    year: '1907–1938', place: 'Kristiania',
+    year: '1887–1938', place: 'Kristiania',
     slides: [
       ['forteller', 'Steinen lyser, og du står i et klasserom med blekkhus på pultene. På tavla står det: «Hvad heter du?» og «Efter skolen».'],
       ['forteller', 'Den som skrev «Lykta», skrev ikke feil. Hun eller han skrev riktig – etter reglene som gjaldt da. Rettskrivingen har blitt endret mange ganger.'],
-      ['forteller', 'I 1907 ble det slutt på stor forbokstav i alle substantiver i riksmålet. Før skrev man «en Lykt» og «Sneen», slik de gjør på tysk i dag.'],
+      ['forteller', 'I 1887 ble det slutt på stor forbokstav i alle substantiver i skolens rettskriving. Før skrev man «en Lykt» og «Sneen», slik de gjør på tysk i dag.'],
       ['forteller', 'I 1917 ble «aa» til «å». Mange voksne fortsatte likevel med «aa» i lang tid – særlig når de skrev for seg selv.'],
       ['forteller', 'I 1938 kom en ny reform: «hvad» ble til «hva», og «efter» til «etter». Språket endrer seg fordi folk endrer seg.'],
     ],

@@ -160,7 +160,7 @@
   "statement": "«Lykta» er skrevet med en rettskriving som ligner riksmål rundt 1920: små forbokstaver i substantiver, men fortsatt «aa», «hvad», «efter», «sne», «blev», «noget» og «nu».",
   "url": "",
   "status": "åpen",
-  "note": "Avgjort i akt 2: Store forbokstaver i substantiver ble avskaffet i riksmålet i 1907, så manuset har små forbokstaver. «aa» er beholdt: «å» ble offisielt i 1917, men mange privatpersoner fortsatte med «aa». «hvad» og «efter» var riktig fram til 1938. Kontroller årstallene (se også n8n-2-14 og n8n-2-15). Akt 1 oppdrag 5 siterer fortsatt «Sne» og «Aar» med stor forbokstav og må rettes (felles endring).",
+  "note": "Avgjort i akt 2: Store forbokstaver i substantiver ble avskaffet i 1887 (rettet fra 1907, se n8n-2-14), så manuset har små forbokstaver. «aa» er beholdt: «å» ble offisielt i 1917, men mange privatpersoner fortsatte med «aa». «hvad» og «efter» var riktig fram til 1938. Kontroller årstallene (se også n8n-2-14 og n8n-2-15). Akt 1 oppdrag 5 siterer fortsatt «Sne» og «Aar» med stor forbokstav og må rettes (felles endring).",
   "fiction": false,
   "issue": 68
  },
@@ -201,10 +201,10 @@
   "id": "n8n-1-19",
   "quest": "Hele akten",
   "where": "content/nor/ordpar.js",
-  "statement": "Ordparene bokmål–nynorsk som målformsjekken bruker (126 par).",
-  "url": "",
+  "statement": "Ordparene bokmål–nynorsk som målformsjekken bruker. Ord som er lov i begge målformene, står i begge kolonnene og blir ikke flagget.",
+  "url": "https://ordbokene.no/",
   "status": "åpen",
-  "note": "Sjekk mot Bokmålsordboka og Nynorskordboka.",
+  "note": "KI slo opp formene i Ordbøkene. 36 former som var ført opp i bare én målform, er lov i begge («vatn», «heim» og «trur» på bokmål, «nå», «da» og «bilde» på nynorsk) og blir ikke lenger flagget. Ord som er et annet ord i den andre målformen, og hintene, bør en norsklærer se på.",
   "fiction": false,
   "issue": 68
  }

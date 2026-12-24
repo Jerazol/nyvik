@@ -1,7 +1,7 @@
 // Det uferdige manuset «Lykta» (rundt 1920), funnet i arkivet til Nyvik bibliotek. Oppdiktet, skrevet for
 // spillet. Forfatteren (Astrid, oldemor Gudruns bestemor) avsløres først i akt 4.
 // Rettskriving: riksmål slik en privatperson kunne skrive rundt 1920 – små forbokstaver i substantiver
-// (store forbokstaver ble avskaffet i 1907), men fortsatt «aa» (offisielt «å» fra 1917, men mange fortsatte
+// (store forbokstaver ble avskaffet i 1887), men fortsatt «aa» (offisielt «å» fra 1917, men mange fortsatte
 // med «aa»), «hvad», «efter», «sne», «blev», «noget», «nu». Derfor lang: 'gammel', så språksjekken hopper
 // over teksten. Skrivemåten står på faktalista (n8n-1-15 og n8n-2-…).
 //

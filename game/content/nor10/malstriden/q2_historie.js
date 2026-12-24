@@ -81,7 +81,7 @@ export default {
   andeHer: [
     ['ande', 'Der er du! Gudrun sa at du hadde reist med steinen. Hun ble sliten og gikk hjem.'],
     ['ande', 'Jeg har tenkt på én ting. Når folk krangler om bokmål og nynorsk, glemmer de ofte samisk.'],
-    ['ande', 'Bestemor ble straffet for å snakke samisk på skolen. Nå sier loven at samisk er et hovedspråk i Norge, akkurat som norsk.'],
+    ['ande', 'Bestemor ble straffet for å snakke samisk på skolen. Nå sier loven at samiske språk og norsk er likeverdige.'],
     ['ande', 'Sett historien i rekkefølge, så får vi den med på tidslinja til temanummeret.'],
   ],
   rekke: {
@@ -93,10 +93,10 @@ export default {
       'Riksmål og landsmål får navnene bokmål og nynorsk (1929)',
       'Ny rettskrivning med mange a-endinger i bokmål (1938)',
       'Foreldre stryker ut a-formene i lesebøkene (1950-åra)',
-      'Språkloven: norsk og samisk er hovedspråk (2021)',
+      'Språkloven: samiske språk og norsk er likeverdige (2021)',
     ],
     wrong: 'Ikke helt. Hva må komme først for at noe annet skal kunne skje?',
-    done: 'Riktig! Fra dansk til to norske skriftspråk – og samisk som hovedspråk.',
+    done: 'Riktig! Fra dansk til to norske skriftspråk – og samiske språk som likeverdige med norsk.',
   },
   q_to: {
     by: 'ande', q: 'Hvorfor har Norge to skriftspråk?',
@@ -105,10 +105,10 @@ export default {
     explain: 'Aasen bygde landsmålet (nynorsk) på dialektene. Knudsen og andre fornorsket dansken, og det ble riksmål (bokmål). Begge fikk leve videre.',
   },
   q_offisielt: {
-    by: 'ande', q: 'Hvilke språk er hovedspråk i Norge i dag, ifølge språkloven?',
-    options: ['Norsk og samisk', 'Bare bokmål', 'Norsk og engelsk', 'Nynorsk og dansk'],
+    by: 'ande', q: 'Hva sier språkloven om norsk og samiske språk?',
+    options: ['Norsk er det nasjonale hovedspråket, og samiske språk er likeverdige med norsk', 'Bare bokmål er offisielt språk', 'Norsk og engelsk er hovedspråk, og samiske språk er fremmedspråk', 'Bare nynorsk og dansk er offisielle språk'],
     correct: 0,
-    explain: 'Språkloven fra 2021 sier at norsk og samisk er hovedspråk. Norsk tegnspråk er likeverdig med norsk, og kvensk, romani og romanes er nasjonale minoritetsspråk.',
+    explain: 'Språkloven fra 2021 sier at norsk er det nasjonale hovedspråket, og at samiske språk er urfolksspråk og likeverdige med norsk. Norsk tegnspråk er også likeverdig med norsk, og kvensk, romani og romanes er nasjonale minoritetsspråk.',
   },
   outro: [
     ['ande', 'Da Gudrun var ung, var det skrivemåten folk kranglet om. Nå er det hvilken målform kommunen skal ha. Det er en lang krangel.'],
