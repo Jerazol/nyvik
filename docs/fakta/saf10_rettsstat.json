@@ -113,10 +113,10 @@
   "id": "f10-2-11",
   "quest": "arrest",
   "where": "content/saf10/rettsstat/q2_arrestasjonen.js:26",
-  "statement": "Retten må avgjøre varetektsfengsling innen tre dager etter pågripelsen (strpl § 183).",
-  "url": "https://lovdata.no/dokument/NL/lov/1981-05-22-25",
+  "statement": "Retten må avgjøre varetektsfengsling innen tre dager etter pågripelsen. For personer under 18 år er fristen senest dagen etter, med én dags forlengelse hvis fristen ender på en helgedag (strpl § 183).",
+  "url": "https://stortinget.no/no/Saker-og-publikasjoner/Vedtak/Beslutninger/Lovvedtak/2011-2012/vedtak-201112-024/",
   "status": "åpen",
-  "note": "Paragraftekst ikke hentet; ordlyden «senest den tredje dagen» må kontrolleres.",
+  "note": "Fristen for dem under 18 er lagt til, fordi mistenkte i saken er 15 år. Kilder: lovvedtak 24 (2011–2012), «senest dagen etter pågripelsen», og Domstoladministrasjonens veileder om barn i straffesaker («innen en dag (to dager hvis helgedag)»). Gjeldende paragraftekst på Lovdata er ikke hentet, heller ikke for tredagersfristen.",
   "fiction": false,
   "issue": 16
  },

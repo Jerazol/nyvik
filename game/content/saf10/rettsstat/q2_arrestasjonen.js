@@ -23,7 +23,7 @@ export default {
   q_ransaking: {
     by: 'hallgeir', q: 'Kan politiet ransake rommet til Ánde berre fordi folk på torget meiner han er skuldig?',
     options: ['Nei. Det må vere skjellig grunn til mistanke, og som hovudregel må retten ha avgjort det', 'Ja, politiet kan ransake kven dei vil', 'Ja, viss ordføraren seier ja', 'Nei, politiet får aldri ransake noko'],
-    correct: 0, explain: 'Politiet har makt, men makta har grenser. Vil politiet halde nokon i varetekt – fengsel før ein eventuell dom – må retten avgjere det innan tre dagar.',
+    correct: 0, explain: 'Politiet har makt, men makta har grenser. Vil politiet halde nokon i varetekt – fengsel før ein eventuell dom – må retten avgjere det innan tre dagar. For dei under 18 år, som Ánde, er fristen kortare: som hovudregel dagen etter.',
   },
   berg: [
     ['berg', 'Hei, Ánde. Jeg er Nora Berg, forsvareren din. Jobben min er å passe på at rettighetene dine blir respektert.'],
