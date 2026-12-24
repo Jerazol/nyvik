@@ -471,5 +471,16 @@
   "note": "SNL: demonstrasjoner februar/mars 2023 (Natur og Ungdom, NSR Nuorat).",
   "fiction": false,
   "issue": 23
+ },
+ {
+  "id": "f10-4-44",
+  "quest": "tidsglimt",
+  "where": "content/saf10/sapmi/tidsglimt.js:56",
+  "statement": "Sør-Fosen sijte og Fosen Vind ble enige om en avtale i desember 2023, og Nord-Fosen siida og Roan Vind i mars 2024. Turbinene blir stående, og staten skal skaffe nye vinterbeitearealer.",
+  "url": "https://snl.no/Fosen-saken",
+  "status": "åpen",
+  "note": "Nytt punkt: Tidsglimtet stoppet ved aksjonene i 2023. SNL omtaler begge avtalene og statens plikt til å skaffe nye vinterbeiter. Samisk innhold: må gjennomgås av samisk fagperson.",
+  "fiction": false,
+  "issue": 22
  }
 ]

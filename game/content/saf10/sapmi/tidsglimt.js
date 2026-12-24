@@ -53,6 +53,7 @@ export default {
       ['forteller', 'Reindriftssamer på Fosen mente at turbinene gjorde det umulig å bruke vinterbeitet sitt. Turbinene var allerede bygd.'],
       ['forteller', 'Høyesterett kom enstemmig fram til at utbyggingen krenket reindriftssamenes rett til å utøve sin kultur, etter FNs konvensjon om sivile og politiske rettigheter, artikkel 27. Tillatelsene var ugyldige.'],
       ['forteller', 'Likevel ble turbinene stående. I 2023 aksjonerte unge samer og naturvernere i Oslo og krevde at dommen ble fulgt opp.'],
+      ['forteller', 'I desember 2023 og mars 2024 ble reindriftssamene og kraftselskapene enige om hver sin avtale. Turbinene får stå, og staten skal skaffe nye vinterbeiter.'],
     ],
     q: {
       by: 'forteller', q: 'Hva kom Høyesterett fram til i Fosen-saken i 2021?',

@@ -37,9 +37,9 @@
   "quest": "Begreper",
   "where": "content/akt1/begreper.js:14",
   "statement": "Tilhørighet: følelsen av å høre til et fellesskap; mange har flere tilhørigheter samtidig.",
-  "url": "https://ndla.no/search?query=tilh%C3%B8righet",
+  "url": "",
   "status": "åpen",
-  "note": "Fant ikke en egen oppslagsartikkel om begrepet. Hverdagsbegrep – bør sjekkes mot læreboka.",
+  "note": "Lenken gikk til en søkeside og er fjernet. Fant ikke en egen oppslagsartikkel om begrepet. Hverdagsbegrep – bør sjekkes mot læreboka.",
   "fiction": false,
   "issue": 1
  },
@@ -61,7 +61,7 @@
   "statement": "Flokkdyr: mennesker har gjennom historien overlevd ved å leve og samarbeide i grupper.",
   "url": "https://snl.no/jegere_og_sankere",
   "status": "kontrollert",
-  "note": "Metafor brukt i læreplanmålet («mennesker er flokkdyr»). Referansen viser at jegere og sankere levde i små grupper.",
+  "note": "Metafor fra skolens periodeplan («mennesker er flokkdyr»). Ordet står ikke i læreplanen (SAF01-05). Referansen viser at jegere og sankere levde i små grupper.",
   "fiction": false,
   "issue": 2
  },

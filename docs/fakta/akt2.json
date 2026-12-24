@@ -70,9 +70,9 @@
   "quest": "Begreper",
   "where": "content/akt2/begreper.js:21",
   "statement": "Gruppepress: når en gruppe påvirker deg til å gjøre noe du kanskje ikke ville gjort alene. Kan være negativt og positivt.",
-  "url": "https://ndla.no/search?query=gruppepress",
+  "url": "",
   "status": "åpen",
-  "note": "Fant ingen egen SNL-artikkel. Sjekk mot læreboka eller NDLA.",
+  "note": "Lenken gikk til en søkeside og er fjernet. Fant ingen egen SNL-artikkel. Sjekk mot læreboka eller NDLA.",
   "fiction": false,
   "issue": 4
  },
