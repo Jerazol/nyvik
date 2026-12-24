@@ -1,0 +1,142 @@
+[
+ {
+  "id": "k10-2-01",
+  "quest": "Tidsglimt",
+  "where": "content/krle10/hinduisme/tidsglimt.js",
+  "statement": "De fleste hinduer i Norge har tamilsk bakgrunn fra Sri Lanka, og mange kom som flyktninger under borgerkrigen på 1980- og 1990-tallet. Tamilske templer kalles kovil.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-02",
+  "quest": "Deepavali",
+  "where": "content/krle10/hinduisme/q1_deepavali.js",
+  "statement": "Deepavali/Diwali feires om høsten rundt nymåne (måneden kartika/aippasi). I tamilsk tradisjon knyttes festen til Krishnas seier over Narakasura tidlig om morgenen, med oljebad før soloppgang og nye klær; i nordindisk tradisjon til Ramas hjemkomst etter 14 år i eksil og seieren over Ravana. Oljelamper av leire og kolam ved døra.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-03",
+  "quest": "Én og mange",
+  "where": "content/krle10/hinduisme/q2_en_og_mange.js",
+  "statement": "Brahman og atman; gudene og symbolene: Shiva (trefork, tromme/damaru), Vishnu (konkylie, skive/chakra), Rama (pil og bue), Krishna (fløyte, påfuglfjær), Devi/Durga (løve) og Lakshmi (lotus), Ganesha (modak, mus), Murugan (spydet vel, påfugl; sønn av Shiva og Parvati; særlig dyrket blant tamiler). Murti som gudebilde der guden er til stede.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-04",
+  "quest": "Tre veier",
+  "where": "content/krle10/hinduisme/q3_tre_veier.js",
+  "statement": "Karma-, jnana- og bhakti-marga som de tre veiene (en modell fra skolebøkene; ikke alle hinduer deler inn slik). Bhagavad Gita om å handle uten å tenke på lønnen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-05",
+  "quest": "Hjulet",
+  "where": "content/krle10/hinduisme/q4_hjulet.js",
+  "statement": "Samsara, karma, atman, dharma og moksha slik hjulet framstiller dem. De fire varna (brahminer, kshatriyaer, vaishyaer, shudraer); jati; tanken om ren og uren. Indias grunnlov (vedtatt 1949, i kraft 1950) forbyr kastediskriminering, og artikkel 17 avskaffer «urørlighet». Kastelignende skiller finnes også blant kristne og muslimer i Sør-Asia.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-06",
+  "quest": "Templet",
+  "where": "content/krle10/hinduisme/q5_templet.js",
+  "statement": "Shruti (Vedaene med Upanishadene) og smriti (Ramayana, Mahabharata med Bhagavad Gita, Puranaene); sanskrit. «Det er du» (tat tvam asi) fra Chandogya-upanishaden.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-07",
+  "quest": "Templet",
+  "where": "js/world/krle_hinduisme_rom.js",
+  "statement": "Templet: inngangstårn (gopuram), søylehall, innerste rom (garbhagriha) med murti der bare prestene går inn; darshan; skoene av. Mange templer i Norge ligger i ombygde industri- eller lagerbygg.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-08",
+  "quest": "Hinduisme i dag",
+  "where": "content/krle10/hinduisme/q6_idag.js",
+  "statement": "BJP og hindunasjonalisme (Hindutva) beskrevet nøytralt: tilhengere ser det som vern om kultur og identitet; kritikere mener minoriteter blir presset. Innlegget om valg i India er oppdiktet og uten årstall.",
+  "url": "",
+  "status": "åpen (H)",
+  "note": "Må faktasjekkes av lærer; formuleringen må være nøytral og ha kilder.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-09",
+  "quest": "Tidsglimt",
+  "where": "content/krle10/hinduisme/tidsglimt.js",
+  "statement": "Gandhi (1869–1948): ahimsa, saltmarsjen, mot «urørlighet» men ikke mot hele kastesystemet; drept 1948 av en hindunasjonalist. Ambedkar (1891–1956): dalit, doktorgrader i USA og England, ledet arbeidet med grunnloven, gikk over til buddhismen i 1956 sammen med svært mange dalitter.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes av lærer.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-10",
+  "quest": "Tidsglimt",
+  "where": "content/krle10/hinduisme/tidsglimt.js",
+  "statement": "Varanasi ved Ganges: pilegrimer bader, lys flyter på elva (aarti), kremasjon ved ghatene; troen på at det å dø i Varanasi kan gi moksha; elva er sterkt forurenset.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-11",
+  "quest": "Hinduisme i dag",
+  "where": "content/krle10/hinduisme/q6_idag.js",
+  "statement": "Yoga betyr «forening» (sanskrit); moderne stillingsyoga spredte seg over verden på 1900-tallet; debatten om yoga som trening eller religiøs praksis.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes, helst av en hinduistisk leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-2-12",
+  "quest": "Én og mange",
+  "where": "content/krle10/hinduisme/q2_en_og_mange.js",
+  "statement": "Husalteret til familien Sivakumar, paatis puja til Murugan (lampe, bjelle, blomst, sang, prasadam) og Kumarans syn er oppdiktet, men laget etter vanlig praksis i tamilske hjem. En hinduistisk leser bør lese og si om det kjennes riktig.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Fiksjon – bør leses av en hinduistisk leser.",
+  "fiction": true
+ },
+ {
+  "id": "k10-2-13",
+  "quest": "Templet",
+  "where": "js/world/krle_hinduisme_rom.js",
+  "statement": "Templet i byen er oppdiktet og uten navn. Presten, besøket og interiøret er fiksjon laget etter vanlige trekk ved tamilske templer.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Fiksjon.",
+  "fiction": true
+ },
+ {
+  "id": "k10-2-14",
+  "quest": "Hinduisme i dag",
+  "where": "content/krle10/hinduisme/q6_idag.js",
+  "statement": "Innleggene i feeden (yogastudio, Diwali på et rådhus, nettbutikk, reisefilm, tempel) er oppdiktet.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Fiksjon.",
+  "fiction": true
+ }
+]

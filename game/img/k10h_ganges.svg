@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c58a"/><stop offset=".55" stop-color="#f7dcb0"/><stop offset="1" stop-color="#f4e6cc"/></linearGradient>
+<linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b89a70"/><stop offset="1" stop-color="#7a6a52"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4c8"/><stop offset=".6" stop-color="#f8b850"/><stop offset="1" stop-color="#f8b850" stop-opacity="0"/></radialGradient>
+<radialGradient id="flame" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#ff9a20" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="360" fill="url(#sky)"/>
+<circle cx="500" cy="130" r="70" fill="url(#sun)"><animate attributeName="cy" values="140;122;140" dur="12s" repeatCount="indefinite"/></circle>
+<!-- the far bank -->
+<path d="M0 168 Q160 160 320 166 T640 162 L640 178 L0 178 Z" fill="#c8b48a"/>
+<!-- the river -->
+<rect y="176" width="640" height="184" fill="url(#river)"/>
+<g stroke="#e8d8b8" stroke-opacity=".5" stroke-width="2" fill="none">
+<path d="M380 210 q30 -4 60 0"><animate attributeName="d" values="M380 210 q30 -4 60 0;M390 210 q30 4 60 0;M380 210 q30 -4 60 0" dur="5s" repeatCount="indefinite"/></path>
+<path d="M470 250 q40 -5 80 0"><animate attributeName="d" values="M470 250 q40 -5 80 0;M480 250 q40 5 80 0;M470 250 q40 -5 80 0" dur="6s" repeatCount="indefinite"/></path>
+<path d="M300 300 q40 -5 80 0"/>
+</g>
+<!-- the ghats: steps and buildings on the left bank -->
+<g>
+<path d="M0 90 L60 90 L60 70 L110 70 L110 96 L150 96 L150 60 L170 44 L190 60 L190 100 L240 100 L240 120 L0 120 Z" fill="#d89a5a"/>
+<rect x="72" y="80" width="10" height="14" fill="#7a4a2a"/><rect x="92" y="80" width="10" height="14" fill="#7a4a2a"/><rect x="162" y="72" width="16" height="22" fill="#7a4a2a"/>
+<path d="M0 120 L260 120 L300 360 L0 360 Z" fill="#c88a50"/>
+<g stroke="#a86a38" stroke-width="2">
+<line x1="0" y1="150" x2="265" y2="150"/><line x1="0" y1="180" x2="270" y2="180"/><line x1="0" y1="210" x2="275" y2="210"/><line x1="0" y1="240" x2="280" y2="240"/><line x1="0" y1="270" x2="285" y2="270"/><line x1="0" y1="300" x2="290" y2="300"/><line x1="0" y1="330" x2="295" y2="330"/>
+</g>
+<!-- umbrellas on the steps -->
+<g><path d="M40 160 q30 -26 60 0 z" fill="#e8d2a0"/><line x1="70" y1="160" x2="70" y2="185" stroke="#5a3a20" stroke-width="3"/>
+<path d="M160 220 q30 -26 60 0 z" fill="#f0c060"/><line x1="190" y1="220" x2="190" y2="245" stroke="#5a3a20" stroke-width="3"/></g>
+</g>
+<!-- people bathing at the water's edge -->
+<g fill="#5a3a28">
+<circle cx="300" cy="226" r="6"/><rect x="295" y="232" width="10" height="16" rx="4"/>
+<circle cx="330" cy="240" r="6"/><rect x="325" y="246" width="10" height="14" rx="4"/>
+<circle cx="285" cy="262" r="6"/><rect x="280" y="268" width="10" height="14" rx="4"/>
+</g>
+<g fill="#7a6a52" opacity=".8"><rect x="290" y="248" width="60" height="6"/><rect x="276" y="282" width="40" height="6"/></g>
+<!-- small lamps floating on leaves, drifting downstream -->
+<g>
+<g><ellipse cx="0" cy="0" rx="9" ry="3" fill="#3a7a3a"/><circle cx="0" cy="-5" r="6" fill="url(#flame)"/>
+<animateTransform attributeName="transform" type="translate" values="360 200;640 214" dur="20s" repeatCount="indefinite"/></g>
+<g><ellipse cx="0" cy="0" rx="9" ry="3" fill="#3a7a3a"/><circle cx="0" cy="-5" r="6" fill="url(#flame)"/>
+<animateTransform attributeName="transform" type="translate" values="330 280;640 296" dur="26s" repeatCount="indefinite"/></g>
+<g><ellipse cx="0" cy="0" rx="9" ry="3" fill="#3a7a3a"/><circle cx="0" cy="-5" r="6" fill="url(#flame)"/>
+<animateTransform attributeName="transform" type="translate" values="420 240;640 250" dur="16s" repeatCount="indefinite"/></g>
+</g>
+<!-- a boat -->
+<g><path d="M440 314 L560 314 L545 330 L455 330 Z" fill="#6a4228"/><circle cx="500" cy="300" r="7" fill="#5a3a28"/><rect x="494" y="306" width="12" height="10" fill="#c84a2a"/>
+<animateTransform attributeName="transform" type="translate" values="0 0;-20 2;0 0" dur="9s" repeatCount="indefinite"/></g>
+</svg>

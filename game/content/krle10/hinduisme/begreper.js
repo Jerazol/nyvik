@@ -1,0 +1,46 @@
+// Begrepsboka for KRLE 10. trinn, akt 2 – Mange veier (hinduisme), og målene for perioden uke 43–46
+// (omskrevet). Fakta og kilder står i docs/fakta/krle10_hinduisme.json og må faktasjekkes, helst også av
+// en leser fra et tamilsk hindutempel.
+export const GOALS = [
+  'Fortelle om hinduisme som en levende tradisjon med stort mangfold, også i Norge',
+  'Forklare hvordan hinduisme kan handle om én virkelighet (Brahman) og mange guder på en gang',
+  'Beskrive de tre veiene til frelse: handlingens, kunnskapens og hengivenhetens vei',
+  'Forklare sammenhengen mellom samsara, karma, atman, dharma og moksha',
+  'Gjøre rede for kastesystemet og hvorfor kastediskriminering er forbudt i India',
+  'Skille mellom shruti og smriti, og fortelle om templet og hvordan man oppfører seg der',
+  'Drøfte hinduisme i dag: yoga i Norge og hindunasjonalisme, og skille innenfra- og utenfrablikk',
+];
+
+export default {
+  hinduisme:   { term: 'Hinduisme', def: 'En samlebetegnelse for mange tradisjoner som har vokst fram i India gjennom flere tusen år. Mange hinduer kaller den selv ⟨sanatana dharma⟩, «den evige ordenen». Det finnes ingen grunnlegger og ingen felles leder.' },
+  deepavali:   { term: 'Deepavali (Diwali)', def: 'Lysfesten om høsten. Folk tenner oljelamper, lager mønstre ved døra og deler søtsaker. Fortellingene bak den varierer: mange forteller om Rama som kommer hjem, mange tamiler om Krishna som beseirer Narakasura. Felles er tanken om at lyset seirer over mørket.' },
+  kolam:       { term: 'Kolam', def: 'Et mønster av prikker og linjer som tegnes med rismel ved inngangsdøra, særlig i tamilske hjem. Det ønsker gjester velkommen, og risen blir mat for maur og fugler.' },
+  brahman:     { term: 'Brahman', def: 'Den ene, altomfattende virkeligheten bak alt som finnes. Mange hinduer ser gudene som ulike sider av Brahman. Andre ser én gud, for eksempel Vishnu, Shiva eller gudinnen, som den høyeste.' },
+  atman:       { term: 'Atman', def: 'Selvet eller sjelen – det innerste i et menneske, som etter hinduisk tenkning fødes på nytt. I noen retninger er atman og Brahman til syvende og sist det samme.' },
+  guder:       { term: 'Guder og gudinner', def: 'Hinduismen har mange guder og gudinner, blant dem Shiva, Vishnu, gudinnen Devi i mange former, Ganesha og Murugan. Hver familie og hver region har sine egne som står dem nær.' },
+  avatar:      { term: 'Avatar', def: 'En gud som kommer ned til jorda i en skikkelse. Rama og Krishna regnes som avatarer av Vishnu.' },
+  murti:       { term: 'Murti', def: 'Et gudebilde eller en gudefigur i et tempel eller et husalter. For mange som ber, er guden til stede i murtien. Den blir behandlet med stor respekt: vasket, kledd og gitt blomster og mat.' },
+  puja:        { term: 'Puja', def: 'Tilbedelse, hjemme eller i templet. Man ofrer blomster, frukt, røkelse og lys til guden, ofte mens en bjelle ringer og en lampe føres i sirkel.' },
+  karma:       { term: 'Karma', def: 'Loven om årsak og virkning: Det du gjør, får følger – i dette livet og i neste. Gode handlinger gir god karma, onde handlinger dårlig.' },
+  samsara:     { term: 'Samsara', def: 'Kretsløpet av fødsel, død og gjenfødsel. Karma avgjør hva slags liv atman fødes til neste gang.' },
+  moksha:      { term: 'Moksha', def: 'Frigjøring fra samsara – målet for mange hinduer. Da blir atman ikke født på nytt.' },
+  dharma:      { term: 'Dharma', def: 'Plikt, orden og rett måte å leve på. Hva dharmaen din er, kan avhenge av alder, livssituasjon og – i den tradisjonelle tenkningen – kasten man er født inn i.' },
+  kaste:       { term: 'Varna, kaste og jati', def: 'Gamle tekster deler samfunnet i fire varna: prester, krigere, handelsfolk og tjenere. I praksis har folk tilhørt tusenvis av fødselsgrupper, jati. Dalitene ble holdt utenfor og diskriminert. Indias grunnlov fra 1950 forbyr kastediskriminering.' },
+  renhet:      { term: 'Rituell renhet', def: 'Tanken om at noen handlinger, ting og mennesker er rene eller urene i religiøs forstand. Den har vært brukt til å holde mennesker fra lavere kaster og dalitene utenfor.' },
+  karma_marga: { term: 'Karma-marga', def: 'Handlingens vei: å gjøre plikten sin og hjelpe andre uten å tenke på hva man selv får igjen.' },
+  jnana_marga: { term: 'Jnana-marga', def: 'Kunnskapens vei: studier av de hellige tekstene og meditasjon for å forstå at atman og Brahman henger sammen.' },
+  bhakti_marga:{ term: 'Bhakti-marga', def: 'Hengivenhetens vei: kjærlighet til en gud, uttrykt i puja, sang og pilegrimsreiser. Den vanligste veien for mange hinduer.' },
+  asket:       { term: 'Asket', def: 'En som gir opp eiendeler, familie og vanlig liv for å søke moksha, for eksempel en ⟨sadhu⟩.' },
+  veda:        { term: 'Vedaene', def: 'De eldste hellige tekstene i hinduismen, skrevet på sanskrit. Den siste delen kalles Upanishadene.' },
+  shruti:      { term: 'Shruti', def: '«Det som er hørt»: tekster som regnes som åpenbart for vise menn i oldtiden, først og fremst Vedaene med Upanishadene.' },
+  smriti:      { term: 'Smriti', def: '«Det som er husket»: tekster laget av mennesker og husket gjennom generasjoner, som eposene Ramayana og Mahabharata. Bhagavad Gita er en del av Mahabharata, men mange hinduer regner den som like hellig som Vedaene.' },
+  sanskrit:    { term: 'Sanskrit', def: 'Det gamle indiske språket som de hellige tekstene er skrevet på. Det brukes fortsatt i bønner og ritualer.' },
+  gita:        { term: 'Bhagavad Gita', def: 'En samtale i eposet Mahabharata mellom prinsen Arjuna og guden Krishna om plikt, handling og hengivenhet. En av de mest leste hindutekstene.' },
+  kovil:       { term: 'Kovil og mandir', def: 'Tempel. Tamiler sier ⟨kovil⟩, mange andre ⟨mandir⟩. Et sørindisk tempel har ofte et inngangstårn (⟨gopuram⟩), en hall og et innerste rom der bare prestene går inn.' },
+  yoga:        { term: 'Yoga', def: 'Sanskrit for «forening». I hinduismen er yoga en vei med etikk, pust og meditasjon. Yoga som trening med stillinger ble vanlig over hele verden på 1900-tallet.' },
+  hindunasj:   { term: 'Hindunasjonalisme', def: 'En politisk retning som mener India først og fremst er hinduenes land. Partiet BJP bygger på denne tanken. Tilhengere ser den som et vern om kultur og identitet; kritikere mener den presser minoriteter som muslimer og kristne.' },
+  pilegrim:    { term: 'Pilegrimsreise', def: 'En reise til et hellig sted. Mange hinduer reiser til elva Ganges og byen Varanasi, til store templer eller til fjellene. Reisen kan være en del av bhakti.' },
+  ahimsa:      { term: 'Ahimsa', def: 'Ikke-vold: å ikke skade noe levende. Et viktig ideal i hinduismen, buddhismen og jainismen. Gandhi gjorde ahimsa til en politisk kampmetode.' },
+  dalit:       { term: 'Dalit', def: 'Betyr «knust» eller «undertrykt». Navnet mange bruker om seg selv blant dem som før ble kalt «urørlige», utenfor de fire varna. B.R. Ambedkar var dalit.' },
+  tamil:       { term: 'Hinduer i Norge', def: 'Mange hinduer i Norge er tamiler fra Sri Lanka som kom på 1980- og 1990-tallet. Det finnes også hinduer med bakgrunn fra India, Nepal og andre land. Det er hindutempler flere steder i landet.' },
+};
