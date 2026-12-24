@@ -21,6 +21,10 @@ Sidene for lærere bygges fra listene:
 | **Åpen – må faktasjekkes** | `"status": "åpen"` | Ikke bekreftet, forenklet eller omdiskutert. | `åpen` |
 | **Fiksjon** | `"fiction": true` | Oppdiktet del av fortellingen. Sjekkes for at det ikke kan forveksles med fakta. | `fiksjon` |
 
+Bare disse statusene er i bruk. Andre verdier vises som «Åpen», og `lag_side.py` skriver en advarsel.
+Et punkt uten `url` vises som **Mangler kilde**. `kontrollert` skal alltid ha en `url`.
+Er en ekte påstand blandet inn i et fiksjonspunkt, skal den ha sitt eget punkt – ellers ser den ut som fiksjon på siden.
+
 Hvert punkt har en fast id, f.eks. `f10-4-12` (10. trinn, akt 4, punkt 12). Id-en er også et anker på siden: `fakta-10trinn.html#f10-4-12`.
 
 ## Sakene på GitHub

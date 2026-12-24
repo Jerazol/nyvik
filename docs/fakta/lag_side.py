@@ -7,6 +7,7 @@ Each item:
     "quest", "where", "statement", "url", "note",
     "status": "faktasjekket" | "kontrollert" | "åpen",
     "fiction": true|false,
+    "url"                        may be empty: the page then says «Mangler kilde» (never leave out that a source is missing)
     "checked_by", "checked_on",  only for "faktasjekket": who checked it (a name or role) and the date (YYYY-MM-DD)
     "issue": 12 }                the GitHub issue that tracks the item, if any
 
@@ -19,7 +20,7 @@ The four categories on the page:
 Run from anywhere:  python3 docs/fakta/lag_side.py
 Workflow: see docs/faktasjekk.md.
 """
-import html, json, os, re, datetime
+import html, json, os, re, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.dirname(HERE)
@@ -164,7 +165,7 @@ td.where a { color: var(--muted); } .id { font-family: ui-monospace, monospace; 
 .st.human { background: #d6e7f5; color: var(--human); border: 1px solid #8fb6d6; }
 .st.ok { background: #dcefe2; color: var(--ok); } .st.open { background: #fde3d6; color: var(--open); border: 1px solid #e9a283; }
 .st.fiksjon { background: #e3e8f3; color: var(--fic); }
-tr.open td { background: #fff6f1; } tr:target td { outline: 2px solid #c8553d; outline-offset: -2px; }
+.nosrc { color: var(--open); font-size: 13px; } tr.open td { background: #fff6f1; } tr:target td { outline: 2px solid #c8553d; outline-offset: -2px; }
 .note { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
 .box { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
 .box.fix { border-color: #e9a283; background: #fff6f1; }
@@ -179,6 +180,20 @@ def category(it):
     if it.get('fiction'):
         return 'fiksjon'
     return it.get('status') if it.get('status') in CAT else 'åpen'
+
+
+def no_source(it):
+    """A claim (not fiction) without a source link."""
+    return category(it) != 'fiksjon' and not it.get('url')
+
+
+def warn(act_id, items):
+    """Unknown statuses are shown as «Åpen»; say so, so that they are corrected in the list."""
+    for it in items:
+        if it.get('status') not in ('faktasjekket', 'kontrollert', 'åpen', 'fiksjon'):
+            print(f'  ADVARSEL {act_id} {it["id"]}: ukjent status «{it.get("status")}» vises som «Åpen»', file=sys.stderr)
+        if category(it) == 'kontrollert' and not it.get('url'):
+            print(f'  ADVARSEL {act_id} {it["id"]}: «kontrollert» uten kilde', file=sys.stderr)
 
 
 def src_link(where):
@@ -199,7 +214,7 @@ def row(it):
         notes.append(f'Faktasjekket av {e(it["checked_by"])}' + (f' ({e(it["checked_on"])})' if it.get('checked_on') else '') + '.')
     note = f'<span class="note">{" ".join(notes)}</span>' if notes else ''
     url = it.get('url') or ''
-    link = f'<a href="{e(url)}">{e(re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))}</a>' if url else '–'
+    link = f'<a href="{e(url)}">{e(re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))}</a>' if url else ('<b class="nosrc">Mangler kilde</b>' if no_source(it) else '–')
     issue = f' <a class="id" href="{REPO}/issues/{it["issue"]}">#{it["issue"]}</a>' if it.get('issue') else ''
     return (f'<tr id="{e(it["id"])}" class="{cls}"><td>{e(it["statement"])}{note}</td><td>{link}</td>'
             f'<td><span class="st {cls}">{badge}</span><br><span class="id">{e(it["id"])}</span>{issue}</td>'
@@ -226,13 +241,15 @@ def build(key, page):
     subject = page.get('subject_name', label)
     sections, missing, open_items = [], [], []
     counts = {k: 0 for k, *_ in CATS}
-    first_id = None
+    first_id, unsourced = None, 0
     for act_id, title, lead in page['acts']:
         items = load(act_id)
         if items is None:
             missing.append(title)
             sections.append(f'<h2 id="{act_id}">{e(title)}</h2><div class="lead">{e(lead)}</div><p class="box">Faktalista for denne akten er ikke laget ennå.</p>')
             continue
+        warn(act_id, items)
+        unsourced += sum(map(no_source, items))
         quests = {}
         for it in items:
             first_id = first_id or it['id']
@@ -253,6 +270,7 @@ def build(key, page):
         nav += f'<a href="#{page["after_nav"][0]}">{e(page["after_nav"][1])}</a>'
     nav += '<a href="#apne">Åpne punkter</a>'
     sums = ''.join(f'<span class="st {cls}">{badge}: {counts[k]}</span>' for k, cls, badge, _ in CATS)
+    sums += f'<span class="st open">Mangler kilde: {unsourced}</span>'
     cats = ''.join(f'<dt><span class="st {cls}">{badge}</span></dt><dd>{e(text[0].upper() + text[1:])}</dd>' for k, cls, badge, text in CATS)
     open_list = ''.join(f'<li><a class="id" href="#{e(it["id"])}">{e(it["id"])}</a> <b>{e(t)}</b> – {e(it["statement"])}'
                         + (f' <span class="note" style="display:inline">({e(it["note"])})</span>' if it.get('note') else '') + '</li>' for t, it in open_items)
@@ -260,7 +278,7 @@ def build(key, page):
     out = f'''<!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="only light"><title>Nyvik {subject} {grade}. trinn – fakta, begreper og kilder</title>
 {STYLE}</head><body><main>
 <div class="kick">Nyvik · {subject} · {grade}. trinn</div><h1>Fakta, begreper og kilder i spillet</h1>
-<p class="lead">{e(page["intro"])} Hvert punkt har en ekstern referanse. Lenkene er ment som et utgangspunkt for lærere – ikke som en fullstendig kildeliste.</p>
+<p class="lead">{e(page["intro"])} Punkter merket «Mangler kilde» har ingen referanse ennå. Lenkene er ment som et utgangspunkt for lærere – ikke som en fullstendig kildeliste.</p>
 <p class="lead">Sist bygd: {today.day}. {MONTHS[today.month - 1]} {today.year}. Hvert punkt har én av fire statuser:</p>
 <dl class="cats">{cats}</dl>
 <p class="lead">Faktasjekken følges opp i <a href="{issues}">sakene merket «faktasjekk» på GitHub</a>. Har du funnet en feil? Opprett en sak og oppgi id-en til punktet (f.eks. <span class="id">{e(first_id or "")}</span>).</p>
@@ -273,12 +291,12 @@ def build(key, page):
 {fragment(page["after"])}
 <h2 id="apne">Åpne punkter som må faktasjekkes ({counts["åpen"]})</h2>
 <ul class="quiz">{open_list or '<li>Ingen.</li>'}</ul>
-<p class="lead" style="margin-top:30px">Laget for læreres gjennomgang. Ingen opplysninger fra skolenes arbeidsplaner er tatt med.</p>
+<p class="lead" style="margin-top:30px">Laget for læreres gjennomgang. Ukene ved hver akt følger periodeplanene spillet er laget etter. De er en antakelse for andre skoler: Tilpass dem til din egen plan.</p>
 </main></body></html>
 '''
     with open(os.path.join(DOCS, page['file']), 'w', encoding='utf-8') as f:
         f.write(out)
-    print(f'{page["file"]}:', counts, 'missing:', missing)
+    print(f'{page["file"]}:', counts, 'uten kilde:', unsourced, 'missing:', missing)
 
 
 if __name__ == '__main__':
