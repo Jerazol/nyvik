@@ -30,7 +30,7 @@ All the modules run in the dialogue with `ui.custom(by, kind, ctx => runX({ ...c
 | `js/ui/nor/nor_ui.js` | Shared: `style`, `wide(on)`, `autoSwitch()`, `say`, `choice(ctx, A, holder, step)`, `next`, `download(name, html)`, `esc`, `words`, `sentences`, `norm`, `runChoice(ctx)` (one choice as its own step, `{ pick, first }`) | |
 | `js/ui/nor/skrivemappa.js` | `addToMappa(G, key, { title, prompt, text, checks, ticks })`, `addCard(G, key, { title, lines })`, `buildMappa(G, name)` → HTML, `exportMappa(G, name)` → downloads `skrivemappa-<akt>.html` | |
 | `js/ui/nor/hovedmal.js` | `getHovedmal()` → `'nb'\|'nn'` (localStorage `nyvik-nor-hovedmal`), `sidemal()`, `ensureHovedmal(G)` | |
-| `js/core/malform.js` | `checkStandard(text, 'nb'\|'nn')` → `[{ word, hint }]`, built on `content/nor/ordpar.js` (126 word pairs; a word found in both columns is never marked) | |
+| `js/core/malform.js` | `checkStandard(text, 'nb'\|'nn')` → `[{ word, hint }]`, built on `content/nor/ordpar.js` (word pairs, plus forms allowed in both standards, listed in both columns; a word found in both columns is never marked) | |
 | `js/core/lang.js` | `lintContent` skips objects with `nolint: true` or with a `lang` other than `nb`/`nn` (old spelling, dialect, Sami) | |
 | `js/world/nor_rooms.js` | `buildInterior(G, 'bibliotek')`: Nyvik bibliotek inside (ORIGIN 460, −560). Spots: `skranke`, `tralla`, `lesekrok`, `scene`, `arkiv`, `ut_bibliotek`; `room.at`, `room.lykta(on)` | |
 | `js/world/nor_by.js` | Additions to today's Nyvik: signs, the «STENGT» notice, a container and the book bus; the spots `bibliotek` (the door) and `bokbuss`; `BUS` | |

@@ -4,9 +4,9 @@
   "quest": "tema",
   "where": "content/nor10/overflaten/begreper.js:13",
   "statement": "Tema er det en tekst egentlig handler om; motiv er den konkrete situasjonen.",
-  "url": "https://snl.no/motiv_-_litteratur",
+  "url": "",
   "status": "åpen",
-  "note": "Skillet motiv/tema brukes ulikt i lærebøker. Sjekk mot lærebok og lærerens definisjoner.",
+  "note": "Skillet motiv/tema brukes ulikt i lærebøker. Sjekk mot lærebok og lærerens definisjoner. Lenken til SNL var død (404) og er fjernet.",
   "issue": 76
  },
  {
@@ -14,9 +14,9 @@
   "quest": "tema",
   "where": "content/nor10/overflaten/begreper.js:15",
   "statement": "Budskap er det forfatteren kanskje vil si med teksten; leserne kan tolke ulikt.",
-  "url": "https://snl.no/budskap",
+  "url": "",
   "status": "åpen",
-  "note": "",
+  "note": "Lenken til SNL var død (404) og er fjernet. Trenger ny kilde.",
   "issue": 76
  },
  {

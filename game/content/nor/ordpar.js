@@ -35,4 +35,13 @@ export const PAIRS = [
   ['tydelig', 'tydeleg'], ['egentlig', 'eigentleg'], ['plutselig', 'plutseleg'], ['vanlig', 'vanleg'], ['ordentlig', 'ordentleg'],
   ['endelig', 'endeleg'], ['hyggelig', 'hyggeleg'], ['farlig', 'farleg'], ['morsom', 'morosam'], ['sulten', 'svolten'],
   ['viktigste', 'viktigaste'], ['lengre', ''], ['kjedelig', 'kjedeleg'], ['skikkelig', 'skikkeleg'], ['virkelig', 'verkeleg'],
+  // lov i begge målformene (Bokmålsordboka og Nynorskordboka): står i begge kolonnene, så de aldri blir flagget
+  ['da', 'da'], ['nå', 'nå'], ['bilde', 'bilde'], ['bruker', 'bruker'], ['nødvendig', 'nødvendig'],
+  ['håper', 'håper'], ['lengre', 'lengre'], ['anna', 'anna'], ['òg', 'òg'], ['framleis', 'framleis'],
+  ['heil', 'heil'], ['heile', 'heile'], ['veit', 'veit'], ['trur', 'trur'], ['leite', 'leite'],
+  ['heim', 'heim'], ['heime', 'heime'], ['vatn', 'vatn'], ['innleiing', 'innleiing'], ['kjensle', 'kjensle'],
+  ['kjensler', 'kjensler'], ['spørsmåla', 'spørsmåla'], ['orda', 'orda'], ['avsnitta', 'avsnitta'],
+  ['gammal', 'gammal'], ['gammalt', 'gammalt'], ['morosam', 'morosam'], ['kasta', 'kasta'], ['hoppa', 'hoppa'],
+  ['budd', 'budd'], ['trudde', 'trudde'], ['skreiv', 'skreiv'], ['handverk', 'handverk'], ['eigen', 'eigen'],
+  ['eige', 'eige'], ['eigne', 'eigne'],
 ];

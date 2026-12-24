@@ -146,10 +146,10 @@
   "id": "n8n-2-14",
   "quest": "Tidsglimt: Rettskrivingen",
   "where": "content/nor8/manuset/tidsglimt.js",
-  "statement": "I 1907 ble stor forbokstav i alle substantiver avskaffet i riksmålet.",
-  "url": "",
-  "status": "åpen",
-  "note": "Rettskrivingsreformen av 1907. Kontroller.",
+  "statement": "I 1887 ble stor forbokstav i alle substantiver avskaffet i skolens rettskriving.",
+  "url": "https://snl.no/Rettskrivingsreforma_av_1907",
+  "status": "kontrollert",
+  "note": "SNL (Rettskrivingsreforma av 1907): Liten forbokstav i substantiv ble innført i 1887 (Jonathan Aars, med godkjenning fra departementet). Rettet: Spillet sa 1907.",
   "fiction": false,
   "issue": 70
  },
@@ -171,7 +171,7 @@
   "statement": "I 1938 ble «hvad» til «hva» og «efter» til «etter» i riksmålet/bokmålet.",
   "url": "",
   "status": "åpen",
-  "note": "Rettskrivingsreformen av 1938. Kontroller at begge ordene ble endret nettopp da.",
+  "note": "Rettskrivingsreformen av 1938. SNL (https://snl.no/Rettskrivingsreforma_av_1938) støtter «efter» til «etter». For «hvad» til «hva» er det ikke funnet kilde på året.",
   "fiction": false,
   "issue": 70
  },

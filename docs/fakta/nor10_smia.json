@@ -193,10 +193,10 @@
   "id": "n10n-2-20",
   "quest": "omsetjar",
   "where": "content/nor/ordpar_smia.js:8",
-  "statement": "Alle bokmålsformene i ordpar_smia.js er ikke tillatt på nynorsk, og alle nynorskformene er ikke tillatt på bokmål.",
+  "statement": "Formene i ordpar_smia.js er bare tillatt i den ene målformen, unntatt dem som også står i begge kolonnene i ordpar.js.",
   "url": "https://ordbokene.no/",
   "status": "åpen",
-  "note": "Gå gjennom hvert par i ordbøkene. Ord som er lov i begge målformer, må fjernes fra lista.",
+  "note": "KI slo opp formene i Ordbøkene. «kasta», «hoppa», «trudde», «skreiv», «handverk», «eigen» m.fl. er lov også på bokmål, og «håper» på nynorsk. De står nå i begge kolonnene i ordpar.js og blir ikke flagget. «bott» finnes ikke i Bokmålsordboka og er rettet til «bodd». En norsklærer bør se over resten.",
   "issue": 78
  },
  {

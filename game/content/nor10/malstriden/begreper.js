@@ -20,7 +20,7 @@ export default {
   landsmal: { term: 'Landsmål', def: 'Det skriftspråket Ivar Aasen bygde på norske dialekter på 1800-tallet. Det fikk navnet nynorsk i 1929.' },
   riksmal: { term: 'Riksmål', def: 'Skriftspråket som utviklet seg fra dansk ved at det ble mer norsk, blant annet med hjelp fra Knud Knudsen. Det fikk navnet bokmål i 1929, men noen bruker fortsatt navnet riksmål om en mer konservativ variant.' },
   samnorsk: { term: 'Samnorsk', def: 'Tanken om å slå sammen bokmål og nynorsk til ett skriftspråk. Rettskrivningene i 1917 og 1938 gikk i den retningen. Politikken møtte mye motstand og ble lagt bort i 2002.' },
-  offisielt: { term: 'Offisielt språk', def: 'Et språk som staten har bestemt skal brukes av offentlige organer. I Norge er norsk og samisk hovedspråk, og norsk tegnspråk er likeverdig med norsk.' },
+  offisielt: { term: 'Offisielt språk', def: 'Et språk som staten har bestemt skal brukes av offentlige organer. I Norge er norsk det nasjonale hovedspråket. Samiske språk er urfolksspråk og likeverdige med norsk. Norsk tegnspråk er også likeverdig med norsk.' },
   minoritet: { term: 'Minoritetsspråk', def: 'Et språk som brukes av en mindre gruppe i et land. I Norge er kvensk, romani og romanes nasjonale minoritetsspråk.' },
   pastand: { term: 'Påstand', def: 'Det skribenten mener og vil overbevise leseren om, for eksempel «Nyvik bør velge nynorsk».' },
   argument: { term: 'Argument', def: 'En grunn som støtter påstanden. Et godt argument er saklig og kan begrunnes med fakta eller eksempler.' },

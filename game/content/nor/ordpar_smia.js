@@ -9,7 +9,7 @@ export const PAIRS = [
   // verb
   ['se', 'sjå'], ['koster', 'kostar'], ['solgte', 'selde'], ['solgt', 'selt'],
   ['kaster', 'kastar'], ['kastet', 'kasta'], ['hopper', 'hoppar'], ['hoppet', 'hoppa'],
-  ['bodde', 'budde'], ['bott', 'budd'], ['trodde', 'trudde'], ['valgte', 'valde'], ['valgt', 'valt'],
+  ['bodde', 'budde'], ['bodd', 'budd'], ['trodde', 'trudde'], ['valgte', 'valde'], ['valgt', 'valt'],
   ['spurte', 'spurde'], ['håper', 'håpar'], ['skrev', 'skreiv'],
   // substantiv
   ['kniver', 'knivar'], ['kroker', 'krokar'], ['lysestaker', 'lysestakar'], ['hester', 'hestar'], ['biler', 'bilar'],

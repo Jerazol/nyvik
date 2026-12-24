@@ -1,7 +1,7 @@
 // Ei side fra Astrids dagbok, november 1920. Oppdiktet, skrevet for spillet (norsk 8. trinn, akt 4, oppdrag 2).
 // Astrid er bestemoren til oldemor Gudrun og forfatteren av det uferdige manuset «Lykta».
 // Rettskriving: riksmål slik en privatperson kunne skrive i 1920, som i «Lykta»: små forbokstaver i
-// substantiver (fra 1907), «aa», «nu», «sidste», «aften». Derfor lang: 'gammel', så språksjekken hopper over
+// substantiver (fra 1887), «aa», «nu», «sidste», «aften». Derfor lang: 'gammel', så språksjekken hopper over
 // teksten. Skrivemåten står på faktalista (docs/fakta/nor8_sistesiden.json).
 export default {
   id: 'nor8_sistesiden_astrid', title: 'Fra en dagbok', byline: 'Astrid · november 1920', by: 'forteller', lang: 'gammel',
