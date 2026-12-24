@@ -9,6 +9,8 @@ const TIMES = {
   kveld: { elev: 4,  az: 280, sun: 0xff9a5a, sunI: 1.65, hemi: 0.26, top: '#2c3a6a', mid: '#e0915a', fog: 0x8a7a80, evening: 1 },
 };
 
+const FILL = 8;
+
 export async function buildSky(scene, renderer, preset) {
   const hemi = new THREE.HemisphereLight(0xc8dcff, 0x4a4630, 0.45);
   const sun = new THREE.DirectionalLight(0xffeccc, 3);
@@ -29,21 +31,26 @@ export async function buildSky(scene, renderer, preset) {
     u.turbidity.value = 5; u.rayleigh.value = 1.4; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.82;
     scene.add(sky);
   }
+  // «simple» (Lav) has no environment map, so everything facing away from the sun would be almost black.
+  // A stronger sky light with a paler ground side stands in for it, at no cost per frame.
+  const fill = sky ? 1 : FILL;
+  if (!sky) hemi.groundColor.set(0x9a9a88);
   const pmrem = sky ? new THREE.PMREMGenerator(renderer) : null;
-  let envRT = null;
+  let envRT = null, inside = false;
   const sunDir = new THREE.Vector3();
   let gradTex = null;
 
   function apply(t, rebuildEnv) {
     sunDir.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - t.elev), THREE.MathUtils.degToRad(t.az));
-    sun.color.set(t.sun); sun.intensity = t.sunI; hemi.intensity = t.hemi;
+    sun.color.set(t.sun); sun.intensity = t.sunI; hemi.intensity = t.hemi * fill;
     fog.color.set(t.fog);
     if (sky) {
       sky.material.uniforms.sunPosition.value.copy(sunDir);
       if (rebuildEnv) {
         const s = new THREE.Scene(); scene.remove(sky); s.add(sky);
         envRT?.dispose(); envRT = pmrem.fromScene(s);
-        scene.environment = envRT.texture; scene.add(sky);
+        if (!inside) scene.environment = envRT.texture;
+        scene.add(sky);
       }
     } else {
       gradTex?.dispose();
@@ -67,8 +74,10 @@ export async function buildSky(scene, renderer, preset) {
     indoor(on) {
       sun.visible = hemi.visible = !on;
       renderer.toneMappingExposure = on ? 0.95 : 0.8;      // rooms are lit by lamps tuned for the brighter setting
-      if (on) { this._env = scene.environment; this._fog = scene.fog; scene.environment = null; scene.fog = null; }
-      else if (this._env !== undefined) { scene.environment = this._env; scene.fog = this._fog; }
+      // may be called several times in a row (from one room straight into another), so nothing is read back from the scene
+      inside = on;
+      scene.environment = on ? null : envRT?.texture ?? null;
+      scene.fog = on ? null : fog;
     },
     setTime(name, seconds = 4) {
       if (name === current) return;
