@@ -41,7 +41,7 @@ grade (8.–10. trinn) and shows the acts for each term, with their status (not 
 finished). The game itself is `game.html`; opened without parameters it shows a plain list of the
 8th-grade acts. Each act has its own save in the browser (localStorage), so
 acts can be played in any order. When an act is finished, the summary has a «Videre til neste akt» button.
-It needs internet access the first time, because Three.js is loaded from unpkg.
+Three.js r160 is included in `vendor/three/` (MIT license), so the game needs no CDN and works offline once served.
 
 - `game.html?akt=akt1&autostart=ny` (or `fortsett`) starts an act directly. Old links without
   `game.html` (`/?akt=…`) are forwarded by the start page.
