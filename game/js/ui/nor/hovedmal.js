@@ -3,11 +3,12 @@
 // is offered; sidemål tasks then target nynorsk.
 //   getHovedmal() → 'nb' | 'nn';  sidemal() → the other one;  ensureHovedmal(G) – tells the pupil once
 const KEY = 'nyvik-nor-hovedmal';
-export const getHovedmal = () => (localStorage.getItem(KEY) === 'nn' ? 'nn' : 'nb');
+const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+export const getHovedmal = () => (stored() === 'nn' ? 'nn' : 'nb');
 export const sidemal = () => (getHovedmal() === 'nb' ? 'nn' : 'nb');
 export async function ensureHovedmal(G) {
-  if (localStorage.getItem(KEY)) return getHovedmal();
-  localStorage.setItem(KEY, 'nb');
+  if (stored()) return getHovedmal();
+  try { localStorage.setItem(KEY, 'nb'); } catch { /* storage blocked: the message comes again next time */ }
   await G.ui.say('forteller', 'Tekstene du skriver i norsk, skriver du på hovedmålet ditt: bokmål. Sidemålet ditt er nynorsk. (Nynorsk som hovedmål kommer senere.)');
   return 'nb';
 }

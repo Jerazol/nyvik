@@ -27,7 +27,8 @@ export function freshState(act) {
   };
 }
 
-export const hasSave = act => !!localStorage.getItem(key(act));
+// Storage can be blocked by the browser (school policies, private windows): then nothing is remembered, but the game still runs.
+export const hasSave = act => { try { return !!localStorage.getItem(key(act)); } catch { return false; } };
 export function loadState(act) {
   try {
     const s = JSON.parse(localStorage.getItem(key(act)));
@@ -38,6 +39,6 @@ export function loadState(act) {
 export function saveState(state) {
   try { localStorage.setItem(key(state.act), JSON.stringify(state)); } catch { /* storage full or blocked */ }
 }
-export const clearSave = act => localStorage.removeItem(key(act));
+export const clearSave = act => { try { localStorage.removeItem(key(act)); } catch { /* blocked */ } };
 // Read-only peek into another act's save (e.g. Act III remembers what you did in Act II).
 export const peekSave = act => { try { return JSON.parse(localStorage.getItem(key(act))); } catch { return null; } };
