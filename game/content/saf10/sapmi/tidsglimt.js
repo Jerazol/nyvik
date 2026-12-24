@@ -11,7 +11,7 @@ export default {
     ],
     q: {
       by: 'forteller', q: 'Hvorfor er 6. februar samenes nasjonaldag?',
-      options: ['Fordi det første store samiske landsmøtet startet 6. februar 1917', 'Fordi Sametinget ble åpnet den dagen', 'Fordi Grunnloven ble skrevet da', 'Fordi reinen kalver den dagen'],
+      options: ['Fordi det første store samiske landsmøtet startet 6. februar 1917', 'Fordi Sametinget ble åpnet den dagen', 'Fordi Grunnloven ble skrevet da', 'Fordi samelova ble vedtatt den dagen'],
       correct: 0, explain: 'Møtet i Trondheim samlet samer på tvers av grenser og ulike syn. Derfor ble datoen valgt.',
     },
     term: 'samefolketsdag',

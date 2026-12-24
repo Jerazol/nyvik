@@ -51,7 +51,7 @@ export default {
       by: 'forteller', q: 'Hva sier den gylne regel?',
       options: [
         'At du skal behandle andre slik du selv vil bli behandlet',
-        'At gull er mer verdt enn sølv',
+        'At du skal tilgi alle som gjør deg urett',
         'At den eldste alltid har rett',
         'At du bare skal hjelpe dem som hjelper deg',
       ],

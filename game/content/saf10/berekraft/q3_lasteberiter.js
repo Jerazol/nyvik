@@ -29,7 +29,7 @@ export default {
   ],
   q_klima: {
     by: 'elle', q: 'Hvorfor kan låste beiter bli vanligere i framtida?',
-    options: ['Klimaendringer gir mildere vintre med mer regn på snø, som fryser til is', 'Reinen har fått hardere hover', 'Det kommer mer snø, så laven blir borte', 'Det er flere snøscootere på vidda'],
+    options: ['Klimaendringer gir mildere vintre med mer regn på snø, som fryser til is', 'Det blir bygd mer vindkraft på vidda', 'Det kommer mer snø, så laven blir borte', 'Det er flere snøscootere på vidda'],
     correct: 0, hint: 'Hva skjer når det regner om vinteren og så fryser igjen?',
     explain: 'Klimaendringer påvirker mennesker og næringer på mange måter. For reindrifta betyr ustabile vintre mer arbeid, mer fôr og større utgifter.',
   },

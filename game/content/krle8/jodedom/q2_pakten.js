@@ -33,7 +33,7 @@ export default {
   ],
   q_monoteisme: {
     by: 'ruth', q: 'Hva betyr monoteisme?',
-    options: ['Troen på at det bare finnes én Gud', 'Troen på at det finnes mange guder', 'At man ikke tror på noen gud', 'At bare én person kan be'],
+    options: ['Troen på at det bare finnes én Gud', 'Troen på at det finnes mange guder', 'At man ikke tror på noen gud', 'At man følger én profet'],
     correct: 0,
     explain: 'Mono betyr «én». Jødedom, kristendom og islam er monoteistiske religioner.',
   },
@@ -66,7 +66,7 @@ export default {
     by: 'torunn', q: 'Kvifor blir jødedom, kristendom og islam kalla abrahamittiske religionar?',
     options: [
       'Fordi alle tre reknar Abraham som ein stamfar i trua',
-      'Fordi Abraham grunnla alle tre på same dag',
+      'Fordi Abraham skreiv dei heilage bøkene i alle tre',
       'Fordi dei har same heilage bok',
       'Fordi alle tre har høgtid på laurdag',
     ],

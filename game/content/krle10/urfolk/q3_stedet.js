@@ -42,7 +42,7 @@ export default {
     by: 'elle', q: 'Hvorfor ser mange urfolk på naturen som hellig?',
     options: [
       'Fordi livet, historien og forfedrene deres er knyttet til landet, og naturen ofte blir sett på som levende',
-      'Fordi de ikke har bygninger',
+      'Fordi naturen er mer verdt i penger der de bor',
       'Fordi det står i en hellig bok at naturen er hellig',
       'Fordi naturen er farlig',
     ],
@@ -54,7 +54,7 @@ export default {
     options: [
       'At vi spør dem stedet betyr noe for før vi bygger eller endrer noe, og at noen steder får være i fred',
       'At ingen kan bruke naturen i det hele tatt',
-      'At bare urfolk får gå på tur',
+      'At alle hellige steder må bli nasjonalparker',
       'At hellige steder må gjøres om til turistattraksjoner',
     ],
     correct: 0,

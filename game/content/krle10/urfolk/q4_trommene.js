@@ -38,7 +38,7 @@ export default {
     options: [
       'De så på samisk religion som hedenskap som måtte bort, og trommen var et viktig redskap i den',
       'De ville samle på kunst til museer',
-      'Samene ville selv bli kvitt dem',
+      'Kongen ville gi dem bort som gaver',
       'Trommene var laget av verdifulle materialer',
     ],
     correct: 0,

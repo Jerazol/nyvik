@@ -21,7 +21,7 @@ export default {
       { year: 1851, short: 'Forbudet opphevet', text: 'Stortinget opphever forbudet. Jøder kan bosette seg i Norge.' },
       { year: 1892, short: 'Menighet i Oslo', text: 'Den første jødiske menigheten blir stiftet i hovedstaden.' },
       { year: 1942, short: 'Deportasjonen', text: 'Under den tyske okkupasjonen blir jøder i Norge arrestert og deportert.' },
-      { year: 1999, short: 'Nasjonal minoritet', text: 'Norge forplikter seg til å verne fem nasjonale minoriteter. Jøder er én av dem.' },
+      { year: 1998, short: 'Nasjonal minoritet', text: 'Jøder blir anerkjent som én av fem nasjonale minoriteter i Norge, som staten forplikter seg til å verne.' },
       { year: 2012, short: 'Unnskyldningen', text: 'Statsministeren ber om unnskyldning for at nordmenn deltok i deportasjonen.' },
     ],
   },
@@ -48,7 +48,7 @@ export default {
     options: [
       'At jøder ikke fikk komme inn i Norge',
       'At jøder måtte betale ekstra skatt',
-      'At alle i Norge skulle bli jøder',
+      'At jøder måtte bo i egne bydeler',
       'At jøder fikk egne skoler',
     ],
     correct: 0,
@@ -68,8 +68,8 @@ export default {
       ['rep_a', 'Det er dumt og gammeldags at Norge er et av de få landene som stenger døra.'],
     ] },
     rf_b: { who: 'rep_b', label: 'representanten fra bondebygda', text: 'frykt', lines: [
-      ['rep_b', 'Mange hjemme hos meg er redde. De har hørt rykter om jøder og har aldri møtt én.'],
-      ['rep_b', 'Jeg har tenkt lenge. Ryktene er ikke bevis. Jeg kan ikke stemme ut fra frykt for noe folk ikke kjenner.'],
+      ['rep_b', 'Mange hjemme hos meg har aldri møtt en jøde. Det ukjente kan gjøre folk usikre.'],
+      ['rep_b', 'Jeg har tenkt lenge. Å være usikker er ingen grunn til å stenge noen ute. Jeg kan ikke stemme ut fra frykt for noe folk ikke kjenner.'],
     ] },
     rf_c: { who: 'rep_c', label: 'representanten fra Christiania', text: 'frihet', lines: [
       ['rep_c', 'Grunnloven vår handler om frihet. Da kan vi ikke stenge noen ute bare på grunn av religionen deres.'],
@@ -77,7 +77,7 @@ export default {
     ] },
   },
   argsDone: [
-    ['forteller', 'Du har hørt tre syn: handel, frykt og frihet. Nå skal det stemmes. Du får hjelpe til å telle et utvalg av stemmene.'],
+    ['forteller', 'Du har hørt tre syn: handel, frykten for det ukjente og frihet. Nå skal det stemmes. Du får hjelpe til å telle et utvalg av stemmene.'],
   ],
   tally: {
     title: 'Opptellingen: 12 av stemmene',
@@ -99,8 +99,8 @@ export default {
     options: [
       'For å endre Grunnloven trengs to tredjedeler av stemmene på Stortinget',
       'Fordi kongen bestemte alt alene',
-      'Fordi jødene selv ikke ville komme',
-      'Fordi Stortinget bare møttes hvert tiende år',
+      'Fordi bare kongen kunne foreslå endringer i Grunnloven',
+      'Fordi Høyesterett måtte godkjenne alle endringer',
     ],
     correct: 0,
     explain: 'En grunnlovsendring krever to tredjedels flertall. Forslaget hadde flertall flere ganger før det til slutt fikk nok stemmer i 1851.',

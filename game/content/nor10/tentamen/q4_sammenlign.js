@@ -31,7 +31,7 @@ export default {
   },
   q_tid: {
     by: 'ande', q: 'Bestemor begynte på skolen for over 90 år siden. Hvordan merker vi tida i teksten hennes?',
-    options: ['Skolen brukte bare norsk, og hun måtte lære språket for å forstå undervisningen', 'Det står et årstall i hver setning', 'Hun skriver om mobiltelefoner', 'Vi merker ikke tida i det hele tatt'],
+    options: ['Skolen brukte bare norsk, og hun måtte lære språket for å forstå undervisningen', 'Det står et årstall i hver setning', 'Hun bruker mye ungdomsspråk fra i dag', 'Vi merker ikke tida i det hele tatt'],
     correct: 0,
     explain: 'På den tida skulle samiske barn lære norsk på skolen, og samisk ble ikke brukt i undervisningen. Det kalles fornorskingspolitikken.',
   },

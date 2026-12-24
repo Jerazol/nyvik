@@ -49,9 +49,9 @@ export default {
     by: 'noa', q: 'Hvorfor tenner man ett lys til hver kveld i hanukka?',
     options: [
       'Fordi fortellingen sier at oljen i tempelet varte i åtte dager',
-      'Fordi det er åtte uker til jul',
-      'For å minnes de åtte bud',
-      'Fordi det er mørkt i Norge om vinteren',
+      'For å vise hvor lenge krigen om tempelet varte',
+      'Fordi det er én kveld for hver av Israels stammer',
+      'Fordi høytiden teller ned til det jødiske nyttåret',
     ],
     correct: 0,
     explain: 'Hanukka varer i åtte dager. Det niende lyset, shamash, brukes til å tenne de andre.',

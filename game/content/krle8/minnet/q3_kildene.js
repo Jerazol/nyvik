@@ -40,7 +40,7 @@ export default {
         cannot: 'hele bildet. Én persons opplevelse er sann for den personen, men det trengs mange kilder for å forstå helheten.' },
       { icon: '🎙️', title: 'Vitnesbyrd fra overlevende', who: 'Intervjuer tatt opp mange år senere',
         text: 'Noen få av dem som ble deportert, overlevde og kom tilbake til Norge. Mange av dem fortalte senere hva de hadde opplevd, i bøker, intervjuer og foredrag på skoler.',
-        options: ['Hva som skjedde i leirene, fortalt av noen som var der', 'Hva nazistene tenkte', 'At ingenting av dette skjedde'],
+        options: ['Hva som skjedde i leirene, fortalt av noen som var der', 'Hva nazistene tenkte', 'Hvor mange som ble deportert fra hele Europa'],
         best: 0,
         reply: ['Ja. De overlevende er viktige vitner. Det de forteller, stemmer med dokumenter og andre kilder.', 'Det kan bare nazistenes egne dokumenter si noe om.', 'Nei. Vitnesbyrdene, dokumentene og mange andre kilder viser at det skjedde.'],
         cannot: 'alle detaljer. Minner kan forandre seg over tid, derfor sammenligner historikere dem med andre kilder.' },

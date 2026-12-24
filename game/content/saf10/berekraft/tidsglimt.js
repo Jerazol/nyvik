@@ -26,7 +26,7 @@ export default {
     ],
     q: {
       by: 'forteller', q: 'Hvorfor ble Alta-saken viktig?',
-      options: ['Den fikk mange til å ta samenes rettigheter mer på alvor', 'Den stoppet all kraftutbygging i Norge', 'Den ga Norge stemmerett for kvinner', 'Den førte til at Finnmark ble eget land'],
+      options: ['Den fikk mange til å ta samenes rettigheter mer på alvor', 'Den stoppet all kraftutbygging i Norge', 'Den ga Norge stemmerett for kvinner', 'Den ga samene vetorett over all utbygging'],
       correct: 0, explain: 'Alta-saken er et eksempel på en interessekonflikt mellom naturinngrep, næring og urfolks rettigheter – det samme temaet som striden om Storfjellet.',
     },
     term: 'altasaken',

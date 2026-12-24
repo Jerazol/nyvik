@@ -55,7 +55,7 @@ export default {
   ],
   q_kart: {
     by: 'hedda', q: 'Hvor bor de fleste jøder i verden i dag?',
-    options: ['I Israel og USA', 'I Norge og Sverige', 'I Egypt', 'Alle bor i Jerusalem'],
+    options: ['I Israel og USA', 'I Norge og Sverige', 'I Egypt', 'I Russland og Polen'],
     correct: 0,
     explain: 'Over fire av fem jøder bor i Israel eller USA. Tallene er avrundet og varierer litt etter hvordan man teller.',
   },
