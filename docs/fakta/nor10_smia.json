@@ -1,0 +1,191 @@
+[
+ {
+  "id": "n10n-2-01",
+  "quest": "substantiv",
+  "where": "content/nor10/smia/begreper.js:12",
+  "statement": "Nynorsk har tre kjønn. Hankjønn bøyes ein kniv – kniven – knivar – knivane (-ar/-ane i fleirtal).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Grunnregel i 2012-norma. Kontroller mot Nynorskordboka (kniv)."
+ },
+ {
+  "id": "n10n-2-02",
+  "quest": "substantiv",
+  "where": "content/nor10/smia/begreper.js:13",
+  "statement": "Hokjønn bøyes ei øks – øksa – økser – øksene; på nynorsk skal hokjønnsorda bøyes som hokjønn (ikke -en).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Kontroller at -a er den eneste formen i bunden eintal for hokjønn i 2012-norma."
+ },
+ {
+  "id": "n10n-2-03",
+  "quest": "substantiv",
+  "where": "content/nor10/smia/begreper.js:14",
+  "statement": "Inkjekjønn bøyes eit armband – armbandet – armband – armbanda (ingen ending i ubunden fleirtal, -a i bunden fleirtal).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "2012-norma: bunden fleirtal inkjekjønn -a. Sjekk om -i fortsatt er tillatt sideform (i så fall må den aldri merkes som feil)."
+ },
+ {
+  "id": "n10n-2-04",
+  "quest": "substantiv",
+  "where": "content/nor10/smia/q1_substantiv.js:29",
+  "statement": "«Bjølle» er hokjønn: ei bjølle – bjølla – bjøller – bjøllene. «Beslag» er inkjekjønn, «krok» hankjønn.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk kjønn og bøying i Nynorskordboka for kniv, krok, øks, bjølle, armband, beslag."
+ },
+ {
+  "id": "n10n-2-05",
+  "quest": "substantiv",
+  "where": "content/nor10/smia/q1_substantiv.js:37",
+  "statement": "Bok: ei bok – boka – bøker – bøkene. Sol er hokjønn: ei sol – sola.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-2-06",
+  "quest": "adjektiv",
+  "where": "content/nor10/smia/begreper.js:16",
+  "statement": "Adjektiv samsvarsbøyes: stor (hankjønn/hokjønn eintal), stort (inkjekjønn eintal), store (fleirtal og bunden form).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-2-07",
+  "quest": "adjektiv",
+  "where": "content/nor10/smia/q2_adjektiv.js:17",
+  "statement": "gammal – gammalt – gamle (bunden form og fleirtal); ny – nytt – nye; raud – raudt – raude.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk at «gamal» også er tillatt (i så fall: aldri merk som feil)."
+ },
+ {
+  "id": "n10n-2-08",
+  "quest": "adjektiv",
+  "where": "content/nor10/smia/q6_kortprova.js:19",
+  "statement": "«Liten» blir «vesle» eller «litle» i bunden form: den vesle byen.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk at både vesle og litle er tillatt i 2012-norma."
+ },
+ {
+  "id": "n10n-2-09",
+  "quest": "verb",
+  "where": "content/nor10/smia/begreper.js:19",
+  "statement": "A-verb: kaste – kastar – kasta – har kasta. Også hoppe, snakke, lage.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-2-10",
+  "quest": "verb",
+  "where": "content/nor10/smia/begreper.js:17",
+  "statement": "E-verb: kjøpe – kjøper – kjøpte – har kjøpt; også høyre (høyrde), reise (reiste), kjenne (kjende).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk preteritum av kjenne (kjende) og høyre (høyrde) i Nynorskordboka."
+ },
+ {
+  "id": "n10n-2-11",
+  "quest": "verb",
+  "where": "content/nor10/smia/begreper.js:21",
+  "statement": "J-verb: selje – sel – selde – har selt; velje – vel – valde – valt; telje – tel – talde – talt; spørje – spør – spurde – spurt.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk om valde/talde har sideformer (velde/telde) som da ikke må merkes som feil."
+ },
+ {
+  "id": "n10n-2-12",
+  "quest": "verb",
+  "where": "content/nor10/smia/begreper.js:22",
+  "statement": "Kortverb: bu – bur – budde – har budd; også tru, sy, snu.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-2-13",
+  "quest": "verb",
+  "where": "content/nor10/smia/begreper.js:18",
+  "statement": "Sterke verb: drikke – drakk – har drukke; skrive – skreiv – har skrive; finne – fann – funne; bite – beit – bite.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "«Har drukke»/«har skrive» – sjekk at partisippformene uten -t er de normerte."
+ },
+ {
+  "id": "n10n-2-14",
+  "quest": "verb",
+  "where": "content/nor10/smia/q3_verb.js:12",
+  "statement": "Klassen kan kjennes igjen på presens: -ar (a-verb), -er (e-verb), ingen ending (j-verb), éi staving + -r (kortverb).",
+  "url": "https://www.sprakradet.no/svardatabase/",
+  "status": "åpen",
+  "note": "Tommelfingerregel, ikke en absolutt regel (noen sterke verb har også -er/ingen ending). Merk planens eksempel «lesa»: les – las – lese er et sterkt verb og er derfor ikke brukt."
+ },
+ {
+  "id": "n10n-2-15",
+  "quest": "detektiv",
+  "where": "content/nor/tekster/nor10_smia_oppslag.js:12",
+  "statement": "De ni formene kniver, hvordan, se, hele, egen, koster, ikke, mye og fra er ikke tillatt på nynorsk (knivar, korleis, sjå, heile, eigen, kostar, ikkje, mykje, frå).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk at ingen av de ni er tillatt sideform i nynorsk."
+ },
+ {
+  "id": "n10n-2-16",
+  "quest": "ho",
+  "where": "content/nor10/smia/tidsglimt.js:8",
+  "statement": "Norrønt «hon» har blitt til «ho» i mange dialekter; bokmålets «hun» kommer fra dansk.",
+  "url": "https://snl.no/nynorsk",
+  "status": "åpen",
+  "note": "Forenklet. Sjekk formuleringen."
+ },
+ {
+  "id": "n10n-2-17",
+  "quest": "ho",
+  "where": "content/nor10/smia/tidsglimt.js:10",
+  "statement": "Ivar Aasen reiste i landet på 1840-tallet, samlet dialekter og laget landsmålet (i dag nynorsk).",
+  "url": "https://snl.no/Ivar_Aasen",
+  "status": "åpen",
+  "note": ""
+ },
+ {
+  "id": "n10n-2-18",
+  "quest": "smed",
+  "where": "content/nor10/smia/tidsglimt.js:24",
+  "statement": "«Smi mens jernet er varmt» betyr å bruke sjansen mens den er der; «ha mange jern i ilden» betyr å holde på med mange ting.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Sjekk nynorskformene «medan» og «elden» i ordtakene."
+ },
+ {
+  "id": "n10n-2-19",
+  "quest": "smed",
+  "where": "content/nor10/smia/tidsglimt.js:23",
+  "statement": "Før i tida hadde de fleste bygder sin egen smed.",
+  "url": "https://snl.no/smed",
+  "status": "åpen",
+  "note": "Generell påstand. Sjekk."
+ },
+ {
+  "id": "n10n-2-20",
+  "quest": "omsetjar",
+  "where": "content/nor/ordpar_smia.js:8",
+  "statement": "Alle bokmålsformene i ordpar_smia.js er ikke tillatt på nynorsk, og alle nynorskformene er ikke tillatt på bokmål.",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "Gå gjennom hvert par i ordbøkene. Ord som er lov i begge målformer, må fjernes fra lista."
+ },
+ {
+  "id": "n10n-2-21",
+  "quest": "omsetjar",
+  "where": "content/nor/tekster/nor10_smia_kunngjering.js:12",
+  "statement": "Nynorskversjonen av kunngjøringen bruker bare normerte nynorskformer (julemarknad, handverk, julegåver, produsentar, borna, ringje …).",
+  "url": "https://ordbokene.no/",
+  "status": "åpen",
+  "note": "«Barna» og «ringe» er også tillatt i nynorsk."
+ }
+]
