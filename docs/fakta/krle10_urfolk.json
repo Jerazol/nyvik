@@ -1,0 +1,142 @@
+[
+ {
+  "id": "k10-1-01",
+  "quest": "Verdenskartet",
+  "where": "content/krle10/urfolk/q1_kartet.js",
+  "statement": "ILO-konvensjon 169: et urfolk stammer fra dem som bodde i landet før dagens grenser, har beholdt noe av egne institusjoner, kultur eller språk, og ser seg selv som et urfolk. Norge var første land som ratifiserte konvensjonen (1990).",
+  "url": "https://www.ilo.org/",
+  "status": "åpen",
+  "note": "Felles med saf10 (Sápmi). Samisk: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-02",
+  "quest": "Verdenskartet",
+  "where": "content/krle10/urfolk/q1_kartet.js",
+  "statement": "De seks folkene på kartet (samer, inuitter, diné, māori, aboriginal- og Torres Strait-folk, ainuer) og opplysningene på kortene: navn de bruker om seg selv, hvor de bor, språk, antall.",
+  "url": "",
+  "status": "åpen",
+  "note": "Lærer kontrollerer kortene; tall og stavemåter må sjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-03",
+  "quest": "Kjennetegn",
+  "where": "content/krle10/urfolk/q2_kjennetegn.js",
+  "statement": "Typiske kjennetegn ved urfolksreligioner (muntlig tradisjon, besjelet natur, forfedre, religiøs spesialist, syklisk tid, hellige steder), og debatten om ordet «naturreligion» og «animisme».",
+  "url": "",
+  "status": "åpen",
+  "note": "Sjekk mot læreboka og religionsvitenskapelig litteratur.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-04",
+  "quest": "Kjennetegn / Stedet",
+  "where": "content/krle10/urfolk/begreper.js",
+  "statement": "Sieidi, noaidi og goavddis: betydning og nordsamisk stavemåte. Spillet viser ingen sieidi (verken ekte eller oppdiktet) – bare et utsiktspunkt der stien slutter.",
+  "url": "",
+  "status": "åpen",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Avklar også om ordet sieidi bør nevnes i oppdrag 3.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-05",
+  "quest": "Trommene",
+  "where": "content/krle10/urfolk/q4_trommene.js",
+  "statement": "Misjonen i Sápmi på 1600- og 1700-tallet (bl.a. Thomas von Westen fra 1716), trommer som ble tatt og brent, og forfølgelse av noaider.",
+  "url": "",
+  "status": "åpen",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-06",
+  "quest": "Trommene / tidsglimt",
+  "where": "content/krle10/urfolk/tidsglimt.js",
+  "statement": "Freavnantjahke gievrie: trommen ble tatt fra en sørsamisk mann i en rettssak i 1692, lå i København i over 300 år og kom hjem til et sørsamisk museum (Saemien Sijte) i 2023.",
+  "url": "",
+  "status": "åpen",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Sjekk navn, år og museum.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-07",
+  "quest": "Trommene / tidsglimt",
+  "where": "content/krle10/urfolk/tidsglimt.js",
+  "statement": "Læstadianismen: Lars Levi Læstadius (1800–1861), vekkelse fra rundt 1845 i Nord-Sverige, spredt i Sápmi og Nord-Norge, kamp mot alkohol, flere retninger i dag. Læstadius hadde samisk slekt og var botaniker.",
+  "url": "",
+  "status": "åpen",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Også en kristen leser.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-08",
+  "quest": "Trommene",
+  "where": "content/krle10/urfolk/q4_trommene.js",
+  "statement": "Birets læstadianske oppvekst (bedehuset som fellesskap, edruskap) og at familien er uenig seg imellom, er troverdig og ikke en klisjé.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Familien Sara er oppdiktet.",
+  "fiction": true
+ },
+ {
+  "id": "k10-1-09",
+  "quest": "Hvem fortalte? / tidsglimt",
+  "where": "content/krle10/urfolk/q5_kilder.js",
+  "statement": "Eksemplet med det gamle og det nye museumsskiltet om en māori-figur (wharenui), og teksten om «the Dreaming» / drømmetida, er riktige og forsiktige.",
+  "url": "",
+  "status": "åpen",
+  "note": "Skiltene er laget for spillet; kontroller mot urfolks egne kilder.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-10",
+  "quest": "Hvem fortalte?",
+  "where": "content/krle10/urfolk/q5_kilder.js",
+  "statement": "Misjonærrapporten fra «1723», forskerartikkelen og turistbrosjyren er skrevet for spillet og merket slik; rapporten ligner ekte rapporter fra 1700-tallet i språk og holdning.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Alle tre tekstene er oppdiktet. SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson.",
+  "fiction": true
+ },
+ {
+  "id": "k10-1-11",
+  "quest": "Tidsglimt",
+  "where": "content/krle10/urfolk/tidsglimt.js",
+  "statement": "FNs internasjonale dag for verdens urfolk er 9. august; FNs erklæring om urfolks rettigheter ble vedtatt i 2007; over 470 millioner urfolk i rundt 90 land; samenes nasjonaldag 6. februar minner om landsmøtet i Trondheim i 1917.",
+  "url": "https://www.un.org/",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-12",
+  "quest": "Stedet",
+  "where": "content/krle10/urfolk/q3_stedet.js",
+  "statement": "Sametinget har rett til å bli konsultert når staten vurderer tiltak som kan påvirke samiske interesser direkte (konsultasjonsretten, sameloven kap. 4).",
+  "url": "",
+  "status": "åpen",
+  "note": "Felles med saf10.",
+  "fiction": false
+ },
+ {
+  "id": "k10-1-13",
+  "quest": "Kjennetegn",
+  "where": "content/krle10/urfolk/q2_kjennetegn.js",
+  "statement": "Elles og Ándes fortellinger (åtte årstider, stedsnavn, å hilse på fjellet, «vi låner landet») er troverdige som det én familie forteller, og ikke presentert som det alle samer mener.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "SAMISK: utkast – samisk innhold, må gjennomgås av samisk fagperson. Personene er oppdiktet.",
+  "fiction": true
+ },
+ {
+  "id": "k10-1-14",
+  "quest": "Felles",
+  "where": "js/acts/krle/krle10_urfolk.js",
+  "statement": "Hele akten er et utkast: samisk religion vises bare gjennom museet, kilder og folk i dag som forteller om sitt eget liv. Ingen sieidi vises og ingen ritualer gjenskapes.",
+  "url": "",
+  "status": "åpen",
+  "note": "UTKAST. Hele akten skal leses av samisk fagperson før den tas i bruk.",
+  "fiction": false
+ }
+]
