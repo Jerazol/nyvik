@@ -1,0 +1,122 @@
+[
+ {
+  "id": "k8-3-01",
+  "quest": "Shabbat hos Noa",
+  "where": "content/krle8/jodedom/q1_shabbat.js",
+  "statement": "Shabbat varer fra solnedgang fredag til det blir mørkt lørdag kveld. Man tenner to lys, sier kiddush over vin og velsigner to brød (challah). Kiddush minner om skapelsen og utgangen fra Egypt.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-02",
+  "quest": "Shabbat hos Noa",
+  "where": "content/krle8/jodedom/q1_shabbat.js",
+  "statement": "Familien Stern (Noa, Rakel, Erik og Ruth) og deres ulike praksis er oppdiktet. De snakker bare om livet i dag; ingen familiehistorie fra krigen.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Fiksjon, merket.",
+  "fiction": true
+ },
+ {
+  "id": "k8-3-03",
+  "quest": "Abraham og pakten",
+  "where": "content/krle8/jodedom/q2_pakten.js",
+  "statement": "Rekkefølgen i fortellingene: Abram i Ur, oppbruddet, pakten, Isak og Jakob (Israel), utgangen fra Egypt med Moses, loven på Sinai. Fortellingene dateres ikke i spillet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-04",
+  "quest": "Abraham og pakten",
+  "where": "content/krle8/jodedom/q2_pakten.js",
+  "statement": "Tanakh består av Torah, Nevi'im og Ketuvim; navnet er et akronym. Innholdet svarer i stor grad til Det gamle testamentet, men rekkefølgen er en annen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-05",
+  "quest": "Synagogen",
+  "where": "content/krle8/jodedom/q3_synagogen.js",
+  "statement": "Kjennetegn i synagogen: aron ha-kodesh (vendt mot Jerusalem), ner tamid, menora med sju armer, magen David, bimah. En Torah-rull er håndskrevet på pergament; en skriver bruker omtrent et år; man leser med peker (yad) og leser hele Torah i løpet av ett år.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller «omtrent et år» for en Torah-rull.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-06",
+  "quest": "Synagogen",
+  "where": "content/krle8/jodedom/q3_synagogen.js",
+  "statement": "Synagogen og rabbineren er oppdiktet. Talmud ble skrevet ned for rundt 1500 år siden. Det står ofte vakt ved synagoger i Norge på grunn av trusler.",
+  "url": "",
+  "status": "åpen",
+  "note": "Synagogen og rabbineren er fiksjon; Talmud-dateringen og vaktholdet må kontrolleres.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-07",
+  "quest": "Året rundt",
+  "where": "content/krle8/jodedom/q4_aaret.js",
+  "statement": "Høytidene og plassering i året: Rosh Hashana, Yom Kippur og Sukkot om høsten, hanukka i november/desember, purim i februar/mars, pesach i mars/april. Kalenderen følger både månen og sola.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-08",
+  "quest": "Året rundt",
+  "where": "content/krle8/jodedom/q4_aaret.js",
+  "statement": "Bat mitzvah ved 12 år, bar mitzvah ved 13 år («budets datter/sønn»). Matreglene: ikke svin, ikke kjøtt og melk sammen, kosher slakting; halal har lignende regler, men tillater kjøtt og melk sammen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Aldersgrense for bat mitzvah varierer (12 eller 13 år) mellom retninger.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-09",
+  "quest": "Mange måter",
+  "where": "content/krle8/jodedom/q5_mangemaater.js",
+  "statement": "Hillel (ca. 2000 år siden) og fortellingen om «Torah på ett bein» (Talmud, Shabbat 31a); Jesu versjon av den gylne regel (Matt 7,12). Gjengitt med egne ord, ikke sitert fra en oversettelse.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller at gjengivelsen ikke er for nær en opphavsrettslig beskyttet oversettelse.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-10",
+  "quest": "Mange måter / Tidsglimt",
+  "where": "content/krle8/jodedom/q5_mangemaater.js",
+  "statement": "Rundt 15 millioner jøder i verden; ca. 7 millioner i Israel og ca. 6 millioner i USA; noen få tusen i Norge, med menigheter og synagoger i Oslo og Trondheim.",
+  "url": "",
+  "status": "åpen",
+  "note": "Tallene er avrundet. Kontroller mot oppdatert statistikk.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-11",
+  "quest": "Tidsglimt: Hebraisk og jiddisk",
+  "where": "content/krle8/jodedom/tidsglimt.js",
+  "statement": "Hebraisk ble gjenopplivet som talespråk fra slutten av 1800-tallet og er hovedspråk i Israel. Jiddisk bygger på tysk med hebraiske og slaviske ord og skrives med hebraiske bokstaver.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-3-12",
+  "quest": "Tidsglimt: Den gylne regel",
+  "where": "content/krle8/jodedom/tidsglimt.js",
+  "statement": "Varianter av den gylne regel finnes i islam, hinduisme, buddhisme, hos Konfutse og i humanismen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ }
+]

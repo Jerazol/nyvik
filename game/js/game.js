@@ -20,6 +20,10 @@ const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
 
 export async function boot({ actId, state, quality, progress, checkLang }) {
   const act = ACTS[actId];
+  if (act.locked) {          // the teacher lock (js/core/laas.js): a locked act does not start until the teacher opens it
+    const laas = await import('./core/laas.js'); laas.applyUrl();
+    if (laas.isLocked(act)) { progress(1, '🔒 ' + laas.LOCKED_TEXT); return new Promise(() => {}); }
+  }
   const preset = PRESETS[quality];
   const step = async (f, text) => { progress(f, text); await nextFrame(); };
 

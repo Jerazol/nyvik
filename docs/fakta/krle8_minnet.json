@@ -1,0 +1,122 @@
+[
+ {
+  "id": "k8-4-01",
+  "quest": "Jødeparagrafen",
+  "where": "content/krle8/minnet/q1_paragrafen.js",
+  "statement": "Grunnloven av 1814 § 2: «Jøder ere fremdeles udelukkede fra Adgang til Riget.» Paragrafen utelukket også jesuitter og munkeordener. Teksten er falt i det fri.",
+  "url": "https://www.stortinget.no/",
+  "status": "åpen",
+  "note": "Kontroller ordlyd og rettskrivning mot originalteksten.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-02",
+  "quest": "Jødeparagrafen",
+  "where": "content/krle8/minnet/q1_paragrafen.js",
+  "statement": "Presidenten i 1814 og de tre representantene i 1851 har ikke navn. De sier typiske synspunkter fra debattene (handel, frykt, frihet), ikke sitater.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Fiksjon, merket. Kontroller at argumentene er representative for debattene.",
+  "fiction": true
+ },
+ {
+  "id": "k8-4-03",
+  "quest": "Jødeparagrafen",
+  "where": "content/krle8/minnet/q1_paragrafen.js",
+  "statement": "Stortinget opphevet forbudet i 1851 med 93 mot 10 stemmer. Forslaget hadde fått flertall, men ikke to tredjedeler, flere ganger før (1842, 1845, 1848).",
+  "url": "",
+  "status": "åpen",
+  "note": "Tallene 93–10 og årstallene for de tidligere avstemningene må kontrolleres.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-04",
+  "quest": "Jødeparagrafen / Tidsglimt",
+  "where": "content/krle8/minnet/tidsglimt.js",
+  "statement": "Henrik Wergeland sendte forslag til Stortinget i 1839 og døde i 1845. Jøder i Sverige reiste et minnesmerke på graven hans (1849).",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-05",
+  "quest": "Tidslinjen",
+  "where": "content/krle8/minnet/q1_paragrafen.js",
+  "statement": "Tidslinjen: 1814 Grunnloven, 1851 opphevelsen, 1892 første jødiske menighet i hovedstaden, 1942 deportasjonen, 1999 Norge ratifiserer rammekonvensjonen om nasjonale minoriteter, 2012 unnskyldningen.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller 1892 og 1999.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-06",
+  "quest": "Snublesteinene / Museet",
+  "where": "content/krle8/minnet/q2_snublesteinene.js",
+  "statement": "26.10.1942 ble jødiske menn arrestert; 26.11.1942 kvinner og barn. Samme dag gikk Donau fra Oslo med over 500 jøder til Stettin og videre til Auschwitz. Over 770 jøder ble deportert fra Norge; de fleste ble drept, bare noen få overlevde. Norsk politi deltok.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller tallene (529/532 på Donau, 772/773 deporterte, 34–38 overlevende).",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-07",
+  "quest": "Snublesteinene",
+  "where": "content/krle8/minnet/q2_snublesteinene.js",
+  "statement": "Snublesteinene i spillet er generiske og har ikke navn. De ekte steinene har navn; læreren bruker det virkelige registeret over snublesteiner i Norge. Rundt tusen jøder flyktet til Sverige, ofte med hjelp fra vanlige folk og motstandsgrupper.",
+  "url": "",
+  "status": "fiksjon",
+  "note": "Steinene er fiksjon uten navn. Kontroller «rundt tusen».",
+  "fiction": true
+ },
+ {
+  "id": "k8-4-08",
+  "quest": "Kildene",
+  "where": "content/krle8/minnet/q3_kildene.js",
+  "statement": "Kildetypene: arrestasjonsordre fra politiet (okt./nov. 1942), protestbrev fra biskoper og andre kristne ledere (nov. 1942, lest opp i kirker), brev og intervjuer fra dem som flyktet, vitnesbyrd fra overlevende. Spillet beskriver kildetypene og siterer ingen dokumenter. Museet, formidleren og innlegget fra «@sannheten_skjules» er oppdiktet.",
+  "url": "",
+  "status": "åpen",
+  "note": "Kontroller dateringen av protestbrevet og at det ble lest opp i kirkene.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-09",
+  "quest": "Museet / Lysene",
+  "where": "content/krle8/minnet/q3_kildene.js",
+  "statement": "Rundt seks millioner jøder ble drept i Holocaust; Shoah betyr «katastrofen». Også rom, mennesker med funksjonsnedsettelser, homofile, politiske motstandere og andre ble forfulgt og drept.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-10",
+  "quest": "Tidsglimt: Unnskyldningen",
+  "where": "content/krle8/minnet/tidsglimt.js",
+  "statement": "27. januar 2012 ba statsministeren om unnskyldning for nordmenns deltakelse i arrestasjonene og deportasjonen. Staten ga et økonomisk oppgjør i 1999.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-11",
+  "quest": "Tidsglimt / Lysene",
+  "where": "content/krle8/minnet/tidsglimt.js",
+  "statement": "De fem nasjonale minoritetene i Norge: jøder, kvener/norskfinner, skogfinner, rom og romani/tatere. Samene er urfolk.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ },
+ {
+  "id": "k8-4-12",
+  "quest": "Lysene",
+  "where": "content/krle8/minnet/q4_lysene.js",
+  "statement": "Hanukka varer i åtte dager; den niende armen (shamash) brukes til å tenne de andre lysene. Fortellingen om oljen som varte i åtte dager. Mange setter hanukkiaen i vinduet og spiser smultringer.",
+  "url": "",
+  "status": "åpen",
+  "note": "Må faktasjekkes.",
+  "fiction": false
+ }
+]

@@ -5,6 +5,8 @@
 import { PRESETS, detectQuality, qualitySetting, setQualitySetting } from './core/quality.js';
 import { peekSave, clearSave } from './core/save.js';
 import { GRADES, TERMS, SUBJECTS, subjectById, actsFor, gradeStatus } from './catalog.js';
+import { isLocked, applyUrl, LOCKED_TEXT } from './core/laas.js';
+applyUrl();   // the teacher lock: ?apne=<act id> / ?las=<act id> (js/core/laas.js)
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -78,9 +80,11 @@ function actCard(subject, a, isNext) {
   const body = el('div', 'actbody');
   const status = save?.finished ? `✓ Fullført · ⭐ ${save.score ?? 0}`
     : save ? `Pågår – ${done} av ${n} oppdrag` : isNext ? 'Neste akt' : 'Ikke startet';
-  body.append(el('b', null, a.title), el('span', 'kick', a.kicker + (a.draft ? ' · utkast' : '')), el('span', null, a.desc), el('span', 'status', status));
+  const locked = isLocked(a);
+  body.append(el('b', null, (locked ? '🔒 ' : '') + a.title), el('span', 'kick', a.kicker + (a.draft ? ' · utkast' : '') + (a.readFirst ? ' · les før bruk' : '')), el('span', null, a.desc), el('span', 'status', locked ? LOCKED_TEXT : status));
   if (save) { const m = el('div', 'meter'), i = el('i'); i.style.width = `${save.finished ? 100 : Math.round(done / n * 100)}%`; m.append(i); body.append(m); }
   const btns = el('div', 'actbtns');
+  if (locked) { card.append(el('div', 'actnum', a.number), body, btns); return card; }
   if (save) {
     const c = el('button', null, save.finished ? 'Utforsk' : 'Fortsett'); c.id = `cont-${a.id}`;
     c.onclick = () => play(subject, a, 'fortsett');
