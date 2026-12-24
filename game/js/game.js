@@ -252,12 +252,15 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   renderer.compile(scene, camera);
   const clock = new THREE.Clock();
   let t = 0;
+  renderer.shadowMap.autoUpdate = false;     // the shadow pass costs up to half the draw calls: every other frame is enough
+  let oddFrame = false;
   G.frame = () => {
+    if ((oddFrame = !oddFrame)) renderer.shadowMap.needsUpdate = true;
     const dt = Math.min(0.05, clock.getDelta()); t += dt;
     player.update(dt);
     cast.update(dt, t, player);
     village.update(dt, t, player.pos);
-    for (const r of Object.values(G.rooms)) r.update?.(dt, t);
+    for (const r of Object.values(G.rooms)) if (r.group.visible) r.update?.(dt, t);
     updateGlimpses(G, dt);
     grass?.update(t);
     world.water.userData.update?.(t);
