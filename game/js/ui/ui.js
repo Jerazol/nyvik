@@ -1,6 +1,8 @@
 // HUD, dialogue, questions and the concept book (Begrepsboka).
 // Dialogue functions return promises, so quest scripts read like a manuscript:
 //   await ui.say('gunhild', 'Hei!');  const i = await ui.choose(...);
+import { shown } from '../core/lang.js';      // strips the ⟨…⟩ marks round foreign words
+
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -14,7 +16,12 @@ export function createUI({ input, state, save }) {
   ui.isOpen = () => open;
 
   // ------------------------------------------------------------- HUD
-  ui.objective = (text) => { $('objtext').textContent = text || ''; $('objective').hidden = !text; };
+  // objective and compass are called every frame: touch the page only when something has changed
+  let lastObj = null, lastDist = null, lastRot = null;
+  ui.objective = (text) => {
+    if ((text ||= '') === lastObj) return;
+    lastObj = text; $('objtext').textContent = text; $('objective').hidden = !text;
+  };
   ui.score = n => { $('scoreval').textContent = n; };
   let toastT;
   ui.toast = (msg, kind = '') => {
@@ -30,8 +37,9 @@ export function createUI({ input, state, save }) {
     const c = $('compass');
     c.hidden = rel == null || open;
     if (rel == null) return;
-    $('arrow').style.transform = `rotate(${-rel}rad)`;
-    $('dist').textContent = Math.round(dist) + ' m';
+    const rot = (-rel).toFixed(2), m = Math.round(dist);
+    if (rot !== lastRot) $('arrow').style.transform = `rotate(${lastRot = rot}rad)`;
+    if (m !== lastDist) $('dist').textContent = (lastDist = m) + ' m';
   };
   ui.carry = text => { $('carry').hidden = !text; $('carry').textContent = text ? 'Du bærer: ' + text : ''; };
   ui.timer = secs => {
@@ -59,6 +67,7 @@ export function createUI({ input, state, save }) {
   function openDialog(speakerId) {
     open = true; input.block(true);
     input.uiHandler = handleKey;
+    if (panelOpen) { panelOpen = false; $('codex').hidden = true; }     // a timed scene starts while the pupil reads the book
     const d = $('dialog'); d.hidden = false;
     $('compass').hidden = true; $('prompt').hidden = true;
     const info = speakerId ? speakerInfo(speakerId) : null;
@@ -108,7 +117,7 @@ export function createUI({ input, state, save }) {
     if ((e.code === 'Enter' || e.code === 'Space' || e.code === 'NumpadEnter') && primary) { primary(); return; }
     const m = e.code.match(/^(?:Digit|Numpad)(\d)$/);
     if (m && optionKeys[+m[1] - 1]) optionKeys[+m[1] - 1]();
-    if (e.code === 'Escape' && panelOpen) closePanel();
+    if ((e.code === 'Escape' || e.code === 'KeyB') && panelOpen) closePanel();
   }
 
   function action(label, fn, { disabled = false, secondary = false } = {}) {
@@ -123,7 +132,7 @@ export function createUI({ input, state, save }) {
   }
   function option(i, text, key) {
     const b = el('button', 'opt');
-    b.append(el('span', 'key', key ?? String(i + 1)), el('span', null, text));
+    b.append(el('span', 'key', key ?? String(i + 1)), el('span', null, shown(text)));
     $('options').append(b);
     optionKeys[i] = () => b.click();
     return b;
@@ -133,7 +142,7 @@ export function createUI({ input, state, save }) {
   ui.say = (speaker, text) => new Promise(res => {
     if (Array.isArray(speaker)) [speaker, text] = speaker;
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = String(text).replace(/[⟨⟩]/g, '');      // ⟨…⟩ marks foreign words for the language check (core/lang.js)
+    $('text').textContent = shown(String(text));
     hook('say', { speaker, text });
     action('Fortsett ▸', res);
   });
@@ -142,7 +151,7 @@ export function createUI({ input, state, save }) {
   // A choice without right or wrong answers. Returns the chosen index.
   ui.choose = (speaker, text, options) => new Promise(res => {
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = String(text).replace(/[⟨⟩]/g, '');
+    $('text').textContent = shown(String(text));
     hook('choose', { speaker, text, options });
     options.forEach((o, i) => { option(i, o).onclick = () => res(i); });
   });
@@ -160,7 +169,7 @@ export function createUI({ input, state, save }) {
   ui.ask = (q, questId) => new Promise(res => {
     q = shuffled(q);
     openDialog(q.by);
-    $('text').textContent = q.q;
+    $('text').textContent = shown(q.q);
     hook('ask', q);
     const multi = Array.isArray(q.correct);
     const right = new Set(multi ? q.correct : [q.correct]);
@@ -170,11 +179,11 @@ export function createUI({ input, state, save }) {
     const finish = () => {
       buttons.forEach((b, i) => { b.disabled = true; if (right.has(i)) b.classList.add('correct'); });
       record(questId, q.q, first);
-      fb.className = 'good'; fb.textContent = (first ? 'Riktig! ' : 'Nå stemmer det! ') + (q.explain || '');
+      fb.className = 'good'; fb.textContent = (first ? 'Riktig! ' : 'Nå stemmer det! ') + shown(q.explain || '');
       optionKeys = []; $('actions').replaceChildren();
       action('Fortsett ▸', () => res(first));
     };
-    const wrong = msg => { first = false; fb.className = 'bad'; fb.textContent = msg; };
+    const wrong = msg => { first = false; fb.className = 'bad'; fb.textContent = shown(msg); };
     const buttons = q.options.map((o, i) => {
       const b = option(i, o);
       if (multi) b.classList.add('multi');
@@ -197,7 +206,7 @@ export function createUI({ input, state, save }) {
   // Pick exactly n of the options (no right or wrong). Returns the chosen indices.
   ui.pick = (speaker, text, options, n) => new Promise(res => {
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = text;
+    $('text').textContent = shown(text);
     hook('pick', { speaker, text, options, n });
     const picked = new Set();
     const count = el('div', 'count');
@@ -219,7 +228,7 @@ export function createUI({ input, state, save }) {
   // Pick as many as you like (at least min) – no right or wrong. Returns the chosen indices.
   ui.pickSome = (speaker, text, options, min = 1) => new Promise(res => {
     openDialog(speaker === 'forteller' ? null : speaker);
-    $('text').textContent = text;
+    $('text').textContent = shown(text);
     hook('pickSome', { speaker, text, options, min });
     const picked = new Set();
     const count = el('div', 'count');
@@ -240,7 +249,7 @@ export function createUI({ input, state, save }) {
   // Short free-text answer. With { optional: true } a «Hopp over» button resolves with ''.
   ui.write = (speaker, prompt, minLen = 25, key, { optional = false, initial = '' } = {}) => new Promise(res => {
     openDialog(speaker);
-    $('text').textContent = prompt;
+    $('text').textContent = shown(prompt);
     hook('write', { prompt, minLen });
     const ta = el('textarea'); ta.placeholder = 'Skriv her …'; ta.value = initial;
     const count = el('div', 'count');
@@ -293,7 +302,7 @@ export function createUI({ input, state, save }) {
   let codexDefs = {}, panelOpen = false;
   ui.setCodex = defs => { codexDefs = defs; };
   ui.unlock = (...terms) => {
-    for (const t of terms) if (!state.codex[t]) { state.codex[t] = { own: '' }; ui.toast(`📖 Nytt begrep: ${codexDefs[t]?.term ?? t}`, 'codex'); }
+    for (const t of terms) if (!state.codex[t]) { state.codex[t] = { own: '' }; ui.toast(`📖 Nytt begrep: ${shown(codexDefs[t]?.term ?? t)}`, 'codex'); }
     save();
     $('codexcount').textContent = Object.keys(state.codex).length;
   };
@@ -308,7 +317,7 @@ export function createUI({ input, state, save }) {
     for (const t of terms) {
       const d = codexDefs[t] || { term: t, def: '' };
       const card = el('div', 'concept');
-      card.append(el('h3', null, d.term), el('p', null, d.def));
+      card.append(el('h3', null, shown(d.term)), el('p', null, shown(d.def)));
       const ta = el('textarea'); ta.placeholder = 'Forklar begrepet med dine egne ord …'; ta.value = state.codex[t].own || '';
       ta.oninput = () => { state.codex[t].own = ta.value; save(); };
       card.append(ta);

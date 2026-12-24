@@ -7,6 +7,7 @@ const RATINGS = ['Lite troverdig', 'Delvis troverdig', 'Troverdig'];
 
 export function inspect({ el }, src) {
   return new Promise(res => {
+    document.getElementById('actions')?.replaceChildren();      // the line behind is done: no dead «Fortsett» button
     const box = el('div', 'lupe panel');
     box.append(el('div', 'forge-title', '🔍 Kildelupen'));
     const card = el('div', 'lupe-card ' + (src.kind ?? 'post'));
@@ -20,7 +21,9 @@ export function inspect({ el }, src) {
       if (typeof part === 'string') { body.append(part); continue; }
       const s = el('span', 'lupe-clue', part.t);
       s.tabIndex = 0;
+      s.setAttribute('role', 'button');
       s.onclick = () => reveal(clues.indexOf(c));
+      s.onkeydown = e => { if (!done && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopPropagation(); reveal(clues.indexOf(c)); } };
       const c = { part, s, seen: false };
       clues.push(c); body.append(s);
     }

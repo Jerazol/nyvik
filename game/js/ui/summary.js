@@ -1,5 +1,7 @@
 // End-of-act summary for the pupil and teacher. Loaded only at the very end.
 // noScore (act field): no points or first-try count, for acts where a score would be wrong (KRLE «Minnet»).
+import { shown } from '../core/lang.js';
+
 export function showSummary({ state, codexDefs, goals, title, noScore = false, onRestart, onNext, onStart, onSave }) {
   document.querySelector('.screen.summary')?.remove();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -47,7 +49,7 @@ export function showSummary({ state, codexDefs, goals, title, noScore = false, o
   for (const t of Object.keys(state.codex)) {
     const d = codexDefs[t] || { term: t, def: '' };
     const c = el('div', 'concept');
-    c.append(el('h3', null, d.term), el('p', null, state.codex[t].own ? `Med dine ord: ${state.codex[t].own}` : d.def));
+    c.append(el('h3', null, shown(d.term)), el('p', null, state.codex[t].own ? `Med dine ord: ${state.codex[t].own}` : shown(d.def)));
     grid.append(c);
   }
   card.append(grid);
@@ -58,7 +60,7 @@ export function showSummary({ state, codexDefs, goals, title, noScore = false, o
     '', 'Valg:', ...Object.values(state.choices).map(c => '- ' + c),
     '', 'Refleksjoner:', ...Object.entries(state.texts).map(([k, v]) => `- ${k}: ${v}`),
     ...priv.filter(([, v]) => v.share).map(([k, v]) => `- ${k}: ${v.text}`),
-    '', 'Begrepsboka:', ...Object.keys(state.codex).map(t => `- ${codexDefs[t]?.term ?? t}: ${state.codex[t].own || '(ikke fylt ut)'}`),
+    '', 'Begrepsboka:', ...Object.keys(state.codex).map(t => `- ${shown(codexDefs[t]?.term ?? t)}: ${state.codex[t].own || '(ikke fylt ut)'}`),
   ].join('\n');
   const btns = el('div', 'btns');
   const copy = el('button', null, 'Kopier oppsummering');
@@ -72,4 +74,5 @@ export function showSummary({ state, codexDefs, goals, title, noScore = false, o
   btns.append(copy, print, explore, start, again);
   card.append(btns);
   document.body.append(screen);
+  screen.tabIndex = -1; screen.focus();      // so the arrow keys, Space and Page Down scroll the summary
 }

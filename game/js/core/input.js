@@ -1,5 +1,14 @@
 // Keyboard and mouse. While the UI owns the input (dialogs, panels), game keys are ignored
 // and key presses are forwarded to the UI handler instead.
+
+// A pupil who moves with Tab expects Enter and Space to press the button that has focus, not «Fortsett».
+// Mouse users keep the shortcut: a click with the mouse switches this off again.
+let tabbing = false;
+addEventListener('keydown', e => { if (e.code === 'Tab') tabbing = true; }, true);
+addEventListener('pointerdown', () => { tabbing = false; }, true);
+export const pressesFocused = e => tabbing && ['Enter', 'NumpadEnter', 'Space'].includes(e.code)
+  && !!e.target.closest?.('button, a[href], [tabindex="0"]');
+
 export function createInput(canvas) {
   const input = {
     keys: {},
@@ -14,6 +23,8 @@ export function createInput(canvas) {
 
   addEventListener('keydown', e => {
     if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (pressesFocused(e)) return;
+    if (document.querySelector('.screen.summary')) return;      // the summary covers the game: the keys belong to the page
     if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
     if (input.blocked) {
       if (e.code === 'Enter' || e.code === 'NumpadEnter') e.preventDefault();
