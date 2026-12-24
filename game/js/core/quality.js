@@ -40,8 +40,8 @@ export function detectQuality() {
   return 'middels';
 }
 
-export const qualitySetting = () => localStorage.getItem(KEY) || 'auto';
-export const setQualitySetting = v => localStorage.setItem(KEY, v);
+export const qualitySetting = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; } };
+export const setQualitySetting = v => { try { localStorage.setItem(KEY, v); } catch { /* storage blocked */ } };
 export function activeQuality() {
   const s = qualitySetting();
   return PRESETS[s] ? s : detectQuality();

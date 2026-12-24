@@ -79,6 +79,11 @@ else menu();
 // ?akt=akt3&autostart=ny|fortsett – used by «Videre til neste akt» and by the tests
 const auto = params.get('autostart'), actParam = ACTS[params.get('akt')] ? params.get('akt') : null;
 if (auto && actParam && !practiceAct) {
-  if (auto === 'ny') clearSave(actParam);
+  if (auto === 'ny') {
+    clearSave(actParam);
+    // A refresh (F5, a restored tab, Back) must continue, not start over and delete the save again.
+    params.set('autostart', 'fortsett');
+    history.replaceState(null, '', `${location.pathname}?${params}`);
+  }
   go(actParam, hasSave(actParam) ? loadState(actParam) : freshState(actParam));
 }
