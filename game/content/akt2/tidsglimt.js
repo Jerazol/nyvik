@@ -16,7 +16,13 @@ export default {
     term: 'normendring',
   },
   kvinner: {
-    year: '1913', place: 'Norge', pics: ['img/g_kvinner_1913.svg', null, null, 'img/g_kvinner_idag.svg', null],
+    year: '1913', place: 'Norge',
+    pics: [
+      'img/g_kvinner_1913.svg',
+      { src: 'img/foto/cecilie_thoresen.jpg', cls: 'photo', alt: 'Portrett av Cecilie Thoresen', credit: 'Cecilie Thoresen. Foto: Christian Gihbsson / Nasjonalbiblioteket' },
+      { src: 'img/foto/gina_krog_1873.jpg', cls: 'photo', alt: 'Portrett av Gina Krog, ca. 1873', credit: 'Gina Krog, ca. 1873. Foto: C. C. Wischmann / Nasjonalbiblioteket' },
+      'img/g_kvinner_idag.svg', null,
+    ],
     slides: [
       ['forteller', 'Steinen lyser, og du ser et glimt av Norge for rundt 150 år siden. Kvinner kan ikke stemme ved valg, og de fleste yrker er stengt for dem.'],
       ['forteller', 'I 1882 blir Cecilie Thoresen den første kvinnen som blir tatt opp som student ved universitetet i Norge.'],

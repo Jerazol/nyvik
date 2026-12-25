@@ -14,4 +14,4 @@ To run the game: in this folder, run `python3 -m http.server 8000 --bind 127.0.0
 Everything in this repository (code, text and pictures) is licensed under
 [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/); see `LICENSE`.
 You may share and adapt it, also commercially, as long as you credit «Nyvik» (link to this repository) and share
-your changes under the same license. Three.js, included in `game/vendor/three/`, has its own MIT license.
+your changes under the same license. Three.js, included in `game/vendor/three/`, has its own MIT license. The historical photos in `game/img/foto/` are public domain or have no known copyright restrictions, and are not covered by CC BY-SA; see `game/img/foto/KILDER.md`.
