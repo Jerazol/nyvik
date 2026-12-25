@@ -2,13 +2,14 @@
 // taken from the phone's own location log. The pupil fixes the privacy settings, then finds
 // out who is behind the profile – and, back with Guro, how to get things about yourself removed.
 import C from '../../../content/akt4/q3_spor.js';
+import { byNewspaper } from './avishuset.js';
 
 const allOff = G => Object.values(G.phone.settings).every(v => !v);
 
 export default {
   async start(G, s) {
     const guro = G.cast.get('guro');
-    if (['start', 'look', 'guro', 'guro3'].includes(s.step)) guro.place(G.village.spots.door_avis.x + 1.2, G.village.spots.door_avis.z + 0.4);
+    if (['start', 'look', 'guro', 'guro3'].includes(s.step)) byNewspaper(G, 'guro', 1.5, 0.9);
     if (s.step === 'start') {
       // the creepy post: built from the pupil's own location log
       const trail = G.phone.trail.slice(-4).map(t => `${t.place} kl. ${t.time}`).join(', ') || `Brønntorget kl. ${G.phone.now()}`;
