@@ -10,10 +10,10 @@ export default {
   ],
   // Tre hendelser, i valgfri rekkefølge
   tavle: {
-    read: [['forteller', 'På tavla står det: «PÅBUD FRA BRAND. 1. Alt korn tilhører Brand. 2. Mer enn tre personer får ikke samles. 3. Den som snakker mot Brand, straffes.»']],
+    read: [['forteller', 'På tavla står det: «PÅBUD FRA BRAND. 1. Alt korn tilhører Brand. 2. Mer enn tre personer får ikke samles. 3. Den som sier imot Brand, straffes.»']],
     prompt: 'Grim står ved tavla og følger med. Hva gjør du?',
     options: ['River ned plakaten', 'Lar den henge og går videre'],
-    tear: [['grim', 'Det der var dumt. Den som snakker mot Brand – eller river ned påbudene hans – blir straffet.'], ['forteller', 'Under Brand er det forbudt å si hva du mener.']],
+    tear: [['grim', 'Det der var dumt. Den som sier imot Brand – eller river ned påbudene hans – blir straffet.'], ['forteller', 'Under Brand er det forbudt å si hva du mener.']],
     leave: [['forteller', 'Du går videre. Ingen tør å si noe om påbudene – alle vet hva som skjer med dem som gjør det.']],
   },
   arrest: {

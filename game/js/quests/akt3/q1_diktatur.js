@@ -6,6 +6,8 @@ const ORDER = ['tavle', 'arrest', 'korn'];
 const STAB = [8.6, -15.6];
 
 function stage(G, s) {
+  // the noticeboard stands while the what-if lasts, unless the player tore it down
+  G.noticeBoard?.(s.step === 'tavle' || (['arrest', 'korn'].includes(s.step) && G.state.choices.tavle === C.choices.leave));
   const g = G.cast.get('grim'), sindre = G.cast.get('sindre');
   const brand = G.cast.get('brand');
   if (['tavle', 'arrest', 'korn'].includes(s.step)) brand.place(0, -3.3, 0);
@@ -54,6 +56,7 @@ export default {
       await ui.lines(pick === 0 ? C.korn.ask : C.korn.walk);
       // wake up from the what-if
       G.sky.setTime('dag', 3); state.day = 'dag';
+      G.noticeBoard?.(false);
       const c = G.cast;
       c.get('grim').show(false);
       c.get('sindre').mood = null; c.get('sindre').place(3.5, 38.6);

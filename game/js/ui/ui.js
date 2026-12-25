@@ -82,7 +82,7 @@ export function createUI({ input, state, save }) {
   ui.close = () => { open = false; $('dialog').hidden = true; input.block(false); input.uiHandler = null; ui.picture(null); };
 
   // A picture above the dialogue text (time glimpses, memories, photos). Stays until changed or the dialogue closes.
-  //   ui.picture('img/g_eidsvoll.svg', { cls: 'memory', alt: '…' })   ui.picture(null)
+  //   ui.picture('img/g_montesquieu.svg', { cls: 'memory', alt: '…' })   ui.picture(null)
   //   credit: a line under a real photo (photographer, archive, licence)
   ui.picture = (src, { cls = '', alt = '', credit = '' } = {}) => {
     const box = $('pic');
