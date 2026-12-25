@@ -83,7 +83,8 @@ export function createUI({ input, state, save }) {
 
   // A picture above the dialogue text (time glimpses, memories, photos). Stays until changed or the dialogue closes.
   //   ui.picture('img/g_eidsvoll.svg', { cls: 'memory', alt: '…' })   ui.picture(null)
-  ui.picture = (src, { cls = '', alt = '' } = {}) => {
+  //   credit: a line under a real photo (photographer, archive, licence)
+  ui.picture = (src, { cls = '', alt = '', credit = '' } = {}) => {
     const box = $('pic');
     if (!src) { box.hidden = true; box.replaceChildren(); box.dataset.src = ''; return; }
     box.className = cls; box.hidden = false;
@@ -91,6 +92,7 @@ export function createUI({ input, state, save }) {
     box.dataset.src = src;
     const im = new Image(); im.src = src; im.alt = alt; im.decoding = 'async';
     box.replaceChildren(im);
+    if (credit) box.append(el('small', 'credit', credit));
   };
 
   // Time-travel effect: rings of blue light, the year in the middle. Resolves when it is over.

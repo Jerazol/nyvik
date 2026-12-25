@@ -55,6 +55,8 @@
   #pic.memory img { filter: sepia(.18) saturate(1.1) brightness(1.04); -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 58%, transparent 100%); animation: memIn 1.2s ease-out, kenburns 22s ease-in-out infinite alternate; }
   #pic.photo { background: #000; }
   #pic.photo img { animation: picIn .4s ease-out; }
+  #pic { position: relative; }
+  #pic .credit { position: absolute; right: 8px; bottom: 6px; max-width: calc(100% - 16px); padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,.55); color: #eee; font: 11px/1.4 system-ui; font-style: normal; text-align: right; }
   @keyframes picIn { from { opacity: 0; transform: scale(1.04); } }
   @keyframes memIn { from { opacity: 0; filter: blur(8px) brightness(1.6); } }
   @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07) translate(-1.5%, -1%); } }

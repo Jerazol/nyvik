@@ -13,10 +13,11 @@ export async function runGlimpse(G, id, key) {
   const first = !G.state.glimpses.includes(id);
   const { ui, act } = G;
   if (g.year) await ui.portal(g.year, g.place ?? '');
-  // one picture per slide (null = keep the previous one)
+  // one picture per slide (null = keep the previous one); a photo is { src, alt, credit, cls }
   for (let i = 0; i < g.slides.length; i++) {
     const pic = g.pics?.[i];
-    if (pic) ui.picture(pic);
+    if (typeof pic === 'string') ui.picture(pic);
+    else if (pic) ui.picture(pic.src, pic);
     await ui.say(g.slides[i]);
   }
   if (g.interactive) {
