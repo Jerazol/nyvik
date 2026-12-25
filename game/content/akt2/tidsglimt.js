@@ -3,13 +3,13 @@ export default {
   normer: {
     year: '1920', place: 'Et klasserom',
     pics: [
-      { src: 'img/foto/klasserom_1920.jpg', cls: 'photo', alt: 'Svart-hvitt-foto av et klasserom med pulter, kart og tavler. En gutt skriver på tavla, læreren sitter ved kateteret.', credit: 'Lillesund folkeskole på 1920-tallet. Foto: ukjent / Nasjonalbiblioteket' },
+      { src: 'img/foto/klasserom_1920.jpg', cls: 'photo', alt: 'Svart-hvitt-foto av et klasserom med pulter, kart og tavler. En gutt skriver på tavla, læreren sitter ved kateteret.', credit: 'Lillesund folkeskole i Haugesund, ca. 1920. Foto: ukjent / Nasjonalbiblioteket' },
       null,
       { src: 'img/foto/kennett_high_2019.jpg', cls: 'photo', alt: 'Elever i et moderne klasserom lytter til en besøkende foran tavla.', credit: 'Kennett High School, USA, 2019. Foto: kontoret til senator Michael Bennet' },
       null,
     ],
     slides: [
-      ['forteller', 'Steinen lyser opp, og alt rundt deg forandrer seg. Du står i Lillesund folkeskole på 1920-tallet. Det ble på folkeskolen gitt 12 uker med undervisning i året.'],
+      ['forteller', 'Steinen lyser opp, og alt rundt deg forandrer seg. Du står i Lillesund folkeskole i Haugesund på 1920-tallet. På landet ga folkeskolen 12 uker med undervisning i året, mens byskolene kunne ha opptil 40 uker.'],
       ['forteller', 'Når læreren kommer inn, reiser alle elevene seg. Voksne sier «De» til hverandre, og guttene tar av seg lua innendørs. Først i 1936 ble loven endret slik at fysisk avstraffelse ikke lenger var lov i skolen.'],
       ['forteller', 'Bildet skifter. Den obligatoriske skolegangen har blitt utvidet mange ganger gjennom 1900-tallet. Her fra en amerikansk videregående-klasse som har besøk av senator Michael Bennet. Elevene sier «du» til læreren, og ingen reiser seg. Men nye normer har kommet til: Mobilen ligger i sekken i timen, og man legger ikke ut bilder av andre uten å spørre.'],
       ['forteller', 'Normer er ikke hugget i stein – selv om lovene i Nyvik er det. De endrer seg når samfunnet, teknologien og verdiene endrer seg.'],
