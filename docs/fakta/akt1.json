@@ -37,11 +37,13 @@
   "quest": "Begreper",
   "where": "content/akt1/begreper.js:14",
   "statement": "Tilhørighet: følelsen av å høre til et fellesskap; mange har flere tilhørigheter samtidig.",
-  "url": "",
-  "status": "åpen",
-  "note": "Lenken gikk til en søkeside og er fjernet. Fant ikke en egen oppslagsartikkel om begrepet. Hverdagsbegrep – bør sjekkes mot læreboka.",
+  "url": "https://vfb.no/rad-og-tips/arkiv/vokse-opp-med-flere-kulturer/",
+  "status": "faktasjekket",
+  "note": "Kilde fra #1. Kilden tar også opp at flere tilhørigheter kan være vanskelig; det tar ikke spillet opp.",
   "fiction": false,
-  "issue": 1
+  "issue": 1,
+  "checked_by": "Jerazol (#1)",
+  "checked_on": "2026-12-25"
  },
  {
   "id": "f8-1-05",
@@ -168,12 +170,14 @@
   "id": "f8-1-16",
   "quest": "Tidsglimt: Istida",
   "where": "content/akt1/tidsglimt.js:10",
-  "statement": "De levde i små flokker på 20–30 personer.",
+  "statement": "De levde i små grupper.",
   "url": "https://snl.no/jegere_og_sankere",
-  "status": "åpen",
-  "note": "Tallet 20–30 er et anslag; referansen sier bare «små grupper».",
+  "status": "faktasjekket",
+  "note": "Tallet 20–30 er fjernet (#1). SNL sier «små grupper».",
   "fiction": false,
-  "issue": 1
+  "issue": 1,
+  "checked_by": "Jerazol (#1)",
+  "checked_on": "2026-12-25"
  },
  {
   "id": "f8-1-17",
