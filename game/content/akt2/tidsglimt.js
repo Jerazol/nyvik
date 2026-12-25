@@ -10,9 +10,9 @@ export default {
     ],
     slides: [
       ['forteller', 'Steinen lyser opp, og alt rundt deg forandrer seg. Du står i Lillesund folkeskole i Haugesund på 1920-tallet. På landet ga folkeskolen 12 uker med undervisning i året, mens byskolene kunne ha opptil 40 uker.'],
-      ['forteller', 'Når læreren kommer inn, reiser alle elevene seg. Voksne sier «De» til hverandre, og guttene tar av seg lua innendørs. Først i 1936 ble loven endret slik at fysisk avstraffelse ikke lenger var lov i skolen.'],
-      ['forteller', 'Bildet skifter. Den obligatoriske skolegangen har blitt utvidet mange ganger gjennom 1900-tallet. Her fra en amerikansk videregående-klasse som har besøk av senator Michael Bennet. Elevene sier «du» til læreren, og ingen reiser seg. Men nye normer har kommet til: Mobilen ligger i sekken i timen, og man legger ikke ut bilder av andre uten å spørre.'],
-      ['forteller', 'Normer er ikke hugget i stein – selv om lovene i Nyvik er det. De endrer seg når samfunnet, teknologien og verdiene endrer seg.'],
+      ['forteller', 'Når læreren kommer inn, reiser alle elevene seg. Først i 1936 ble loven endret slik at fysisk avstraffelse ikke lenger var lov i skolen.'],
+      ['forteller', 'Den obligatoriske skolegangen har blitt utvidet mange ganger gjennom 1900-tallet. Her fra en amerikansk videregående-klasse som har besøk av senator Michael Bennet. Elevene sier «du» til læreren, og ingen reiser seg.'],
+      ['forteller', 'Fysisk avstraffelse er for lengst avskaffet i norsk skole. Normer og lover er ikke hugget i stein – selv om lovene i Nyvik er det. De endrer seg når samfunnet, teknologien og verdiene endrer seg.'],
     ],
     q: {
       by: 'forteller', q: 'Hvorfor endrer normer seg over tid?',
