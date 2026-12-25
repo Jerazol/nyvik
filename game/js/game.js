@@ -190,6 +190,28 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   await step(0.9, 'Finner fram oppdragene …');
   const quests = G.quests = createQuestManager(G);
 
+  // ---------------------------------------------------------------- notebook (N)
+  // Loaded the first time it is opened. Keys typed in it must not reach the mini-games that listen on the
+  // whole window (Space in the forge, Enter in Kildelupen …): this listener is added before any of them.
+  let notebook = null, nbLoading = null;
+  G.toggleNotebook = async () => {
+    if (!notebook) notebook = await (nbLoading ??= import('./ui/notebook.js').then(m => m.createNotebook({
+      input, context: () => ({ act: act.title, quest: state.quest + 1, objective: document.getElementById('objtext').textContent.trim() }),
+    })));
+    notebook.toggle();
+  };
+  addEventListener('keydown', e => {
+    if (e.target.closest?.('#notebook')) {
+      e.stopImmediatePropagation();
+      if (e.code === 'Escape') { e.preventDefault(); notebook?.toggle(false); }
+      return;
+    }
+    if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('textarea, input, select, [contenteditable]') || document.querySelector('.screen.summary')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); G.toggleNotebook();
+  }, true);
+  document.getElementById('notebookbtn').onclick = () => G.toggleNotebook();
+
   input.gameHandlers.push(e => {
     if (e.code === 'KeyE') G.interact();
     else if (e.code === 'KeyB') ui.toggleCodex();
@@ -226,6 +248,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
       if (ACTS[act.next]) gm.append(btn(`Videre til ${ACTS[act.next].title} ▸`, () => G.gotoAct(act.next)));
       gm.append(btn('Vis oppsummeringen', () => G.showSummary(), 'secondary'));
     }
+    gm.append(btn('📝 Notatboka (N)', () => G.toggleNotebook(), 'secondary'));
     gm.append(btn('Øv til prøven', () => { if (!G.busy()) G.save(); location.href = `${location.pathname}?ove=${act.id}`; }, 'secondary'));
     gm.append(btn('Til startsiden', () => G.toStart(), 'secondary'), btn('Lukk', () => {}, 'secondary'));
     gm.hidden = false;
