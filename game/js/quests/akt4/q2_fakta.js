@@ -1,11 +1,12 @@
 // Act IV Q2 – Kommentarfeltet. In the newsroom: sort facts from opinions and decide what to
 // do with a threatening comment.
 import C from '../../../content/akt4/q2_fakta.js';
+import { byNewspaper } from './avishuset.js';
 
 export default {
   async start(G, s) {
-    if (s.step === 'start') { G.cast.get('guro').place(G.village.spots.door_avis.x + 1.2, G.village.spots.door_avis.z + 0.4); s.step = 'guro'; }
-    else if (s.step === 'guro') G.cast.get('guro').place(G.village.spots.door_avis.x + 1.2, G.village.spots.door_avis.z + 0.4);
+    if (s.step === 'start') { byNewspaper(G, 'guro', 1.5, 0.9); s.step = 'guro'; }
+    else if (s.step === 'guro') byNewspaper(G, 'guro', 1.5, 0.9);
   },
 
   async interact(G, id, s) {

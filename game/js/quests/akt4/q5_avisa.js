@@ -1,14 +1,14 @@
 // Act IV Q5 – Forsida. The pupil writes a comment for the front page using the week's
 // concepts; then a last walk past the law stone ties the four acts together.
 import C from '../../../content/akt4/q5_avisa.js';
+import { byNewspaper } from './avishuset.js';
 
 const CONCEPTS = ['kilde', 'rykte', 'fakta', 'mening', 'digital', 'spor', 'personvern', 'samtykke', 'ytringsfrihet', 'filterboble', 'troverdig', 'demokrati'];
 export const countConcepts = text => CONCEPTS.filter(c => new RegExp(`(?<!\\p{L})${c}`, 'iu').test(text)).length;
 
 export default {
   async start(G, s) {
-    const d = G.village.spots.door_avis;
-    if (s.step === 'start' || s.step === 'guro') { G.cast.get('guro').place(d.x + 1.2, d.z + 0.4); G.cast.get('viken').place(d.x - 1.4, d.z + 1.0); s.step = 'guro'; }
+    if (s.step === 'start' || s.step === 'guro') { byNewspaper(G, 'guro', 1.5, 0.9); byNewspaper(G, 'viken', -1.6, 1.5); s.step = 'guro'; }
   },
 
   async interact(G, id, s) {
