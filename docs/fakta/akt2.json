@@ -222,13 +222,46 @@
  {
   "id": "f8-2-21",
   "quest": "Tidsglimt: Normer",
-  "where": "content/akt2/tidsglimt.js:7",
-  "statement": "I 1950 reiste elevene seg når læreren kom inn, og voksne sa «De» til hverandre.",
+  "where": "content/akt2/tidsglimt.js:13",
+  "statement": "På 1920-tallet reiste elevene seg når læreren kom inn.",
   "url": "https://snl.no/dus_-_si_du",
   "status": "åpen",
-  "note": "Illustrerende bilde av normene rundt 1950, ikke et presist historisk utsagn.",
+  "note": "Illustrerende bilde av normene i første halvdel av 1900-tallet, ikke et presist historisk utsagn.",
   "fiction": false,
   "issue": 4
+ },
+ {
+  "id": "f8-2-23",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:12",
+  "statement": "På landet fikk barna 12 uker undervisning i året, i byene opptil 40.",
+  "url": "https://snl.no/folkeskolen",
+  "status": "kontrollert",
+  "note": "SNL: 12 uker i landsfolkeskolen etter 1889-loven (senere utvidet), 18–30 timer i uka 40 uker i året i byfolkeskolen. Wikipedia: inntil 38 uker i byene fra 1936.",
+  "fiction": false,
+  "issue": 112
+ },
+ {
+  "id": "f8-2-24",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:13",
+  "statement": "Fysisk avstraffelse var lov i skolen helt til 1936.",
+  "url": "https://snl.no/folkeskolen",
+  "status": "kontrollert",
+  "note": "SNL og Wikipedia: folkeskoleloven av 1936 forbød fysisk avstraffelse.",
+  "fiction": false,
+  "issue": 112
+ },
+ {
+  "id": "f8-2-25",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:6",
+  "statement": "Bildet viser Lillesund skole i Haugesund, ca. 1920.",
+  "url": "https://urn.nb.no/URN:NBN:no-nb_digifoto_20160211_00051_NB_NS_NM_00105",
+  "status": "kontrollert",
+  "note": "Nasjonalbibliotekets katalog: «[Lillesund skole i Haugesund, ca 1920]», sted Haugesund, Rogaland.",
+  "fiction": false,
+  "issue": 112
  },
  {
   "id": "f8-2-22",
