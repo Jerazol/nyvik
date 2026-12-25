@@ -249,6 +249,9 @@ export function createUI({ input, state, save }) {
   });
 
   // Short free-text answer. With { optional: true } a «Hopp over» button resolves with ''.
+  // A «📝 Notatboka» button lets the pupil look up what they have collected without losing the text.
+  let openNotebook = null;
+  ui.setNotebook = fn => { openNotebook = fn; };
   ui.write = (speaker, prompt, minLen = 25, key, { optional = false, initial = '' } = {}) => new Promise(res => {
     openDialog(speaker);
     $('text').textContent = shown(prompt);
@@ -256,6 +259,7 @@ export function createUI({ input, state, save }) {
     const ta = el('textarea'); ta.placeholder = 'Skriv her …'; ta.value = initial;
     const count = el('div', 'count');
     $('options').append(ta, count);
+    if (openNotebook) action('📝 Notatboka', () => openNotebook(), { secondary: true });
     if (optional) action('Hopp over', () => res(''), { secondary: true });
     const send = action('Send ▸', () => { if (key) { state.texts[key] = ta.value.trim(); save(); } res(ta.value.trim()); }, { disabled: true });
     primary = null;

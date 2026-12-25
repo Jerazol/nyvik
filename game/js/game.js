@@ -196,7 +196,10 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   let notebook = null, nbLoading = null;
   G.toggleNotebook = async () => {
     if (!notebook) notebook = await (nbLoading ??= import('./ui/notebook.js').then(m => m.createNotebook({
-      input, context: () => ({ act: act.title, quest: state.quest + 1, objective: document.getElementById('objtext').textContent.trim() }),
+      input, context: () => ({
+        act: act.title, quest: state.quest + 1, objective: document.getElementById('objtext').textContent.trim(),
+        collected: [...Object.values(state.choices), ...state.sanctions.map(s => `${s.formal ? 'Formell' : 'Uformell'} sanksjon: ${s.text}`)],
+      }),
     })));
     notebook.toggle();
   };
@@ -211,6 +214,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
     e.preventDefault(); e.stopImmediatePropagation(); G.toggleNotebook();
   }, true);
   document.getElementById('notebookbtn').onclick = () => G.toggleNotebook();
+  ui.setNotebook(() => G.toggleNotebook());
 
   input.gameHandlers.push(e => {
     if (e.code === 'KeyE') G.interact();

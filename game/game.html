@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Nyvik</title>
 <script type="importmap">
 { "imports": {
@@ -91,6 +91,8 @@
   #actions button { border: 0; border-radius: 9px; padding: 9px 16px; background: var(--ink); color: #fff; font-weight: 700; }
   #actions button:disabled { opacity: 1; cursor: default; background: #ddd3bd; color: #6b6352; -webkit-text-fill-color: #6b6352; box-shadow: inset 0 0 0 2px #c4b797; }
   #dialog.narrator #actions button:disabled { background: #4a5368; color: #c9c0aa; -webkit-text-fill-color: #c9c0aa; box-shadow: none; }
+  #actions button.secondary { background: #e4dac4; color: var(--ink); }
+  #dialog.narrator #actions button.secondary { background: #4a5368; color: #f3ead6; }
   #actions .hint { margin-left: 8px; font-size: 11px; opacity: .65; font-weight: 400; }
   #dialog.narrator #actions button { background: var(--gold); color: var(--ink); }
   textarea { width: 100%; min-height: 90px; border-radius: 9px; border: 2px solid #d8ccb0; padding: 10px; font: 15px/1.4 system-ui; resize: vertical; }
@@ -305,6 +307,9 @@
   body.phone-open .tstick, body.phone-open .tact, body.tblocked .tstick, body.tblocked .tact { display: none !important; }
   /* a thumb needs a bigger target than a mouse, and the iPhone's home bar must not sit under «Fortsett» */
   body.touch #actions button { min-height: 48px; padding: 12px 24px; font-size: 16px; }
+  /* when the dialogue has to scroll (keyboard open, long text), its buttons stay in view */
+  body.touch #actions { position: sticky; bottom: 0; padding-top: 10px; background: #f7f1e3; flex-wrap: wrap; }
+  body.touch #dialog.narrator #actions { background: #1d2433; }
   body.touch #dialog { bottom: calc(18px + env(safe-area-inset-bottom)); max-height: calc(100vh - 36px - env(safe-area-inset-bottom)); max-height: calc(100dvh - 36px - env(safe-area-inset-bottom)); }
   @media (max-width: 700px) {
     /* the button row takes the whole top line: «Oppdrag» goes under it, the compass to its right */

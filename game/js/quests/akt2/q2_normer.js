@@ -23,7 +23,7 @@ export default {
       // the rules the pupil carved in Act I are still there, at the top of the stone
       const old = G.peek('akt1')?.choices?.regler;
       if (old) await ui.say('forteller', `${C.oldRules} ${old.replace(/^[^:]*:\s*/, '')}`);
-      if (!s.laws) { s.laws = true; ui.toast('📝 Tre lover skrevet inn i notatboka'); }
+      if (!s.laws) { s.laws = true; state.choices.lover = `${C.lawsChoice} ${C.lawCards.join(' ')}`; ui.toast('📝 Tre lover skrevet inn i notatboka'); }
       return true;
     }
     if (NORM_IDS.includes(id) && !state.norms.includes(id)) {

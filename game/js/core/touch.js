@@ -87,6 +87,23 @@ export function enableTouch(G) {
   new MutationObserver(() => act.classList.toggle('ready', !prompt.hidden))
     .observe(prompt, { attributes: true, attributeFilter: ['hidden'] });
 
+  // ---------------------------------------------------------------- on-screen keyboard
+  // On a phone the keyboard covers the bottom of the page without making it smaller (iOS), and the
+  // browser may scroll the page to show the text field. Keep the dialogue (and its «Send») inside the
+  // part of the screen that is still visible.
+  const vv = window.visualViewport;
+  if (vv) {
+    const dlg = document.getElementById('dialog');
+    const fit = () => {
+      const hidden = innerHeight - (vv.offsetTop + vv.height);       // px of the page under the keyboard
+      if (hidden > 60) { dlg.style.bottom = `${hidden + 8}px`; dlg.style.maxHeight = `${vv.height - 16}px`; }
+      else { dlg.style.bottom = dlg.style.maxHeight = ''; }
+      if (scrollY || document.documentElement.scrollTop) scrollTo(0, 0);  // the page itself never needs to scroll
+    };
+    vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+    G.fitKeyboard = fit;
+  }
+
   // ---------------------------------------------------------------- full screen
   const root = document.documentElement;
   if (root.requestFullscreen) {
