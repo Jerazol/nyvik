@@ -6,9 +6,12 @@
   "statement": "Identitet: hvem du er – hvordan du ser på deg selv og hvordan andre ser deg. Fra latin «idem», «den samme». Utvikler seg gjennom hele livet.",
   "url": "https://snl.no/identitet",
   "status": "kontrollert",
-  "note": "SNL: «av latin ‘det samme’».",
+  "note": "SNL: «av latin ‘det samme’». SNL om idem: «latin og betyr ‘den samme, det samme’» (#120).",
   "fiction": false,
-  "issue": 2
+  "issue": 2,
+  "more_urls": [
+   "https://snl.no/idem"
+  ]
  },
  {
   "id": "f8-1-02",
