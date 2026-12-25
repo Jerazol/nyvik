@@ -222,13 +222,46 @@
  {
   "id": "f8-2-21",
   "quest": "Tidsglimt: Normer",
-  "where": "content/akt2/tidsglimt.js:7",
-  "statement": "I 1950 reiste elevene seg når læreren kom inn, og voksne sa «De» til hverandre.",
+  "where": "content/akt2/tidsglimt.js:13",
+  "statement": "På 1920-tallet reiste elevene seg når læreren kom inn, og voksne sa «De» til hverandre.",
   "url": "https://snl.no/dus_-_si_du",
   "status": "åpen",
-  "note": "Illustrerende bilde av normene rundt 1950, ikke et presist historisk utsagn.",
+  "note": "Illustrerende bilde av normene i første halvdel av 1900-tallet, ikke et presist historisk utsagn.",
   "fiction": false,
   "issue": 4
+ },
+ {
+  "id": "f8-2-23",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:12",
+  "statement": "Folkeskolen ga 12 uker med undervisning i året.",
+  "url": "https://snl.no/folkeskolen",
+  "status": "åpen",
+  "note": "SNL: 12 uker var minstekravet i landsfolkeskolen etter 1889-loven, senere utvidet. Byfolkeskolen hadde opptil 40 uker. Sjekk hva som gjaldt for Lillesund rundt 1920 (#112).",
+  "fiction": false,
+  "issue": 112
+ },
+ {
+  "id": "f8-2-24",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:13",
+  "statement": "Først i 1936 ble loven endret slik at fysisk avstraffelse ikke lenger var lov i skolen.",
+  "url": "https://snl.no/folkeskolen",
+  "status": "kontrollert",
+  "note": "SNL og Wikipedia: folkeskoleloven av 1936 forbød fysisk avstraffelse.",
+  "fiction": false,
+  "issue": 112
+ },
+ {
+  "id": "f8-2-25",
+  "quest": "Tidsglimt: Normer",
+  "where": "content/akt2/tidsglimt.js:6",
+  "statement": "Bildet viser Lillesund folkeskole på 1920-tallet.",
+  "url": "https://commons.wikimedia.org/wiki/File:Klasserom,_elever,_undervisning_-_no-nb_digifoto_20160211_00051_NB_NS_NM_00105.jpg",
+  "status": "åpen",
+  "note": "Commons og Nasjonalbiblioteket sier bare «Klasserom, elever, undervisning», ca. 1920. Stedet kommer fra #112.",
+  "fiction": false,
+  "issue": 112
  },
  {
   "id": "f8-2-22",
