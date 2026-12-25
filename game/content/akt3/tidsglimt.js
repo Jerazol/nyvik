@@ -1,12 +1,12 @@
 // Tidsglimt i akt III: valgfrie dypdykk som går lenger enn læreplanen.
 export default {
   eidsvoll: {
-    year: '1814', place: 'Eidsvoll', pics: ['img/g_eidsvoll.svg'],
+    year: '1814', place: 'Eidsvoll', pics: [{ src: 'img/foto/eidsvoll_1814_wergeland.jpg', cls: 'photo', alt: 'Maleri av riksforsamlingen på Eidsvoll: mange menn i en sal, én står og taler.', credit: '«Riksforsamlingen på Eidsvoll 1814». Maleri av Oscar Wergeland, 1885 / Stortinget' }],
     slides: [
       ['forteller', 'Steinen lyser, og du står i en sal på Eidsvoll i 1814. Rundt deg sitter 112 menn og diskuterer.'],
       ['forteller', 'Norge har nettopp blitt skilt fra Danmark. Nå skal landet få sin egen grunnlov – den viktigste loven av alle.'],
       ['forteller', 'Grunnloven blir vedtatt 16. mai og datert og signert 17. mai 1814. Den deler makta i tre: en nasjonalforsamling (Stortinget), en konge og domstoler. Derfor feirer vi 17. mai.'],
-      ['forteller', 'Men ikke alle fikk være med å bestemme. Bare noen menn fikk stemmerett. Alle menn fikk stemmerett i 1898, og alle kvinner i 1913.'],
+      ['forteller', 'Men ikke alle fikk være med å bestemme. Bare noen menn fikk stemmerett. Først i 1898 fikk alle menn stemmerett, og alle kvinner i 1913.'],
     ],
     q: {
       by: 'forteller', q: 'Hvorfor feirer vi 17. mai i Norge?',
@@ -31,7 +31,7 @@ export default {
     term: 'montesquieu',
   },
   sameting: {
-    year: '1989', place: 'Karasjok', pics: ['img/g_sameting.svg'],
+    year: '1989', place: 'Karasjok', pics: [{ src: 'img/g_sameting.svg', alt: 'Tegning av Sametinget i Karasjok sett ovenfra: en buet bygning med blått tak rundt en høy, lavvoformet plenumssal i tre.', credit: 'Tegning etter foto av Sámediggi/Sametinget, CC BY 2.0' }],
     slides: [
       ['forteller', 'Steinen lyser, og du står i en stor sal formet som en lavvo. Du er i Sametinget i Karasjok.'],
       ['forteller', 'Samene er et urfolk i Norge, Sverige, Finland og Russland. De har levd her i tusenvis av år, med eget språk og egen kultur.'],

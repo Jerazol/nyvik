@@ -301,6 +301,8 @@
   body.touch #roles kbd { display: none; }
   body.touch #carry { bottom: calc(180px + env(safe-area-inset-bottom)); right: auto; left: 50%; transform: translateX(-50%); }
   body.touch .phone-btn { bottom: calc(132px + env(safe-area-inset-bottom)); right: calc(30px + env(safe-area-inset-right)); }
+  /* on phones the button would sit on top of the dialogue text: hide it while a dialogue is open */
+  body.touch:has(#dialog:not([hidden])) .phone-btn { display: none; }
   body.touch #actions .hint,
   body.touch #codexbtn kbd, body.touch #viewbtn kbd, body.touch #notebookbtn kbd, body.touch #dialog kbd, body.touch .phone-btn kbd { display: none; }
   .tfull { border: 0; font-size: 18px; }

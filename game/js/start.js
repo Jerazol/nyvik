@@ -20,7 +20,6 @@ if (params.get('touch') === '1' || matchMedia('(pointer: coarse)').matches) docu
 const HOME = 'nyvik-startside', CHOICE = 'nyvik-valg';
 const store = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { /* blocked */ } };
 store(HOME, null);   // this page is the default «home»
-$('classic').onclick = () => store(HOME, 'aktliste');
 
 const STATUS = { klar: 'Klar', arbeid: 'Under arbeid', ukjent: 'Ikke planlagt ennå', kommer: 'Kommer' };
 

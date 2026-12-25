@@ -1,12 +1,18 @@
 // Tidsglimt: valgfrie dypdykk som går lenger enn læreplanen.
 export default {
   normer: {
-    year: '1950', place: 'Et klasserom', pics: ['img/g_normer_1950.svg', null, 'img/g_normer_idag.svg', null],
+    year: '1920', place: 'Et klasserom',
+    pics: [
+      { src: 'img/foto/klasserom_1920.jpg', cls: 'photo', alt: 'Svart-hvitt-foto av et klasserom med pulter, kart og tavler. En gutt skriver på tavla, læreren sitter ved kateteret.', credit: 'Lillesund folkeskole i Haugesund, ca. 1920. Foto: ukjent / Nasjonalbiblioteket' },
+      null,
+      { src: 'img/foto/kennett_high_2019.jpg', cls: 'photo', alt: 'Elever i et moderne klasserom lytter til en besøkende foran tavla.', credit: 'Kennett High School, USA, 2019. Foto: kontoret til senator Michael Bennet' },
+      null,
+    ],
     slides: [
-      ['forteller', 'Steinen lyser opp, og alt rundt deg forandrer seg. Du står i et klasserom i 1950.'],
-      ['forteller', 'Når læreren kommer inn, reiser alle elevene seg. Voksne sier «De» til hverandre, og guttene tar av seg lua innendørs.'],
-      ['forteller', 'Bildet skifter. Nå er det i dag. Elevene sier «du» til læreren, og ingen reiser seg. Men nye normer har kommet til: Mobilen ligger i sekken i timen, og man legger ikke ut bilder av andre uten å spørre.'],
-      ['forteller', 'Normer er ikke hugget i stein – selv om lovene i Nyvik er det. De endrer seg når samfunnet, teknologien og verdiene endrer seg.'],
+      ['forteller', 'Steinen lyser opp, og alt rundt deg forandrer seg. Du står i et klasserom på Lillesund folkeskole i Haugesund, rundt 1920. Skoleåret er kort: På landet får barna 12 uker undervisning i året, i byene opptil 40.'],
+      ['forteller', 'Når læreren kommer inn, reiser alle elevene seg. Den som bryter reglene, kan bli straffet med slag. Fysisk avstraffelse var lov i skolen helt til 1936.'],
+      ['forteller', 'Hundre år senere får en videregående klasse i USA besøk av senator Michael Bennet. I løpet av 1900-tallet ble den obligatoriske skolegangen utvidet mange ganger, og i dag går elever langt flere år på skolen.'],
+      ['forteller', 'I dag er det utenkelig å slå elever. Både normer og lover endrer seg – selv om lovene i Nyvik er hugget i stein. De følger med når samfunnet, teknologien og verdiene våre forandrer seg.'],
     ],
     q: {
       by: 'forteller', q: 'Hvorfor endrer normer seg over tid?',

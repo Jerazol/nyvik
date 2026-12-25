@@ -8,6 +8,7 @@ Each item:
     "status": "faktasjekket" | "kontrollert" | "åpen",
     "fiction": true|false,
     "url"                        may be empty: the page then says «Mangler kilde» (never leave out that a source is missing)
+    "more_urls": [...]           optional extra sources, listed under the first
     "checked_by", "checked_on",  only for "faktasjekket": who checked it (a name or role) and the date (YYYY-MM-DD)
     "issue": 12 }                the GitHub issue that tracks the item, if any
 
@@ -214,7 +215,9 @@ def row(it):
         notes.append(f'Faktasjekket av {e(it["checked_by"])}' + (f' ({e(it["checked_on"])})' if it.get('checked_on') else '') + '.')
     note = f'<span class="note">{" ".join(notes)}</span>' if notes else ''
     url = it.get('url') or ''
-    link = f'<a href="{e(url)}">{e(re.sub(r"^https?://(www\.)?", "", url).rstrip("/"))}</a>' if url else ('<b class="nosrc">Mangler kilde</b>' if no_source(it) else '–')
+    anchor = lambda u: f'<a href="{e(u)}">{e(re.sub(r"^https?://(www\.)?", "", u).rstrip("/"))}</a>'
+    link = anchor(url) if url else ('<b class="nosrc">Mangler kilde</b>' if no_source(it) else '–')
+    if url and it.get('more_urls'): link += ''.join('<br>' + anchor(u) for u in it['more_urls'])
     issue = f' <a class="id" href="{REPO}/issues/{it["issue"]}">#{it["issue"]}</a>' if it.get('issue') else ''
     return (f'<tr id="{e(it["id"])}" class="{cls}"><td>{e(it["statement"])}{note}</td><td>{link}</td>'
             f'<td><span class="st {cls}">{badge}</span><br><span class="id">{e(it["id"])}</span>{issue}</td>'
