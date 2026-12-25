@@ -15,9 +15,13 @@ const CSS = `
 #notebook button { border: 0; border-radius: 8px; padding: 7px 11px; background: #e4dac4; color: var(--ink); font-weight: 600; }
 #notebook button.close { margin-left: auto; background: var(--ink); color: #fff; }
 #notebook small { color: #6a5a40; }
+#notebook details { background: #fbf6e8; border: 1px solid #e0d6bd; border-radius: 8px; padding: 6px 10px; font-size: 14px; max-height: 30vh; overflow: auto; }
+#notebook summary { cursor: pointer; font-weight: 700; color: #6a5a40; }
+#notebook details ul { margin: 6px 0 2px; padding-left: 18px; }
+#notebook details li { margin: 2px 0; }
 `;
 
-// context() → { act, quest, objective }, used by «Hvor er jeg?»
+// context() → { act, quest, objective, collected: [lines] } – «Hvor er jeg?» and «Fra spillet»
 export function createNotebook({ input, context }) {
   const style = el('style', null, CSS); document.head.append(style);
   const box = el('div', 'panel'); box.id = 'notebook'; box.hidden = true;
@@ -47,8 +51,17 @@ export function createNotebook({ input, context }) {
   const close = el('button', 'close', 'Lukk ✕'); close.onclick = () => toggle(false);
 
   const head = el('div', 'row'); head.append(el('h3', null, '📝 Notatboka'), close);
+  // What the game has noted for the pupil in this act (norms found, laws, sanctions, choices). Read-only,
+  // rebuilt each time the notebook opens, so it can be looked up while writing.
+  const fromGame = el('details'); fromGame.open = true;
+  const showCollected = () => {
+    const items = context().collected ?? [];
+    fromGame.hidden = !items.length;
+    const ul = el('ul'); for (const t of items) ul.append(el('li', null, t));
+    fromGame.replaceChildren(el('summary', null, `Fra spillet – ${context().act}`), ul);
+  };
   const tools = el('div', 'row'); tools.append(where, dl, el('small', null, 'Lagres bare i denne nettleseren.'));
-  box.append(head, ta, tools);
+  box.append(head, fromGame, ta, tools);
   document.body.append(box);
 
   // The keyboard state of whatever was open before (a conversation, the book, the menu) comes back on close.
@@ -60,7 +73,8 @@ export function createNotebook({ input, context }) {
     if (on) {
       prev = { blocked: input.blocked, handler: input.uiHandler };
       input.block(true); input.uiHandler = mine;
-      box.hidden = false; ta.focus();
+      showCollected(); box.hidden = false;
+      if (!matchMedia('(pointer: coarse)').matches) ta.focus();   // on a phone, opening the keyboard would hide the list
     } else {
       flush(); box.hidden = true; ta.blur();
       if (input.uiHandler === mine) { input.uiHandler = prev.handler; input.block(prev.blocked); }

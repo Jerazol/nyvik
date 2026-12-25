@@ -14,6 +14,7 @@ export default {
   ],
   oldRules: 'Øverst på steinen, nesten slitt bort av vær og vind, står de eldste tegnene – reglene flokken hogg inn etter stormnatten:',
   lawCards: ['Den som stjeler, skal betale bot.', 'Alle skal hjelpe til når kornet skal i hus.', 'Ingen skal tenne bål i skogen når det er tørt.'],
+  lawsChoice: 'Lovene på lovsteinen:',
   tips: 'Tips: Prøv brønnen, døra til Halvor, høgsetet ved bålet og bordet hos Gunhild.',
   // De fire uskrevne normene. «follow» = du fulgte normen, «break» = du brøt den.
   // Sanksjonene du opplever havner i notatboka di og brukes senere.
