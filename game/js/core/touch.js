@@ -79,7 +79,9 @@ export function enableTouch(G) {
 
   // a dialogue opening mid-walk must not leave the player running
   const block = input.block;
-  input.block = on => { block(on); if (on) { stopStick(); look = null; } };
+  // …and while a dialogue, the book or a menu is open, the stick and the hand button are hidden: they do
+  // nothing then, and the hand button sits right under «Fortsett».
+  input.block = on => { block(on); document.body.classList.toggle('tblocked', on); if (on) { stopStick(); look = null; } };
 
   // the hand button lights up when there is something to talk to or use
   new MutationObserver(() => act.classList.toggle('ready', !prompt.hidden))

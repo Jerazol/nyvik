@@ -84,7 +84,7 @@ export async function boot({ actId, state, quality, progress, checkLang }) {
   G.setView = third => {
     player.setView(third, third && !player.avatar ? buildPerson(playerLook()) : null);
     try { localStorage.setItem(VIEW_KEY, third ? 'tredje' : 'forste'); } catch { /* blocked */ }
-    document.getElementById('viewbtn').firstChild.textContent = third ? '🎥 3. person ' : '🎥 1. person ';
+    document.getElementById('viewlabel').textContent = third ? ' 3. person' : ' 1. person';
   };
   G.toggleView = () => G.setView(!player.third);
   document.getElementById('viewbtn').onclick = e => { e.currentTarget.blur(); G.toggleView(); };
