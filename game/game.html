@@ -308,8 +308,10 @@
   /* a thumb needs a bigger target than a mouse, and the iPhone's home bar must not sit under «Fortsett» */
   body.touch #actions button { min-height: 48px; padding: 12px 24px; font-size: 16px; }
   /* when the dialogue has to scroll (keyboard open, long text), its buttons stay in view */
-  body.touch #actions { position: sticky; bottom: 0; padding-top: 10px; background: #f7f1e3; flex-wrap: wrap; }
-  body.touch #dialog.narrator #actions { background: #1d2433; }
+  /* sticky button row: the dialog is made opaque on touch so the row's background matches it exactly */
+  body.touch #dialog { background: var(--paper); } body.touch #dialog.narrator { background: var(--ink); }
+  body.touch #actions { position: sticky; bottom: 0; padding-top: 10px; background: var(--paper); flex-wrap: wrap; }
+  body.touch #dialog.narrator #actions { background: var(--ink); }
   body.touch #dialog { bottom: calc(18px + env(safe-area-inset-bottom)); max-height: calc(100vh - 36px - env(safe-area-inset-bottom)); max-height: calc(100dvh - 36px - env(safe-area-inset-bottom)); }
   @media (max-width: 700px) {
     /* the button row takes the whole top line: «Oppdrag» goes under it, the compass to its right */
