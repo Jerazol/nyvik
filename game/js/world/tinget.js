@@ -10,12 +10,14 @@ export const HOUSES = {
 };
 
 function signTex(text) {
-  return canvasTex(64, (ctx, w, h) => {
+  return canvasTex(128, (ctx, w, h) => {
     ctx.fillStyle = '#4a3322'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#2a1c10'; ctx.lineWidth = 6; ctx.strokeRect(3, 3, w - 6, h - 6);
-    ctx.fillStyle = '#f0d890'; ctx.font = 'bold 34px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, w / 2, h / 2 + 2);
-  }, { w: 384 });
+    ctx.strokeStyle = '#2a1c10'; ctx.lineWidth = 10; ctx.strokeRect(5, 5, w - 10, h - 10);
+    ctx.fillStyle = '#f0d890'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let size = 70; ctx.font = `bold ${size}px Georgia`;
+    while (ctx.measureText(text).width > w - 60 && size > 30) ctx.font = `bold ${--size}px Georgia`;
+    ctx.fillText(text, w / 2, h / 2 + 4);
+  }, { w: 768 });
 }
 
 export function build(G) {
@@ -24,9 +26,10 @@ export function build(G) {
   for (const [id, h] of Object.entries(HOUSES)) {
     const { door, rot } = village.house({ x: h.x, z: h.z, w: h.w, d: h.d, mat: h.red ? M.logRed : M.log, chimney: id !== 'tinghus' });
     h.door = door; h.rot = rot;
-    // sign above the door
-    const lx = -h.w * 0.2, lz = h.d / 2 + 0.1, y = world.heightAt(h.x, h.z) + 2.75;
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.43), new THREE.MeshStandardMaterial({ map: signTex(h.label) }));
+    // sign above the door: a board on the outside of the logs (they stick out r = 0.16 past d/2)
+    const lx = -h.w * 0.2, lz = h.d / 2 + 0.26, y = world.heightAt(h.x, h.z) + 2.8;
+    const face = new THREE.MeshStandardMaterial({ map: signTex(h.label) });
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.5, 0.06), [M.wood, M.wood, M.wood, M.wood, face, M.wood]);
     sign.position.set(h.x + lx * Math.cos(rot) + lz * Math.sin(rot), y, h.z - lx * Math.sin(rot) + lz * Math.cos(rot));
     sign.rotation.y = rot;
     scene.add(sign);
@@ -40,11 +43,20 @@ export function build(G) {
     ctx.fillStyle = '#5a1a14'; ctx.font = 'bold 22px Georgia'; ctx.textAlign = 'center'; ctx.fillText('PÅBUD', w / 2, 44);
     ctx.fillStyle = '#3a2a1c'; for (let i = 0; i < 4; i++) ctx.fillRect(40, 62 + i * 14, w - 80 - (i % 2) * 30, 4);
   }, { w: 192 });
-  const wood = M.wood;
-  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 2.2, 6), wood); p.position.set(x + s * 0.8, y + 1.1, z); scene.add(p); }
+  // posts and board in one group, so the board stays fixed to the posts; hidden until Q1 shows it
+  const wood = M.wood, group = new THREE.Group();
+  for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 2.2, 6), wood); p.position.set(sx * 0.86, 1.1, -0.09); group.add(p); }
   const b = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.1, 0.08), [wood, wood, wood, wood, new THREE.MeshStandardMaterial({ map: board }), wood]);
-  b.position.set(x, y + 1.6, z); b.rotation.y = Math.atan2(-x, -z); scene.add(b);
-  world.addCollider(x, z, 0.9);
-  village.spots.tavle = { id: 'tavle', x, z: z + 0.9, r: 2.4, label: 'Les oppslagstavla' };
+  b.position.set(0, 1.6, 0); group.add(b);
+  group.position.set(x, y, z); group.rotation.y = Math.atan2(-x, -z); group.visible = false; scene.add(group);
+  const col = world.addCollider(x, z, 0.9); col.x = 1e6; // parked far away (out of reach) while hidden
+  const spot = { id: 'tavle', x, z: z + 0.9, r: 2.4, label: 'Les oppslagstavla' };
+  // Brand's noticeboard only exists while the what-if in Q1 lasts (and goes when it is torn down)
+  G.noticeBoard = on => {
+    if (on === group.visible) return;
+    group.visible = on;
+    col.x = on ? x : 1e6;
+    if (on) village.spots.tavle = spot; else delete village.spots.tavle;
+  };
   village.batch.flush(scene, preset.shadows);
 }

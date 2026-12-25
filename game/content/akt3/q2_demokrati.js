@@ -12,7 +12,8 @@ export default {
   ],
   brandPrompt: 'Brand stiller seg rett ved siden av urna. Hva gjør du?',
   brandOptions: ['Ber Brand flytte seg – valget skal være hemmelig', 'Lar ham stå'],
-  brandMove: [['brand', 'Hmf. Som du vil.'], ['forteller', 'Brand trekker seg unna. Nå kan alle stemme uten at noen ser hva de velger.']],
+  brandMove: [['brand', 'Hmf. Som du vil.'], ['forteller', 'Brand trekker seg unna.']],
+  selfMove: [['forteller', 'Regelen gjelder deg også. Du går noen skritt bort fra urna, du også. Nå kan alle stemme uten at noen ser hva de velger.']],
   brandStay: [
     ['kari', 'Eg tør ikkje stemme som eg vil når Brand står og ser på.'],
     ['per', 'Ikke jeg heller. Hva om han straffer oss etterpå?'],

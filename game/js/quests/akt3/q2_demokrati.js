@@ -12,6 +12,26 @@ function showUrn(G) {
   scene.add(urnMesh); world.addCollider(URN[0], URN[1], 0.4);
 }
 
+// The secret ballot applies to the election official too: the player backs away from the urn
+// (about 3.5 m, in the direction they came from), still facing it.
+function stepBack(G) {
+  const p = G.player, x0 = p.pos.x, z0 = p.pos.z;
+  let dx = x0 - URN[0], dz = z0 - URN[1]; const len = Math.hypot(dx, dz) || 1; dx /= len; dz /= len;
+  let tx = URN[0] + dx * 3.6, tz = URN[1] + dz * 3.6;
+  if (G.world.blocked(tx, tz, 0.4)) { tx = URN[0] - 1.0; tz = URN[1] + 3.4; }
+  const yaw = Math.atan2(-(URN[0] - tx), -(URN[1] - tz)), y0 = p.yaw;
+  const dy = Math.atan2(Math.sin(yaw - y0), Math.cos(yaw - y0));
+  return new Promise(done => {
+    const t0 = performance.now();
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / 900), e = k * k * (3 - 2 * k);
+      p.place(x0 + (tx - x0) * e, z0 + (tz - z0) * e, y0 + dy * e);
+      if (k < 1) requestAnimationFrame(tick); else done();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+
 export default {
   async start(G, s) {
     G.village.spots.urne = { id: 'urne', x: URN[0], z: URN[1] + 0.9, r: 2.4, label: 'Sett ned valgurna' };
@@ -34,7 +54,11 @@ export default {
       let asked = false;
       for (;;) {
         const pick = await ui.choose('forteller', C.brandPrompt, C.brandOptions);
-        if (pick === 0) { await ui.lines(C.brandMove); break; }
+        if (pick === 0) {
+          await ui.lines(C.brandMove);
+          ui.close(); await Promise.all([brand.walkTo(-3, -7, 3.2), stepBack(G)]);   // both leave the urn
+          await ui.lines(C.selfMove); break;
+        }
         await ui.lines(C.brandStay); asked = true;
       }
       s.firstTry = !asked;
