@@ -23,7 +23,7 @@ export default {
   q_amir: {
     by: 'gyda', q: 'Amir kom til leiren fra et folk langt mot øst. Han snakker morsmålet sitt med mora si og vårt språk med oss, og han er den beste båtbyggeren i leiren. Hva stemmer best?',
     options: ['Amir må velge om han hører til her eller der han kom fra', 'Amir kan ha flere tilhørigheter samtidig – det er helt vanlig', 'Det er bare morsmålet som teller for identiteten hans', 'Båtbyggingen har ingenting med identiteten hans å gjøre'],
-    correct: 1, explain: 'De fleste av oss har mange tilhørigheter samtidig: familie, sted, språk, venner og interesser. De utelukker ikke hverandre. Det gjelder også i vår tid.',
+    correct: 1, explain: 'De fleste av oss har mange tilhørigheter samtidig: familie, sted, språk, venner og interesser. De utelukker ikke hverandre. Men det kan også være krevende – for eksempel hvis man føler at man må velge, eller at man ikke helt passer inn noen av stedene. Det gjelder også i vår tid.',
   },
   q_byggesteiner: {
     by: 'gyda', q: 'Hvilke av disse er eksempler på noe som kan bygge identiteten vår? (Velg alle som passer)',
