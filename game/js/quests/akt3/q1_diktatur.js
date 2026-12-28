@@ -4,13 +4,14 @@ import C from '../../../content/akt3/q1_diktatur.js';
 
 const ORDER = ['tavle', 'arrest', 'korn'];
 const STAB = [8.6, -15.6];
+// Brand sits in the high seat by the fire (world/village.js: seat centre (0, -3.7), seat top 0.61 m), facing the fire
+const throne = G => G.cast.get('brand').sit(0, -3.62, 0, 0.61);
 
 function stage(G, s) {
   // the noticeboard stands while the what-if lasts, unless the player tore it down
   G.noticeBoard?.(s.step === 'tavle' || (['arrest', 'korn'].includes(s.step) && G.state.choices.tavle === C.choices.leave));
   const g = G.cast.get('grim'), sindre = G.cast.get('sindre');
-  const brand = G.cast.get('brand');
-  if (['tavle', 'arrest', 'korn'].includes(s.step)) brand.place(0, -3.3, 0);
+  if (['tavle', 'arrest', 'korn'].includes(s.step)) throne(G);
   if (s.step === 'tavle') g.place(4.8, -5.6);
   if (s.step === 'arrest') {
     g.place(8.4, 10.6); sindre.place(7.6, 11.2); sindre.mood = 'lei';
@@ -24,7 +25,7 @@ export default {
   async start(G, s) {
     if (s.step === 'start') {
       G.sky.setTime('kveld', 3); G.state.day = 'kveld';
-      G.cast.get('brand').place(0, -3.3, 0);
+      throne(G);
       await G.ui.lines(C.intro);
       s.step = 'tavle';
     }

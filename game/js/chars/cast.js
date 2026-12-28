@@ -30,9 +30,10 @@ export function createCast(scene, world, preset, folk) {
       n.mode = 'idle'; n.resolve?.(); n.resolve = null;
       n.show(true);
     };
-    // sit on a chair whose seat centre is at (x, z), facing the yaw `face`.
-    // The person stays seated (and does not turn towards the player) until stand(), walkTo(), follow() or place().
-    n.sit = (x, z, face) => { n.place(x, z, face); n.seated = true; animate(c, 1, 0, { sit: true }); };
+    // sit on a chair whose seat centre is at (x, z), facing the yaw `face`; seatH: the seat height in metres
+    // (leave out for an ordinary chair). The person stays seated (and does not turn towards the player)
+    // until stand(), walkTo(), follow() or place().
+    n.sit = (x, z, face, seatH) => { n.place(x, z, face); n.seated = seatH ?? true; animate(c, 1, 0, { sit: n.seated }); };
     n.stand = () => { n.seated = false; };
     n.show = on => { n.visible = on; c.root.visible = on; if (!on) n.seated = false; };
     n.walkTo = (x, z, speed = 1.7) => new Promise(res => { n.resolve?.(); n.seated = false; n.mode = 'walk'; n.target = new THREE.Vector2(x, z); n.speed = speed; n.resolve = res; });
@@ -85,7 +86,7 @@ export function createCast(scene, world, preset, folk) {
       if (near !== n.c.fineOn) { n.c.fineOn = near; for (const m of n.c.fine) m.visible = near; }
       if (dist > preset.animDist) continue;
       if (dist > preset.animDist * 0.5 && (frame + n.id.length) % 2) continue;
-      animate(n.c, dist > preset.animDist * 0.5 ? dt * 2 : dt, t, { moving, greet: n.greetT > 0, mood: n.mood, sit: n.seated });
+      animate(n.c, dist > preset.animDist * 0.5 ? dt * 2 : dt, t, { moving, greet: n.greetT > 0, mood: n.mood, sit: n.seated || false });
     }
   }
 

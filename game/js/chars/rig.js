@@ -139,6 +139,7 @@ export function buildPerson(input) {
     height: bb.max.y, radius: 0.4 * (look.scale ?? 1) * Math.max(1, input.width ?? 1),
     phase: Math.random() * 10, mb: 0, seed: Math.random() * 100,
     thigh: P.thigh * (look.scale ?? 1),          // how far the body drops when the person sits down
+    hipH: P.hipY * (look.scale ?? 1),
   };
 }
 
@@ -187,8 +188,8 @@ function collapse(top, joints, fineSet, fine) {
 
 const damp = (c, t, k, dt) => c + (t - c) * Math.min(1, k * dt);
 // moving: walking; greet: waving; mood: 'prat' (talking), 'lei' (sad), 'glad', 'sint' (cross), 'smi' (hammering)
-// sit: seated on a chair (thighs forward, knees bent, body lowered by the thigh length, hands in the lap).
-// The chair seat should be about 0.45 m high for an adult, under the root (which stays on the floor).
+// sit: seated on a chair (thighs forward, knees bent, hands in the lap). true: a chair of natural height for
+// this person (the body is lowered by the thigh length); a number: the seat height in metres (a high seat).
 export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mood = null, sit = false } = {}) {
   c.mb = damp(c.mb, moving && !sit ? 1 : 0, 6, dt);
   c.phase += dt * speed * 5.5 * c.mb;
@@ -198,7 +199,8 @@ export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mo
   c.legs.forEach((l, i) => { l.rotation.x = (i ? -sw : sw) * (1 - sb) - 1.52 * sb; l.rotation.z = (i ? -1 : 1) * 0.06 * sb; });
   c.knees.forEach((k, i) => { k.rotation.x = Math.max(0, Math.sin(c.phase + (i ? Math.PI : 0) + 1.3)) * 0.85 * mb * (1 - sb) + 1.52 * sb; });
   const bounce = mood === 'glad' && !sit ? Math.abs(Math.sin(t * 6)) * 0.05 : 0;
-  c.rig.position.y = Math.abs(Math.cos(c.phase)) * 0.035 * mb + bounce - c.thigh * sb;
+  if (sit) c.seatLift = typeof sit === 'number' ? sit - (c.hipH - c.thigh) : 0;
+  c.rig.position.y = Math.abs(Math.cos(c.phase)) * 0.035 * mb + bounce + (c.seatLift ?? 0) * sb - c.thigh * sb;
   c.torso.rotation.x = (mood === 'lei' ? 0.12 : mood === 'smi' ? 0.15 : 0) - 0.06 * sb + Math.sin(t * 1.6 + c.seed) * 0.015;
   c.torso.rotation.y = Math.sin(c.phase) * 0.08 * mb;
   c.arms.forEach((a, i) => {
