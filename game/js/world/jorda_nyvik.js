@@ -8,8 +8,9 @@
 //      kollisjon – Nyvik 400 million years ago: bare rock, a narrowing sea, jagged mountains rising;
 //      is        – Nyvik 20 000 years ago: the ice sheet with a few peaks sticking up through it.
 //    These are palettes and props on the same plateau – not a second terrain.
-// The sky module has no night; while a look is on, it is applied over the sky every frame and the
-// previous values are put back afterwards (see look() below). Everything is a few draw calls.
+// The night is the sky module's own time of day («natt»: colours, fog, moonlight, stars). The two time hops
+// paint their own sky over it every frame and hand back with G.sky.refresh() (see look() below).
+// Everything is a few draw calls.
 import * as THREE from 'three';
 import { fbm, smooth, canvasTex } from './terrain.js';
 import { Batcher, Kit, box, cyl } from './kit.js';
@@ -214,82 +215,50 @@ export function build(G) {
     batch.flush(g, preset.shadows);
   }
 
-  // the stars: two Points clouds that follow the camera (bright stars, and the faint band of the Milky Way)
-  // (inside an always-visible holder: rooms switch the outdoor objects' own visibility back on)
-  const starHolder = new THREE.Group(); scene.add(starHolder);
-  const stars = new THREE.Group(); stars.visible = false; starHolder.add(stars);
-  {
-    const R = Math.min(180, preset.far * 0.8);
-    const cloud = (n, band, size, alpha) => {
-      const p = new Float32Array(n * 3), c = new Float32Array(n * 3), v = new THREE.Vector3(), q = new THREE.Color();
-      for (let i = 0; i < n; i++) {
-        if (band) {      // around a tilted great circle
-          const a = Math.random() * Math.PI * 2, off = (Math.random() + Math.random() - 1) * 0.16;
-          v.set(Math.cos(a), off, Math.sin(a)).normalize().applyAxisAngle(new THREE.Vector3(1, 0, 0.4).normalize(), 1.0);
-          if (v.y < -0.05) v.y = -v.y;
-        } else { do v.set(Math.random() * 2 - 1, Math.random(), Math.random() * 2 - 1); while (v.lengthSq() > 1 || v.lengthSq() < 0.05); v.normalize(); }
-        p.set([v.x * R, Math.max(v.y, 0.02) * R, v.z * R], i * 3);
-        const t = Math.random(); q.setRGB(0.85 + t * 0.15, 0.85 + t * 0.1, 1 - t * 0.2).multiplyScalar(alpha * (0.4 + Math.random() * 0.6));
-        c.set([q.r, q.g, q.b], i * 3);
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-      const m = new THREE.PointsMaterial({ size, sizeAttenuation: false, vertexColors: true, fog: false, depthWrite: false, transparent: true });
-      const pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.renderOrder = -1; return pts;
-    };
-    stars.add(cloud(700, false, 2.2, 1), cloud(1600, true, 1.4, 0.55));
-  }
-
   // ------------------------------------------------------------------ looks: night and the two time hops
+  // (the night itself is G.sky's «natt»; only the two time hops paint their own sky)
   const bg = (top, mid, low) => canvasTex(256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, top); g.addColorStop(0.5, mid); g.addColorStop(1, low);
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }, { w: 4 });
   const LOOK = {
-    natt:      { bg: ['#02040c', '#0a1428', '#1a2436'], fog: 0x0c1220, density: 0.012, sun: 0x9ab4e8, sunI: 1.0, hemi: 0.55, stars: true, evening: 1, elev: 34 },
     kollisjon: { bg: ['#6a5a5a', '#c89a6a', '#d8b08a'], fog: 0xb08a68, density: 0.022, sun: 0xffd4a0, sunI: 2.0, hemi: 0.42, stars: false, evening: 0, elev: 26 },
     is:        { bg: ['#8aaed0', '#cfe0ee', '#eef4f8'], fog: 0xdce8f2, density: 0.026, sun: 0xffffff, sunI: 1.5, hemi: 0.55, stars: false, evening: 0, elev: 14 },
   };
   for (const L of Object.values(LOOK)) { L.tex = bg(...L.bg); L.tex.mapping = THREE.EquirectangularReflectionMapping; }
-  const sunDir = new THREE.Vector3();
-  let saved = null, risen = 0;
+  let risen = 0, before = 'dag';
   const hemi = () => scene.children.find(o => o.isHemisphereLight);
   const skyMesh = () => scene.children.find(o => o.material?.uniforms?.sunPosition);
 
   // look(name): switch the plateau and the sky to a look – or back to today's normal sky (null)
   J.look = name => {
-    const S = G.sky, h = hemi(), sky = skyMesh();
-    if (name && !scene.fog) return;                 // inside a room: the outdoor looks wait until later
-    if (name && !saved) saved = { bg: scene.background, env: scene.environment, fog: scene.fog.color.getHex(), density: scene.fog.density, sun: S.sun.color.getHex(), sunI: S.sun.intensity, hemi: h?.intensity, dir: S.sunDir.clone() };
+    const S = G.sky, was = J.mode;
+    if (name && name !== 'natt' && !scene.fog) return;   // inside a room: the time hops wait until later
     J.mode = name;
+    if (name === 'natt') { if (S.time !== 'natt') before = S.time; S.setTime('natt', 0.01); }
+    else if (S.time === 'natt') S.setTime(before, 0.01);
+    if (was && was !== 'natt' && (!name || name === 'natt')) { S.refresh(); village.setEvening(S.time === 'kveld' || S.time === 'natt' ? 1 : 0); }
     if (!name) {
-      stars.visible = false;
-      if (saved) {
-        scene.background = saved.bg; scene.environment = saved.env; scene.fog.color.setHex(saved.fog); scene.fog.density = saved.density;
-        S.sun.color.setHex(saved.sun); S.sun.intensity = saved.sunI; if (h) h.intensity = saved.hemi; S.sunDir.copy(saved.dir);
-        if (sky) sky.visible = true;
-        village.setEvening(S.time === 'kveld' ? 1 : 0);
-        saved = null;
-      }
       colors.array.set(PAL.natt); colors.needsUpdate = true;
       for (const [k, g] of Object.entries(props)) g.visible = k === 'natt';
       return;
     }
     colors.array.set(PAL[name]); colors.needsUpdate = true;
     for (const [k, g] of Object.entries(props)) g.visible = k === name;
+    if (name === 'natt') return;
     if (name === 'kollisjon') risen = 0;
     village.setEvening(LOOK[name].evening);
     apply();
   };
+  // a time hop's sky, painted over G.sky every frame while it lasts
   function apply() {
     const L = LOOK[J.mode], S = G.sky, h = hemi(), sky = skyMesh();
-    if (!scene.fog) return;                       // inside a room
+    if (!L || !scene.fog) return;                 // the night, or inside a room
     scene.background = L.tex; scene.environment = null;
     if (sky) sky.visible = false;
     scene.fog.color.setHex(L.fog); scene.fog.density = L.density;
     S.sun.color.setHex(L.sun); S.sun.intensity = L.sunI; if (h) h.intensity = L.hemi;
     S.sunDir.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - L.elev), THREE.MathUtils.degToRad(300));
-    stars.visible = L.stars;
   }
 
   // a small shake of the camera (q4: the harmless earthquake)
@@ -300,9 +269,8 @@ export function build(G) {
   const townUpdate = village.update;
   village.update = (dt, t, p) => {
     townUpdate(dt, t, p);
-    if (J.mode) {
+    if (J.mode && J.mode !== 'natt') {
       apply();
-      stars.position.copy(G.camera.position);
       if (J.mode === 'kollisjon' && risen < 1) { risen = Math.min(1, risen + dt / 9); J.peaks.scale.y = 0.35 + 0.65 * smooth(0, 1, risen); J.peaks.position.y = (1 - J.peaks.scale.y) * BASE; }
     }
     if (shake > 0) {
