@@ -23,3 +23,4 @@ To add a photo:
 | File | Based on | Photographer | Licence of the photo | Source |
 |---|---|---|---|---|
 | `../g_sameting.svg` | Sametinget in Karasjok seen from the air, 2012. A stylised drawing, not a copy | Sámediggi/Sametinget | CC BY 2.0 (credited in the game under the drawing) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sametinget_fra_luften_II_(11644531466).jpg) |
+| `../g_stortingssalen.svg` | Stortingssalen seen from the gallery, 2024. A stylised drawing made from a simple 3D model of the hall, with the camera matched to the photo; screens and microphones are left out | Saeima | CC BY-SA 2.0 (credited in the game under the drawing; the drawing is shared under CC BY-SA) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stortingssalen,_2024.jpg) |

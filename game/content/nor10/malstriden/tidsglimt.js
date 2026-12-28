@@ -15,6 +15,7 @@ export default {
   },
   jamstilling: {
     year: '1885', place: 'Stortinget',
+    pics: [{ src: 'img/g_stortingssalen.svg', alt: 'Tegning av Stortingssalen sett fra galleriet: pultene står i halvsirkel rundt et rødt teppe, under store lysekroner og høye vinduer.', credit: 'Tegning etter foto av Saeima, CC BY-SA 2.0' }],
     slides: [
       ['forteller', 'Steinen lyser, og du står på galleriet i Stortinget. Representantene skal stemme over et vedtak om språk.'],
       ['forteller', 'Vedtaket sier at landsmålet skal være likestilt med «det almindelige Skrift- og Bogsprog», altså det dansk-norske skriftspråket. Det kalles jamstillingsvedtaket.'],
