@@ -5,8 +5,8 @@ import C from '../../../content/akt3/q5_storting.js';
 function stageStorting(G) {
   const r = G.rooms.storting;
   r.place('ragnhild', 0, -7.4, 0, 10);
-  r.place('signe', -2.4, -3.6, 0, 10);
-  r.place('ola', 2.4, -3.6, 0, 10);
+  r.place('signe', -2.2, -5.6, 0, 10);              // on the carpet in front of the desks
+  r.place('ola', 2.2, -5.6, 0, 10);
 }
 function stageGov(G) {
   const r = G.rooms.regjering;
