@@ -3,7 +3,7 @@ export default {
   title: 'Tidshoppet',
   stone: [
     ['forteller', 'Du legger hånda på lovsteinen. Runene begynner å lyse.'],
-    ['forteller', 'Alt rundt deg blir hvitt. Da du åpner øynene igjen, står du i en stor sal med buede benkerader og et maleri av folk som er samlet til ting.'],
+    ['forteller', 'Alt rundt deg blir hvitt. Da du åpner øynene igjen, står du i en stor sal med røde vegger, buede rader av pulter og et stort maleri av riksforsamlingen på Eidsvoll i 1814.'],
     ['forteller', 'Du er i Stortinget – mange hundre år senere.'],
   ],
   ragnhild: [

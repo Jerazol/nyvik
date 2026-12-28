@@ -33,6 +33,17 @@ function materials() {
     lamp: new THREE.MeshStandardMaterial({ color: 0xfff0d0, emissive: 0xffe0a0, emissiveIntensity: 1.2 }),
     window: new THREE.MeshStandardMaterial({ color: 0xbcd6ee, emissive: 0x9ac0e8, emissiveIntensity: 0.7 }),
     blue: std({ color: 0x2a4a7a }), white: std({ color: 0xf2efe8 }), red: std({ color: 0xb0282a }),
+    // Stortingssalen: light carved wood, red leather, red walls, gilding, a coffered ceiling
+    lightwood: std({ color: 0xd8b27a, roughness: 0.7 }), leather: std({ color: 0x8a1f27, roughness: 0.55 }),
+    redwall: std({ color: 0x7a1c1e, roughness: 0.9 }), drape: std({ color: 0x55141a, roughness: 1 }),
+    darkwood: std({ color: 0x4a2b1b, roughness: 0.8 }), redcarpet: std({ color: 0xa8262a, roughness: 1 }),
+    gallery: std({ color: 0x2a1a12, roughness: 1 }),
+    coffers: std({ map: canvasTex(128, (ctx, w, h) => {
+      ctx.fillStyle = '#8a6430'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#5a3a1c'; ctx.fillRect(14, 14, w - 28, h - 28);
+      ctx.fillStyle = '#d8b060'; ctx.fillRect(0, 0, w, 6); ctx.fillRect(0, 0, 6, h);
+      ctx.fillStyle = '#c89a48'; ctx.beginPath(); ctx.arc(w / 2, h / 2, 14, 0, 7); ctx.fill();
+    }, { repeat: 10 }), roughness: 0.6, metalness: 0.2 }),
   };
   return MAT;
 }
@@ -73,11 +84,12 @@ export function buildInterior(G, name) {
   };
 
   // shell: floor, walls, ceiling
-  kit.put(box(w, 0.2, d), name === 'storting' ? M.carpet : M.floor, 0, -0.1, 0);
-  kit.put(box(w, 0.3, d), M.ceiling, 0, H, 0);
+  const st = name === 'storting';
+  kit.put(box(w, 0.2, d), M.floor, 0, -0.1, 0);
+  kit.put(box(w, 0.3, d), st ? M.coffers : M.ceiling, 0, H, 0);
   for (const s of [-1, 1]) {
-    kit.put(box(w, H, 0.3), M.wall, 0, H / 2, s * d / 2);
-    kit.put(box(0.3, H, d), M.wall, s * w / 2, H / 2, 0);
+    kit.put(box(w, H, 0.3), st ? M.redwall : M.wall, 0, H / 2, s * d / 2);
+    kit.put(box(0.3, H, d), st ? M.redwall : M.wall, s * w / 2, H / 2, 0);
     boxCol(0, s * d / 2, w, 0.6); boxCol(s * w / 2, 0, 0.6, d);
   }
   const lights = new THREE.Group(); group.add(lights);
@@ -94,59 +106,119 @@ export function buildInterior(G, name) {
   return room;
 
   // ---------------------------------------------------------------- the Storting chamber
+  // Stortingssalen, after photos of the real hall (Wikimedia Commons, CC BY-SA; see game/img/foto/KILDER.md):
+  // red walls with gilded pilasters and a gallery, the president's rostrum in light carved wood in front of
+  // Oscar Wergeland's painting of Eidsvoll 1814, a red carpet in the middle and the representatives' desks with
+  // red leather chairs in raised arcs facing it. Everything static is batched per material.
   function buildStorting() {
-    // horseshoe of desks facing the rostrum (centre at local 0,-8)
-    const cz = -8;
-    [[5.2, 11], [6.8, 15], [8.4, 19]].forEach(([r, n], row) => {
-      for (let i = 0; i < n; i++) {
-        const a = -1.75 + (i / (n - 1)) * 3.5;               // radians from +z
-        const x = Math.sin(a) * r, z = cz + Math.cos(a) * r;
-        if (z > 7 || Math.abs(a) < 0.24) continue;      // a centre aisle from the lobby
-        kit.push(x, row * 0.25, z, a + Math.PI);
-        kit.put(box(1.0, 0.1, 0.55), M.desk, 0, 0.78, 0);
-        kit.put(box(1.0, 0.7, 0.08), M.desk, 0, 0.4, 0.27);
-        kit.put(box(0.55, 0.5, 0.5), M.chair, 0, 0.3, -0.5);
-        kit.put(box(0.55, 0.6, 0.08), M.chair, 0, 0.75, -0.78);
-        kit.pop();
+    const cz = -8;                                         // centre of the carpet and the arcs
+    // the red carpet: a circle in front of the rostrum and a runner down the centre aisle
+    kit.put(cyl(4.0, 4.0, 0.02, 40), M.redcarpet, 0, 0.01, cz);
+    kit.put(box(1.3, 0.02, 5.6), M.redcarpet, 0, 0.01, 2.6);
+    // five raised arcs of desks and chairs, with a centre aisle and two side aisles
+    const AISLES = [0, -0.95, 0.95];
+    [5.0, 6.1, 7.2, 8.3, 9.4].forEach((r, row) => {
+      const y0 = row * 0.15;
+      if (row) for (let i = 0; i <= 40; i++) {             // the step under the row
+        const a = -1.8 + i * 0.09, x = Math.sin(a) * r, z = cz + Math.cos(a) * r;
+        if (AISLES.some(c => Math.abs(a - c) * r < (c ? 0.5 : 0.8))) continue;
+        kit.put(box(0.95, y0, 1.25), M.darkwood, x, y0 / 2 - 0.005, z, a);
       }
-      // raised step under the row
-      if (row) for (let i = 0; i < 24; i++) {
-        const a = -1.8 + (i / 23) * 3.6, x = Math.sin(a) * r, z = cz + Math.cos(a) * r;
-        if (z < 7 && Math.abs(a) > 0.24) kit.put(box(1.1, row * 0.25, 1.6), M.carpet, x, row * 0.125 - 0.01, z, a);
+      const step = 0.78 / r;
+      for (let a = -1.75; a <= 1.75; a += step) {
+        if (AISLES.some(c => Math.abs(a - c) * r < (c ? 0.55 : 0.95))) continue;   // the centre aisle is wider
+        const x = Math.sin(a) * r, z = cz + Math.cos(a) * r;
+        if (z > 4.6) continue;
+        kit.push(x, y0, z, a + Math.PI);                    // local +z points to the carpet
+        kit.put(box(0.66, 0.06, 0.42), M.lightwood, 0, 0.75, 0.2);                 // desk top
+        kit.put(box(0.66, 0.72, 0.05), M.lightwood, 0, 0.36, 0.39);                // desk front
+        kit.put(box(0.48, 0.46, 0.02), M.darkwood, 0, 0.38, 0.42);                 // carved panel
+        kit.put(box(0.5, 0.08, 0.46), M.leather, 0, 0.46, -0.24);                  // seat
+        kit.put(box(0.58, 1.0, 0.06), M.lightwood, 0, 0.92, -0.5);                 // carved back frame
+        kit.put(box(0.44, 0.7, 0.05), M.leather, 0, 0.9, -0.46);                   // leather back
+        for (const sx of [-0.27, 0.27]) kit.put(box(0.05, 0.24, 0.42), M.lightwood, sx, 0.62, -0.26);
+        kit.pop();
+        col(x - Math.sin(a) * 0.1, z - Math.cos(a) * 0.1, 0.48);
       }
     });
-    for (let i = 0; i < 30; i++) {
-      const a = -1.75 + (i / 29) * 3.5; if (Math.abs(a) < 0.3) continue;
-      for (const r of [5.2, 6.8, 8.4]) { const z = cz + Math.cos(a) * r; if (z < 7) col(Math.sin(a) * r, z, 0.5); }
+    // the president's rostrum on a low platform, and the speaker's lectern in front of it
+    kit.put(box(7.4, 0.3, 3.0), M.darkwood, 0, 0.15, -11.4);
+    kit.put(box(6.0, 1.3, 1.4), M.lightwood, 0, 0.95, -10.9);
+    kit.put(box(6.2, 0.08, 1.6), M.gold, 0, 1.64, -10.9);
+    for (let i = 0; i < 6; i++) kit.put(box(0.7, 0.8, 0.03), M.darkwood, -2.5 + i, 0.95, -10.19);
+    for (let i = 0; i < 6; i++) kit.put(box(0.6, 0.06, 0.04), M.gold, -2.5 + i, 1.4, -10.17);
+    kit.push(0, 0.3, -11.9, 0);                            // the president's chair, a tall carved back
+    kit.put(box(0.7, 0.1, 0.6), M.leather, 0, 0.5, 0); kit.put(box(0.8, 1.7, 0.1), M.lightwood, 0, 1.25, -0.32);
+    kit.put(box(0.6, 1.2, 0.05), M.leather, 0, 1.2, -0.26); kit.put(box(0.3, 0.2, 0.08), M.gold, 0, 2.15, -0.32);
+    kit.pop();
+    kit.put(box(1.2, 1.15, 0.7), M.lightwood, 0, 0.58, -9.3); kit.put(box(1.3, 0.06, 0.8), M.gold, 0, 1.18, -9.3);
+    kit.put(box(0.9, 0.7, 0.03), M.darkwood, 0, 0.55, -8.94);
+    boxCol(0, -11.4, 7.4, 3.0); col(0, -9.3, 0.7);
+    // Wergeland's «Riksforsamlingen på Eidsvoll 1814» in a gilded frame, the coat of arms above it
+    const tex = new THREE.TextureLoader().load('img/foto/eidsvoll_1814_wergeland.jpg'); tex.colorSpace = THREE.SRGBColorSpace;
+    const painting = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 3.9), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }));
+    painting.position.set(0, 4.3, -d / 2 + 0.26); group.add(painting);
+    kit.put(box(6.3, 4.4, 0.08), M.gold, 0, 4.3, -d / 2 + 0.19);
+    const arms = picture((ctx, cw, ch) => {
+      ctx.fillStyle = '#7a1c1e'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#c8202a'; ctx.strokeStyle = '#e0b860'; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.moveTo(cw * 0.14, ch * 0.22); ctx.lineTo(cw * 0.86, ch * 0.22); ctx.lineTo(cw * 0.86, ch * 0.6);
+      ctx.quadraticCurveTo(cw * 0.86, ch * 0.92, cw / 2, ch * 0.98); ctx.quadraticCurveTo(cw * 0.14, ch * 0.92, cw * 0.14, ch * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f0c040';                            // a crown and a stylised golden lion holding an axe
+      ctx.beginPath(); ctx.moveTo(cw * 0.3, ch * 0.18); ctx.lineTo(cw * 0.3, ch * 0.06); ctx.lineTo(cw * 0.4, ch * 0.12); ctx.lineTo(cw * 0.5, ch * 0.02);
+      ctx.lineTo(cw * 0.6, ch * 0.12); ctx.lineTo(cw * 0.7, ch * 0.06); ctx.lineTo(cw * 0.7, ch * 0.18); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cw * 0.5, ch * 0.6, cw * 0.17, ch * 0.2, -0.3, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(cw * 0.58, ch * 0.36, cw * 0.1, 0, 7); ctx.fill();
+      ctx.fillRect(cw * 0.36, ch * 0.72, cw * 0.06, ch * 0.16); ctx.fillRect(cw * 0.56, ch * 0.72, cw * 0.06, ch * 0.16);
+      ctx.fillRect(cw * 0.66, ch * 0.3, cw * 0.035, ch * 0.5); ctx.beginPath(); ctx.ellipse(cw * 0.7, ch * 0.32, cw * 0.07, ch * 0.05, 0, 0, 7); ctx.fill();
+    }, 1.1, 1.3);
+    arms.position.set(0, 7.1, -d / 2 + 0.17); group.add(arms);
+    // gilded pilasters with a lamp on each, all round the hall (not over the doors or the painting)
+    const pil = [];
+    for (const x of [-11.5, -8, -4.5, 4.5, 8, 11.5]) pil.push([x, -d / 2 + 0.2, 0]);
+    for (const z of [-10, -5, 0, 5, 10]) for (const sx of [-1, 1]) pil.push([sx * (w / 2 - 0.2), z, Math.PI / 2]);
+    for (const x of [-12, -8, -4, 4, 8]) pil.push([x, d / 2 - 0.2, 0]);
+    const globe = new THREE.SphereGeometry(0.11, 8, 6);
+    for (const [x, z, ry] of pil) {
+      kit.put(box(0.34, H, 0.14), M.gold, x, H / 2, z, ry);
+      const ix = x === w / 2 - 0.2 ? -0.25 : x === -w / 2 + 0.2 ? 0.25 : 0, iz = z === -d / 2 + 0.2 ? 0.25 : z === d / 2 - 0.2 ? -0.25 : 0;
+      kit.put(globe, M.lamp, x + ix, 3.9, z + iz); kit.put(globe, M.lamp, x + ix * 1.6, 3.75, z + iz * 1.6);
     }
-    // the president's rostrum and the speaker's lectern
-    kit.put(box(5, 1.2, 1.6), M.desk, 0, 0.6, cz - 2.6);
-    kit.put(box(5.2, 0.1, 1.8), M.gold, 0, 1.22, cz - 2.6);
-    kit.put(box(0.9, 1.5, 0.9), M.chair, 0, 1.9, cz - 3.0);
-    kit.put(box(1.2, 1.1, 0.7), M.desk, 0, 0.55, cz - 0.9);           // talerstolen
-    boxCol(0, cz - 2.6, 5.2, 1.8); col(0, cz - 0.9, 0.6);
-    // big mural behind the rostrum
-    const mural = picture((ctx, cw, ch) => {
-      const g = ctx.createLinearGradient(0, 0, 0, ch); g.addColorStop(0, '#9ab8d0'); g.addColorStop(1, '#d8c8a0');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
-      ctx.fillStyle = '#4a6a4a'; ctx.beginPath(); ctx.moveTo(0, ch * 0.7);
-      for (let x = 0; x <= cw; x += 20) ctx.lineTo(x, ch * (0.55 + 0.12 * Math.sin(x * 0.03)));
-      ctx.lineTo(cw, ch); ctx.lineTo(0, ch); ctx.fill();
-      for (let i = 0; i < 14; i++) {                         // people gathered at a ting
-        const x = 40 + i * (cw - 80) / 13, y = ch * 0.78;
-        ctx.fillStyle = ['#7a3a2a', '#2a4a7a', '#6a6a3a', '#5a2a5a'][i % 4]; ctx.fillRect(x - 6, y - 26, 12, 26);
-        ctx.fillStyle = '#e0b090'; ctx.beginPath(); ctx.arc(x, y - 32, 6, 0, 7); ctx.fill();
-      }
-      ctx.fillStyle = '#3a2a1c'; ctx.font = 'bold 22px Georgia'; ctx.textAlign = 'center'; ctx.fillText('ALT FOLKET', cw / 2, 30);
-    }, 12, 4);
-    mural.position.set(0, 4.6, -d / 2 + 0.17); group.add(mural);
-    // chandelier
-    kit.put(cyl(1.6, 1.2, 0.3, 16), M.gold, 0, H - 1.0, -3);
-    kit.put(cyl(1.3, 1.3, 0.2, 16), M.lamp, 0, H - 1.25, -3);
-    // tall windows on the side walls
-    for (const s of [-1, 1]) for (const z of [-8, -2, 4]) kit.put(box(0.1, 3.2, 1.6), M.window, s * (w / 2 - 0.17), 3.6, z);
-    // lobby: a railing between the chamber and the visitors' area
-    for (const x of [-12, -9, -6, 6, 9, 12]) kit.put(box(2.8, 0.9, 0.12), M.desk, x, 0.45, 5.6);
+    // tall windows with heavy drapes on the side walls
+    for (const s of [-1, 1]) for (const z of [-7.5, -2.5, 2.5, 7.5]) {
+      kit.put(box(0.1, 3.4, 1.3), M.window, s * (w / 2 - 0.17), 2.4, z);
+      for (const dz of [-0.95, 0.95]) kit.put(box(0.16, 3.9, 0.55), M.drape, s * (w / 2 - 0.25), 2.3, z + dz);
+    }
+    // the gallery: a dark opening behind a gilded parapet with red panels, along both sides and the back
+    const gal = (x, z, len, ry) => {
+      kit.push(x, 0, z, ry);
+      kit.put(box(len, 0.2, 1.4), M.darkwood, 0, 4.5, 0.55);                         // gallery floor
+      kit.put(box(len, 0.85, 0.12), M.gold, 0, 5.0, 1.2);                            // parapet
+      for (let k = -len / 2 + 0.7; k < len / 2 - 0.3; k += 1.4) kit.put(box(1.0, 0.5, 0.02), M.redwall, k, 5.0, 1.27);
+      kit.put(box(len, 0.08, 0.2), M.lightwood, 0, 5.46, 1.2);                       // hand rail
+      kit.put(box(len, 2.1, 0.05), M.gallery, 0, 6.5, 0.02);                         // the dark gallery behind
+      kit.pop();
+    };
+    gal(-w / 2 + 0.2, 0.6, d - 3.2, Math.PI / 2); gal(w / 2 - 0.2, 0.6, d - 3.2, -Math.PI / 2);
+    gal(0, d / 2 - 0.2, w - 3.2, Math.PI);
+    // chandeliers: gilded rings with glowing globes on rods from the ceiling
+    const chandelier = (x, y, z, s) => {
+      kit.put(cyl(0.02, 0.02, H - y, 4), M.gold, x, (H + y) / 2, z);
+      [[1.6, 0, 18], [1.1, 0.5, 12], [0.6, 1.0, 8]].forEach(([r, dy, n]) => {
+        kit.put(new THREE.TorusGeometry(r * s, 0.04, 4, 24), M.gold, x, y + dy * s, z, 0, Math.PI / 2);
+        for (let i = 0; i < n; i++) {
+          const t = i / n * Math.PI * 2;
+          kit.put(globe, M.lamp, x + Math.cos(t) * r * s, y + dy * s + 0.1, z + Math.sin(t) * r * s, 0, 0, 0, 1.3, 1.3, 1.3);
+          if (i % 3 === 0) kit.put(cyl(0.012, 0.012, 1.4 * s, 3), M.gold, x + Math.cos(t) * r * s * 0.5, y + dy * s + 0.7 * s, z + Math.sin(t) * r * s * 0.5, 0, 0, 0.35);
+        }
+      });
+    };
+    chandelier(0, 5.2, cz + 2.5, 1); chandelier(-7, 5.8, -1, 0.6); chandelier(7, 5.8, -1, 0.6);
+    // lobby: a carved balustrade between the hall and the visitors' area
+    for (const x of [-11, -7.2, -3.4, 3.4, 7.2, 11]) {
+      kit.put(box(3.4, 0.9, 0.12), M.lightwood, x, 0.45, 5.6); kit.put(box(3.5, 0.08, 0.2), M.gold, x, 0.92, 5.6);
+      boxCol(x, 5.6, 3.4, 0.3);
+    }
     room.spawn = { ...room.world(0, 10), yaw: 0 };
     room.spot('st_utgang', 0, 12, 2, 'Gå tilbake gjennom tidssteinen');
     room.spot('st_regjering', 12, 10, 2.2, 'Gå til regjeringen');
