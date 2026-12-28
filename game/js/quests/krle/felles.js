@@ -4,7 +4,8 @@
 // (village spot «skole»):
 //   inLibrary(G)                        – is the player in the school library?
 //   goLibrary(G, { fade, board, place }) – enter (with a fade text if given), set the whiteboard
-//                                         ([question, subtitle]) and place people: place = { id: 'atName' | [lx, lz] }
+//                                         ([question, subtitle]) and place people: place = { id: 'atName' | [lx, lz] };
+//                                         'ring0'…'ring7' seats the person on that chair in the circle
 //   leaveLibrary(G)                      – out through the school door
 // The home (room «heim»): goHome(G, props, { fade, place }) / leaveHome(G, at) – the props are
 //   'stern' | 'sivakumar' | 'torunn' (see world/krle_rooms.js); `at` is {x, z, yaw} outside.
@@ -25,9 +26,11 @@ export async function goLibrary(G, { fade, board, place = {} } = {}) {
     const room = G.rooms.skolebibliotek;
     if (board) room.board(...board);
     for (const [id, where] of Object.entries(place)) {
+      // 'ringN' seats the person on chair N in the circle, facing the middle
+      const ring = room.ringCentre && /^ring\d$/.test(String(where)) ? room.ringCentre : null;
+      if (ring) { const p = room.at['seat' + where.slice(4)]; room.sit(id, p[0], p[1], ring.x, ring.z); continue; }
       const p = typeof where === 'string' ? room.at[where] : where;
-      const c = room.ringCentre && String(where).startsWith('ring') ? room.ringCentre : null;
-      room.place(id, p[0], p[1], c ? c.x : 0, c ? c.z : 2);
+      room.place(id, p[0], p[1], 0, 2);
     }
   };
   if (fade) await G.ui.fade(fade, enter); else await enter();

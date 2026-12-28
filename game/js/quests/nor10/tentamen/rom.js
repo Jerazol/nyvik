@@ -23,11 +23,14 @@ export function outside(G, ids) {
     G.cast.get(id).place(d.x + fx * out + sx * k * 1.4, d.z + fz * out + sz * k * 1.4, a + k * 0.2);
   });
 }
-// people inside: spots = { id: [lx, lz, faceX, faceZ] } (local coordinates), others hidden
+// people inside: spots = { id: [lx, lz, faceX, faceZ] } (local coordinates), others hidden;
+// [lx, lz, 'sit'] seats the person on the chair at (lx, lz), facing the whiteboard
 export function inside(G, name, spots) {
   only(G, Object.keys(spots));
   const room = G.rooms[name]; if (!room) return;
-  for (const [id, [x, z, fx = 0, fz = 0]] of Object.entries(spots)) room.place(id, x, z, fx, fz);
+  for (const [id, [x, z, fx = 0, fz = 0]] of Object.entries(spots)) {
+    if (fx === 'sit') room.sit(id, x, z, x, -10); else room.place(id, x, z, fx, fz);
+  }
 }
 export function goOut(G, people = []) {
   const d = G.village.spots.skole;

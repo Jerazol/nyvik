@@ -5,7 +5,7 @@
 //   buildInterior(G, 'samtale') – the small fagsamtale room: a table, two chairs, a window, a water jug.
 //                                 ORIGIN (1140, -560), 6 × 5 m.
 // Room API (same interface as world/nor_skuleavisa.js):
-//   room.spot, room.place(id, lx, lz, faceX, faceZ), room.world, room.contains, room.board(title, sub), room.at
+//   room.spot, room.place(id, lx, lz, faceX, faceZ), room.sit(…same…), room.world, room.contains, room.board(title, sub), room.at
 // Spots: eks_kateter (teacher's desk), eks_pult (the pupil's desk), eks_samtale (door to the fagsamtale room),
 //        ut_eksamen (out); sam_bord (the table), ut_samtale (back to the exam room).
 import * as THREE from 'three';
@@ -33,6 +33,9 @@ export function buildInterior(G, name) {
   room.spot = (id, lx, lz, r, label) => { const s = { id, x: ox + lx, z: oz + lz, r, label }; room.spots[id] = s; G.village.spots[id] = s; };
   room.place = (id, lx, lz, faceX = 0, faceZ = 0) => {
     const n = G.cast.get(id); n.place(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; n.show(true); return n;
+  };
+  room.sit = (id, lx, lz, faceX = 0, faceZ = 0) => {
+    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; return n;
   };
   world.addZone(ox - w / 2 - 2, ox + w / 2 + 2, oz - d / 2 - 2, oz + d / 2 + 2);
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
@@ -115,6 +118,8 @@ export function buildInterior(G, name) {
     room.spot('eks_samtale', -w / 2 + 1.0, -2.6, 1.3, 'Døra til samtalerommet');
     room.spot('ut_eksamen', 0, d / 2 - 1.0, 1.4, 'Gå ut av klasserommet');
     room.at = { viken: [0, -2.7], aisle1: [-1.9, 1.5], aisle2: [0.7, -0.2], aisle3: [-1.9, -0.2], aisle4: [0.7, 2.2], dor: [0, d / 2 - 1.6] };
+    // chairs at three of the desks (seat centres), for pupils who sit and write: inside(G, 'eksamen', { id: [...room.at.pult1, 'sit'] })
+    Object.assign(room.at, { pult1: [-3.2, 1.9], pult2: [-0.6, 0.35], pult3: [-3.2, 0.35] });
   } else {
     kit.put(box(1.8, 0.04, 0.6), M.panel, 0, H - 0.17, 0);
     kit.put(box(0.05, 1.3, 2.0), M.window, w / 2 - 0.17, 1.75, -0.4);
