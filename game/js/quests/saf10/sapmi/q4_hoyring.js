@@ -14,8 +14,8 @@ const PEOPLE = ['solveig', 'terje', 'vilde', 'elle', 'even', 'ande'];
 
 function placeRoom(G) {
   const room = G.rooms.kommunestyre;
-  for (const id of PEOPLE) room.place(id, ...room.at[id], 0, 0.8);
-  G.cast.get('solveig').face = 0;
+  // the council members sit on their stools along the U, the public (Ande) stands by the benches
+  for (const id of PEOPLE) (id === 'ande' ? room.place : room.sit)(id, ...room.at[id], 0, 0.8);
 }
 
 function door(G) {

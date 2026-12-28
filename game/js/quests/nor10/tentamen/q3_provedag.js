@@ -9,7 +9,7 @@ const STEPS = ['viken', 'pult', 'analyse', 'sidemal', 'ferdig'];
 const PLAN = Object.fromEntries(STEPS.map(k => [k, 'eksamen']));
 const SETUP = {
   eksamen: (G, room) => {
-    inside(G, 'eksamen', { viken: [...room.at.viken, 0, 2], kaja: [...room.at.aisle1, -1.9, -4], sander: [...room.at.aisle2, 0.7, -4], even: [...room.at.aisle3, -1.9, -4] });
+    inside(G, 'eksamen', { viken: [...room.at.viken, 0, 2], kaja: [...room.at.pult1, 'sit'], sander: [...room.at.pult2, 'sit'], even: [...room.at.pult3, 'sit'] });
     room.board('Tentamen i norsk', 'Oppgave 1: les · 2: analyse · 3: sidemål');
   },
 };

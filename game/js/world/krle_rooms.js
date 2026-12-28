@@ -48,6 +48,8 @@ export function buildInterior(G, name) {
   room.place = (id, lx, lz, faceX = 0, faceZ = 0) => {
     const n = G.cast.get(id); n.place(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; n.show(true); return n;
   };
+  // room.sit(…same as place…): seat the person on a chair whose seat centre is at (lx, lz)
+  room.sit = (id, lx, lz, faceX = 0, faceZ = 0) => { room.place(id, lx, lz, faceX, faceZ); const n = G.cast.get(id); n.sit(n.root.position.x, n.root.position.z, n.faceAngle); return n; };
   world.addZone(ox - w / 2 - 2, ox + w / 2 + 2, oz - d / 2 - 2, oz + d / 2 + 2);
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
   const col = (lx, lz, r) => world.addCollider(ox + lx, oz + lz, r);
@@ -126,6 +128,7 @@ export function buildInterior(G, name) {
       for (const [lx, lz] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) kit.put(box(0.04, 0.45, 0.04), M.dark, lx, 0.22, lz);
       kit.pop();
       room.at['ring' + i] = [RC.x + Math.sin(a) * (R - 0.45), RC.z + Math.cos(a) * (R - 0.45)];
+      room.at['seat' + i] = [RC.x + Math.sin(a) * (R + 0.03), RC.z + Math.cos(a) * (R + 0.03)];   // on the chair itself
     }
     kit.put(cyl(R - 0.9, R - 0.9, 0.02, 24), M.rug, RC.x, 0.01, RC.z);
     room.ringCentre = RC;
