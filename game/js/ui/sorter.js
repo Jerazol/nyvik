@@ -4,7 +4,7 @@
 // Resolves true if everything was right on the first check.
 import { shown } from '../core/lang.js';
 
-export function runSorter({ task, el, $, action, setPrimary }) {
+export function runSorter({ task, el, $, action, setPrimary, w }) {
   return new Promise(res => {
     $('text').textContent = shown(task.prompt);
     const wrap = el('div', 'sorter');
@@ -60,12 +60,12 @@ export function runSorter({ task, el, $, action, setPrimary }) {
         first = false;
         fb.className = 'bad';
         // up to two explanations for the cards that went wrong; otherwise the task's general hint
-        fb.textContent = `${wrong} kort havnet feil og er lagt tilbake. ${shown(why.length ? why.slice(0, 2).join(' ') + ' Prøv igjen!' : task.hint || 'Prøv igjen!')}`;
+        fb.textContent = w.backToPool(wrong) + shown(why.length ? why.slice(0, 2).join(' ') + ' ' + w.again : task.hint || w.again);
         update(); check.disabled = true;
         setTimeout(update, 500);
       } else {
         fb.className = 'good';
-        fb.textContent = (first ? 'Alt riktig! ' : 'Nå stemmer alt! ') + shown(task.explain || '');
+        fb.textContent = (first ? w.allRight : w.allRightNow) + shown(task.explain || '');
         $('actions').replaceChildren();
         action('Fortsett ▸', () => res(first));
       }
