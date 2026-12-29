@@ -59,9 +59,9 @@ export const LOOKS = {
   tormod:   { width: 1.15, skin: pal.skinB, hair: 0x6a4a2a, top: 0x5a5040, bottom: 0x3a3a3a, boots: 0x2a2018, rolledSleeves: true },
 };
 
-// Startplasser i dag (null = skjult til et oppdrag trenger personen)
+// Startplasser i dag (null = skjult til et oppdrag trenger personen; { sit, face } = sitter der, vendt mot face)
 export const HOMES = {
-  gudrun: [3.0, 4.0], guro: [1.4, 5.0], tiril: [-3.2, 3.0], sander: [9.0, 19.0], kaja: [-9.0, 10.8], petter: [-11.6, 10.4],
+  gudrun: [3.7, 4.66, { sit: 0.52, face: [0, 0] }], guro: [1.4, 5.0], tiril: [-3.2, 3.0], sander: [9.0, 19.0], kaja: [-9.35, 9.4, { sit: 0.48, face: [-8.6, 9.4] }], petter: [-12.15, 9.0, { sit: 0.48, face: [-11.4, 9.0] }],
   even: [6.2, -24.8], ande: [8.4, -25.6], solveig: [-8.4, -12.6],
   gudrun_ung: null, ingrid: null, anton: null, marta: null, tormod: null,
 };

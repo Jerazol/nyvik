@@ -3,11 +3,13 @@
 export const yawTo = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
 export const HELPERS = ['mira', 'amir', 'siri'];
 
-// Everyone around the fire under the shelter during the storm night
+// Everyone around the fire during the storm night: four on the spruce bedding under the shelter (on the ground,
+// knees drawn up), three on the log seats round the fire (world/camp.js: logs at r 3.6, seat top 0.48 m)
 export function stormScene(G) {
   const c = G.cast;
-  const at = { gyda: [-1.4, -5.2], aslak: [1.4, -5.2], mira: [-2.9, -2.2], amir: [3.0, -2.0], siri: [-0.6, -5.35], tor: [3.4, 1.4], embla: [0.6, -5.3] };
-  for (const [id, [x, z]] of Object.entries(at)) { const n = c.get(id); n.follow(false); n.place(x, z); n.face(0, 0); }
+  const at = { gyda: [-1.4, -5.2, 'ground'], aslak: [1.4, -5.2, 'ground'], siri: [-0.6, -5.35, 'ground'], embla: [0.6, -5.3, 'ground'],
+    mira: [-3.05, -1.91, 0.48], amir: [1.02, -3.45, 0.48], tor: [3.44, 1.06, 0.48] };
+  for (const [id, [x, z, seat]] of Object.entries(at)) { const n = c.get(id); n.follow(false); n.sit(x, z, Math.atan2(-x, -z), seat); }
   G.player.place(0, -3.4, yawTo(0, -3.4, 0, 0));
 }
 

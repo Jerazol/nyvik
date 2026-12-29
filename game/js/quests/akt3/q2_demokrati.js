@@ -35,8 +35,8 @@ function stepBack(G) {
 export default {
   async start(G, s) {
     G.village.spots.urne = { id: 'urne', x: URN[0], z: URN[1] + 0.9, r: 2.4, label: 'Sett ned valgurna' };
-    if (s.step === 'start') G.cast.get('sigrid').place(-1.8, -2.2);
-    if (s.step === 'urn' || s.step === 'start') G.cast.get('sigrid').place(-1.8, -2.2);
+    // Sigrid leads the ting from the high seat by the fire (world/village.js: seat top 0.61 m)
+    if (s.step === 'urn' || s.step === 'start') G.cast.get('sigrid').sit(0, -3.62, 0, 0.61);
     if (s.step === 'place') G.carryItem('Valgurne', 'box');
     if (s.step === 'count') showUrn(G);
   },

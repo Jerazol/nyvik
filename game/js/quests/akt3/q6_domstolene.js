@@ -4,15 +4,18 @@ import C from '../../../content/akt3/q6_domstolene.js';
 
 const WITNESSES = ['moe', 'kaja', 'berg'];
 
+// Everyone in their seat (world/interiors.js, room.seats): the judge and a lay judge in the high-backed chairs
+// on the dais (the player is the other lay judge), the prosecutor, the defence lawyer and the accused behind
+// their tables, and the witness and a listener on the front public bench. All face the bench.
 function stageCourt(G) {
-  const r = G.rooms.retten;
-  r.place('rod', 0, -6.9, 0, 10);
-  r.place('petter', -2.2, -6.9, -2.2, 10);
-  r.place('moe', -4.5, 1.4, -4.5, -6);
-  r.place('berg', 4.5, 1.4, 4.5, -6);
-  r.place('sander', 5.9, 1.4, 5.9, -6);
-  r.place('kaja', -0.9, 3.2, 0, -6);
-  r.place('elias', 1.2, 4.8, 0, -6);
+  const r = G.rooms.retten, S = r.seats;
+  r.sit('rod', ...S.dommer, 0, 10, 0.545);
+  r.sit('petter', ...S.meddommer1, -2.2, 10, 0.545);
+  r.sit('moe', ...S.aktor, S.aktor[0], -6, 0.54);
+  r.sit('berg', ...S.forsvarer, S.forsvarer[0], -6, 0.54);
+  r.sit('sander', ...S.tiltalt, S.tiltalt[0], -6, 0.54);
+  r.sit('kaja', ...S.vitne, S.vitne[0], -6, 0.45);
+  r.sit('elias', ...S.publikum, S.publikum[0], -6, 0.45);
 }
 
 export default {

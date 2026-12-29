@@ -8,8 +8,8 @@ const INSIDE = ['hallgeir', 'berg'];
 function stage(G, s) {
   const r = G.rooms.politi, at = r.at;
   r.place('hallgeir', ...at.hallgeir, 1.5, 0);
-  r.place('ande', ...at.ande, 0, 0);
-  if (s.step === 'berg') r.place('berg', ...at.berg, -3.4, 1.0);
+  r.sit('ande', ...at.ande, at.ande[0], -5, 0.47);          // waiting on the bench
+  if (s.step === 'berg') r.place('berg', ...at.berg, ...at.ande);
 }
 
 export default {

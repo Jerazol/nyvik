@@ -68,9 +68,10 @@ export function buildInterior(G, name) {
   room.place = (id, lx, lz, faceX = 0, faceZ = 0) => {
     const n = G.cast.get(id); n.place(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; return n;
   };
-  // room.sit(id, lx, lz, faceX, faceZ): seat a person on a chair whose seat centre is at (lx, lz), facing (faceX, faceZ)
-  room.sit = (id, lx, lz, faceX = 0, faceZ = 0) => {
-    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; return n;
+  // room.sit(id, lx, lz, faceX, faceZ, seatH): seat a person on a chair whose seat centre is at (lx, lz), facing (faceX, faceZ);
+  // seatH: the seat height above the floor they sit on (leave out for an ordinary chair)
+  room.sit = (id, lx, lz, faceX = 0, faceZ = 0, seatH) => {
+    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz), seatH); n.root.visible = true; return n;
   };
   world.addZone(ox - w / 2 - 2, ox + w / 2 + 2, oz - d / 2 - 2, oz + d / 2 + 2);
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
@@ -273,6 +274,10 @@ export function buildInterior(G, name) {
     // witness stand, prosecution and defence tables, public benches
     kit.put(box(1.2, 1.1, 0.8), M.desk, 0, 0.55, -1.6); col(0, -1.6, 0.7);
     for (const x of [-4.5, 4.5]) { kit.put(box(2.6, 0.08, 1.0), M.desk, x, 0.78, 0.4); kit.put(box(2.6, 0.76, 0.08), M.desk, x, 0.38, -0.08); boxCol(x, 0.4, 2.6, 1.0); }
+    // chairs behind the tables: the prosecutor (left), the defence lawyer and the accused (right), facing the bench
+    room.seats = { aktor: [-4.5, 1.45], forsvarer: [3.9, 1.45], tiltalt: [5.1, 1.45], dommer: [0, -7.4], meddommer1: [-2.2, -7.4], meddommer2: [2.2, -7.4],
+      vitne: [-3.4, 4.2], publikum: [3.4, 4.2] };
+    for (const k of ['aktor', 'forsvarer', 'tiltalt']) chair(room.seats[k][0], room.seats[k][1], Math.PI, M.blue);
     for (const z of [4.2, 5.8]) for (const x of [-4.5, 4.5]) { kit.put(box(4.4, 0.45, 0.6), M.desk, x, 0.23, z); boxCol(x, z, 4.4, 0.6); }
     for (const s of [-1, 1]) for (const z of [-4, 2]) kit.put(box(0.1, 2.4, 1.4), M.window, s * (w / 2 - 0.17), 2.6, z);
     room.spawn = { ...room.world(0, 7.5), yaw: 0 };

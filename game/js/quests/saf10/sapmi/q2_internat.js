@@ -17,7 +17,7 @@ function placePast(G) {
   sepia(true);
   for (const id of ['ande', 'biret', 'elle']) G.cast.get(id).show(false);
   room.place('dahl', ...room.at.dahl, 0, 4);
-  room.place('biret_ung', ...room.at.biret_ung, -1.5, -4);
+  room.sit('biret_ung', ...room.at.biret_ung, -1.1, -4, 0.48);   // at her desk, facing the blackboard
 }
 
 export default {
