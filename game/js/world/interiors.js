@@ -3,7 +3,7 @@
 // Rooms are built far outside the landscape on a raised platform; the outdoor world is
 // hidden while the player is inside (see G.enterInterior in game.js).
 import * as THREE from 'three';
-import { Batcher, Kit, box, cyl } from './kit.js';
+import { Batcher, Kit, box, cyl, rbox } from './kit.js';
 import { canvasTex } from './terrain.js';
 import { addGlimpseStone } from './glimpses.js';
 
@@ -11,6 +11,7 @@ const FLOOR = 200;
 const ORIGIN = { storting: [0, -400], regjering: [70, -400], retten: [140, -400] };
 
 const std = o => new THREE.MeshStandardMaterial({ roughness: 0.85, ...o });
+const rep = (t, x, y) => { t.repeat.set(x, y); return t; };
 let MAT = null;
 function materials() {
   if (MAT) return MAT;
@@ -38,6 +39,38 @@ function materials() {
     redwall: std({ color: 0x7a1c1e, roughness: 0.9 }), drape: std({ color: 0x55141a, roughness: 1 }),
     darkwood: std({ color: 0x4a2b1b, roughness: 0.8 }), redcarpet: std({ color: 0xa8262a, roughness: 1 }),
     gallery: std({ color: 0x2a1a12, roughness: 1 }),
+    // the government's meeting room (after Leif Ørnelund's photo from 1959): striped light wood, a slatted
+    // ceiling, Viksjø's pebbled concrete, a teak table and grey wool armchairs
+    stripewood: std({ map: rep(canvasTex(128, (ctx, w, h) => {
+      let x = 0, i = 0;
+      while (x < w) { const sw = 6 + (i * 7919 % 13); const v = i % 2 ? 226 : 180 + (i * 31 % 22);
+        ctx.fillStyle = `rgb(${v},${v * 0.86 | 0},${v * 0.66 | 0})`; ctx.fillRect(x, 0, sw, h); x += sw; i++; }
+    }), 10, 1), roughness: 0.75 }),
+    slats: std({ map: rep(canvasTex(64, (ctx, w, h) => {
+      ctx.fillStyle = '#7a6448'; ctx.fillRect(0, 0, w, h);
+      for (let x = 0; x < w; x += 8) { ctx.fillStyle = (x / 8) % 3 ? '#e4d2ae' : '#dac6a0'; ctx.fillRect(x, 0, 6, h); }
+    }), 16, 1), roughness: 0.8 }),
+    pebble: std({ map: rep(canvasTex(256, (ctx, w, h) => {
+      ctx.fillStyle = '#aaa398'; ctx.fillRect(0, 0, w, h);
+      let r = 7; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 900; i++) {
+        const x = rnd() * w, y = rnd() * h, a = 3 + rnd() * 6, b = a * (0.55 + rnd() * 0.35), v = 135 + rnd() * 75 | 0, t = rnd();
+        ctx.fillStyle = t < 0.25 ? `rgb(${v},${v * 0.86 | 0},${v * 0.72 | 0})` : t < 0.4 ? `rgb(${v * 0.75 | 0},${v * 0.7 | 0},${v * 0.66 | 0})` : `rgb(${v},${v},${v * 0.95 | 0})`;
+        for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { ctx.beginPath(); ctx.ellipse(x + dx, y + dy, a, b, rnd() * 3, 0, 7); ctx.fill(); }
+      }
+    }), 12, 3), roughness: 1 }),
+    rgcarpet: std({ map: rep(canvasTex(64, (ctx, w, h) => {
+      ctx.fillStyle = '#4c4640'; ctx.fillRect(0, 0, w, h);
+      for (let y = 0; y < h; y += 4) { ctx.fillStyle = (y / 4) % 2 ? '#56504a' : '#443e38'; ctx.fillRect(0, y, w, 2); }
+    }), 1, 30), roughness: 1 }),
+    curtain: std({ map: rep(canvasTex(64, (ctx, w, h) => {
+      ctx.fillStyle = '#e8e2d4'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(110,104,96,.55)'; ctx.fillRect(0, 26, w, 6); ctx.fillRect(26, 0, 6, h);
+      for (let x = 0; x < w; x += 3) { ctx.fillStyle = 'rgba(0,0,0,.05)'; ctx.fillRect(x, 0, 1, h); }
+    }), 2, 4), roughness: 1 }),
+    teak: std({ color: 0x8a5632, roughness: 0.45 }), wool: std({ color: 0x5f6670, roughness: 1 }),
+    bronze: std({ color: 0x6a4a2a, metalness: 0.6, roughness: 0.45 }), chrome: std({ color: 0xd0d4d8, metalness: 0.8, roughness: 0.25 }),
+    paper: std({ color: 0xf4f1ea }),
     coffers: std({ map: canvasTex(128, (ctx, w, h) => {
       ctx.fillStyle = '#8a6430'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#5a3a1c'; ctx.fillRect(14, 14, w - 28, h - 28);
@@ -60,8 +93,8 @@ export function buildInterior(G, name) {
   const group = new THREE.Group(); group.position.set(ox, FLOOR, oz); G.scene.add(group);
   const batch = new Batcher(), kit = new Kit(batch);
   const room = { name, group, spots: {}, origin: [ox, oz] };
-  const W = { storting: [28, 26], regjering: [16, 14], retten: [18, 18] }[name];
-  const [w, d] = W, H = name === 'storting' ? 8 : 5;
+  const W = { storting: [28, 26], regjering: [10, 16], retten: [18, 18] }[name];
+  const [w, d] = W, H = { storting: 8, regjering: 3.6 }[name] ?? 5;
   room.contains = (x, z) => Math.abs(x - ox) < w / 2 + 1 && Math.abs(z - oz) < d / 2 + 1;
   room.world = (lx, lz) => ({ x: ox + lx, z: oz + lz });
   room.spot = (id, lx, lz, r, label) => { const s = { id, x: ox + lx, z: oz + lz, r, label }; room.spots[id] = s; G.village.spots[id] = s; };
@@ -89,12 +122,12 @@ export function buildInterior(G, name) {
   };
 
   // shell: floor, walls, ceiling
-  const st = name === 'storting';
-  kit.put(box(w, 0.2, d), M.floor, 0, -0.1, 0);
-  kit.put(box(w, 0.3, d), st ? M.coffers : M.ceiling, 0, H, 0);
+  const st = name === 'storting', rg = name === 'regjering';
+  kit.put(box(w, 0.2, d), rg ? M.rgcarpet : M.floor, 0, -0.1, 0);
+  kit.put(box(w, 0.3, d), st ? M.coffers : rg ? M.slats : M.ceiling, 0, H, 0);
   for (const s of [-1, 1]) {
-    kit.put(box(w, H, 0.3), st ? M.redwall : M.wall, 0, H / 2, s * d / 2);
-    kit.put(box(0.3, H, d), st ? M.redwall : M.wall, s * w / 2, H / 2, 0);
+    kit.put(box(w, H, 0.3), st ? M.redwall : rg ? M.stripewood : M.wall, 0, H / 2, s * d / 2);
+    kit.put(box(0.3, H, d), st ? M.redwall : rg ? (s < 0 ? M.stripewood : M.pebble) : M.wall, s * w / 2, H / 2, 0);
     boxCol(0, s * d / 2, w, 0.6); boxCol(s * w / 2, 0, 0.6, d);
   }
   const lights = new THREE.Group(); group.add(lights);
@@ -233,24 +266,98 @@ export function buildInterior(G, name) {
   }
 
   // ---------------------------------------------------------------- the government's meeting room
+  // The cabinet's meeting room, after Leif Ørnelund's photo of the room in the government tower from 1959
+  // (Oslo Museum, CC BY-SA 3.0; see game/img/foto/KILDER.md): a long tapered teak table down the room with
+  // grey armchairs and the prime minister at the far end, a slatted ceiling with round lights, a tiered
+  // pendant lamp, a tapestry on the striped wooden end wall, Viksjø's pebbled concrete with a bust on the
+  // right and tall windows with checked curtains on the left. The tapestry is our own pattern.
   function buildRegjering() {
-    kit.put(box(7, 0.1, 2.2), M.desk, 0, 0.8, -1.5);
-    for (const [x, z] of [[-3, 0.5], [3, 0.5], [-3, -3.5], [3, -3.5]]) kit.put(box(0.1, 0.8, 0.1), M.dark, x, 0.4, z * 0.4 - 0.9);
-    boxCol(0, -1.5, 7.2, 2.4);
-    for (let i = 0; i < 6; i++) for (const s of [-1, 1]) chair(-2.8 + i * 1.1, -1.5 + s * 1.5, s < 0 ? 0 : Math.PI, M.blue);
-    chair(-4.1, -1.5, Math.PI / 2, M.blue, { back: 1.0 });   // the prime minister at the end of the table
-    for (const x of [-5.5, -2, 2, 5.5]) {
-      const p = picture((ctx, cw, ch) => {
-        ctx.fillStyle = '#4a3a2a'; ctx.fillRect(0, 0, cw, ch); ctx.fillStyle = `hsl(${(x * 40 + 400) % 360},25%,55%)`; ctx.fillRect(12, 12, cw - 24, ch - 24);
-        ctx.fillStyle = '#e0b090'; ctx.beginPath(); ctx.arc(cw / 2, ch * 0.42, cw * 0.16, 0, 7); ctx.fill();
-        ctx.fillStyle = '#2a2a3a'; ctx.fillRect(cw * 0.28, ch * 0.62, cw * 0.44, ch * 0.3);
-      }, 1.1, 1.4);
-      p.position.set(x, 3, -d / 2 + 0.17); group.add(p);
+    const T0 = 3.4, T1 = -5.2, tz = (T0 + T1) / 2, L = (T0 - T1) / 2;   // the table runs from z = 3.4 to -5.2
+    const half = z => 0.7 + 0.38 * (1 - Math.abs(z - tz) / L);           // half its width: 1.08 in the middle, 0.7 at the ends
+    const top = new THREE.Shape();
+    [[-0.7, -L], [0.7, -L], [1.08, 0], [0.7, L], [-0.7, L], [-1.08, 0]].forEach(([x, z], i) => (i ? top.lineTo(x, z) : top.moveTo(x, z)));
+    const slab = new THREE.ExtrudeGeometry(top, { depth: 0.06, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.015, bevelSegments: 1 });
+    slab.rotateX(Math.PI / 2);                                           // shape x/y → room x/z; the slab hangs 0.06 down from y = 0
+    kit.put(slab, M.teak, 0, 0.75, tz);
+    for (const z of [tz - L * 0.6, tz + L * 0.6]) {                     // two trestles
+      kit.put(box(0.9, 0.08, 0.1), M.teak, 0, 0.64, z);
+      for (const sx of [-1, 1]) kit.put(box(0.07, 0.62, 0.07), M.teak, sx * 0.38, 0.33, z);
+      kit.put(box(1.0, 0.06, 0.12), M.teak, 0, 0.03, z);
     }
-    for (const s of [-1, 1]) for (const z of [-3, 2]) kit.put(box(0.1, 2.4, 1.4), M.window, s * (w / 2 - 0.17), 2.6, z);
-    room.spawn = { ...room.world(0, 5), yaw: 0 };
-    room.spot('rg_retten', 6, 6, 2.2, 'Gå videre til tingretten');
-    kit.put(box(1.6, 2.8, 0.1), M.dark, 6, 1.4, d / 2 - 0.2);
+    kit.put(box(0.06, 0.06, L * 1.2), M.teak, 0, 0.5, tz);               // the stretcher between them
+    boxCol(0, tz, 2.16, L * 2 + 0.1);
+    // ashtrays down the middle and a sheet of paper at every place
+    for (let i = 0; i < 8; i++) kit.put(cyl(0.09, 0.07, 0.03, 10), M.dark, 0, 0.782, T0 - 0.7 - i * 1.0);
+
+    // grey wool armchairs on thin splayed teak legs; the sitter faces local +z
+    const armchair = (lx, lz, ry) => {
+      kit.push(lx, 0, lz, ry);
+      kit.put(rbox(0.62, 0.12, 0.56, 0.05), M.wool, 0, 0.4, 0);
+      kit.put(rbox(0.66, 0.5, 0.1, 0.05), M.wool, 0, 0.72, -0.27, 0, -0.18);
+      for (const sx of [-1, 1]) {
+        kit.put(rbox(0.09, 0.2, 0.5, 0.04), M.wool, sx * 0.32, 0.56, -0.02);
+        for (const sz of [-1, 1]) kit.put(cyl(0.018, 0.012, 0.36, 5), M.teak, sx * 0.24, 0.17, sz * 0.2, 0, sz * 0.12, -sx * 0.12);
+      }
+      kit.pop();
+    };
+    room.seats = {};
+    for (let i = 0; i < 8; i++) {
+      const z = T0 - 0.55 - i * 1.0;
+      for (const sx of [-1, 1]) {
+        const x = sx * (half(z) + 0.5);
+        armchair(x, z, sx < 0 ? Math.PI / 2 : -Math.PI / 2);
+        kit.put(box(0.21, 0.004, 0.3), M.paper, sx * (half(z) - 0.22), 0.768, z, sx * 0.08);
+      }
+    }
+    armchair(0, T1 - 0.6, 0);                                            // the prime minister, at the far end
+    kit.put(box(0.21, 0.004, 0.3), M.paper, 0, 0.768, T1 + 0.3);
+    room.seats.pm = [0, T1 - 0.6];
+
+    // round lights in the slatted ceiling and the tiered pendant over the table
+    for (let ix = -2; ix <= 2; ix++) for (let iz = -4; iz <= 3; iz++) {
+      if (ix === 0) continue;
+      kit.put(cyl(0.11, 0.11, 0.02, 12), M.lamp, ix * 1.8, H - 0.16, iz * 1.9 + 0.6);
+    }
+    kit.put(cyl(0.012, 0.012, 1.2, 4), M.chrome, 0, H - 0.75, tz);
+    [[0.2, 0.55], [0.16, 0.3], [0.12, 0.25]].reduce((y, [r, h]) => { kit.put(cyl(r, r, h, 16), M.lamp, 0, y - h / 2, tz); kit.put(cyl(r + 0.01, r + 0.01, 0.025, 16), M.chrome, 0, y - h, tz); return y - h - 0.02; }, H - 1.3);
+
+    // the tapestry on the end wall: our own pattern of coloured blocks and two stylised figures
+    const tap = picture((ctx, cw, ch) => {
+      ctx.fillStyle = '#5a4a3c'; ctx.fillRect(0, 0, cw, ch);
+      const cols = ['#b8432e', '#d9a441', '#3f6b8c', '#e9dcc0', '#6b8a4a', '#2c2a30', '#c27a96'];
+      let r = 11; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 46; i++) { ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(rnd() * cw, rnd() * ch, 12 + rnd() * cw * 0.16, 10 + rnd() * ch * 0.3); }
+      for (let y = 0; y < ch; y += 14) for (let x = (y / 14) % 2 * 14; x < cw; x += 28) { ctx.fillStyle = 'rgba(233,220,192,.35)'; ctx.fillRect(x + cw * 0.38, y, 10, 10); }
+      for (const fx of [0.16, 0.78]) {                                    // two figures in long robes
+        ctx.fillStyle = '#e9dcc0'; ctx.beginPath(); ctx.moveTo(cw * fx, ch * 0.3); ctx.lineTo(cw * (fx - 0.07), ch * 0.92); ctx.lineTo(cw * (fx + 0.07), ch * 0.92); ctx.fill();
+        ctx.fillStyle = '#d9a441'; ctx.beginPath(); ctx.arc(cw * fx, ch * 0.24, ch * 0.07, 0, 7); ctx.fill();
+        ctx.fillStyle = '#b8432e'; ctx.fillRect(cw * (fx - 0.05), ch * 0.5, cw * 0.1, ch * 0.05);
+      }
+    }, 3.4, 2.0);
+    tap.position.set(0, 1.85, -d / 2 + 0.17); group.add(tap);
+
+    // the bust on a bracket on the pebbled wall
+    kit.push(w / 2 - 0.15, 0, -3.4, -Math.PI / 2);
+    kit.put(box(0.36, 0.04, 0.26), M.dark, 0, 1.55, 0.13);
+    for (const sx of [-1, 1]) kit.put(box(0.02, 0.4, 0.02), M.dark, sx * 0.16, 1.35, 0.22);
+    kit.put(box(0.34, 0.02, 0.02), M.dark, 0, 1.15, 0.22);
+    kit.put(rbox(0.4, 0.22, 0.2, 0.06), M.bronze, 0, 1.69, 0.13);
+    kit.put(cyl(0.06, 0.07, 0.1, 8), M.bronze, 0, 1.84, 0.13);
+    kit.put(new THREE.SphereGeometry(0.12, 12, 10), M.bronze, 0, 1.98, 0.14, 0, 0, 0, 0.9, 1.1, 1);
+    kit.pop();
+
+    // tall windows on the left wall, with checked curtains between them
+    for (const z of [-5.8, -2.4, 1.0, 4.4]) {
+      kit.put(box(0.08, 2.5, 2.2), M.window, -w / 2 + 0.17, 1.95, z);
+      kit.put(box(0.1, 2.5, 0.06), M.dark, -w / 2 + 0.2, 1.95, z);
+      kit.put(box(0.1, 0.06, 2.2), M.dark, -w / 2 + 0.2, 2.6, z);
+      for (const sz of [-1, 1]) kit.put(box(0.06, H - 0.4, 0.5), M.curtain, -w / 2 + 0.32, (H - 0.4) / 2 + 0.2, z + sz * 1.25);
+    }
+    kit.put(box(0.3, 0.7, d - 0.6), M.stripewood, -w / 2 + 0.3, 0.35, 0);   // the radiator cabinet under the windows
+
+    room.spawn = { ...room.world(0, 6.4), yaw: 0 };
+    room.spot('rg_retten', 3.3, 7, 1.8, 'Gå videre til tingretten');
+    kit.put(box(1.4, 2.4, 0.1), M.teak, 3.3, 1.2, d / 2 - 0.2);
   }
 
   // ---------------------------------------------------------------- the courtroom

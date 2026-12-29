@@ -10,8 +10,8 @@ function stageStorting(G) {
 }
 function stageGov(G) {
   const r = G.rooms.regjering;
-  r.sit('lien', -4.1, -1.5, 0, -1.5, 0.54);   // in the prime minister's chair at the end of the table
-  r.place('hovde', 2.2, 0.8, 0, 5);
+  r.sit('lien', ...r.seats.pm, 0, 0, 0.46);   // in the prime minister's chair at the far end of the table
+  r.place('hovde', 2.3, 4.6, 0, 7);
 }
 
 export default {
