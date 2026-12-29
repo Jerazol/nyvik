@@ -43,6 +43,9 @@ export default {
     options: ['produsentar', 'produsenter', 'produsentene'],
     correct: 0,
     explain: 'Produsent er hankjønn, så fleirtal får -ar: produsentar.',
+    why: [null,
+      '«Produsenter» er bokmål. På nynorsk får hankjønnsorda ei anna ending i ubunden fleirtal, som i knivar.',
+      'Det er bokmål og bunden form. Etter «lokale» skal ordet stå i ubunden form fleirtal.'],
   },
   outro: [
     ['solveig', 'Takk! Denne legg eg ut på nettsida i kveld. Med namnet ditt som omsetjar, viss du vil.'],

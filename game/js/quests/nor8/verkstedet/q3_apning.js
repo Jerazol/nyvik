@@ -25,7 +25,7 @@ export default {
     if (s.step === 'even' && (id === 'even' || id === 'v_tavle')) {
       await ui.lines(C.even);
       const O = TEXT.openings;
-      const first = await ui.sort({ ...C.sort, items: [[O.kronologisk, 0], [O.medias, 1], [O.retro, 2]] }, 'apning');
+      const first = await ui.sort({ ...C.sort, items: [[O.kronologisk, 0, C.sort.why?.[0]], [O.medias, 1, C.sort.why?.[1]], [O.retro, 2, C.sort.why?.[2]]] }, 'apning');
       G.bonus(first ? 10 : 4, 'Tre åpninger');
       await ui.ask(C.q_retro, 'apning');
       ui.unlock(...KINDS);

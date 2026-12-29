@@ -30,6 +30,10 @@ export default {
     options: ['Å vise at du har forstått poenget, og så gje ein grunn til at ditt syn likevel held', 'Å seie at motparten ikkje veit kva han snakkar om', 'Å ignorere det og snakke om noko anna', 'Å snakke høgare'],
     correct: 0,
     explain: 'Eit godt svar tek motargumentet på alvor og svarar på saka. Å gå etter personen er ein hersketeknikk.',
+    why: [null,
+      'Då går du etter personen i staden for etter saka. Det er ein hersketeknikk, og publikum merkar det.',
+      'Ignorerer du motargumentet, ser det ut som du ikkje har noko godt svar.',
+      'Stemmevolumet gjer ikkje argumentet sterkare. Det er grunnane dine som overtyder.'],
   },
   sides: [
     {
@@ -139,6 +143,10 @@ export default {
     options: ['Å si hva den andre siden har rett i, før du forklarer hvorfor du er uenig', 'Å kalle dem dårlige navn', 'Å avbryte når de snakker', 'Å late som du ikke hører dem'],
     correct: 0,
     explain: 'Når du sier hva motparten har rett i, viser du at du har lyttet. Det gjør det lettere å bli enige om noe, og det styrker din egen troverdighet.',
+    why: [null,
+      'Å kalle noen dårlige navn er hets, ikke argumentasjon. Det svekker din egen troverdighet.',
+      'Når du avbryter, viser du at du ikke vil høre på motparten. Det er en hersketeknikk.',
+      'Å overse motparten er det motsatte av respekt. Da får du heller ikke svart på argumentene deres.'],
   },
   outro: [
     ['forteller', 'Ute er det mørkt. Lovsteinen står der den alltid har stått. Den har sett mange krangler om språk, og den kommer til å se flere.'],

@@ -23,6 +23,10 @@ export default {
     options: ['Å hente fram fra minnet det du har lest', 'Å ringe noen tilbake', 'Å lese teksten høyt for noen', 'Å slette noe fra minnet'],
     correct: 0,
     explain: 'Setningen etter forklarer det: Du lukker boka og prøver å fortelle, skrive eller tegne det du husker.',
+    why: [null,
+      'I telefonspråk kan «kalle» bety å ringe, men se på setningen etterpå: Den handler om å lukke boka og prøve å huske.',
+      'Teksten sier ingenting om å lese høyt for andre. «Gjen-» betyr «igjen» – du henter noe tilbake.',
+      'Det er nesten det motsatte. Å gjenkalle er å hente fram fra minnet, ikke å fjerne noe.'],
   },
   volEtter: {
     phase: 'etter', prompt: 'VØL-skjema etter lesingen: Hva har du lært? Velg det som faktisk står i teksten.',

@@ -57,6 +57,10 @@ export default {
     options: ['Lese gjennom teksten med sjekklista og rette det du finner', 'Levere med en gang og gå', 'Skrive en helt ny tekst', 'Slette avslutningen'],
     correct: 0,
     explain: 'Gjennomlesing er noe av det som lønner seg mest: Du finner slurvefeil og ser om du har svart på oppgaven.',
+    why: [null,
+      'Leverer du med en gang, mister du sjansen til å finne slurvefeil som er lette å rette.',
+      'En helt ny tekst rekker du sjelden å gjøre bedre på kort tid. Bruk heller tiden på teksten du har.',
+      'Uten avslutning blir teksten uferdig. Avslutningen samler det du har skrevet.'],
   },
   outro: [
     ['viken', 'Takk! Jeg leser tekstene dine i helga. Husk at sjekklista ikke er karakteren – den er en hjelp.'],

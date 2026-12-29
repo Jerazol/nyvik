@@ -40,6 +40,10 @@ export default {
     options: ['Fortellingen leser vi for opplevelsen, læreboka for å forstå og huske fagstoff', 'Fortellinger er alltid kortere', 'Lærebøker er alltid skrevet på nynorsk', 'Det er ingen forskjell'],
     correct: 0,
     explain: 'Lesemåten følger formålet: Hvorfor leser du, og hva slags tekst er det?',
+    why: [null,
+      'Det finnes både korte og lange fortellinger og lærebøker. Lengden avgjør ikke hvordan du leser.',
+      'Lærebøker finnes både på bokmål og nynorsk, og målformen avgjør ikke lesemåten.',
+      'Tenk på hva du vil med lesingen: En fortelling vil du leve deg inn i, mens fagstoff skal forstås og huskes til prøven.'],
   },
   outro: [
     ['sander', 'Ragna spør om du kan komme inn igjen. Det er noe med hobbykvelden på fredag.'],

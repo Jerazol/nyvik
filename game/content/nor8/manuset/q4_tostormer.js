@@ -18,9 +18,9 @@ export default {
     prompt: 'Hva passer om fortellingen, hva passer om nyhetsnotisen – og hva passer om begge?',
     categories: ['Fortellingen', 'Nyhetsnotisen', 'Begge'],
     items: [
-      ['Forteller hva Hanna tenker og føler', 0], ['Har replikker: «Se hit, far»', 0], ['Bygger opp spenning steg for steg', 0],
-      ['Oppgir dag og klokkeslett', 1], ['Forteller det viktigste kort og saklig', 1], ['Skal informere om hva som skjedde', 1],
-      ['Handler om stormen og båten «Svanen»', 2], ['Har en tittel', 2],
+      ['Forteller hva Hanna tenker og føler', 0, 'En nyhetsnotis forteller hva som skjedde, ikke hva noen tenker inni seg. Tanker og følelser hører til fortellingen.'], ['Har replikker: «Se hit, far»', 0, 'Replikker gjør at vi hører personene snakke, slik som i en fortelling. Notisen har ingen dialog.'], ['Bygger opp spenning steg for steg', 0, 'En nyhetsnotis gir det viktigste med en gang. Spenning steg for steg er et trekk ved fortellinger.'],
+      ['Oppgir dag og klokkeslett', 1, 'Nøyaktige tidspunkt er typisk for nyheter, som skal fortelle når noe skjedde.'], ['Forteller det viktigste kort og saklig', 1, 'En nyhetsnotis er kort og saklig. Fortellingen bruker god tid og skildrer stemningen.'], ['Skal informere om hva som skjedde', 1, 'Å informere er formålet med en nyhetsnotis. Fortellingen vil gi en opplevelse.'],
+      ['Handler om stormen og båten «Svanen»', 2, 'Begge tekstene handler om den samme stormen og den samme båten. Det er det som gjør dem verdt å sammenligne.'], ['Har en tittel', 2, 'Både fortellinger og nyhetsnotiser har titler. Det er ikke et trekk som skiller dem.'],
     ],
     hint: 'Fortellingen vil at du skal leve deg inn. Nyhetsnotisen vil fortelle hva som skjedde.',
     explain: 'Fortellingen er skjønnlitteratur og vil gi en opplevelse. Nyhetsnotisen er sakprosa og skal informere.',
@@ -30,6 +30,10 @@ export default {
     options: ['Ho lèt oss kjenne det Hanna kjenner, og byggjer opp spenning', 'Ho gir fleire tal og klokkeslett', 'Ho fortel kva som verkeleg skjedde', 'Ho er kortare og meir sakleg'],
     correct: 0,
     explain: 'Nyheitsnotisen fortel kva som skjedde. Forteljinga får deg til å vere der – i regnet, på odden, saman med Hanna.',
+    why: [null,
+      'Tal og klokkeslett er typisk for nyheitsnotisen. Forteljinga skildrar heller kva Hanna ser og kjenner.',
+      'Det er nyheitsnotisen som skal fortelje kva som verkeleg skjedde. Forteljinga er dikta opp.',
+      'Det er nyheitsnotisen som er kort og sakleg. Forteljinga tek seg tid til å skildre.'],
   },
   gudrunHint: [
     ['gudrun', '«Et lys fra land» … Og den håndskriften på arkene deres. Jeg har sett den før. Men jeg husker ikke hvor.'],

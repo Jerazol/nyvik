@@ -19,12 +19,20 @@ export default {
     options: ['Bildet skal passe til stemningen i boka og vekke nysgjerrighet', 'Bildet skal være så stort som mulig', 'Det spiller ingen rolle hvilket bilde man velger', 'Bildet skal vise slutten av boka'],
     correct: 0,
     explain: 'Bildet er en av uttrykksformene i den sammensatte teksten. Det skal si noe om stemningen – uten å avsløre for mye.',
+    why: [null,
+      'Et stort bilde er ikke nødvendigvis et godt bilde. Det viktigste er hva bildet forteller om boka.',
+      'Bildet er en del av budskapet. Et bilde som ikke passer, kan gi publikum feil inntrykk av boka.',
+      'Viser du slutten, trenger ingen å låne boka. Bildet skal vekke nysgjerrighet.'],
   },
   q_sjanger: {
     by: 'sander', q: 'Hvorfor skal du si noe om sjangeren i bokpraten?',
     options: ['Så publikum vet hva slags bok det er, og om den passer for dem', 'Fordi det står på baksiden', 'Fordi alle bøker er i samme sjanger', 'For å gjøre bokpraten lengre'],
     correct: 0,
     explain: 'Sjangeren sier noe om hva leseren kan vente seg. En som liker spenning, vil vite om boka er en krim.',
+    why: [null,
+      'Det som står på baksiden, kan publikum lese selv. Du nevner sjangeren fordi den hjelper dem å velge.',
+      'Bøker finnes i mange sjangre: krim, fantasy, dikt, sakprosa og mye mer.',
+      'En bokprat skal ikke være lang, men treffende. Sjangeren tar du med fordi den er nyttig for publikum.'],
   },
   // the planning tool (ui/nor/sistesiden_bokprat.js). Everything is bokmål (Guro).
   plan: {

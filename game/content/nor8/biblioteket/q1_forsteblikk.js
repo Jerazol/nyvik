@@ -34,6 +34,10 @@ export default {
     options: ['Tittelen og ingressen', 'Sidetalet', 'Kor lang teksten er', 'Skrifttypen'],
     correct: 0,
     explain: 'Tittelen og ingressen er laga for å fortelje kva teksten handlar om. Overskriftene viser kva kvar del handlar om.',
+    why: [null,
+      'Sidetalet seier berre kvar du er i boka, ikkje kva teksten handlar om.',
+      'Lengda fortel kor lang tid du treng, men ikkje noko om innhaldet.',
+      'Skrifttypen ser lik ut anten teksten handlar om bibliotek eller om fotball.'],
   },
   outro: [
     ['ragna', 'Det du nett gjorde, har eit namn: førlesefasen. Du førebudde hjernen på kva som kjem.'],

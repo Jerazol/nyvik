@@ -26,12 +26,18 @@ export default {
     options: ['raudt', 'raud', 'raude'],
     correct: 0,
     explain: 'Hus er inkjekjønn, så adjektivet får -t: eit raudt hus.',
+    why: [null,
+      'Utan ending passar adjektivet til hankjønn og hokjønn: ein raud bil. Hus er inkjekjønn: eit hus.',
+      '-e brukar vi i fleirtal og etter den, det og dei. Her står det «eit» framfor.'],
   },
   q_form2: {
     by: 'olav', q: 'Kva form passar? «Dei … hestane» (sterk)',
     options: ['sterke', 'sterk', 'sterkt'],
     correct: 0,
     explain: 'Etter «dei» står substantivet i bunden form, og adjektivet får -e: dei sterke hestane.',
+    why: [null,
+      'Utan ending passar berre i ubunden eintal av hankjønn og hokjønn. Etter «dei» treng adjektivet ei ending.',
+      '-t brukar vi i inkjekjønn eintal: eit sterkt tau. Her er det fleirtal med «dei» framfor.'],
   },
   outro: [
     ['olav', 'Lappane sit som støypte. No skal vi ta fatt på verba. Kom bort til arbeidsbenken.'],
