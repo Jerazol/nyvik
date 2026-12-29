@@ -16,7 +16,7 @@ export default {
     term: 'grunnloven',
   },
   montesquieu: {
-    year: '1748', place: 'Frankrike', pics: ['img/g_montesquieu.svg'],
+    year: '1748', place: 'Frankrike', pics: [{ src: 'img/g_montesquieu.svg', alt: 'Tegning av Montesquieu i profil, med grått krøllete hår og en gul kappe, ved siden av en figur der den lovgivende, den utøvende og den dømmende makta kontrollerer hverandre.', credit: 'Tegning etter portrett av Montesquieu, Versailles (fri for opphavsrett)' }],
     slides: [
       ['forteller', 'Steinen lyser, og du er i en fransk bibliotekssal i 1748. En mann i parykk skriver med fjærpenn.'],
       ['forteller', 'Han heter Montesquieu. I boka «Om lovenes ånd» skriver han at makta i et land bør deles i tre: den lovgivende, den utøvende og den dømmende.'],
