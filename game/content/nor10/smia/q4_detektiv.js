@@ -18,6 +18,9 @@ export default {
     options: ['Kniv er hankjønn, og hankjønnsorda får -ar i ubunden fleirtal', 'Alle substantiv får -ar i fleirtal på nynorsk', 'Det er berre ei vanleg skrivemåte, begge er rette'],
     correct: 0,
     explain: 'Hankjønn får -ar (knivar), hokjønn -er (økser), og inkjekjønn får inga ending (armband).',
+    why: [null,
+      'Berre hankjønnsorda får -ar. Hokjønn får -er (økser), og inkjekjønn får inga ending (armband).',
+      '«Kniver» er bokmål. På nynorsk følgjer fleirtalsendinga kjønnet til ordet, og då er berre éi form rett.'],
   },
   q_vanleg: {
     nolint: true, // svaralternativa viser bokmålsformer med vilje
@@ -25,6 +28,10 @@ export default {
     options: ['ikkje', 'ikke', 'hvordan', 'hele'],
     correct: 0,
     explain: '«Ikkje» er nynorsk. «Ikke», «hvordan» og «hele» er bokmål – på nynorsk: ikkje, korleis, heile.',
+    why: [null,
+      '«Ikke» er bokmålsforma. Nynorsk har ein j i ordet, slik mange dialektar uttalar det.',
+      '«Hvordan» er bokmål. Nynorske spørjeord byrjar ofte på k-: kva, kven, korleis.',
+      '«Hele» er bokmål. Nynorsk har diftongen ei, som i «heim» og «stein».'],
   },
   outro: [
     ['olav', 'Det der var godt detektivarbeid. Vi heng det retta oppslaget opp att.'],

@@ -7,11 +7,19 @@ export default {
     ['even', 'Se! Tre løse ark i manuskassa. Alle er begynnelser på «Lykta», men de starter helt forskjellig.'],
     ['even', 'Det er som om forfatteren ikke klarte å bestemme seg. Hvilken er hvilken?'],
   ],
-  sort: { by: 'forteller', prompt: 'Hvilken type åpning er hver av de tre begynnelsene?', categories: ['Kronologisk', 'In medias res', 'Retrospektiv'] },
+  sort: { by: 'forteller', prompt: 'Hvilken type åpning er hver av de tre begynnelsene?', categories: ['Kronologisk', 'In medias res', 'Retrospektiv'],
+    // why each opening belongs where it does (the cards themselves are the three openings in TEXT.openings)
+    why: ['Denne begynner ved starten og forteller det som skjer, i den rekkefølgen det skjer.',
+      'Denne kaster leseren rett inn i noe som allerede er i gang, uten forklaring først.',
+      'Denne ser tilbake på noe som har skjedd for lenge siden, fra et senere tidspunkt.'] },
   q_retro: {
     by: 'forteller', q: 'Hva forteller en retrospektiv åpning leseren?',
     options: ['At det som skjer, allerede har skjedd, og at fortellingen ser tilbake', 'At fortellingen begynner midt i en kamp', 'At alt skjer i riktig rekkefølge', 'At fortellingen er sann'], correct: 0,
     explain: 'En retrospektiv åpning begynner etter at noe har skjedd («Mange år etter …») og ser tilbake. Leseren vet ofte at det gikk bra – eller dårlig – og lurer på hvordan.',
+    why: [null,
+      'Å begynne midt i en hendelse heter in medias res. En retrospektiv åpning ser tilbake.',
+      'Når alt fortelles i rekkefølge fra begynnelsen, er åpningen kronologisk.',
+      'Både sanne og oppdiktede fortellinger kan se tilbake. Åpningen sier noe om tid, ikke om fortellingen er sann.'],
   },
   evenDone: [['even', 'Nå er det din tur. Skriv en åpning til din egen fortelling. Du velger selv hvilken type.']],
   type: {

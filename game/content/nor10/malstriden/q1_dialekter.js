@@ -87,6 +87,10 @@ export default {
     options: ['«Itj» for «ikke», og endinger som faller bort (apokope)', '«Me» for «vi»', 'B, d, g i stedet for p, t, k', '«Je» for «jeg»'],
     correct: 0,
     explain: 'Mange trøndere sier «itj», og mange ord mister den siste vokalen: «hadd» for «hadde», «sku» for «skulle». Det kalles apokope.',
+    why: [null,
+      '«Me» for «vi» hørte du hos Leif fra Mandal. Det er typisk for deler av Sør- og Vestlandet, ikke Trøndelag.',
+      'Myke konsonanter som i «kjøbe» og «gadene» er typisk for sørlandsk og bergensk, ikke trøndersk.',
+      '«Je» for «jeg» hørte du hos Tore fra Elverum. Det er et østnorsk trekk.'],
   },
   kommentar: [
     ['ande', 'Jeg la ut et bilde av kartet på Skuleavisa sin side. Se hva noen skrev under.'],
@@ -98,6 +102,10 @@ export default {
     options: ['Fra hva vi er vant til å høre, og fra fordommer om folk og steder', 'Fra at noen dialekter har feil grammatikk', 'Fra at bokmål er riktigere enn talemål', 'Fra at dialekter er yngre enn skriftspråket'],
     correct: 0,
     explain: 'Språkforskere sier at alle dialekter har sin egen faste grammatikk. Når vi syns en dialekt er «stygg», handler det mest om vaner og fordommer, ikke om språket.',
+    why: [null,
+      'Alle dialekter har sin egen faste grammatikk. At en dialekt bøyer ord annerledes enn skriftspråket, er ikke feil.',
+      'Bokmål er et skriftspråk, ikke en fasit for hvordan folk skal snakke. Talemål og skriftspråk er to forskjellige ting.',
+      'Det er omvendt: Dialektene er mye eldre enn både bokmål og nynorsk. Og alder sier uansett ingenting om hva som er pent.'],
   },
   svar: {
     prompt: 'Skriv et kort og saklig svar på kommentaren. Vis at du er uenig, gi minst én grunn – og vær høflig.',

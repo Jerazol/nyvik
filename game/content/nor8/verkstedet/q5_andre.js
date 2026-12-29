@@ -53,6 +53,10 @@ export default {
     by: 'forteller', q: 'Hvilken endring ville hjulpet Tirils fortelling mest?',
     options: ['Et problem som skaper spenning – noe som må løses', 'Enda flere sanseinntrykk', 'Kortere avsnitt', 'En annen tittel'], correct: 0,
     explain: 'Tiril skildrer allerede godt. Det som mangler, er et problem og et høydepunkt – noe som driver fortellingen framover.',
+    why: [null,
+      'Tiril skildrer allerede med mange sanseinntrykk. Det er en av stjernene hennes.',
+      'Avsnittene hennes er allerede ryddige. Det løser ikke at det skjer lite.',
+      'En ny tittel endrer ikke det som skjer i teksten. Fortellingen mangler noe som driver den framover.'],
   },
   tirilDone: [
     ['tiril', 'Eit problem. Ja. Kanskje båten ute på fjorden ikkje skal vere der? Kanskje det er bestefar sin?'],

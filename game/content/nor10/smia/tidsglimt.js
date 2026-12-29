@@ -15,6 +15,9 @@ export default {
       options: ['Frå norske dialektar, som har ordet frå gammalnorsk «hon»', 'Frå dansk', 'Aasen fann ho på sjølv'],
       correct: 0,
       explain: 'Aasen bygde nynorsken på dialektane, og i mange dialektar heiter det «ho».',
+      why: [null,
+        'Dansk har ei anna form av dette ordet. «Ho» kjem frå norske dialektar.',
+        'Aasen fann ikkje på ord. Han samla ord og former som folk faktisk brukte i dialektane.'],
     },
   },
   smed: {
@@ -30,6 +33,9 @@ export default {
       options: ['Å bruke sjansen mens den er der', 'Å jobbe fort for å bli ferdig', 'Å være sint på noen'],
       correct: 0,
       explain: 'Jern kan bare formes når det er glødende varmt. Venter du, må du begynne på nytt.',
+      why: [null,
+        'Ordtaket handler ikke om farten, men om å bruke det rette øyeblikket.',
+        'Ordtaket har ingenting med sinne å gjøre. «Varmt» viser til glødende jern som kan formes.'],
     },
   },
 };

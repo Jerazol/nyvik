@@ -29,6 +29,10 @@ export default {
     options: ['«Jeg mener at novella egentlig handler om forholdet mellom en far og en sønn»', '«Den handler om Mats, som skal ta et straffespark»', '«han nikker. Bare et lite nikk.»', '«Novella viser altså …»'],
     correct: 0,
     explain: 'Påstanden er det skribenten mener om teksten. Resten av analysen beviser den.',
+    why: [null,
+      'Denne setningen forteller hva novella handler om. Den hører til innledningen og sier ikke hva skribenten mener.',
+      'Dette er et sitat fra novella – et belegg. Påstanden er det sitatet skal bevise.',
+      '«Altså» viser at skribenten oppsummerer. Det er avslutningen, som knytter trådene tilbake til påstanden.'],
   },
   rekkeIntro: [['viken', 'Her er en annen analyse av «Straffen». Jeg har klippet den i stykker. Sett avsnittene i riktig rekkefølge.']],
   rekke: {
@@ -48,6 +52,10 @@ export default {
     options: ['Den samler trådene og svarer på påstanden', 'Den forteller handlingen en gang til', 'Den kommer med et helt nytt tema', 'Den gir novella en karakter'],
     correct: 0,
     explain: 'Avslutningen samler det du har vist, og knytter det til påstanden. Den kommer ikke med noe helt nytt.',
+    why: [null,
+      'En analyse skal ikke gjenfortelle handlingen, og i alle fall ikke i avslutningen. Leseren kjenner den allerede.',
+      'Et nytt tema i avslutningen blir hengende uten belegg. Avslutningen samler det du allerede har vist.',
+      'En analyse vurderer ikke novella med karakter. Den viser hvordan teksten virker.'],
   },
   outro: [
     ['viken', 'Bra. Husk oppskriften: påstand, belegg, forklaring. Den gjelder både i analysen og i kortsvarene.'],

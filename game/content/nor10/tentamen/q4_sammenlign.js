@@ -34,6 +34,10 @@ export default {
     options: ['Skolen brukte bare norsk, og hun måtte lære språket for å forstå undervisningen', 'Det står et årstall i hver setning', 'Hun bruker mye ungdomsspråk fra i dag', 'Vi merker ikke tida i det hele tatt'],
     correct: 0,
     explain: 'På den tida skulle samiske barn lære norsk på skolen, og samisk ble ikke brukt i undervisningen. Det kalles fornorskingspolitikken.',
+    why: [null,
+      'Teksten har ingen årstall. Tida merker vi på det hun forteller om skolen.',
+      'Bestemor skriver om da hun var sju år, og språket hennes er ikke ungdomsspråk.',
+      'Tida merkes godt: Hun forteller om en skole der bare norsk ble brukt.'],
   },
   oversett: {
     by: 'ande', prompt: 'Bestemor brukte et ord som betyr både «å høre til» og «å være hjemme». Det finnes ikke på norsk. Hva ville du gjort?',
