@@ -9,8 +9,8 @@ const WITNESSES = ['moe', 'kaja', 'berg'];
 // their tables, and the witness and a listener on the front public bench. All face the bench.
 function stageCourt(G) {
   const r = G.rooms.retten, S = r.seats;
-  r.sit('rod', ...S.dommer, 0, 10, 0.5);
-  r.sit('petter', ...S.meddommer1, -2.2, 10, 0.5);
+  r.sit('rod', ...S.dommer, 0, 10, 0.545);
+  r.sit('petter', ...S.meddommer1, -2.2, 10, 0.545);
   r.sit('moe', ...S.aktor, S.aktor[0], -6, 0.54);
   r.sit('berg', ...S.forsvarer, S.forsvarer[0], -6, 0.54);
   r.sit('sander', ...S.tiltalt, S.tiltalt[0], -6, 0.54);

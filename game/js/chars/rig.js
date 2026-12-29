@@ -74,7 +74,9 @@ export function buildPerson(input) {
   });
 
   const torso = group(hips);
-  part(K.torso(look, P), top, 0, 0, 0, torso);
+  const torsoGeo = K.torso(look, P);
+  part(torsoGeo, top, 0, 0, 0, torso);
+  if (!torsoGeo.boundingBox) torsoGeo.computeBoundingBox();
   const arms = [1, -1].map(side => {
     const p = group(torso, side * P.shoulderW, P.torsoH - P.armR * 1.3, 0);
     part(K.limb(P.armR, P.armR * 0.82, P.ua, 'upperArm'), top, 0, 0, 0, p);
@@ -140,6 +142,8 @@ export function buildPerson(input) {
     phase: Math.random() * 10, mb: 0, seed: Math.random() * 100,
     thigh: P.thigh * (look.scale ?? 1),          // how far the body drops when the person sits down
     hipH: P.hipY * (look.scale ?? 1),
+    // how far the seat of the body (pelvis, thighs) reaches below the hip joint: rest that on the chair, not the joint
+    seatClear: Math.max(-torsoGeo.boundingBox.min.y, P.legR * 0.95) * (look.scale ?? 1) + 0.012,
   };
 }
 
@@ -190,7 +194,7 @@ const damp = (c, t, k, dt) => c + (t - c) * Math.min(1, k * dt);
 // moving: walking; greet: waving; mood: 'prat' (talking), 'lei' (sad), 'glad', 'sint' (cross), 'smi' (hammering)
 // sit: seated on a chair (thighs forward, knees bent, hands in the lap). true: a chair of natural height for
 // this person (the body is lowered by the thigh length); a number: the seat height in metres (a high seat);
-// 'ground': on the ground or a bedding, knees drawn up and the arms round them.
+// 'ground': on the ground or a bedding (about 7 cm of spruce twigs), knees drawn up and the arms round them.
 export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mood = null, sit = false } = {}) {
   c.mb = damp(c.mb, moving && !sit ? 1 : 0, 6, dt);
   c.phase += dt * speed * 5.5 * c.mb;
@@ -202,7 +206,7 @@ export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mo
   c.legs.forEach((l, i) => { l.rotation.x = (i ? -sw : sw) * (1 - sb) - legX * sb; l.rotation.z = (i ? -1 : 1) * spread * sb; });
   c.knees.forEach((k, i) => { k.rotation.x = Math.max(0, Math.sin(c.phase + (i ? Math.PI : 0) + 1.3)) * 0.85 * mb * (1 - sb) + kneeX * sb; });
   const bounce = mood === 'glad' && !sit ? Math.abs(Math.sin(t * 6)) * 0.05 : 0;
-  if (sit) c.seatLift = c.ground ? 0.1 - (c.hipH - c.thigh) : typeof sit === 'number' ? sit - (c.hipH - c.thigh) : 0;
+  if (sit) c.seatLift = c.ground ? 0.07 + (c.seatClear ?? 0.1) - (c.hipH - c.thigh) : typeof sit === 'number' ? sit + (c.seatClear ?? 0) - (c.hipH - c.thigh) : 0;
   c.rig.position.y = Math.abs(Math.cos(c.phase)) * 0.035 * mb + bounce + (c.seatLift ?? 0) * sb - c.thigh * sb;
   c.torso.rotation.x = (mood === 'lei' ? 0.12 : mood === 'smi' ? 0.15 : 0) - 0.06 * sb + Math.sin(t * 1.6 + c.seed) * 0.015;
   c.torso.rotation.y = Math.sin(c.phase) * 0.08 * mb;
