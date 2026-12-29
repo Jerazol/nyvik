@@ -49,14 +49,18 @@ export default {
   sort_styreform: {
     by: 'sigrid', prompt: 'Kva høyrer til eit diktatur, og kva høyrer til eit demokrati?',
     categories: ['Diktatur – éin bestemmer alt', 'Demokrati – folket bestemmer'],
-    items: [['Éin person lagar lovene, styrer og dømmer', 0], ['Det er forbode å kritisere leiaren', 0], ['Folk blir straffa utan rettssak', 0],
-      ['Folk vel leiarane sine i frie val', 1], ['Alle kan seie meininga si', 1], ['Makta er delt mellom fleire', 1]],
+    items: [['Éin person lagar lovene, styrer og dømmer', 0, 'Når éin person har alle tre maktene, er det ingen som kan stoppe han.'], ['Det er forbode å kritisere leiaren', 0, 'I eit diktatur blir kritikk stoppa, fordi leiaren ikkje vil miste makta.'], ['Folk blir straffa utan rettssak', 0, 'Utan rettssak kan leiaren straffe kven han vil – slik Brand gjorde med Sindre.'],
+      ['Folk vel leiarane sine i frie val', 1, 'Frie val gjer at folket kan byte ut leiarar som gjer ein dårleg jobb.'], ['Alle kan seie meininga si', 1, 'Ytringsfridom er ein grunnstein i demokratiet – òg når du er ueinig med dei som styrer.'], ['Makta er delt mellom fleire', 1, 'Når makta er delt, kan dei som har ho, passe på kvarandre.']],
     explain: 'I eit diktatur har éin person eller ei lita gruppe all makt. I eit demokrati styrer folket gjennom frie val.',
   },
   q_diktatur: {
     by: 'sigrid', q: 'Kva er eit diktatur?',
     options: ['Ei styreform der éin person eller ei lita gruppe har all makt, utan frie val', 'Eit land som har ein konge', 'Eit land der folket stemmer over alt', 'Eit land utan lover'],
     correct: 0, explain: 'I eit diktatur kan ikkje folket velje leiarane sine, og det er ofte farleg å seie imot.',
+    why: [null,
+      'Ein konge kan ha mykje eller nesten inga makt. Noreg har konge og er likevel eit demokrati. Det viktige er om folket får velje fritt.',
+      'Når folket stemmer, er det folkestyre – det motsette av diktatur. Tenk på kven som bestemte alt då Brand tok makta.',
+      'Diktatur har ofte mange lover. Men det er éin leiar eller ei lita gruppe som lagar dei, slik Brand gjorde med påboda sine.'],
   },
   outro: ['sigrid', 'Vi skal ikkje la Brand bestemme. I morgon held vi ting – og då får alle seie sitt.'],
   choices: {

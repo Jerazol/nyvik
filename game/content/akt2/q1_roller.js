@@ -45,11 +45,15 @@ export default {
     options: ['Et kostyme man har på seg i et teaterstykke', 'Forventningene til hvordan man skal oppføre seg i en bestemt posisjon, for eksempel som elev, venn eller storesøsken', 'Personligheten man er født med', 'Det samme som en jobb'],
     correct: 1, hint: 'Tenk på hva Ivar og Ylva forventet av deg.',
     explain: 'En rolle er knyttet til en posisjon vi har, og hver rolle kommer med forventninger fra andre.',
+    why: ['I teateret spiller man en rolle, men i samfunnsfag betyr ordet mer. Tenk på hva andre venter av deg som storesøsken eller lærling.',
+      null,
+      'Personligheten er den samme uansett hvor du er. En rolle skifter etter hvilken posisjon du har, og hva andre forventer.',
+      'En jobb kan være én rolle, men du har mange flere: i familien, blant venner og på skolen.'],
   },
   sort_forventning: {
     by: 'gunhild', prompt: 'Hvilken rolle hører forventningene til? Sorter kortene.',
     categories: ['Lærling', 'Storesøsken', 'Venn'],
-    items: [['Møte presis om morgenen', 0], ['Gjøre det mesteren sier', 0], ['Passe på at lillesøster kommer trygt hjem', 1], ['Være et godt forbilde', 1], ['Stille opp når gjengen trenger deg', 2], ['Holde på en hemmelighet', 2]],
+    items: [['Møte presis om morgenen', 0, 'Ivar sa at en lærling møter tidlig i smia.'], ['Gjøre det mesteren sier', 0, 'Det er lærlingen som skal lytte til mesteren i smia.'], ['Passe på at lillesøster kommer trygt hjem', 1, 'Gunhild regner med at storesøsken passer på Ylva.'], ['Være et godt forbilde', 1, 'Ylva ser opp til deg, så som storesøsken lærer hun av det du gjør.'], ['Stille opp når gjengen trenger deg', 2, 'Gjengen på brygga venter at venner stiller opp for hverandre.'], ['Holde på en hemmelighet', 2, 'Venner stoler på at du ikke sprer det de har fortalt deg.']],
     explain: 'Det samme mennesket kan ha mange roller – og forventningene kan være helt ulike.',
   },
   // Rollene eleven har i sitt eget liv. Ingen fasit; valget brukes igjen i oppdrag 5 (rollekonflikt).

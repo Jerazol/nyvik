@@ -29,14 +29,18 @@ export default {
   sort_spor: {
     by: 'guro', prompt: 'Hva slags digitale spor er dette?',
     categories: ['Aktive spor – du legger dem igjen med vilje', 'Passive spor – samles inn uten at du tenker over det'],
-    items: [['Et bilde du legger ut', 0], ['En kommentar du skriver', 0], ['Et innlegg du liker', 0],
-      ['Posisjonen telefonen lagrer', 1], ['Hvor lenge du ser på en video', 1], ['Hva du søker etter på nettet', 1]],
+    items: [['Et bilde du legger ut', 0, 'Du velger selv å legge ut bildet, så det er et spor du legger igjen med vilje.'], ['En kommentar du skriver', 0, 'Du skriver kommentaren selv, og andre kan se den.'], ['Et innlegg du liker', 0, 'Et liker-klikk er noe du gjør med vilje, og det kan ofte ses av andre.'],
+      ['Posisjonen telefonen lagrer', 1, 'Telefonen kan lagre hvor du er uten at du gjør noe – slik Sander fant ut hvor du hadde vært.'], ['Hvor lenge du ser på en video', 1, 'Appen måler dette i bakgrunnen, uten at du tenker over det.'], ['Hva du søker etter på nettet', 1, 'Du søker med vilje, men at søkene lagres og brukes, skjer i bakgrunnen uten at du tenker over det.']],
     explain: 'Digitale spor er alt du etterlater deg på nettet. Noe legger du igjen med vilje – mye samles inn uten at du merker det.',
   },
   q_spor: {
     by: 'guro', q: 'Hva er det lurt å gjøre for å legge igjen færre digitale spor?',
     options: ['Tenke seg om før man deler, og sjekke personverninnstillingene', 'Aldri bruke nettet', 'Bare bruke telefonen om kvelden', 'Ha mange profiler'],
     correct: 0, explain: 'Du kan ikke unngå alle spor, men du kan bestemme over mange av dem. Og noe som er lagt ut, er vanskelig å få helt bort.',
+    why: [null,
+      'Det er nesten umulig i dag – skole, bank og mye annet er på nett. Det handler heller om å bruke nettet klokt.',
+      'Telefonen samler inn spor uansett tid på døgnet. Tenk heller på hva du selv kan bestemme over.',
+      'Flere profiler betyr flere steder der opplysninger om deg blir lagret – altså flere spor, ikke færre.'],
   },
   // Tilbake hos Guro: hvordan får man slettet det som ligger ute?
   guro3: [
@@ -48,6 +52,11 @@ export default {
     options: ['Be den som la det ut, om å slette det', 'Melde fra til appen eller nettstedet', 'Be om hjelp fra Slettmeg.no', 'Dele det videre, så flere ser hvor urettferdig det er', 'Ingenting – det som er på nettet, blir der for alltid'],
     correct: [0, 1, 2], hint: 'Det som deles videre, blir bare vanskeligere å få bort.',
     explain: 'Du har rett til å be om at opplysninger om deg blir slettet. Slettmeg.no hjelper gratis, og Datatilsynet passer på at reglene for personvern blir fulgt. Men det som er kopiert og delt, kan være vanskelig å få helt bort – derfor lønner det seg å tenke før du deler.',
+    why: [null,
+      null,
+      null,
+      'Jo flere som deler noe, jo flere kopier finnes det – og jo vanskeligere blir det å få bort.',
+      'Det kan være vanskelig å få alt bort, men du har rett til å be om at opplysninger om deg blir slettet. Det finnes hjelp å få.'],
   },
   egneSpor: {
     by: 'guro', key: 'Mine digitale spor i dag', min: 20,

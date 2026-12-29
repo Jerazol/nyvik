@@ -1,5 +1,6 @@
 // Sorting task: put cards into categories. Click a card, then a category (or drag it).
-// Wrong cards bounce back to the pool so the pupil can try again.
+// Wrong cards bounce back to the pool so the pupil can try again. An item may carry a third element,
+// why it belongs where it does ([text, category, why]); the explanations of the wrong cards are shown.
 // Resolves true if everything was right on the first check.
 import { shown } from '../core/lang.js';
 
@@ -21,7 +22,7 @@ export function runSorter({ task, el, $, action, setPrimary }) {
     });
     wrap.style.setProperty('--cols', task.categories.length);
     let selected = null, first = true;
-    const shuffled = task.items.map((it, i) => ({ text: it[0], cat: it[1], i })).sort(() => Math.random() - 0.5);
+    const shuffled = task.items.map((it, i) => ({ text: it[0], cat: it[1], why: it[2], i })).sort(() => Math.random() - 0.5);
     const cards = [];
     shuffled.forEach(it => {
       const c = el('button', 'card', shown(it.text));
@@ -34,7 +35,7 @@ export function runSorter({ task, el, $, action, setPrimary }) {
         selected = selected === c ? null : c;
         if (selected) c.classList.add('sel');
       };
-      c.dataset.cat = it.cat; c.dataset.at = '';
+      c.dataset.cat = it.cat; c.dataset.at = ''; c.why = it.why;
       cards.push(c); pool.append(c);
     });
     const place = (c, ci) => {
@@ -48,17 +49,18 @@ export function runSorter({ task, el, $, action, setPrimary }) {
     $('options').append(wrap);
 
     const check = action('Sjekk svar', () => {
-      let wrong = 0;
+      let wrong = 0; const why = [];
       for (const c of cards) {
         if (c.classList.contains('locked')) continue;
         if (c.dataset.at === c.dataset.cat) c.classList.add('locked', 'ok');
         // back to the pool in a moment, unless the pupil has already moved it
-        else { wrong++; c.classList.add('bad'); c.dataset.at = ''; setTimeout(() => { if (c.dataset.at === '') pool.append(c); }, 450); }
+        else { wrong++; if (c.why) why.push(c.why); c.classList.add('bad'); c.dataset.at = ''; setTimeout(() => { if (c.dataset.at === '') pool.append(c); }, 450); }
       }
       if (wrong) {
         first = false;
         fb.className = 'bad';
-        fb.textContent = `${wrong} kort havnet feil og er lagt tilbake. ${shown(task.hint || 'Prøv igjen!')}`;
+        // up to two explanations for the cards that went wrong; otherwise the task's general hint
+        fb.textContent = `${wrong} kort havnet feil og er lagt tilbake. ${shown(why.length ? why.slice(0, 2).join(' ') + ' Prøv igjen!' : task.hint || 'Prøv igjen!')}`;
         update(); check.disabled = true;
         setTimeout(update, 500);
       } else {

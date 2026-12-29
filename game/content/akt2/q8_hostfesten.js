@@ -30,13 +30,17 @@ export default {
   sort_roller: {
     by: 'gunhild', prompt: 'Hvilken rolle hører forventningen til?',
     categories: ['Elev', 'Lagkamerat', 'Barnebarn'],
-    items: [['Gjøre leksene og følge med i timen', 0], ['Rekke opp hånda før du snakker', 0], ['Møte opp på trening', 1], ['Heie på de andre på laget', 1], ['Ringe bestemor på bursdagen hennes', 2], ['Hjelpe til når besteforeldrene trenger det', 2]],
+    items: [['Gjøre leksene og følge med i timen', 0, 'Lekser og timer hører til skolen.'], ['Rekke opp hånda før du snakker', 0, 'Dette er en regel i klasserommet.'], ['Møte opp på trening', 1, 'Laget regner med at alle kommer på trening.'], ['Heie på de andre på laget', 1, 'En god lagkamerat støtter de andre på laget.'], ['Ringe bestemor på bursdagen hennes', 2, 'Bestemor er en besteforelder, så dette hører til rollen i familien.'], ['Hjelpe til når besteforeldrene trenger det', 2, 'Det er barnebarna besteforeldrene regner med her.']],
     explain: 'Du har mange roller samtidig – og hver av dem har sine forventninger.',
   },
   q_rollekonflikt: {
     by: 'gunhild', q: 'Hvilken av disse er en rollekonflikt?',
     options: ['Kampen til laget og bestemors 80-årsdag er samme dag', 'Du liker både fotball og musikk', 'Du er elev på skolen', 'Du får ros av treneren'],
     correct: 0, explain: 'Rollekonflikt: Forventningene i rollen som lagkamerat og rollen som barnebarn kan ikke oppfylles samtidig.',
+    why: [null,
+      'Å like mange ting er helt greit så lenge de ikke krever noe av deg samtidig. En konflikt oppstår når forventninger kolliderer.',
+      'Å være elev er bare én rolle. En konflikt trenger minst to roller som krever ulike ting.',
+      'Ros er en positiv sanksjon. Her ser vi etter roller som krever noe forskjellig av deg samtidig.'],
   },
 
   // --- Stasjon 3: Sanksjonsbua (Halvor) ---
@@ -44,7 +48,7 @@ export default {
   sort_sanksjon: {
     by: 'halvor', prompt: 'Sorter sanksjonane så fort du klarar.',
     categories: ['Formell positiv', 'Formell negativ', 'Uformell positiv', 'Uformell negativ'],
-    items: [['Du får medalje på idrettsstemnet', 0], ['Du får karakter 6 på prøva', 0], ['Fartsbot frå politiet', 1], ['Ein venn gjev deg ein klem', 2], ['Klassen ler av deg når du dett', 3], ['Ingen vil sitje ved sida av deg', 3]],
+    items: [['Du får medalje på idrettsstemnet', 0, 'Ein medalje er ei løn som blir gjeven etter reglane i idretten.'], ['Du får karakter 6 på prøva', 0, 'Karakteren kjem frå skulen, som er ein institusjon, og ein 6-ar er ei løn.'], ['Fartsbot frå politiet', 1, 'Politiet gjev bota etter lova, og ho er ei straff.'], ['Ein venn gjev deg ein klem', 2, 'Ein klem frå ein venn er ein positiv reaksjon frå folk rundt deg.'], ['Klassen ler av deg når du dett', 3, 'Å bli ledd av er ein negativ reaksjon frå folk rundt deg, ikkje frå lova.'], ['Ingen vil sitje ved sida av deg', 3, 'Å bli halden utanfor er ein uformell straff frå folk rundt deg.']],
     explain: 'Formelle sanksjonar kjem frå lover, reglar eller institusjonar. Uformelle kjem frå folk rundt oss.',
   },
 
@@ -56,13 +60,17 @@ export default {
   sort_identitet: {
     by: 'maja', prompt: 'Kva for delar av identiteten er medfødde, og kva er lærte eller valde?',
     categories: ['Medfødd', 'Lært eller valt'],
-    items: [['Augefargen din', 0], ['Kor høg du blir', 0], ['Språket du snakkar', 1], ['Interessene dine', 1], ['Verdiane dine', 1], ['Kva vener du har', 1]],
+    items: [['Augefargen din', 0, 'Augefargen arvar du frå foreldra dine.'], ['Kor høg du blir', 0, 'Kor høg du blir, kjem mest av arv, sjølv om mat og helse òg speler inn.'], ['Språket du snakkar', 1, 'Ingen er fødde med eit språk. Vi lærer det av folka rundt oss.'], ['Interessene dine', 1, 'Interesser finn vi og vel etter kvart som vi prøver ting.'], ['Verdiane dine', 1, 'Verdiar lærer vi av familie, vener og samfunnet rundt oss.'], ['Kva vener du har', 1, 'Vener vel du sjølv, dei er ikkje noko du er fødd med.']],
     explain: 'Identiteten vår blir forma både av det vi er fødde med, og av det vi lærer og vel gjennom livet.',
   },
   q_flokk: {
     by: 'maja', q: 'Kvifor seier vi at mennesket er eit flokkdyr?',
     options: ['Fordi vi treng andre for å overleve, lære og trivast', 'Fordi vi alltid gjer det same som alle andre', 'Fordi vi liker å gå i store grupper', 'Fordi vi stammar frå sauer'],
     correct: 0, explain: 'Vi er avhengige av fellesskapet. Derfor lever vi saman i samfunn.',
+    why: [null,
+      'Menneske kan tenkje sjølv og vere ulike. Det handlar om at vi treng kvarandre, ikkje at vi hermar.',
+      'Det handlar ikkje om å like store grupper. Tenk på kvifor flokken klarte stormnatta.',
+      'Mennesket stammar ikkje frå sauer. Ordet handlar om at vi lever i grupper og treng kvarandre.'],
   },
 
   // --- Stasjon 5: Krøniken (Sigrid ved lovsteinen) ---
