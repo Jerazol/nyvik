@@ -54,13 +54,17 @@ export default {
   sort_sanksjon: {
     by: 'halvor', prompt: 'Sorter sanksjonane. Dei med 📝 har du opplevd sjølv i Nyvik!',
     categories: ['Formell positiv', 'Formell negativ', 'Uformell positiv', 'Uformell negativ'],
-    items: [['Bygda gjev deg ein pris for innsatsen i onna', 0], ['Bot frå vakta for tjuveri', 1], ['Fengsel for eit alvorleg brotsverk', 1], ['Nokon smiler og seier «bra jobba»', 2], ['Nokon himlar med auga', 3]],
+    items: [['Bygda gjev deg ein pris for innsatsen i onna', 0, 'Ein pris er ei løn som bygda gjev deg på ein offisiell måte.'], ['Bot frå vakta for tjuveri', 1, 'Ei bot er ei straff som vakta gjev etter reglane i bygda.'], ['Fengsel for eit alvorleg brotsverk', 1, 'Fengsel er ei straff som blir gjeven etter lova.'], ['Nokon smiler og seier «bra jobba»', 2, 'Eit smil og ros er ei løn frå folk rundt deg, ikkje frå lova.'], ['Nokon himlar med auga', 3, 'Å himle med auga er ein liten straff frå folk rundt deg, ikkje frå lova.']],
     explain: 'Formelle sanksjonar kjem frå lover og styresmakter. Uformelle sanksjonar kjem frå folk rundt oss – og dei er ofte like sterke.',
   },
   q_press: {
     by: 'halvor', q: 'Kva er gruppepress?',
     options: ['Når ei gruppe får deg til å gjere noko du kanskje ikkje ville gjort åleine', 'Når ein lærar gjev deg lekser', 'Når du bestemmer deg heilt åleine', 'Når ei gruppe er veldig stor'],
     correct: 0, explain: 'Gruppepress kan vere negativt, men òg positivt. Når éin seier nei, tør ofte fleire å gjere det same.',
+    why: [null,
+      'Lekser er noko læraren bestemmer. Gruppepress kjem frå jamaldringar eller ein gjeng du er med i.',
+      'Når du bestemmer heilt åleine, er det ingen som pressar deg. Gruppepress handlar om korleis andre påverkar valet ditt.',
+      'Det handlar ikkje om kor stor gruppa er. Tenk på korleis Sindre og gjengen prøvde å få deg med.'],
   },
   outro: ['halvor', 'Det krev mot å seie nei når alle andre seier ja. Hugs det.'],
   choices: {

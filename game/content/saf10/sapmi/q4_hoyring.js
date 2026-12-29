@@ -169,6 +169,10 @@ export default {
     options: ['Når grupper vil ha ulike ting fra det samme – for eksempel bruke et område på hver sin måte', 'Når noen er uinteressert i politikk', 'En krangel som bare handler om penger', 'Når alle er enige om hva som er best'],
     correct: 0, hint: 'Tenk på Storfjellet: Hvem ville bruke fjellet, og til hva?',
     explain: 'På Storfjellet ville reindrifta, kraftselskapet, naturvernerne og kommunen bruke det samme fjellet på ulike måter. Det er en interessekonflikt.',
+    why: [null,
+      'Ordet «interesse» betyr her hva noen ønsker eller trenger – ikke om de er interessert i politikk.',
+      'Penger kan være en del av det, men på Storfjellet handlet det også om natur, kultur og reindrift.',
+      'Når alle er enige, er det ingen konflikt. Tenk på partene i høringa.'],
   },
   write: {
     by: 'ande', key: 'Drøfting – Storfjellet', min: 80,

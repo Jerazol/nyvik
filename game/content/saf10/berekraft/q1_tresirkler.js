@@ -56,6 +56,10 @@ export default {
     options: ['Utvikling som dekker behovene våre i dag, uten å ødelegge mulighetene for dem som kommer etter oss', 'At økonomien vokser så raskt som mulig', 'At vi slutter å bruke naturen', 'At vi bare bruker fornybar energi'],
     correct: 0, hint: 'Tenk på både oss og dem som kommer etter oss.',
     explain: 'Definisjonen kommer fra Brundtland-rapporten fra 1987. Bærekraft handler om rettferdighet mellom generasjoner – og om alle tre dimensjonene.',
+    why: [null,
+      'Økonomisk vekst er bare én av tre dimensjoner. Rask vekst kan også ødelegge for dem som kommer etter oss.',
+      'Vi må bruke naturen for å leve. Spørsmålet er hvordan vi bruker den uten å ødelegge den.',
+      'Fornybar energi kan være en del av det, men bærekraft handler om mer enn energi – også om folk og økonomi.'],
   },
   outro: [
     ['ande', 'Kom igjen, bussen går. Mamma sier forresten at du kan bli med oss til vinterbeitet i vinterferien, hvis du vil.'],

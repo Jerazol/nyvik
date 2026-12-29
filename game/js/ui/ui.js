@@ -161,12 +161,15 @@ export function createUI({ input, state, save }) {
   // Multiple choice with a correct answer (correct may be an array: pick all that apply).
   // The options are shuffled every time, so the right answer has no fixed place in the list.
   // (A question can opt out with keepOrder: true, e.g. a scale from low to high.)
+  // why (optional): one explanation per option, in the same order, shown when that option is picked and is
+  // wrong («Ikke helt. <why> Prøv igjen!»). Entries for right answers are left out with null.
   const shuffled = q => {
     if (q.keepOrder) return q;
     const order = q.options.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
     const to = i => order.indexOf(i);
-    return { ...q, options: order.map(i => q.options[i]), correct: Array.isArray(q.correct) ? q.correct.map(to).sort((a, b) => a - b) : to(q.correct) };
+    return { ...q, options: order.map(i => q.options[i]), why: q.why && order.map(i => q.why[i]),
+      correct: Array.isArray(q.correct) ? q.correct.map(to).sort((a, b) => a - b) : to(q.correct) };
   };
   ui.ask = (q, questId) => new Promise(res => {
     q = shuffled(q);
@@ -193,7 +196,7 @@ export function createUI({ input, state, save }) {
         if (b.disabled) return;
         if (multi) { picked.has(i) ? picked.delete(i) : picked.add(i); b.classList.toggle('selected', picked.has(i)); check.disabled = !picked.size; fb.textContent = ''; fb.className = ''; return; }
         if (right.has(i)) { b.classList.add('correct'); finish(); }
-        else { b.classList.add('wrong'); b.disabled = true; wrong('Ikke helt. ' + (q.hint || 'Prøv igjen!')); }
+        else { b.classList.add('wrong'); b.disabled = true; wrong('Ikke helt. ' + (q.why?.[i] ? q.why[i] + ' Prøv igjen!' : q.hint || 'Prøv igjen!')); }
       };
       return b;
     });
@@ -201,7 +204,8 @@ export function createUI({ input, state, save }) {
       const ok = picked.size === right.size && [...picked].every(i => right.has(i));
       const hits = [...picked].filter(i => right.has(i)).length, extra = picked.size - hits;
       const status = `Du har ${hits} av ${right.size} riktige` + (extra ? ` og ${extra} som ikke passer` : '') + '. ';
-      ok ? finish() : wrong('Ikke helt. ' + status + (extra ? (q.hint || '') : 'Det er flere som passer.'));
+      const why = [...picked].filter(i => !right.has(i)).map(i => q.why?.[i]).filter(Boolean);   // why the extra ones do not fit
+      ok ? finish() : wrong('Ikke helt. ' + status + (extra ? (why.length ? why.join(' ') : q.hint || '') : 'Det er flere som passer.'));
     }, { disabled: true });
   });
 

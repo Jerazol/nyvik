@@ -70,6 +70,10 @@ export default {
     by: 'sigrid', q: 'Kva er ei norm?',
     options: ['Ein regel eller ei forventing om korleis vi bør oppføre oss', 'Ein straff for å gjere noko gale', 'Eit anna ord for ei lov', 'Ein vane berre éin person har'],
     correct: 0, explain: 'Normer er reglar for oppførsel. Nokre er skrivne lover, men dei fleste er uskrivne.',
+    why: [null,
+      'Ein straff er det som kan skje når nokon bryt ei norm. Sjølve norma er noko anna.',
+      'Lover er berre dei skrivne normene. Mange normer er uskrivne, som å seie takk for maten.',
+      'Ei norm er noko mange i ein gruppe er samde om, ikkje noko berre éin person gjer.'],
   },
   outro: [
     ['sigrid', 'Godt. Hugs: Lovene står i steinen. Resten står i hjarta til folk.'],

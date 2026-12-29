@@ -19,7 +19,7 @@ export default {
   sort_bevis: {
     by: 'rod', prompt: 'Vurder bevisa. Kva seier dei om saka?', ove: false,   // bare i saka mot Sander
     categories: ['Styrkjer at Sander er skuldig', 'Svekkjer at Sander er skuldig', 'Ikkje bevis i det heile'],
-    items: [['Kameraet viser ein person i blå hettegenser', 0], ['Kaja såg Sander gå forbi butikken', 0], ['Treningslista viser at Sander var på trening', 1], ['Mange skriv på nettet at «alle veit at Sander stel»', 2]],
+    items: [['Kameraet viser ein person i blå hettegenser', 0, 'Det kan passe med Sander, men ansiktet synest ikkje, og fleire har blå hettegenser.'], ['Kaja såg Sander gå forbi butikken', 0, 'Det viser at Sander var i nærleiken, sjølv om Kaja ikkje såg han ta noko.'], ['Treningslista viser at Sander var på trening', 1, 'Var Sander på trening då kassa forsvann, kan han vanskeleg vere den som tok ho.'], ['Mange skriv på nettet at «alle veit at Sander stel»', 2, 'Rykte på nettet kan ikkje prøvast i retten – det er berre kva folk trur.']],
     explain: 'Rykte er ikkje bevis. Ein domstol må byggje på bevis som kan prøvast – ikkje på kva folk trur.',
   },
   verdictPrompt: 'Dommeren spør hva du mener. Er Sander skyldig?',
@@ -38,14 +38,18 @@ export default {
   sort_domstoler: {
     by: 'rod', prompt: 'Kva høyrer til kva domstol?',
     categories: ['1. Tingretten', '2. Lagmannsretten', '3. Høgsterett'],
-    items: [['Her startar dei fleste saker', 0], ['I straffesaker dømmer ein dommar og to meddommarar', 0], ['Her blir ei sak behandla på nytt etter ei anke', 1],
-      ['Ein kan anke hit om ein er ueinig i dommen frå tingretten', 1], ['Den høgaste domstolen i landet', 2], ['Avgjer berre saker som er prinsipielt viktige', 2]],
+    items: [['Her startar dei fleste saker', 0, 'Tingretten er det første steget i domstolane, og dei fleste saker startar her.'], ['I straffesaker dømmer ein dommar og to meddommarar', 0, 'Slik var det i saka mot Sander: éin dommar og to meddommarar, du og Petter.'], ['Her blir ei sak behandla på nytt etter ei anke', 1, 'Ei anke frå tingretten går til lagmannsretten, som behandlar saka på nytt med nye dommarar.'],
+      ['Ein kan anke hit om ein er ueinig i dommen frå tingretten', 1, 'Lagmannsretten er steget rett over tingretten, så det er hit ein ankar først.'], ['Den høgaste domstolen i landet', 2, 'Høgsterett er øvst, og avgjerdene der kan ikkje ankast vidare i Noreg.'], ['Avgjer berre saker som er prinsipielt viktige', 2, 'Høgsterett tek berre inn eit fåtal saker – dei som er viktige for korleis lova skal forståast.']],
     explain: 'Tingretten, lagmannsretten og Høgsterett. Ei sak kan ankast oppover – men Høgsterett tek berre dei viktigaste sakene.',
   },
   q_anke: {
     by: 'rod', q: 'Kvifor kan ein anke ein dom?',
     options: ['Fordi domstolar kan ta feil, og ei sak bør kunne prøvast på nytt', 'For at saka skal ta lengre tid', 'Fordi alle dommar alltid er feil', 'Fordi Stortinget bestemmer utfallet i kvar sak'],
     correct: 0, explain: 'Retten til å anke er ein tryggleik mot feil. Og domstolane er uavhengige: Verken Stortinget eller regjeringa kan bestemme utfallet av ei rettssak.',
+    why: [null,
+      'Lengre tid er ein bieffekt, ikkje målet. Tenk på kva som kunne ha skjedd med Sander om retten hadde gjort ein feil.',
+      'Dei fleste dommar blir ståande. Men også dommarar er menneske – kva bør skje dersom dei bommar?',
+      'Domstolane er uavhengige. Stortinget lagar lovene, men kan ikkje bestemme utfallet i ei einskild rettssak.'],
   },
   outro: ['rod', 'Takk for innsatsen, meddommar. Døra bak deg fører deg heim att.'],
   home: [

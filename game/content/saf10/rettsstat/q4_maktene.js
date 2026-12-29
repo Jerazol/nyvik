@@ -15,6 +15,10 @@ export default {
     by: 'sander', q: 'Kan ordføreren bestemme alene at vindkraftverket skal bygges?',
     options: ['Nei. De folkevalgte i kommunestyret må behandle saken, de som blir berørt skal høres, og staten må gi konsesjon (tillatelse)', 'Ja, ordføreren bestemmer alt i kommunen', 'Ja, hvis partiet hennes er enig', 'Nei, det er bare Stortinget som kan bestemme det'],
     correct: 0, explain: 'Et stort vindkraftverk trenger konsesjon fra staten. Kommunen skal også behandle saken, og alle som blir berørt, skal få si sin mening på høring før noe blir bestemt.',
+    why: [null,
+      'Ordføreren leder kommunestyret, men det er de folkevalgte sammen som gjør vedtak.',
+      'Partiet er bare en del av kommunestyret, og en så stor sak må gjennom flere steg enn det.',
+      'Stortinget behandler ikke hver enkelt vindkraftsak. Både kommunen og statlige myndigheter er med.'],
   },
   solveigSvar: ['solveig', 'Nei då. Eg er ordførar, ikkje einevaldskonge. Og det er eigentleg godt.'],
   viken: [
@@ -24,15 +28,19 @@ export default {
   sort_kontroll: {
     by: 'viken', prompt: 'Hvem kan stoppe eller kontrollere makta? Sett stoppskiltene på riktig plass.',
     categories: ['Stortinget', 'Domstolene', 'Pressen', 'Sametinget'],
-    items: [['Kan kalle en statsråd inn til en åpen kontrollhøring', 0], ['Kan vedta mistillit, så regjeringen eller en statsråd må gå av', 0],
-      ['Kan kjenne et vedtak ugyldig hvis loven ikke er fulgt', 1], ['Kan la være å bruke en lov som strider mot Grunnloven', 1],
-      ['Kan grave fram dokumenter og fortelle alle hva som skjer', 2], ['Skal konsulteres før staten bestemmer noe som kan påvirke samiske interesser', 3]],
+    items: [['Kan kalle en statsråd inn til en åpen kontrollhøring', 0, 'Stortinget kan kalle statsråder inn til åpne kontrollhøringer.'], ['Kan vedta mistillit, så regjeringen eller en statsråd må gå av', 0, 'Det er Stortinget som kan vedta mistillit mot regjeringen eller en statsråd.'],
+      ['Kan kjenne et vedtak ugyldig hvis loven ikke er fulgt', 1, 'Domstolene kan kjenne et vedtak ugyldig, slik Høyesterett gjorde i Fosen-saken.'], ['Kan la være å bruke en lov som strider mot Grunnloven', 1, 'Domstolene kan la være å bruke en lov som strider mot Grunnloven.'],
+      ['Kan grave fram dokumenter og fortelle alle hva som skjer', 2, 'Pressen avslører og forteller offentligheten hva makta gjør.'], ['Skal konsulteres før staten bestemmer noe som kan påvirke samiske interesser', 3, 'Sametinget skal konsulteres i saker som kan påvirke samiske interesser.']],
     explain: 'Ingen makt er uten kontroll. I Fosen-saken i 2021 kom Høyesterett fram til at tillatelsen til et vindkraftverk på reinbeiteland var ugyldig, fordi samenes rett til å utøve sin kultur ikke var godt nok ivaretatt.',
   },
   q_fjerde: {
     by: 'viken', q: 'Hvorfor kalles pressen ofte «den fjerde statsmakt»?',
     options: ['Fordi den kontrollerer de tre andre maktene ved å avsløre og informere', 'Fordi den er en del av regjeringen', 'Fordi den kan vedta lover', 'Fordi den dømmer i rettssaker'],
     correct: 0, explain: 'Pressen er ikke en statsmakt etter Grunnloven, men den har en viktig kontrollrolle. Derfor hører ytringsfrihet og pressefrihet med i en rettsstat.',
+    why: [null,
+      'Pressen er fri og uavhengig av regjeringen – ellers kunne den ikke kontrollere den.',
+      'Det er Stortinget som vedtar lover. Pressen har en annen rolle.',
+      'Det er domstolene som dømmer. Pressen kan bare skrive om rettssakene.'],
   },
   sander: [
     ['sander', 'Jeg har tittelen: «Ingen kan bestemme alene – heller ikke ordføreren».'],

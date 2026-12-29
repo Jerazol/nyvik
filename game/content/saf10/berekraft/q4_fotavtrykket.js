@@ -30,9 +30,9 @@ export default {
   sort_kven: {
     by: 'solveig', prompt: 'Kven kan gjere kva for ei berekraftig utvikling? Sorter korta.',
     categories: ['Du sjølv', 'Kommunen og Stortinget', 'Landa i verda saman'],
-    items: [['Sykle eller gå til skulen', 0], ['Bruke mobilen lenger før du kjøper ny', 0],
-      ['Byggje gang- og sykkelveg', 1], ['Avgjere om Storfjellet skal få vindkraftverk', 1],
-      ['Bli einige om å kutte klimagassutslepp', 2], ['Vedta felles mål for heile verda fram mot 2030', 2]],
+    items: [['Sykle eller gå til skulen', 0, 'Korleis du kjem deg til skulen, kan du velje sjølv.'], ['Bruke mobilen lenger før du kjøper ny', 0, 'Kor lenge du brukar mobilen, er ditt eige val.'],
+      ['Byggje gang- og sykkelveg', 1, 'Vegar blir planlagde og betalte av det offentlege, til dømes kommunen.'], ['Avgjere om Storfjellet skal få vindkraftverk', 1, 'Eit vindkraftverk krev vedtak frå kommunen og løyve frå staten.'],
+      ['Bli einige om å kutte klimagassutslepp', 2, 'Klimagassar kjenner ingen grenser, så landa må bli einige saman, slik som i Parisavtalen.'], ['Vedta felles mål for heile verda fram mot 2030', 2, 'Berekraftsmåla vart vedtekne av alle FNs medlemsland saman i 2015.']],
     hint: 'Kven har makt til å bestemme over det som står på kortet?',
     explain: 'Både enkeltpersonar, kommunar, Stortinget og landa i verda saman må gjere sitt. Mange problem kan berre løysast i fellesskap.',
   },
@@ -41,6 +41,10 @@ export default {
     options: ['17 felles mål som alle FNs medlemsland har sagt ja til, for ei berekraftig utvikling fram mot 2030', 'Ei liste over land som har god økonomi', 'Ei lov som berre gjeld i Noreg', 'Ein klimaavtale om å slutte med all olje i morgon'],
     correct: 0, hint: 'Tenk på heile verda, og på året 2030.',
     explain: 'Berekraftsmåla vart vedtekne i 2015, same året som Parisavtalen. Der vart landa einige om å halde oppvarminga godt under 2 gradar.',
+    why: [null,
+      'Berekraftsmåla er ikkje ei rangering av land. Dei er mål som alle land skal arbeide mot.',
+      'Måla gjeld for heile verda, ikkje berre Noreg. Og dei er ikkje ei lov.',
+      'Måla handlar om mykje meir enn klima, til dømes fattigdom, helse og utdanning. Ingen har vedteke å slutte med all olje i morgon.'],
   },
   solveig2: [
     ['solveig', 'Og så Storfjellet. Før kommunestyret tek ei avgjerd, skal vi halde ei høyring. Der skal alle sider få seie sitt – òg familien Sara.'],

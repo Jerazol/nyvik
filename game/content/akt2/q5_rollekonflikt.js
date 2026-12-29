@@ -29,6 +29,10 @@ export default {
     by: 'gunhild', q: 'Hva kalles det når forventningene i to eller flere av rollene dine kolliderer?',
     options: ['Gruppepress', 'Rollekonflikt', 'Sosialisering', 'Kjønnsroller'],
     correct: 1, explain: 'En rollekonflikt oppstår når du ikke kan oppfylle forventningene i alle rollene dine samtidig.',
+    why: ['Gruppepress er når en gruppe får deg til å gjøre noe. Her handler det om roller som krever ulike ting av deg.',
+      null,
+      'Sosialisering er hvordan vi lærer normene i samfunnet. Her handler det om roller som krever noe forskjellig samtidig.',
+      'Kjønnsroller er forventninger knyttet til kjønn. Ordet vi leter etter, handler om to roller som kolliderer.'],
   },
   write: {
     by: 'gunhild', key: 'Rollekonflikt fra eget liv', min: 30,
