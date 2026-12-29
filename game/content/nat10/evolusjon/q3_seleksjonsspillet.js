@@ -40,6 +40,10 @@ export default {
     ],
     correct: 0,
     explain: 'Mutasjonar er tilfeldige – dei skjer ikkje fordi haren treng dei. Men når det finst fleire variantar, overlever dei som passar best, og fører gena sine vidare.',
+    why: [null,
+      'Mutasjonar er tilfeldige. Dei kjem ikkje fordi haren treng dei, sjølv om nokre av dei kan vere nyttige.',
+      'Det motsette skjedde: Med fleire nye variantar fekk utvalet fleire harar som passa til snøen.',
+      'Sjå på grafen igjen: Harane vart kvite nærare tidspunktet då snøen kom.'],
   },
   skriv: {
     by: 'vilde',

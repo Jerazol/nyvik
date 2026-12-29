@@ -40,6 +40,10 @@ export default {
     ],
     correct: 0,
     explain: 'Wegener sette saman mange slags spor: kystlinjene, fossila, bergartane og isskuringa. Satellittar fanst ikkje før lenge etter.',
+    why: [null,
+      'Wegener la fram idéen sin i 1912. Den første satellitten kom først i 1957, lenge etter at han var død.',
+      'Vulkanar på Island seier ingenting om at Sør-Amerika og Afrika ein gong hang saman.',
+      'Saltet i havet kjem frå stoff som elvane fører med seg frå land. Det seier ingenting om at kontinenta flyttar seg.'],
   },
   kaja1: [
     ['kaja', 'Men det rare er: Nesten ingen trudde på Wegener. Dei fleste geologane lo av han.'],
@@ -71,6 +75,10 @@ export default {
     ],
     correct: 0,
     explain: 'Kart over havbotnen og magnetiske striper viste korleis kontinenta kan flytte seg. Med ein mekanisme vart bevisa til ein teori.',
+    why: [null,
+      'Mange av motstandarane levde framleis. Dei skifte meining fordi dei fekk nye bevis.',
+      'Fossila i Afrika og Sør-Amerika var kjende alt på Wegener si tid. Det som mangla, var noko anna.',
+      'Eit bilete viser kvar kontinenta ligg, ikkje at dei flyttar seg. Rørslene var for små til å sjåast frå verdsrommet.'],
   },
   outro: [
     ['tiril', 'Så Pangea, det store kontinentet, vart delt opp, og Atlanterhavet vart til. Og det veks framleis?'],

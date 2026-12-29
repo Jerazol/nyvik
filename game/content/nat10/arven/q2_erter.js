@@ -66,6 +66,10 @@ export default {
     ],
     correct: 0,
     explain: 'GG og Gg gir den same fenotypen – gul. Difor kan du ikkje alltid sjå genotypen.',
+    why: [null,
+      'Både farge og form er eigenskapar vi kan sjå. Skilnaden handlar om gena bak eigenskapen og det som syner utanpå.',
+      'Dei betyr ikkje det same: Ei gul ert kan vere både GG og Gg. Dei ser like ut, men gena er ulike.',
+      'Det er bytt om. «Geno» heng saman med gen, medan «feno» handlar om det som syner seg.'],
   },
   outro: [
     ['gudrun', 'Akkurat som Mendel. Men han hadde ikke krysningsskjema. Han hadde bare tålmodighet.'],
@@ -116,6 +120,10 @@ export default {
     ],
     correct: 0,
     explain: 'Ein recessiv eigenskap kan gøyme seg hos foreldre som er heterozygote. Ungen treng éin b frå kvar.',
+    why: [null,
+      'Ein brun kanin kan bere på ein skjult b. Har begge foreldra det, kan ungen få b frå begge.',
+      'Pelsfargen er bestemt av gena ungen arvar, ikkje av kor kaldt det er. Tenk på kva Mokka og Pepper ber på.',
+      'Ein kvit forelder er ikkje naudsynt. To brune som begge ber på b, kan gje ungen bb.'],
   },
   tirilBye: [
     ['tiril', 'Eg skal kalle den kvite for Snø. Ho liknar på bestemor si.'],

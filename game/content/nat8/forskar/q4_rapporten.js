@@ -44,6 +44,10 @@ export default {
     options: ['Ting som kan ha gjort målingane unøyaktige, til dømes at vi tel ulikt', 'Kva vi syntest var kjekkast', 'Svaret på problemstillinga', 'Lista over utstyret'],
     correct: 0,
     explain: 'Feilkjelder er ærlegheit: kva kunne gått betre? Det gjer rapporten meir truverdig, ikkje mindre.',
+    why: [null,
+      'Kva vi likte, er ei meining og høyrer ikkje heime i ein labrapport.',
+      'Svaret på problemstillinga står i konklusjonen. Feilkjeldene handlar om kva som kan ha gjort svaret usikkert.',
+      'Utstyret har si eiga overskrift. Feilkjelder handlar om kva som kan ha gått gale.'],
   },
   toSander: [
     ['ingvild', 'Sander har òg skrive ein rapport – om nye joggesko. Han er … svært nøgd med han. Sjå om du finn fire feil.'],
@@ -81,6 +85,10 @@ export default {
     options: ['Nei. Han målte éin person éin gong, utan noko å samanlikne med', 'Ja, 9,8 er ei god tid', 'Ja, fordi han trudde det på førehand', 'Ja, fordi skoa er nye'],
     correct: 0,
     explain: 'Ein konklusjon kan berre seie det dataa viser. Éi måling av éin person kan ikkje seie noko om alle.',
+    why: [null,
+      'Ei tid åleine seier ingenting om skoa. Han veit ikkje kva tida hadde vore med dei gamle skoa.',
+      'Det vi trur på førehand, er ein hypotese. Han må testast, ikkje berre trudd på.',
+      'At skoa er nye, beviser ikkje at dei gjer nokon raskare. Det må målast og samanliknast.'],
   },
   outro: [
     ['sander', 'Okei, okei. Jeg kan løpe med begge skoene, tre ganger hver. Og skrive «sekunder».'],

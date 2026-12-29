@@ -52,6 +52,10 @@ export default {
     ],
     correct: 0,
     explain: 'Det kallar vi artsdanning. Isolasjon stoppar blandinga av gen. Så verkar utval, mutasjonar og tilfeldigheiter kvar for seg i dei to bestandane.',
+    why: [null,
+      'Eitt dyr kan ikkje velje gena sine. Nye artar oppstår i heile bestandar, over mange generasjonar.',
+      'Mutasjonar er tilfeldige og skjer i enkeltindivid, ikkje i alle på ein gong. Endringa tek svært lang tid.',
+      'Når fisk blir blanda, får dei ungar saman, og gena blir blanda. Det held bestandane like, ikkje ulike.'],
   },
   portalBack: ['I dag', 'Grunnvatnet på Storfjellet'],
   back: [
@@ -73,6 +77,10 @@ export default {
     ],
     correct: 0,
     explain: 'Biologisk mangfald er òg variasjonen innanfor ein art. Ein bestand med sine eigne gen kan ikkje lagast på nytt – det tok 10 000 år.',
+    why: [null,
+      'Arten finst framleis i Djupvatnet og mange andre stader. Det er noko anna som går tapt.',
+      'Biologisk mangfald handlar òg om variasjonen innanfor ein art. Den store røya har gen og eigenskapar som berre finst i Grunnvatnet.',
+      'Straumen frå kraftverket har ingenting med mangfaldet å gjere. Tenk på kva som er spesielt med den store røya.'],
   },
   stanceQ: ['mari', 'Kraftselskapet held ope møte neste veke. Kva vil du seie der?'],
   stanceOptions: {
