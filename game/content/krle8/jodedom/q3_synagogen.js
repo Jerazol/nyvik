@@ -77,9 +77,14 @@ export default {
     prompt: 'Tanakh har tre deler. Sorter bøkene etter hvilken del de hører til.',
     categories: ['Torah (loven)', 'Nevi\'im (profetene)', 'Ketuvim (skriftene)'],
     items: [
-      ['Første Mosebok, om skapelsen og Abraham', 0], ['Andre Mosebok, om utgangen fra Egypt', 0], ['Femte Mosebok, med Moses\' siste taler', 0],
-      ['Jesaja', 1], ['Jeremia', 1], ['Jona, som ble slukt av en stor fisk', 1],
-      ['Salmene', 2], ['Ordspråkene', 2],
+      ['Første Mosebok, om skapelsen og Abraham', 0, 'Første Mosebok er den aller første av de fem mosebøkene, og de fem mosebøkene er Torah.'],
+      ['Andre Mosebok, om utgangen fra Egypt', 0, 'Alle de fem mosebøkene hører til Torah, også Andre Mosebok.'],
+      ['Femte Mosebok, med Moses\' siste taler', 0, 'Femte Mosebok er den siste av de fem mosebøkene. Den avslutter Torah.'],
+      ['Jesaja', 1, 'Jesaja var en profet, og boka med navnet hans står blant profetbøkene.'],
+      ['Jeremia', 1, 'Jeremia regnes som en av de store profetene. Boka hans hører til profetene.'],
+      ['Jona, som ble slukt av en stor fisk', 1, 'Jona er kanskje mest kjent for fisken, men han var en profet som ble sendt for å advare byen Ninive.'],
+      ['Salmene', 2, 'Salmene er sanger og bønner, ikke lover eller profetier. Slike tekster hører til skriftene.'],
+      ['Ordspråkene', 2, 'Ordspråkene er korte visdomsord om hvordan man bør leve. De hører til skriftene.'],
     ],
   },
   q_rabbiner: {
@@ -92,6 +97,10 @@ export default {
     ],
     correct: 0,
     explain: 'Rabbiner betyr «min lærer». En rabbiner underviser, gir råd og leder gudstjenester, men står ikke mellom mennesker og Gud.',
+    why: [null,
+      'Rabbineren sa selv: «Jeg er lærer, ikke prest.» I jødedommen ber man Gud selv om tilgivelse, for eksempel på Yom Kippur.',
+      'Vakten utenfor er en egen person. Rabbineren arbeider inne i synagogen med undervisning og gudstjenester.',
+      'Torah-ruller skrives av en egen skriver, som bruker omtrent et år på én rull. Rabbineren leser og underviser fra dem.'],
   },
   clip: ['rabbiner', 'En rabbiner er en lærer, ikke en prest. Uenighet er en del av tradisjonen.', 'Besøk i synagogen'],
   outro: [

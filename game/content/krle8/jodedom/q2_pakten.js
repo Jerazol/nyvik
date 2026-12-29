@@ -36,6 +36,10 @@ export default {
     options: ['Troen på at det bare finnes én Gud', 'Troen på at det finnes mange guder', 'At man ikke tror på noen gud', 'At man følger én profet'],
     correct: 0,
     explain: 'Mono betyr «én». Jødedom, kristendom og islam er monoteistiske religioner.',
+    why: [null,
+      'Tro på mange guder kalles polyteisme. «Mono» betyr én, «poly» betyr mange.',
+      'Det å ikke tro på noen gud kalles ateisme. Monoteisme handler om tro på en gud – men hvor mange?',
+      'Det handler ikke om profeter. Jødedommen har mange profeter, men regnes likevel som monoteistisk.'],
   },
   q_pakt: {
     by: 'ruth', q: 'Hva er pakten i jødedommen?',
@@ -47,6 +51,10 @@ export default {
     ],
     correct: 0,
     explain: 'Pakten med Abraham ble fornyet med Moses på Sinai. Å holde budene er folkets del av avtalen.',
+    why: [null,
+      'Pakten handler ikke om penger. Ruth beskrev den som en avtale med løfter fra begge sider.',
+      'Pakten er ikke mellom to land. I fortellingen er det Gud som inngår den, først med Abraham.',
+      'En synagoge er et bygg der jøder samles. Pakten er ikke et sted, men en avtale.'],
   },
   torunn: [
     ['torunn', 'Eg kjenner att kvar einaste forteljing! Vi les dei i kyrkja òg. Hos oss står dei i Det gamle testamentet.'],
@@ -61,6 +69,10 @@ export default {
     options: ['Torah, Nevi\'im og Ketuvim', 'Torah, Talmud og evangeliene', 'De ti bud, salmene og Koranen', 'Det gamle og Det nye testamentet'],
     correct: 0,
     explain: 'TaNaKh er satt sammen av forbokstavene: T for Torah, N for Nevi\'im og K for Ketuvim.',
+    why: [null,
+      'Evangeliene hører til Det nye testamentet, som ikke er en del av Tanakh. Talmud er et eget verk med tolkninger, skrevet senere.',
+      'Koranen er den hellige boka i islam og hører ikke med. De ti bud og salmene finnes i Tanakh, men er ikke navnene på delene.',
+      'Det nye testamentet hører til den kristne Bibelen. Jøder leser Tanakh uten det.'],
   },
   q_abrahamittisk: {
     by: 'torunn', q: 'Kvifor blir jødedom, kristendom og islam kalla abrahamittiske religionar?',
@@ -72,6 +84,10 @@ export default {
     ],
     correct: 0,
     explain: 'Religionene deler mange fortellinger og personer, men de har ulike hellige skrifter og tolker fortellingene på ulike måter.',
+    why: [null,
+      'Abraham skreiv ikkje noko av dei heilage skriftene. Han er ein person som det blir fortalt om i dei.',
+      'Dei har ulike heilage bøker: Tanakh i jødedommen, Bibelen i kristendommen og Koranen i islam.',
+      'Jødane har kviledag på laurdag, men dei fleste kristne samlast på søndag og muslimar til fredagsbøn.'],
   },
   clip: ['ruth', 'En pakt er en avtale med løfter fra begge sider. Gud lover å være vår Gud, og vi lover å holde budene.', 'Ruth om pakten'],
   outro: [

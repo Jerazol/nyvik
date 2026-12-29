@@ -48,6 +48,10 @@ export default {
     ],
     correct: 0,
     explain: 'Filosofer kaller det spørsmålet om identitet over tid. Det gjelder ikke bare skip – det gjelder deg også.',
+    why: [null,
+      'Fortellingen handler ikke om skipsbygging. Plankene er bare et eksempel – spørsmålet er hva som skjer når alle delene byttes ut.',
+      'Fortellingen er gresk, men den handler ikke om mat. Tenk på Maris båt og plankene.',
+      'Ingen dør i fortellingen, og det er ingen strid om arv. Det handler om skipet er det samme når delene byttes ut.'],
   },
   photos: [
     ['mari', 'Og du, då? Kroppen din skiftar ut cellene sine heile tida. Du er ikkje laga av dei same bitane som då du var fem.'],

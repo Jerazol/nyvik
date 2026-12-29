@@ -43,6 +43,10 @@ export default {
     ],
     correct: 0,
     explain: 'Kirka og staten ville gjøre samene kristne. Trommene ble tatt, brent eller sendt bort, og mange noaider ble straffet. I dag er noen trommer levert tilbake.',
+    why: [null,
+      'Mange trommer ble brent, ikke tatt vare på. Målet var å få slutt på samisk religion, ikke å bygge opp samlinger.',
+      'Noen trommer havnet i kongens samlinger, men de ble ikke tatt for å bli gaver. De ble tatt for å få slutt på det de ble brukt til.',
+      'Trommene var laget av tre og skinn. Det var hva de ble brukt til, ikke materialene, som gjorde at misjonærene ville ha dem bort.'],
   },
   museumOut: [
     ['ande', 'Kom, bestemor har kokt kaffe. Hun bor rett bortenfor. Jeg vil at du skal høre hennes side også.'],
@@ -66,6 +70,10 @@ export default {
     ],
     correct: 0,
     explain: 'Læstadianismen er en kristen bevegelse innenfor kirka i Norden. Den har vært viktig for mange samer og finnes fortsatt i dag – med ulike retninger.',
+    why: [null,
+      'Læstadianismen kom mye senere og er kristen. Den samiske religionen fra før kristendommen hadde blant annet noaider og trommer.',
+      'Læstadianismen er ikke en lov, men en religiøs bevegelse. Biret forteller om bedehuset, salmer og fellesskap.',
+      'Det var et museum dere besøkte før dere gikk til Biret. Læstadianismen handler om tro og fellesskap.'],
   },
   outro: [
     ['biret', 'Skal dere lage podkast om dette? Da må dere huske å spørre hvem som har skrevet det dere leser.'],

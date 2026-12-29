@@ -49,6 +49,10 @@ export default {
     ],
     correct: 0,
     explain: 'Deepavali er en lysfest om høsten. Fortellingene varierer, men de handler om at lyset og det gode vinner.',
+    why: [null,
+      'Deepavali feires om høsten, ved nymåne, når nettene er mørkest. Lampene tennes nettopp fordi det er mørkt.',
+      'Festen er mye eldre enn hinduer i Norge. Den har vært feiret i India og Sri Lanka i flere hundre år.',
+      'Deepavali er ingen slutt på en faste. Tvert imot hører søtsaker med på selve festen, og de deles med naboene.'],
   },
   sweets: [
     ['paati', 'Og nå: søtsaker til naboene. Det gjør vi alltid. En fest er ikke en fest hvis man spiser alene.'],
@@ -70,6 +74,10 @@ export default {
     ],
     correct: 0,
     explain: 'Hinduismen har ingen felles leiar som bestemmer éi forteljing. Ulike regionar og familiar har eigne skikkar – og kan likevel feire den same festen.',
+    why: [null,
+      'Paati seier at begge forteljingane er gode. Det viktige for dei som feirar, er bodskapen om at lyset og det gode vinn.',
+      'Ingen lov styrer kva forteljing ein familie fortel. Forteljingane er tradisjonar som har gått i arv i ulike område.',
+      'For mange hinduar er Deepavali ein religiøs fest med bøn, puja og forteljingar om gudar som Krishna og Rama.'],
   },
   petter: [
     ['petter', 'Søtsaker på døra? Jeg flytter inn hos dere.'],

@@ -73,6 +73,10 @@ export default {
     ],
     correct: 0,
     explain: 'Shabbat kommer hver uke. Kiddush minner om at Gud ifølge fortellingen hvilte den sjuende dagen, og om at folket ble satt fri fra slaveriet i Egypt.',
+    why: [null,
+      'Shabbat kommer ikke én gang i året, men hver eneste uke. Tenk på når Rakel tente lysene: en helt vanlig fredag.',
+      'Den jødiske hviledagen er ikke søndag, og shabbat er ingen faste – det er en festmiddag med brød, vin og mye mat.',
+      'Ingen giftet seg ved bordet. Lysene ble tent fordi en ny hviledag begynte ved solnedgang.'],
   },
   q_ulikt: {
     by: 'noa', q: 'Hvorfor praktiserer Noa, Rakel og Ruth shabbat ulikt?',
@@ -84,6 +88,10 @@ export default {
     ],
     correct: 0,
     explain: 'Det finnes stort mangfold i alle religioner, også innenfor én familie. Noa bestemmer selv hva hun holder, og det er like jødisk.',
+    why: [null,
+      'Det finnes ingen aldersgrense for shabbat. Noa er med på middagen og holder noen av reglene selv.',
+      'Noa er jøde, akkurat som mora og bestemora. Hun har bare valgt å holde færre av reglene.',
+      'Reglene er de samme overalt. Forskjellen ligger i hvordan hver person tolker og følger dem.'],
   },
   clip: ['noa', 'For meg betyr shabbat at familien er sammen og at ingen har hastverk.', 'Shabbat hos familien Stern'],
   outro: [

@@ -52,6 +52,10 @@ export default {
       'At jøder fikk egne skoler',
     ],
     correct: 0,
+    why: [null,
+      'Paragrafen sa ingenting om skatt. Hør på ordene presidenten leste opp: Det handler om «Adgang til Riget».',
+      'Det fantes ingen jødiske bydeler i Norge, for paragrafen handlet om noe annet: om jøder i det hele tatt fikk være i landet.',
+      'Paragrafen ga ikke jøder noen rettigheter. Den stengte dem ute.'],
     explain: 'Jøder ble stengt ute fra riket. Forbudet var en del av § 2, den samme paragrafen som gjorde den evangelisk-lutherske religionen til statens religion.',
   },
   to1851: [
@@ -103,6 +107,10 @@ export default {
       'Fordi Høyesterett måtte godkjenne alle endringer',
     ],
     correct: 0,
+    why: [null,
+      'Etter 1814 bestemte ikke kongen alt alene. Det var Stortinget som stemte over saken, mange ganger.',
+      'Forslagene om å fjerne paragrafen kom fra representanter på Stortinget, ikke fra kongen.',
+      'Høyesterett godkjenner ikke grunnlovsendringer. Det er Stortinget som stemmer over dem.'],
     explain: 'En grunnlovsendring krever to tredjedels flertall. Forslaget hadde flertall flere ganger før det til slutt fikk nok stemmer i 1851.',
   },
   home: [
