@@ -162,7 +162,18 @@ export function createUI({ input, state, save }) {
   // The options are shuffled every time, so the right answer has no fixed place in the list.
   // (A question can opt out with keepOrder: true, e.g. a scale from low to high.)
   // why (optional): one explanation per option, in the same order, shown when that option is picked and is
-  // wrong («Ikke helt. <why> Prøv igjen!»). Entries for right answers are left out with null.
+  // wrong («Ikke helt. <why> Prøv igjen!», in nynorsk «Ikkje heilt. …» when the one asking writes nynorsk). Entries for right answers are left out with null.
+  // the fixed feedback words follow the målform of the one asking (bokmål or nynorsk)
+  const WORDS = {
+    nb: { right: 'Riktig! ', rightNow: 'Nå stemmer det! ', notQuite: 'Ikke helt. ', again: 'Prøv igjen!',
+      status: (h, n, x) => `Du har ${h} av ${n} riktige` + (x ? ` og ${x} som ikke passer` : '') + '. ', more: 'Det er flere som passer.',
+      allRight: 'Alt riktig! ', allRightNow: 'Nå stemmer alt! ', backToPool: n => `${n} kort havnet feil og er lagt tilbake. ` },
+    nn: { right: 'Riktig! ', rightNow: 'No stemmer det! ', notQuite: 'Ikkje heilt. ', again: 'Prøv igjen!',
+      status: (h, n, x) => `Du har ${h} av ${n} rette` + (x ? ` og ${x} som ikkje passar` : '') + '. ', more: 'Det er fleire som passar.',
+      allRight: 'Alt rett! ', allRightNow: 'No stemmer alt! ', backToPool: n => `${n} kort hamna feil og er lagde tilbake. ` },
+  };
+  const wordsFor = by => WORDS[(by && speakerInfo(by)?.lang) === 'nn' ? 'nn' : 'nb'];
+  ui.words = wordsFor;
   const shuffled = q => {
     if (q.keepOrder) return q;
     const order = q.options.map((_, i) => i);
@@ -180,11 +191,11 @@ export function createUI({ input, state, save }) {
     const right = new Set(multi ? q.correct : [q.correct]);
     const picked = new Set();
     let first = true, check;
-    const fb = $('feedback');
+    const fb = $('feedback'), w = wordsFor(q.by);
     const finish = () => {
       buttons.forEach((b, i) => { b.disabled = true; if (right.has(i)) b.classList.add('correct'); });
       record(questId, q.q, first);
-      fb.className = 'good'; fb.textContent = (first ? 'Riktig! ' : 'Nå stemmer det! ') + shown(q.explain || '');
+      fb.className = 'good'; fb.textContent = (first ? w.right : w.rightNow) + shown(q.explain || '');
       optionKeys = []; $('actions').replaceChildren();
       action('Fortsett ▸', () => res(first));
     };
@@ -196,16 +207,16 @@ export function createUI({ input, state, save }) {
         if (b.disabled) return;
         if (multi) { picked.has(i) ? picked.delete(i) : picked.add(i); b.classList.toggle('selected', picked.has(i)); check.disabled = !picked.size; fb.textContent = ''; fb.className = ''; return; }
         if (right.has(i)) { b.classList.add('correct'); finish(); }
-        else { b.classList.add('wrong'); b.disabled = true; wrong('Ikke helt. ' + (q.why?.[i] ? q.why[i] + ' Prøv igjen!' : q.hint || 'Prøv igjen!')); }
+        else { b.classList.add('wrong'); b.disabled = true; wrong(w.notQuite + (q.why?.[i] ? q.why[i] + ' ' + w.again : q.hint || w.again)); }
       };
       return b;
     });
     if (multi) check = action('Sjekk svar', () => {
       const ok = picked.size === right.size && [...picked].every(i => right.has(i));
       const hits = [...picked].filter(i => right.has(i)).length, extra = picked.size - hits;
-      const status = `Du har ${hits} av ${right.size} riktige` + (extra ? ` og ${extra} som ikke passer` : '') + '. ';
+      const status = w.status(hits, right.size, extra);
       const why = [...picked].filter(i => !right.has(i)).map(i => q.why?.[i]).filter(Boolean);   // why the extra ones do not fit
-      ok ? finish() : wrong('Ikke helt. ' + status + (extra ? (why.length ? why.join(' ') : q.hint || '') : 'Det er flere som passer.'));
+      ok ? finish() : wrong(w.notQuite + status + (extra ? (why.length ? why.join(' ') : q.hint || '') : w.more));
     }, { disabled: true });
   });
 
@@ -281,7 +292,7 @@ export function createUI({ input, state, save }) {
     const { runSorter } = await import('./sorter.js');
     openDialog(task.by);
     hook('sort', task);
-    const first = await runSorter({ task, el, $, action, setPrimary: f => { primary = f; } });
+    const first = await runSorter({ task, el, $, action, w: wordsFor(task.by), setPrimary: f => { primary = f; } });
     record(questId, task.prompt, first);
     return first;
   };
