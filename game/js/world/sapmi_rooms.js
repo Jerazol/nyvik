@@ -30,8 +30,8 @@ export function buildInterior(G, name) {
   room.place = (id, lx, lz, faceX = 0, faceZ = 0) => {
     const n = G.cast.get(id); n.place(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; return n;
   };
-  room.sit = (id, lx, lz, faceX = 0, faceZ = 0) => {
-    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.root.visible = true; return n;
+  room.sit = (id, lx, lz, faceX = 0, faceZ = 0, seatH) => {
+    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz), seatH); n.root.visible = true; return n;
   };
   world.addZone(ox - w / 2 - 2, ox + w / 2 + 2, oz - d / 2 - 2, oz + d / 2 + 2);
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
@@ -96,7 +96,7 @@ export function buildInterior(G, name) {
     chalk.position.set(-1.5, 1.8, -d / 2 + 0.24); group.add(chalk);
     room.spawn = { ...room.world(-1.5, 4.2), yaw: 0 };
     room.spot('seng', 5.0, 2.0, 1.8, 'Gå til senga di');
-    room.at = { dahl: [-1.5, -3.6], biret_ung: [-1.0, -0.6], seng: [5.0, 2.0] };
+    room.at = { dahl: [-1.5, -3.6], biret_ung: [-1.1, -0.15], seng: [5.0, 2.0] };   // biret_ung: on the bench of the middle desk
   }
 
   // ---------------------------------------------------------------- Sametinget's plenary hall (simplified)

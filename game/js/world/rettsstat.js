@@ -60,6 +60,10 @@ function room(G, name, ox, oz, w, d) {
   r.place = (id, lx, lz, faceX = 0, faceZ = 0) => {
     const n = G.cast.get(id); n.place(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz)); n.show(true); return n;
   };
+  // r.sit(id, lx, lz, faceX, faceZ, seatH): seated on the chair or bench at (lx, lz), facing (faceX, faceZ)
+  r.sit = (id, lx, lz, faceX = 0, faceZ = 0, seatH) => {
+    const n = G.cast.get(id); n.sit(ox + lx, oz + lz, Math.atan2(faceX - lx, faceZ - lz), seatH); return n;
+  };
   world.addZone(ox - w / 2 - 2, ox + w / 2 + 2, oz - d / 2 - 2, oz + d / 2 + 2);
   world.addPlatform(ox - w / 2 - 1, ox + w / 2 + 1, oz - d / 2 - 1, oz + d / 2 + 1, FLOOR);
   const col = (lx, lz, rad) => world.addCollider(ox + lx, oz + lz, rad);
@@ -116,7 +120,7 @@ function room(G, name, ox, oz, w, d) {
       { bg: '#f4f4f0', fg: '#1a2a5a', size: 40, w: 512 }, w / 2 - 0.14, 1.7, 1.2, 1.4, 1.1, -Math.PI / 2);
     r.spawn = { ...r.world(0, d / 2 - 1.2), yaw: 0 };
     r.spot('pl_utgang', 0, d / 2 - 0.6, 1.6, 'Gå ut av politistasjonen');
-    r.at = { hallgeir: [1.5, -2.9], ande: [-3.4, 1.0], berg: [-2.3, 2.4], player: [-0.6, 0.6] };
+    r.at = { hallgeir: [1.5, -2.9], ande: [-3.4, 1.15], berg: [-2.3, 2.4], player: [-0.6, 0.6] };   // ande: on the bench
   } else {
     // a round table with four chairs, a flip chart and a plant
     kit.put(cyl(1.05, 1.05, 0.06, 18), M.wood, 0, 0.75, -0.6); kit.put(cyl(0.08, 0.08, 0.74, 6), M.dark, 0, 0.37, -0.6); col(0, -0.6, 1.2);
@@ -127,7 +131,7 @@ function room(G, name, ox, oz, w, d) {
     sign(['Snakke sammen –', 'ikke om hverandre'], { bg: '#fffdf6', fg: '#3a4a40', size: 46, font: 'Georgia, serif' }, 3.6, 1.55, -2.74, 0.9, 0.6, -0.5);
     r.spawn = { ...r.world(0, d / 2 - 1.2), yaw: 0 };
     r.spot('kr_utgang', 0, d / 2 - 0.6, 1.6, 'Gå ut');
-    const seat = i => { const a = i * Math.PI / 2 + Math.PI / 4; return [Math.sin(a) * 2.1, -0.6 + Math.cos(a) * 2.1]; };
+    const seat = i => { const a = i * Math.PI / 2 + Math.PI / 4; return [Math.sin(a) * 1.55, -0.6 + Math.cos(a) * 1.55]; };   // on the chairs
     r.at = { randi: seat(2), jonas: seat(1), solveig: seat(3), player: [0.2, 2.6] };
   }
   batch.flush(group, false);

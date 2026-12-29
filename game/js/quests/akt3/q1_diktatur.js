@@ -63,7 +63,7 @@ export default {
       c.get('sindre').mood = null; c.get('sindre').place(3.5, 38.6);
       c.get('gunhild').place(-12.2, 9.6); c.get('halvor').place(-17.5, -1.5);
       c.get('brand').place(0, -6.2, 0);
-      c.get('sigrid').place(-2.4, -1.8);
+      c.get('sigrid').sit(0, -3.62, 0, 0.61);            // Brand is gone from the high seat; Sigrid sits there again
       G.player.place(-1.2, 3.6, Math.atan2(1.2, -5.4));
       await ui.lines(C.wake);
       await ui.sort(C.sort_styreform, 'brand');

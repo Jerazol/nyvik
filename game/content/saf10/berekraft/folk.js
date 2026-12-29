@@ -44,8 +44,8 @@ export const LOOKS = {
   tiril:   { scale: 0.97, skin: pal.skinA, hair: 0xb8601a, hairStyle: 'braids', top: 0x3a6a8a, hood: 0x3a6a8a, bottom: 0x2a3a5a, boots: 0x2a2a2a },
 };
 
-// Startplasser i byen (null = skjult til et oppdrag trenger personen)
+// Startplasser i byen (null = skjult til et oppdrag trenger personen; { sit, face } = sitter der, vendt mot face)
 export const HOMES = {
-  ande: [9.0, -25.0], terje: [11.0, -24.0], vilde: [7.4, -23.6], kaja: [-9.0, 10.8], even: [6.2, -24.8], tiril: [-3.2, 3.0],
+  ande: [9.0, -25.0], terje: [11.0, -24.0], vilde: [7.4, -23.6], kaja: [-9.35, 9.4, { sit: 0.48, face: [-8.6, 9.4] }], even: [6.2, -24.8], tiril: [-3.2, 3.0],
   mari: [4.3, 39.5], solveig: [-8.4, -12.6], elle: null,
 };

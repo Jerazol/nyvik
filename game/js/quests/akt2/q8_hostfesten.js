@@ -6,9 +6,11 @@ const STATIONS = ['normtyven', 'roller', 'sanksjon', 'identitet'];
 const HOST = { roller: 'gunhild', sanksjon: 'halvor', identitet: 'maja' };
 const SPOTS = {
   sigrid: [-1.2, -10.8], gunhild: [-11.5, 9.2], ylva: [-9, 11], halvor: [-7.5, -2.5], maja: [-5.2, 6.2],
-  per: [4.2, -1.6], kari: [5.6, 3.2], edvard: [0, -3.0], arvid: [-4.2, 2.2], eilif: [-3.4, 3.4],
+  per: [4.2, -1.6], kari: [5.6, 3.2], edvard: [0, -3.0], arvid: [-2.99, 2.06, 0.47], eilif: [-2.31, 2.8, 0.47],   // on the log
   ivar: [7.5, -5.5], tuva: [8.6, -4.6], jon: [6.2, -4.2], sindre: [9.5, 3.5],
 };
+// the high seat by the fire (world/village.js: seat centre (0, -3.7), seat top 0.61 m), facing the fire
+const highSeat = (G, id) => G.cast.get(id).sit(0, -3.62, 0, 0.61);
 // Concepts the chronicle is checked for (Unicode-aware word starts)
 const CONCEPTS = ['roll(?:e|er|en|ene)(?!konflikt)', 'forventning', 'norm', 'kjønnsroll', 'gruppepress', 'sanksjon', 'rollekonflikt',
   'sosialiser', 'verdi', 'samfunn', 'identitet', 'likestill', 'flokk'];
@@ -52,7 +54,7 @@ function decorate(G) {
 }
 
 function gather(G) {
-  G.cast.get('sigrid').place(0, -3.3, 0);
+  highSeat(G, 'sigrid');
   const ring = ['edvard', 'halvor', 'gunhild', 'ylva', 'ivar', 'tuva', 'jon', 'sindre', 'maja', 'kari', 'per', 'arvid', 'eilif'];
   ring.forEach((id, i) => {
     const a = Math.PI * 0.25 + (i / (ring.length - 1)) * Math.PI * 1.5;
@@ -67,14 +69,14 @@ export default {
     s.done ??= {}; s.suspects ??= {};
     if (s.step === 'start') {
       G.sky.setTime('dag', 0.01); G.state.day = 'dag';
-      for (const [id, [x, z]] of Object.entries(SPOTS)) G.cast.get(id).place(x, z);
+      for (const [id, [x, z, seat]] of Object.entries(SPOTS)) { const n = G.cast.get(id); if (seat) n.sit(x, z, Math.atan2(-x, -z), seat); else n.place(x, z); }
       G.player.place(-2, 9, 0);
       await G.ui.lines(C.intro);
       const stole = G.state.sanctions.some(x => x.formal && !x.positive);
       await G.ui.say(stole ? C.edvardStjal : C.edvardAerlig);
       s.step = 'stations';
     } else if (s.step === 'stations') {
-      for (const [id, [x, z]] of Object.entries(SPOTS)) G.cast.get(id).place(x, z);
+      for (const [id, [x, z, seat]] of Object.entries(SPOTS)) { const n = G.cast.get(id); if (seat) n.sit(x, z, Math.atan2(-x, -z), seat); else n.place(x, z); }
     }
   },
 

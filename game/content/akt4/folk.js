@@ -57,9 +57,9 @@ export const LOOKS = {
   solveig:  { skin: pal.skinA, hair: 0x5a3a20, hairStyle: 'bun', top: 0x2a5a4a, dress: 0x2a5a4a, boots: 0x1a1a1a },
   profilen: { skin: 0xd8a07a, hair: 0x1a1410, top: 0x222226, hood: 0x222226, bottom: 0x222226, boots: 0x111111 },
 };
-// Startplasser i byen (null = skjult til et oppdrag trenger personen)
+// Startplasser i byen (null = skjult til et oppdrag trenger personen; { sit, face } = sitter der, vendt mot face)
 export const HOMES = {
   guro: [2.6, 3.4], viken: [10.5, -26.2], tiril: [-3.2, 3.0], eirik: [13.2, -1.4], hallgeir: [-18.2, -0.8],
-  sander: null, mari: [4.3, 39.5], even: [6.2, -24.8], kaja: [-9.0, 10.8], petter: [-11.6, 10.4],
+  sander: null, mari: [4.3, 39.5], even: [6.2, -24.8], kaja: [-9.35, 9.4, { sit: 0.48, face: [-8.6, 9.4] }], petter: [-12.15, 9.0, { sit: 0.48, face: [-11.4, 9.0] }],
   elias: [11.2, 17.6], solveig: [-8.4, -12.6], profilen: null,
 };

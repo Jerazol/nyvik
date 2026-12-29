@@ -55,9 +55,9 @@ export const LOOKS = {
   brand:    { width: 1.3, scale: 1.08, skin: 0xd0a080, hair: 0x111111, beard: 0x111111, top: 0x1a1a1e, vest: 0x2a2026, belt: 0x6a5a3a, bottom: 0x1a1a1e },
 };
 
-// Startplasser (null = skjult til et oppdrag trenger personen)
+// Startplasser (null = skjult til et oppdrag trenger personen; { sit, face } = sitter der, vendt mot face)
 export const HOMES = {
   viken: [10.5, -26.2], ande: [-5.6, -10.6], petter: [-4.4, -12.4], sander: [9.0, 19.0], tiril: [-3.2, 3.0],
-  kaja: [-9.0, 10.8], even: [6.2, -24.8], hallgeir: [-18.2, -0.8], solveig: [-8.4, -12.6],
+  kaja: [-9.35, 9.4, { sit: 0.48, face: [-8.6, 9.4] }], even: [6.2, -24.8], hallgeir: [-18.2, -0.8], solveig: [-8.4, -12.6],
   berg: null, randi: null, jonas: null, brand: null,
 };

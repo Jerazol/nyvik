@@ -23,6 +23,10 @@ export function createCast(scene, world, preset, folk) {
       followIndex: 0, faceAngle: 0, lookAtPlayer: true, visible: true, collider: { r: c.radius },
     };
     n.place = (x, z, face) => {
+      // a usual spot where the person sits (HOMES[id][2] = { sit, face: [x, z] }): placing them there without
+      // a direction (as the helpers that send everyone home do) seats them
+      const h = HOMES[id];
+      if (face === undefined && h?.[2] && x === h[0] && z === h[1]) { const [fx, fz] = h[2].face; return n.sit(x, z, Math.atan2(fx - x, fz - z), h[2].sit); }
       n.seated = false;
       c.root.position.set(x, world.heightAt(x, z), z);
       n.faceAngle = face ?? Math.atan2(-x, -z);
@@ -31,7 +35,7 @@ export function createCast(scene, world, preset, folk) {
       n.show(true);
     };
     // sit on a chair whose seat centre is at (x, z), facing the yaw `face`; seatH: the seat height in metres
-    // (leave out for an ordinary chair). The person stays seated (and does not turn towards the player)
+    // (leave out for an ordinary chair), or 'ground' (on the ground, knees drawn up). The person stays seated (and does not turn towards the player)
     // until stand(), walkTo(), follow() or place().
     n.sit = (x, z, face, seatH) => { n.place(x, z, face); n.seated = seatH ?? true; animate(c, 1, 0, { sit: n.seated }); };
     n.stand = () => { n.seated = false; };

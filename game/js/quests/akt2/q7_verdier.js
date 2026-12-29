@@ -4,9 +4,11 @@
 import C from '../../../content/akt2/q7_verdier.js';
 
 const RING = ['edvard', 'halvor', 'gunhild', 'ylva', 'ivar', 'tuva', 'jon', 'sindre', 'maja', 'kari', 'per', 'arvid', 'eilif'];
+// the high seat by the fire (world/village.js: seat centre (0, -3.7), seat top 0.61 m), facing the fire
+const highSeat = (G, id) => G.cast.get(id).sit(0, -3.62, 0, 0.61);
 
 function gather(G) {
-  G.cast.get('sigrid').place(0, -3.3, 0);
+  highSeat(G, 'sigrid');
   RING.forEach((id, i) => {
     const a = -Math.PI * 0.75 + (i / (RING.length - 1)) * Math.PI * 1.5 + Math.PI;
     const r = 5.2 + (i % 2) * 0.8, x = Math.sin(a) * r, z = Math.cos(a) * r;

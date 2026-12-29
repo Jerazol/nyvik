@@ -189,17 +189,20 @@ function collapse(top, joints, fineSet, fine) {
 const damp = (c, t, k, dt) => c + (t - c) * Math.min(1, k * dt);
 // moving: walking; greet: waving; mood: 'prat' (talking), 'lei' (sad), 'glad', 'sint' (cross), 'smi' (hammering)
 // sit: seated on a chair (thighs forward, knees bent, hands in the lap). true: a chair of natural height for
-// this person (the body is lowered by the thigh length); a number: the seat height in metres (a high seat).
+// this person (the body is lowered by the thigh length); a number: the seat height in metres (a high seat);
+// 'ground': on the ground or a bedding, knees drawn up and the arms round them.
 export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mood = null, sit = false } = {}) {
   c.mb = damp(c.mb, moving && !sit ? 1 : 0, 6, dt);
   c.phase += dt * speed * 5.5 * c.mb;
   const mb = c.mb, sw = Math.sin(c.phase) * 0.55 * mb;
   c.sb = damp(c.sb ?? 0, sit ? 1 : 0, 8, dt);
   const sb = c.sb;
-  c.legs.forEach((l, i) => { l.rotation.x = (i ? -sw : sw) * (1 - sb) - 1.52 * sb; l.rotation.z = (i ? -1 : 1) * 0.06 * sb; });
-  c.knees.forEach((k, i) => { k.rotation.x = Math.max(0, Math.sin(c.phase + (i ? Math.PI : 0) + 1.3)) * 0.85 * mb * (1 - sb) + 1.52 * sb; });
+  if (sit) c.ground = sit === 'ground';
+  const legX = c.ground ? 2.05 : 1.52, kneeX = c.ground ? 2.35 : 1.52, spread = c.ground ? 0.18 : 0.06;
+  c.legs.forEach((l, i) => { l.rotation.x = (i ? -sw : sw) * (1 - sb) - legX * sb; l.rotation.z = (i ? -1 : 1) * spread * sb; });
+  c.knees.forEach((k, i) => { k.rotation.x = Math.max(0, Math.sin(c.phase + (i ? Math.PI : 0) + 1.3)) * 0.85 * mb * (1 - sb) + kneeX * sb; });
   const bounce = mood === 'glad' && !sit ? Math.abs(Math.sin(t * 6)) * 0.05 : 0;
-  if (sit) c.seatLift = typeof sit === 'number' ? sit - (c.hipH - c.thigh) : 0;
+  if (sit) c.seatLift = c.ground ? 0.1 - (c.hipH - c.thigh) : typeof sit === 'number' ? sit - (c.hipH - c.thigh) : 0;
   c.rig.position.y = Math.abs(Math.cos(c.phase)) * 0.035 * mb + bounce + (c.seatLift ?? 0) * sb - c.thigh * sb;
   c.torso.rotation.x = (mood === 'lei' ? 0.12 : mood === 'smi' ? 0.15 : 0) - 0.06 * sb + Math.sin(t * 1.6 + c.seed) * 0.015;
   c.torso.rotation.y = Math.sin(c.phase) * 0.08 * mb;
@@ -211,7 +214,10 @@ export function animate(c, dt, t, { moving = false, speed = 1, greet = false, mo
     if (mood === 'prat' && i === 0 && !moving) { tx = -0.5 + Math.sin(t * 3 + c.seed) * 0.2; te = -0.9 + Math.sin(t * 2.3) * 0.2; }
     if (mood === 'smi' && i === 0) { const k = Math.max(0, Math.sin(t * 4)); tx = -0.6 - k * 1.2; te = -1.2 + k * 0.6; }
     if (mood === 'smi' && i === 1) { tx = -0.7; te = -1.1; tz = side * 0.3; }
-    if (sit && !greet && !(mood === 'prat' && i === 0) && mood !== 'sint') { tx = -0.45; tz = side * 0.12; te = -0.85; }   // hands in the lap
+    if (sit && !greet && !(mood === 'prat' && i === 0) && mood !== 'sint') {
+      if (c.ground) { tx = -0.55; tz = side * 0.14; te = -0.6; }                          // hands on the knees
+      else { tx = -0.45; tz = side * 0.12; te = -0.85; }                                // hands in the lap
+    }
     a.rotation.x = damp(a.rotation.x, tx, mood === 'smi' ? 30 : 10, dt); a.rotation.z = damp(a.rotation.z, tz, 10, dt);
     c.elbows[i].rotation.x = damp(c.elbows[i].rotation.x, te, mood === 'smi' ? 30 : 10, dt);
   });

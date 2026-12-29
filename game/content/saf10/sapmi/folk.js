@@ -53,8 +53,8 @@ export const LOOKS = {
   dahl:     { skin: pal.skinA, hair: 0x6a4a2a, hairStyle: 'bun', top: 0x2a2a30, dress: 0x2a2a30, boots: 0x1a1a1a },
 };
 
-// Startplasser (null = skjult til et oppdrag trenger personen)
+// Startplasser (null = skjult til et oppdrag trenger personen; { sit, face } = sitter der, vendt mot face)
 export const HOMES = {
-  ande: [-5.0, 5.0], elle: null, biret: null, solveig: [-8.4, -12.6], terje: null, vilde: null, even: [6.2, -24.8],
+  ande: [-3.5, 4.81, { sit: 0.52, face: [0, 0] }], elle: null, biret: null, solveig: [-8.4, -12.6], terje: null, vilde: null, even: [6.2, -24.8],
   ristin: null, redaktor: null, biret_ung: null, dahl: null,
 };

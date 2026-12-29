@@ -7,7 +7,7 @@ const INSIDE = ['randi1', 'jonas', 'randi2'];
 
 function stage(G) {
   const r = G.rooms.konfliktrad, at = r.at;
-  for (const id of ['randi', 'jonas', 'solveig']) r.place(id, ...at[id], 0, -0.6);
+  for (const id of ['randi', 'jonas', 'solveig']) r.sit(id, ...at[id], 0, -0.6, 0.5);   // round the table
 }
 
 export default {
