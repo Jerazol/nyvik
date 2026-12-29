@@ -78,6 +78,10 @@ export default {
     ],
     correct: 0,
     explain: 'Sokrates mente at innsikt man finner selv, sitter bedre enn svar man får. Spørsmålene hans prøver tanken – ikke personen.',
+    why: [null,
+      'Sokrates kunne nok irritere folk, men han angrep ikke personen. Spørsmålene hans prøvde tanken din, slik at du kunne gjøre den bedre.',
+      'Det handlet ikke om ham selv. Han spurte for at du skulle tenke gjennom definisjonen din, ikke for å slippe å snakke.',
+      'Det fantes ingen slik regel. Folk diskuterte og ga hverandre svar på torget hele tiden.'],
   },
   afterMot: [
     ['sokrates', 'Gå og se deg om på torget. Lysis venter på meg ved søylene – vi skal snakke om vennskap. Kom gjerne og lytt.'],
@@ -131,6 +135,10 @@ export default {
     ],
     correct: 0,
     explain: 'Den som tror han vet alt, slutter å lete. Sokrates mente at det å innse at man ikke vet, er starten på visdom.',
+    why: [null,
+      'Det handler ikke om lesing og skriving. Sokrates mente at han ikke hadde sikker kunnskap om store spørsmål som hva mot og rettferdighet er.',
+      'Det handler ikke om skolegang. Mange med lang utdanning tror de vet mer enn de gjør – det var det Sokrates ville avsløre.',
+      'Sokrates ga ikke opp å tenke. Han fortsatte å spørre hele livet, nettopp fordi han ville komme nærmere svaret.'],
   },
   toHoros: [
     ['sokrates', 'Gå trygt, fremmede. Og fortsett å spørre – også når folk blir irriterte.'],

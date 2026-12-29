@@ -45,6 +45,10 @@ export default {
     ],
     correct: 0,
     explain: 'Den som skriver historien, får makt over hvordan andre blir sett. Det kalles definisjonsmakt. I dag forsker også samer selv på sin egen historie.',
+    why: [null,
+      'Det ble skrevet lite på samisk før 1800-tallet. De fleste gamle tekstene ble skrevet av folk utenfra.',
+      'Turisme i Sápmi er ganske nytt. De gamle kildene er fra 1600- og 1700-tallet, lenge før folk reiste dit på ferie.',
+      'Det finnes mange gamle kilder, for eksempel rapporter som den du nettopp leste. Spørsmålet er hvem som skrev dem.'],
   },
   sander: [
     ['sander', 'Se hva jeg fant på hotellet i sommer. Den er ganske drøy.'],
@@ -70,6 +74,10 @@ export default {
     ],
     correct: 0,
     explain: 'Det gamle skiltet forteller mer om dem som tok figuren enn om figuren. Det nye gir folket selv definisjonsmakten tilbake.',
+    why: [null,
+      'Lengden er ikke det viktige. Se heller på hvem som har skrevet teksten, og hvilke ord som blir brukt.',
+      'Alder gjør ikke en kilde mer troverdig. Det gamle skiltet bruker et nedsettende ord og sier ingenting om hva figuren faktisk er.',
+      'Se på ordet «primitiv» og på hvem som har skrevet skiltene. Det er en stor forskjell i hvem som får fortelle.'],
   },
   q_brosjyre: {
     by: 'kaja', q: 'Kva er gale med turistbrosjyra?',
@@ -81,6 +89,10 @@ export default {
     ],
     correct: 0,
     explain: 'Brosjyra brukar stereotypiar og sel noko som er heilagt for mange. Det er eit døme på at andre definerer kven samane er.',
+    why: [null,
+      'Prisen er ikkje problemet. Sjå heller på kva som blir selt, og korleis brosjyra skildrar samane.',
+      'Det er ikkje noko gale i å skrive på bokmål. Problemet er kva brosjyra seier om samane.',
+      'Fleire bilete ville ikkje hjelpe. Problemet er innhaldet: stereotypiar og ein heilag gjenstand som suvenir.'],
   },
   outro: [
     ['hedda', 'Bra jobbet. Neste uke er kulturuka. Da lager klassen en utstilling her på biblioteket – og så skal dere repetere før prøven.'],

@@ -42,6 +42,10 @@ export default {
     ],
     correct: 0,
     explain: 'Tvillingforskning viser at nesten alle egenskaper formes av både arv og miljø – i ulik grad.',
+    why: [null,
+      'Forskere har studert arv og miljø i over hundre år, blant annet med eneggede tvillinger. Svaret er at begge spiller inn.',
+      'Arv er det du får gjennom genene fra foreldrene dine. Miljø er alt rundt deg mens du vokser opp, som familie, venner og mat. Det er to ulike ting.',
+      'Øyefarge og blodtype kan du ikke øve deg til å endre. Noen egenskaper er bestemt av genene, uansett hvor hardt du prøver.'],
   },
   rolesAsk: [
     ['tiril', 'Ein siste ting: Eg er barnebarn, elev, syklist, storesøster og verkstadhjelp. Kva for roller har du?'],

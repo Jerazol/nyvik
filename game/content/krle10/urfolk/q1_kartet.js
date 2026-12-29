@@ -86,6 +86,10 @@ export default {
     ],
     correct: 0,
     explain: 'Det handler om historie, kultur og selvidentifikasjon – ikke om hvor man bor eller hvilken jobb man har. Mange som tilhører et urfolk, bor i byer.',
+    why: [null,
+      'Hvor man bor og hva man jobber med, avgjør ikke. Mange samer og māorier bor i byer og har helt vanlige jobber – de er like fullt en del av et urfolk.',
+      'Definisjonen sier ingenting om religion. Mange som tilhører et urfolk, er kristne, muslimer eller ikke-religiøse.',
+      'Størrelsen spiller ingen rolle. Det finnes urfolk med noen hundre medlemmer og urfolk med flere millioner.'],
   },
   q_felles: {
     by: 'ande', q: 'Hvilken påstand passer best om de seks folkene på kartet?',
@@ -97,6 +101,10 @@ export default {
     ],
     correct: 0,
     explain: 'Det felles er ofte erfaringen med kolonisering og kampen for rettigheter. Kultur, språk og tro er svært forskjellig fra folk til folk.',
+    why: [null,
+      'Les kortene på nytt: Diné har egne seremonier, mange māorier og samer er kristne, og tradisjonene er svært forskjellige fra folk til folk.',
+      'Folkene bor på hver sin kant av jorda og snakker språk som ikke er i slekt. Samisk og te reo māori har for eksempel ingenting med hverandre å gjøre.',
+      'Urfolk lever i dag, ikke i fortida. De har mobiltelefoner, går på skole og har alle slags jobber – samtidig som mange tar vare på gamle tradisjoner.'],
   },
   outro: [
     ['hedda', 'Neste uke tar Ánde oss med til Storfjellet sammen med mora si. Vi skal høre hvordan familien deres snakker om landet.'],

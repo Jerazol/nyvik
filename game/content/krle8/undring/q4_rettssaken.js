@@ -49,6 +49,10 @@ export default {
     ],
     correct: 0,
     explain: 'Anklagene handlet om religion og om påvirkningen hans på unge folk. Mange mener at det egentlig handlet om at spørsmålene hans gjorde mektige folk ukomfortable.',
+    why: [null,
+      'Sokrates var fattig og sa at han aldri hadde tatt betalt for å undervise. Anklagen handlet ikke om penger, men om tankene hans.',
+      'Sokrates ble ikke anklaget for vold. Det var ordene og spørsmålene hans som gjorde ham farlig i manges øyne.',
+      'Anklagen handlet ikke om skatt. Det handlet om hva han mente om gudene, og om hvordan han påvirket de unge.'],
   },
   toPrison: [
     ['forteller', 'Det går en måned før dommen skal fullbyrdes. Sokrates sitter i fengselet like ved torget. En tidlig morgen kommer vennen hans, Kriton.'],
@@ -71,6 +75,10 @@ export default {
     ],
     correct: 0,
     explain: 'Sokrates fulgte argumentene sine helt til slutt. Han mente at å svare urett med urett aldri er riktig.',
+    why: [null,
+      'Kriton hadde ordnet alt for flukten, så det handlet ikke om kroppen. Sokrates valgte å bli av en grunn han kunne forklare.',
+      'Dommen var endelig, og Sokrates regnet ikke med noen ny sjanse. Han ble fordi han mente det var riktig.',
+      'Kriton fortalte ham at flukten var ordnet. Sokrates visste at han kunne rømme, men valgte å la være.'],
   },
   view: {
     by: 'forteller', text: 'Var det riktig av Sokrates å bli? Hva mener du?',

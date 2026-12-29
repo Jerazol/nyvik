@@ -54,6 +54,10 @@ export default {
       'Fordi høytiden teller ned til det jødiske nyttåret',
     ],
     correct: 0,
+    why: [null,
+      'Lysene handler ikke om krigen, men om det som skjedde etterpå, da tempelet skulle tas i bruk igjen.',
+      'Ifølge tradisjonen var det tolv stammer, men hanukka har bare åtte kvelder.',
+      'Det jødiske nyttåret, Rosh Hashana, kommer om høsten. Hanukka er i desember og teller ikke ned til noe.'],
     explain: 'Hanukka varer i åtte dager. Det niende lyset, shamash, brukes til å tenne de andre.',
   },
   q_minoritet: {
@@ -65,6 +69,10 @@ export default {
       'At de er urfolk, slik som samene',
     ],
     correct: 0,
+    why: [null,
+      'De aller fleste jøder i Norge er norske statsborgere, som Noa og familien hennes. Minoritet betyr at gruppen er liten, ikke at de er utlendinger.',
+      'Jøder kan bo hvor de vil i Norge. Vernet handler om å ta vare på kultur og rettigheter, ikke om å bestemme hvor folk bor.',
+      'Urfolk er noe annet: et folk som bodde i et område før dagens statsgrenser ble trukket. I Norge er det samene.'],
     explain: 'Jøder, kvener/norskfinner, skogfinner, rom og romani/tatere er nasjonale minoriteter. Samene er urfolk, og det er noe annet.',
   },
   episodeIntro: [

@@ -123,6 +123,10 @@ export default {
     options: ['Lyset brukes som tegn på håp i en mørk tid, men fortellingene bak er ulike', 'De handler om den samme guden', 'De er alle kristne fester', 'De feires på nøyaktig samme dag'],
     correct: 0,
     explain: 'Lyset er felles. Det betyr håp for mange – men fortellingene og troen bak er forskjellige.',
+    why: [null,
+      'Hanukka minner om tempelet i Jerusalem, advent om ventetiden før jul, og Deepavali om fortellinger fra hinduismen. Fortellingene og gudsbildene er ulike.',
+      'Bare advent er kristen. Hanukka er jødisk, og Deepavali er en hinduistisk fest.',
+      'Datoene er ulike. Hanukka og Deepavali følger kalendere som bygger på månen, så de flytter seg fra år til år i vår kalender.'],
   },
   jula: {
     by: 'forteller', key: 'jula', min: 40, need: 2,

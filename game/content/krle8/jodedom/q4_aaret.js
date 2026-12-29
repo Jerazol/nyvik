@@ -37,6 +37,10 @@ export default {
       'Hun ble født inn i jødedommen',
     ],
     correct: 0,
+    why: [null,
+      'Bat mitzvah er ikke et bryllup. Noa var tolv år, og festen markerte at hun hadde blitt religiøst myndig.',
+      'For å bli rabbiner må man studere i mange år. Ved bat mitzvah leste Noa fra Torah, men hun ble ikke lærer for andre.',
+      'Noa var jøde lenge før hun hadde bat mitzvah. Festen kom da hun fylte tolv, ikke da hun ble født.'],
     explain: 'Bar og bat mitzvah er en overgangsrite. I mange synagoger leser den unge fra Torah for første gang. I ortodokse miljøer feirer jentene ofte på en annen måte enn guttene.',
   },
   meny: [
@@ -49,6 +53,12 @@ export default {
     by: 'lina', q: 'Hvilke retter passer for Noa, Lina og Kaja? Velg alle som passer.',
     options: ['Falafel med hummus og salat', 'Pizza med skinke', 'Grønnsaksuppe med brød', 'Grillpølser av svinekjøtt', 'Fruktsalat', 'Cheeseburger med biff og ost'],
     correct: [0, 2, 4],
+    why: [null,
+      'Skinke er svinekjøtt. Verken Noa eller Lina spiser svin, og Kaja spiser ikke kjøtt i det hele tatt.',
+      null,
+      'Pølsene er laget av svinekjøtt. Det spiser verken Noa eller Lina, og Kaja er vegetarianer.',
+      null,
+      'Kaja spiser ikke kjøtt. Og for Noa blandes ikke kjøtt og melk i samme rett, så biff og ost sammen passer ikke.'],
     explain: 'Falafel, grønnsaksuppe og fruktsalat har verken kjøtt eller svin, og blander ikke kjøtt og melk. Da passer de for vegetarianere og for de fleste som spiser kosher eller halal. Spør likevel – folk følger reglene ulikt.',
   },
   menyEnd: [

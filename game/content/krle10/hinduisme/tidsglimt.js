@@ -17,6 +17,10 @@ export default {
       options: ['Ganges er hellig for dem, og mange håper at det å dø der gir moksha', 'For å se verdens største tempel', 'Fordi det er det eneste stedet man kan feire Deepavali', 'For å lære sanskrit på universitetet'],
       correct: 0,
       explain: 'Varanasi ved Ganges er et av de viktigste pilegrimsstedene i hinduismen.',
+      why: [null,
+        'Varanasi er kjent for elva og trappene ned mot vannet, ikke for et stort tempel. Pilegrimene kommer for Ganges.',
+        'Deepavali feires overalt der det bor hinduer, også i Norge. Det er elva som gjør Varanasi spesiell.',
+        'Byen har universiteter, men pilegrimene kommer for å bade i den hellige elva – og noen for å dø der.'],
     },
   },
   gandhi: {
@@ -34,6 +38,10 @@ export default {
       options: ['Å ikke skade noe levende – ikke-vold', 'Å vinne over fienden med alle midler', 'En pilegrimsreise til Ganges', 'Et annet ord for karma'],
       correct: 0,
       explain: 'Ahimsa, ikke-vold, var kjernen i Gandhis kamp. Ideen finnes i flere indiske religioner.',
+      why: [null,
+        'Gandhi ville tvert imot vinne uten vold og uten å hate motstanderen. «Alle midler» passer dårlig med det.',
+        'Ahimsa er ikke en reise. Det handler om hvordan man behandler andre levende vesener.',
+        'Karma handler om følgene av det man gjør. Ahimsa er et prinsipp om ikke å skade noe levende.'],
     },
   },
   ambedkar: {
@@ -51,6 +59,10 @@ export default {
       options: ['Han kjempet mot kastesystemet og ledet arbeidet med Indias grunnlov', 'Han bygde det største tempelet i India', 'Han skrev Bhagavad Gita', 'Han var Indias første konge'],
       correct: 0,
       explain: 'Ambedkar var dalit, jurist og politiker. Han ledet arbeidet med grunnloven som forbyr kastediskriminering.',
+      why: [null,
+        'Ambedkar var jurist og politiker, ikke tempelbygger. Mot slutten av livet gikk han dessuten over til buddhismen.',
+        'Bhagavad Gita er over to tusen år gammel. Ambedkar levde på 1900-tallet.',
+        'Ambedkar var født som dalit, i en familie som ble holdt nede. Det selvstendige India har aldri hatt konge – det er en republikk.'],
     },
   },
   norge: {
@@ -68,6 +80,10 @@ export default {
       options: ['Sri Lanka – mange er tamiler som kom som flyktninger', 'Indonesia', 'Kina', 'De er alle nordmenn som har konvertert'],
       correct: 0,
       explain: 'Mange norske hinduer er tamiler fra Sri Lanka, men det finnes også hinduer fra India, Nepal og andre land.',
+      why: [null,
+        'Det finnes hinduer i Indonesia, særlig på Bali, men få av dem har flyttet til Norge.',
+        'Kina har svært få hinduer. Hinduismen er størst i India, Nepal og Sri Lanka.',
+        'Noen nordmenn har gått over til hinduismen, men de er få. De fleste har familie fra Sør-Asia.'],
     },
   },
 };
