@@ -43,6 +43,10 @@ export default {
     ],
     correct: 0,
     explain: 'Der plater møtes, blir skorpa enten presset opp i fjell, eller den tyngste plata synker ned i mantelen. Begge deler gir jordskjelv.',
+    why: [null,
+      'Platene fortsetter å presse mot hverandre i millioner av år. Spenningen må utløses på en eller annen måte.',
+      'Ny havbunn blir laget der plater glir fra hverandre, ikke der de presses sammen.',
+      'Jorda vokser ikke. Der ny havbunn lages ett sted, forsvinner gammel havbunn ned i mantelen et annet sted.'],
   },
   q_island: {
     by: 'kristian', q: 'Hvorfor har Island vulkaner?',
@@ -54,6 +58,10 @@ export default {
     ],
     correct: 0,
     explain: 'Under Island kommer det i tillegg ekstra varmt materiale opp fra dypet (en varm flekk). Derfor ligger Island over havet, mens resten av ryggen er under vann.',
+    why: [null,
+      'Island er ikke et sted der kontinenter krasjer. Der kontinenter møtes, blir det høye fjellkjeder som Himalaya.',
+      'Svalbard og Grønland ligger enda nærmere Nordpolen, uten slike vulkaner. Det er ikke kulda eller breddegraden som avgjør.',
+      'Det er omvendt: De varme kildene får varmen sin fra magma under bakken. Tenk på hvorfor magmaen kommer opp akkurat her.'],
   },
   outro: [
     ['kristian', 'Norge ligger midt på en plate i dag. Derfor er skjelvene her små, som det vi kjente forleden.'],

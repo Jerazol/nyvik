@@ -99,6 +99,10 @@ export default {
     options: ['Etsande: stoffet kan skade hud, auge og metall', 'Brannfarleg: stoffet tek lett fyr', 'Miljøfare: stoffet skadar liv i vatn', 'Gass under trykk'],
     correct: 0,
     explain: 'Det er symbolet for etsande stoff. Då treng du vernebriller og hanskar – og du skal vite kvar augedusjen er.',
+    why: [null,
+      'Symbolet for brannfarleg viser ein flamme, ikkje dropar.',
+      'Symbolet for miljøfare viser eit dødt tre og ein død fisk.',
+      'Symbolet for gass under trykk viser ein gassflaske.'],
   },
   shelfWaiting: ['ingvild', 'Kom til hylla med flaskene ved døra.'],
   toGear: [
@@ -132,6 +136,10 @@ export default {
     options: ['Skyllar auget med mykje vatn i augedusjen med ein gong – og ropar på læraren', 'Gnir auget med handa', 'Ventar og ser om det går over', 'Går på do og vaskar andletet'],
     correct: 0,
     explain: 'Skyll med ein gong, og skyll lenge – minst eit kvarter. Ein annan hentar læraren. Difor må augedusjen alltid vere fri.',
+    why: [null,
+      'Gnir du, kan du gni stoffet djupare inn eller lage riper i auget. Det gjer skaden verre.',
+      'Etsande stoff held fram med å skade så lenge dei er i auget. Kvart sekund tel.',
+      'Det tek for lang tid, og ein vask på do skyl ikkje auget godt nok. Hjelpa må vere nær og kome med ein gong.'],
   },
   outro: [
     ['ingvild', 'Godt jobba! Frå no av gjer vi ein kort risikosjekk før kvart forsøk – berre tre klikk.'],

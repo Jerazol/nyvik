@@ -77,6 +77,10 @@ export default {
     ],
     correct: 0,
     explain: 'En klon har de samme genene som originalen. Eneggede tvillinger og stiklinger av planter er naturlige kloner.',
+    why: [null,
+      'Å krysse to arter gir avkom med gener fra to ulike foreldre. En klon har bare gener fra ett individ.',
+      'Det er genmodifisering. Da får organismen et nytt gen, så den blir ikke lik noen annen.',
+      'Det er en gentest. Den leser genene dine, men lager ikke et nytt individ.'],
   },
   q_gmo: {
     by: 'nadia', q: 'Hvilket svar nevner én fordel og én risiko ved genmodifisering?',
@@ -88,6 +92,10 @@ export default {
     ],
     correct: 0,
     explain: 'Genmodifisering kan gi mer mat der det er tørt, men vi må passe på at genene ikke sprer seg ukontrollert. I Norge må GMO godkjennes etter genteknologiloven.',
+    why: [null,
+      'Ingen teknologi er helt uten risiko, og maten blir ikke automatisk sunnere. Derfor må GMO vurderes før den godkjennes.',
+      'Å endre gener gjør ikke maten radioaktiv. Og det finnes fordeler, for eksempel planter som tåler tørke.',
+      'Genmodifiserte planter er ikke kloner, og fargen er ingen kjent risiko. Se etter en fordel og en risiko som faktisk blir diskutert.'],
   },
   bye: [
     ['nadia', 'Lykke til med utstillingen! Send meg et bilde av montren.'],

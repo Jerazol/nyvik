@@ -47,6 +47,10 @@ export default {
     ],
     correct: 0,
     explain: 'Knoklane er arva frå ein felles stamform. Bruken er ulik – flyging og griping – men byggjeklossane er dei same. Det kallar vi homologe organ.',
+    why: [null,
+      'Menneske flyg ikkje, men har likevel dei same knoklane. Og hvalen har dei same knoklane i luffa si.',
+      'Det ein lærer i løpet av livet, endrar ikkje skjelettet til artane. Flaggermus blir fødde med vingeknoklane.',
+      'Same knoklar i same rekkjefølgje hos fire så ulike dyr er altfor likt til å vere tilfeldig.'],
   },
   q_slektskap: {
     by: 'ingvild', q: 'Kva fortel slike likskapar om slektskap?',
@@ -58,6 +62,10 @@ export default {
     ],
     correct: 0,
     explain: 'Homologe organ er spor etter felles forfedrar. I dag kan vi òg samanlikne DNA, og det fortel det same: artar som deler mange trekk, er nær i slekt.',
+    why: [null,
+      'Hvalen lever i havet og flaggermusa i lufta, men dei har dei same knoklane i forbeinet. Bustaden fortel lite om slekt.',
+      'Ein hval og ei flaggermus et heilt ulik mat, men har likevel same knoklar. Maten avgjer ikkje slektskapen.',
+      'Forma er nettopp ulik, medan knoklane under er dei same. Det er dei skjulte likskapane som fortel om slekt.'],
   },
   outro: [
     ['ingvild', 'Dette blir det første i montren vår: fire forbein, fargelagde. Det er eit prov du kan sjå med auga.'],

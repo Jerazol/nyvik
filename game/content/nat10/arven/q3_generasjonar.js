@@ -73,6 +73,10 @@ export default {
     ],
     correct: 0,
     explain: 'Ei jente må få r frå begge foreldra for å bli fargeblind. Ein gut treng berre éin r – på det eine X-et sitt.',
+    why: [null,
+      'Auga til gutar og jenter er bygde likt. Skilnaden ligg i kva kromosom genet sit på.',
+      'Y-kromosomet har ikkje genet for fargesyn. Då kunne berre gutar fått det, men jenter kan òg bli fargeblinde.',
+      'Jenter får eitt X frå mora og eitt frå faren, så genet kan kome frå begge.'],
   },
   outro: [
     ['ingvild', 'Éin ting til: Ikkje alle gen er dominante eller recessive. Gudrun har eit godt døme i drivhuset.'],
@@ -112,6 +116,10 @@ export default {
     ],
     correct: 0,
     explain: 'Rød × hvit gir rosa løvemunn. Begge variantene synes litt – ingen av dem skjuler den andre.',
+    why: [null,
+      'Når den dominante alltid vinner, blir den andre helt skjult. Tenk på de rosa løvemunnene: Der synes begge.',
+      'Det skjer når en recessiv variant gjemmer seg hos bærere. Ved intermediær arv kan du se begge variantene.',
+      'Det kalles kjønnsbunden arv, som med fargeblindhet. Intermediær arv handler om at ingen variant er dominant.'],
   },
   bye: [
     ['gudrun', 'Rosa var min mors yndlingsfarge. Hun hadde løvemunn under vinduet i 1945, ser du.'],

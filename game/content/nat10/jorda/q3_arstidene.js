@@ -51,6 +51,10 @@ export default {
     ],
     correct: 0,
     explain: 'Når sola står høgt, fordeler same mengd sollys seg på eit mindre område, og lange dagar gir meir tid til oppvarming.',
+    why: [null,
+      'Tabellen viste at jorda er nærast sola i januar, når vi har vinter. Avstanden kan ikkje forklare sommaren.',
+      'Sola lyser omtrent like sterkt heile året. Det som endrar seg, er kor høgt ho står på himmelen her.',
+      'Det kan vere mykje skyer om sommaren òg. Skyer forklarer ikkje kvifor dagane blir lengre.'],
   },
   q_morketid: {
     by: 'ingvild', q: 'Kvifor er det mørketid lenger nord, men ikkje i Nyvik?',
@@ -62,6 +66,10 @@ export default {
     ],
     correct: 0,
     explain: 'Polarsirkelen ligg på om lag 66,6° nord. Nord for han går sola ikkje opp midt på vinteren – og ho går ikkje ned midt på sommaren.',
+    why: [null,
+      'Skyer kan gjere det grått, men sola er der likevel bak dei. I mørketida kjem ho ikkje over horisonten i det heile.',
+      'Forskjellen i avstand til sola mellom Nyvik og Tromsø er bitteliten. Det er breiddegraden som avgjer.',
+      'Jordaksen er ein rett linje gjennom heile jorda, så hellinga er den same overalt.'],
   },
   homework: [
     ['ingvild', 'Lekse til i morgon: forklar årstidene til nokon heime. Med eigne ord.'],
